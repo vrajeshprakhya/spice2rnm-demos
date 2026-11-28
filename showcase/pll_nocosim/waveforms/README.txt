@@ -8,6 +8,8 @@ pll_nocosim_loop.html
   The whole loop over the demo's whole run: generated models for
   the analog blocks, the design's own RTL for the phase detector
   and divider, on one simulator. No transistors.
+  Under the plots: the oscillator's cycle lengths as a histogram,
+  and its phase noise against the oscillator left alone.
   Locked: the divided clock runs at 10.001704 MHz against 10.001401 MHz asked for (+0.0030%, tolerance 2%), and the control voltage moved 0.192 mV across the measured window. Generated models around the design's own RTL: no transistors in this run.
 
 pll_nocosim_inv1.html  (and pll_nocosim_inv1.fst, pll_nocosim_inv1.gtkw for GTKWave)

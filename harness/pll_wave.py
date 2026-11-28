@@ -11,7 +11,9 @@ was measured. This draws the run those numbers came from.
   <case>_loop.html   the loop, start-up to lock: the control voltage, the
                      oscillator's rate cycle by cycle, the charge-pump
                      node, the up/down pulses, the reference against the
-                     divided clock, and the oscillator's own output
+                     divided clock, and the oscillator's own output; under
+                     them, its cycle lengths as a histogram and its phase
+                     noise against the oscillator left alone (jitter_figs.py)
   <case>_<inv>.html  an inverter, circuit (ngspice) against model (xezim)
   <case>_<inv>.fst   the same four traces for a waveform viewer, with a
   <case>_<inv>.gtkw  GTKWave layout
@@ -37,6 +39,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+import jitter_figs
 from wave_page import write_spec_page
 from wave_bundle import (C_CIRCUIT, C_ERR, C_MODEL, C_VIN, read_hex_series,
                          score_line, to_fst, trim_to_common, with_error,
@@ -338,6 +341,19 @@ def loop_page(case, cfg, out, reuse, wall):
     av_late = [f for t, f in avg if t >= 1e-6]
     jit_note = jitter_note(cfg, psd, pm, len(per), ratio, min(av_late),
                            max(av_late), vco_target)
+    # the same cycles as two charts under the plots: a histogram of their
+    # lengths, and the phase noise of the locked oscillator
+    js = JITTER.search(cfg["log"].read_text(errors="replace"))
+    meas = ((float(js.group(3)) * 1e-12, float(js.group(5)) / 100,
+             int(js.group(4))) if js else None)
+    jf = jitter_figs.analyse(ed, rising(v["ref_clk"]), rising(v["clk_out"]),
+                             ratio, 1e-6, meas)
+    if abs(jf["sig"] - psd) > 1e-15:
+        raise SystemExit("the charts and the note disagree on the cycle "
+                         "spread: %.4g against %.4g s" % (jf["sig"], psd))
+    figures = jitter_figs.figures_html(jf)
+    jit_note += (" The two charts under the plots sort the same cycles by "
+                 "length, and their timing errors by how fast they come and go.")
 
     # the phase detector at lock: pulse widths inside the window
     upw = high_widths(v["up"], w_open, w_close)
@@ -498,7 +514,7 @@ def loop_page(case, cfg, out, reuse, wall):
                    "harness/pll_wave.py in the spice2rnm demos."),
         "traces": traces, "panels": panels, "hlines": hlines,
         "shades": [{"a": w_open, "b": w_close, "label": "measured window"}],
-        "presets": presets, "t1": t1,
+        "presets": presets, "t1": t1, "figures": figures,
     }
     page = out / ("%s_loop.html" % case)
     size = write_spec_page(page, spec, COLORS)
@@ -743,6 +759,8 @@ def main():
         "  The whole loop over the demo's whole run: generated models for",
         "  the analog blocks, the design's own RTL for the phase detector",
         "  and divider, on one simulator. No transistors.",
+        "  Under the plots: the oscillator's cycle lengths as a histogram,",
+        "  and its phase noise against the oscillator left alone.",
         "  " + loop_score,
         "",
     ]
