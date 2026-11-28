@@ -110,6 +110,7 @@ def write_spec_page(path, spec, colors):
       marks   [{t, panel, y, color, kind ('dot'|'ring'), text}]
       shades  [{a, b, label}]  boxes [{a, b, label}]  hlines [{panel, y, label}]
       presets [{label, a, b}]  settle  t1  legend_marks [{color, kind, label}]
+      figures (opt) ready-made HTML placed under the plots, before the notes
     """
     meta_t, meta_tr, blob = _pack([(tr["key"], tr["pts"])
                                    for tr in spec["traces"]])
@@ -153,6 +154,7 @@ def write_spec_page(path, spec, colors):
             .replace("@@SCORE@@", html.escape(spec["score"]))
             .replace("@@LEGEND@@", "\n  ".join(legend))
             .replace("@@PLOTS@@", plots)
+            .replace("@@FIGURES@@", spec.get("figures", ""))
             .replace("@@HELP@@", html.escape(spec.get("help") or DEFAULT_HELP))
             .replace("@@NOTES@@", "\n".join("<p>%s</p>" % html.escape(n)
                                             for n in spec["notes"]))
@@ -273,7 +275,7 @@ footer { font-size: 12.5px; color: var(--muted); margin-top: 26px;
 <div id="readout"><span id="status">unpacking the waveforms...</span></div>
 <div id="readout2"></div>
 @@PLOTS@@
-<p class="help">@@HELP@@</p>
+<p class="help">@@HELP@@</p>@@FIGURES@@
 <div class="notes">
 @@NOTES@@
 </div>
