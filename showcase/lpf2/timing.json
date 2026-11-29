@@ -1,8 +1,9 @@
 {
   "case": "lpf2",
-  "measured_utc": "2026-11-24T00:18Z",
+  "measured_utc": "2026-11-29T19:39Z",
   "cpu": "11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz",
-  "threads": 8,
+  "hardware_threads": 8,
+  "ngspice_threads": 1,
   "ngspice": "ngspice-46",
   "run_dir": "~/s2r_runs/lpf2",
   "run_finished_utc": "2026-11-23T23:26Z",
@@ -10,25 +11,36 @@
     {
       "label": "RC low-pass filter (rc_lpf2)",
       "spice_runs": 1,
-      "spice_seconds": 11.474957405996975,
-      "model_seconds": 0.9538145699771121,
+      "spice_seconds": 17.710098706011195,
+      "model_seconds": 1.1640679750125855,
       "spice_samples": [
-        11.589612395997392,
-        11.474957405996975,
-        11.118501903983997
+        25.372518457996193,
+        17.710098706011195,
+        15.868418566009495
       ],
       "model_samples": [
-        0.9538145699771121,
-        0.9763999290007632,
-        0.9277383149892557
+        1.1318478250177577,
+        1.233949996996671,
+        1.1640679750125855
+      ],
+      "spice_cores": [
+        0.9987610036406818,
+        0.9994657451565765,
+        0.9988992875416769
+      ],
+      "model_cores": [
+        0.9945603773920191,
+        0.9956302953849033,
+        0.9976797102312238
       ],
       "spice_simulated_s": 7.84646e-06,
       "model_simulated_s": 7.84644989e-06,
       "xezim_build": "531e42af-dirty",
-      "speedup": 12.030595639016427,
+      "speedup": 15.213972969078304,
+      "verdict": "faster",
       "problems": []
     }
   ],
-  "system": null,
+  "recorded_in_result_json": null,
   "not_raced": {}
 }

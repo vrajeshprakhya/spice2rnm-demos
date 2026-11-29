@@ -262,9 +262,12 @@ the measurements behind choices like omitting the AC section.
 **How much faster.** Each case's `timing.txt` races the two sides of its
 equivalence check against each other: the transistor circuit in ngspice,
 and the generated model in xezim, fed the same input over the same stretch
-of simulated time. It gives both wall-clock times and the ratio, says when
-the two sides did not simulate the same length of time, and names every
-block it could not race and why. The figures are measured on every
+of simulated time. Each side gets one CPU core: ngspice is limited to one
+thread, because extra threads can slow it down on a small circuit and make
+the model look faster than it is. The file gives both wall-clock times and
+the ratio, says when the result is too close to call, says when the two
+sides did not simulate the same length of time, and names every block it
+could not race and why. The figures are measured on every
 refresh, on the machine and at the revisions named at the bottom of the
 file, so none is quoted here: a speed figure copied into prose goes stale
 the same way a model does.

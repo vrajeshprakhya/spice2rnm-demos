@@ -82,19 +82,21 @@ compared line by line.
 | Both loops lock at | 400.00 MHz |
 | control voltage range, transistors | 1.8453 to 1.8563 V |
 | control voltage range, models | 1.8482 to 1.8522 V |
-| Model half vs transistor half | 4.98 s vs 173.6 s |
-| same testbench, same span | 35× |
 
-### Read the speed-up row with suspicion
+### How much faster the models are
 
-It depends on how busy the machine is. Between the two most recent runs of
-this netlist the model half went from 4.37 to 4.98 s while the transistor half
-went from 81.8 to 173.6 s. The ratio moved from 19× to 35× with nothing about
-the models changing. A shared machine slows the transistor run far more than
-the model one, so both halves move together and the ratio follows whichever
-is more exposed. The speed-up is real, but it is a property of the machine as
-much as of the models, and four runs in a row have now put it at 16×, 24×,
-19× and 35×.
+The two halves are timed separately from the run above, with one CPU core
+each: ngspice is limited to one thread, and the model uses one core as it is.
+The halves take turns, three times each, and the middle time of each is kept.
+Each timed run has to lock. The times are in
+[`timing.txt`](../../showcase/pll_cosim/timing.txt), which is measured again
+at every showcase refresh, so no figure is copied here.
+
+Earlier versions of this page gave 16×, 24×, 19× and 35×. Please don't quote
+those. Each was a single run, and none recorded how many threads ngspice
+used. Extra threads can slow ngspice down, and that makes the model look
+faster than it is. A busy machine moves the times too. Nothing recorded with
+those runs can separate the two effects.
 
 ### The control voltage is the number to read
 

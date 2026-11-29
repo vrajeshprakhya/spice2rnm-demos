@@ -3,17 +3,19 @@ SPICE against the model, on the same job: pll_nocosim
 Each row is one race. Both sides get the same input and produce the
 same output signal. Only the thing doing the computing differs:
 ngspice solving the transistor circuit, or xezim running the
-generated model.
+generated model. Each side gets one CPU core: ngspice is limited to
+1 thread, and the model uses one core as it is.
 
   what                SPICE           model           simulated time          model is
-  inverter inv1       1.99 s          0.569 s         14.11 ns each           3.49x faster
-  inverter inv2       3.38 s          1.14 s          21.12 ns each           2.96x faster
-  loop filter lpfilt  0.0352 s        0.0282 s        3.556 us each           1.25x faster
+  inverter inv1       1.14 s          0.725 s         14.11 ns each           1.57x faster
+  inverter inv2       1.19 s          1.16 s          21.12 ns each           too close to call (1.03x)
+  loop filter lpfilt  0.0345 s        0.0273 s        3.556 us each           1.27x faster
 
 Notes:
-  - inverter inv1: over 3 runs SPICE took 1.73 s to 4.6 s and the model 0.446 s to 0.833 s; the table shows the median of each.
-  - inverter inv2: over 3 runs SPICE took 2.99 s to 3.42 s and the model 1.12 s to 1.2 s; the table shows the median of each.
-  - loop filter lpfilt: over 3 runs SPICE took 0.0316 s to 0.0439 s and the model 0.0254 s to 0.0324 s; the table shows the median of each.
+  - inverter inv1: over 3 runs SPICE took 1.1 s to 1.22 s and the model 0.663 s to 0.742 s; the table shows the median of each.
+  - inverter inv2: over 3 runs SPICE took 1.18 s to 1.2 s and the model 1.14 s to 1.19 s; the table shows the median of each.
+  - loop filter lpfilt: over 3 runs SPICE took 0.0344 s to 0.0355 s and the model 0.0266 s to 0.0282 s; the table shows the median of each.
+  - too close to call: the two medians are within 10%, or the two sides' times overlap, so neither side is shown to be faster. The ratio in brackets is SPICE time over model time.
   - ro_vco: not raced, oscillator: its SPICE side is the characterisation sweep, not a deck kept beside the model's run.
   - cpump: not raced, charge pump: the same.
 
@@ -24,7 +26,9 @@ of 3 runs when both finish in under 120 s, otherwise one run.
 Both read the pair the equivalence
 check left in the run directory, from a scratch copy.
 
-Measured 2026-11-24T00:21Z on 11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz, 8 threads.
+ngspice threads: 1, set in a .spiceinit beside each deck.
+Most cores used in any run (CPU time over wall time): SPICE 1.00, model 1.00.
+Measured 2026-11-29T19:51Z on 11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz (8 hardware threads).
 Run directory ~/s2r_runs/demo4b_pll (finished 2026-11-23T23:04Z).
 Simulators: ngspice-46; xezim built as 531e42af-dirty (its checkout is at d9d09b14).
 The model raced is the one in that run directory; STAMP says

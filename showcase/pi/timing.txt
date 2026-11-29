@@ -3,13 +3,14 @@ SPICE against the model, on the same job: pi
 Each row is one race. Both sides get the same input and produce the
 same output signal. Only the thing doing the computing differs:
 ngspice solving the transistor circuit, or xezim running the
-generated model.
+generated model. Each side gets one CPU core: ngspice is limited to
+1 thread, and the model uses one core as it is.
 
   what                             SPICE           model           simulated time          model is
-  phase interpolator, all 9 codes  25.9 s          0.0817 s        216 ns / 56.24 ns       318x faster
+  phase interpolator, all 9 codes  33.9 s          0.0947 s        216 ns / 56.24 ns       358x faster
 
 Notes:
-  - phase interpolator, all 9 codes: over 3 runs SPICE took 25.8 s to 28.3 s and the model 0.0779 s to 0.0952 s; the table shows the median of each.
+  - phase interpolator, all 9 codes: over 3 runs SPICE took 32.3 s to 39.6 s and the model 0.086 s to 0.1 s; the table shows the median of each.
   - phase interpolator, all 9 codes: SPICE is 9 runs, one per code, timed together; the model is one run that steps through the same codes. Both measure the same delays, but the model's bench settles each code in less simulated time, so this is a ratio per JOB, not per simulated nanosecond.
 
 How it was measured: wall clock on this machine, start to finish
@@ -19,7 +20,9 @@ of 3 runs when both finish in under 120 s, otherwise one run.
 Both read the pair the equivalence
 check left in the run directory, from a scratch copy.
 
-Measured 2026-11-24T00:19Z on 11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz, 8 threads.
+ngspice threads: 1, set in a .spiceinit beside each deck.
+Most cores used in any run (CPU time over wall time): SPICE 1.00, model 0.96.
+Measured 2026-11-29T19:41Z on 11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz (8 hardware threads).
 Run directory ~/s2r_runs/demo3_pi (finished 2026-11-23T23:33Z).
 Simulators: ngspice-46; xezim built as 531e42af-dirty (its checkout is at d9d09b14).
 The model raced is the one in that run directory; STAMP says
