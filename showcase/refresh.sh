@@ -628,7 +628,7 @@ want pll_nocosim && curate_equivalence "$HOME/s2r_runs/demo4b_pll" pll_nocosim \
 echo "racing SPICE against the model:"
 race() {  # case
   python3 "$DEMOS/harness/sim_race.py" "$1" --runs "$RUNS" --out "$HERE/$1" \
-    | grep -E "racing|faster|SLOWER|NOT TIMED|Not raced|no run directory" \
+    | grep -E "racing|x faster|x SLOWER|too close to call \(|NOT TIMED|Not raced|no run directory" \
     | sed "s/^ */  $1: /" || true
 }
 for c in lpf2 dcc2 pi pll_cosim pll_nocosim ctle_sparams lpf2_house; do

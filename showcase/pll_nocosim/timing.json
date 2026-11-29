@@ -1,8 +1,9 @@
 {
   "case": "pll_nocosim",
-  "measured_utc": "2026-11-24T00:21Z",
+  "measured_utc": "2026-11-29T19:51Z",
   "cpu": "11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz",
-  "threads": 8,
+  "hardware_threads": 8,
+  "ngspice_threads": 1,
   "ngspice": "ngspice-46",
   "run_dir": "~/s2r_runs/demo4b_pll",
   "run_finished_utc": "2026-11-23T23:04Z",
@@ -10,68 +11,101 @@
     {
       "label": "inverter inv1",
       "spice_runs": 1,
-      "spice_seconds": 1.9854342920007184,
-      "model_seconds": 0.56915802200092,
+      "spice_seconds": 1.1405186780029908,
+      "model_seconds": 0.7251103649614379,
       "spice_samples": [
-        1.9854342920007184,
-        1.7315964770095889,
-        4.59529546299018
+        1.0971710850135423,
+        1.2191762659931555,
+        1.1405186780029908
       ],
       "model_samples": [
-        0.4461516129958909,
-        0.56915802200092,
-        0.8330594250001013
+        0.6631737370043993,
+        0.7251103649614379,
+        0.741947240952868
+      ],
+      "spice_cores": [
+        0.9993856154042429,
+        0.9994953428718082,
+        0.9949394270218381
+      ],
+      "model_cores": [
+        0.992480496850004,
+        0.9916173244030773,
+        0.9937566437380116
       ],
       "spice_simulated_s": 1.4107e-08,
       "model_simulated_s": 1.410955e-08,
       "xezim_build": "531e42af-dirty",
-      "speedup": 3.488370918538172,
+      "speedup": 1.572889773908617,
+      "verdict": "faster",
       "problems": []
     },
     {
       "label": "inverter inv2",
       "spice_runs": 1,
-      "spice_seconds": 3.3774154860002454,
-      "model_seconds": 1.139128142996924,
+      "spice_seconds": 1.1933324559940957,
+      "model_seconds": 1.1572582710068673,
       "spice_samples": [
-        3.3774154860002454,
-        3.4178177189896815,
-        2.987935359007679
+        1.176294188015163,
+        1.1933324559940957,
+        1.200968989985995
       ],
       "model_samples": [
-        1.139128142996924,
-        1.2010034609993454,
-        1.12020519800717
+        1.1572582710068673,
+        1.1935031350003555,
+        1.1378552669775672
+      ],
+      "spice_cores": [
+        0.9958061613621617,
+        0.9994700085538452,
+        0.999584510515961
+      ],
+      "model_cores": [
+        0.9924120041075815,
+        0.9963249908008387,
+        0.9922940401718593
       ],
       "spice_simulated_s": 2.11209e-08,
       "model_simulated_s": 2.1118253000000002e-08,
       "xezim_build": "531e42af-dirty",
-      "speedup": 2.964912689378938,
+      "speedup": 1.0311721124756725,
+      "verdict": "close",
       "problems": []
     },
     {
       "label": "loop filter lpfilt",
       "spice_runs": 1,
-      "spice_seconds": 0.03516693599522114,
-      "model_seconds": 0.028244464978342876,
+      "spice_seconds": 0.03454269596841186,
+      "model_seconds": 0.02725113701308146,
       "spice_samples": [
-        0.03156400501029566,
-        0.04391069698613137,
-        0.03516693599522114
+        0.03454269596841186,
+        0.03549747500801459,
+        0.03439462900860235
       ],
       "model_samples": [
-        0.028244464978342876,
-        0.03238502301974222,
-        0.02540778400725685
+        0.028173191007226706,
+        0.0266104270122014,
+        0.02725113701308146
+      ],
+      "spice_cores": [
+        0.9891526715588898,
+        0.9902112753671662,
+        0.990677933798249
+      ],
+      "model_cores": [
+        0.9001110308553327,
+        0.950266599946176,
+        0.8796330218622834
       ],
       "spice_simulated_s": 3.5559605e-06,
       "model_simulated_s": 3.55596e-06,
       "xezim_build": "531e42af-dirty",
-      "speedup": 1.2450912425562402,
+      "speedup": 1.2675689807669386,
+      "verdict": "faster",
       "problems": []
     }
   ],
-  "system": null,
+  "recorded_in_result_json": null,
   "not_raced": {
     "ro_vco": "oscillator: its SPICE side is the characterisation sweep, not a deck kept beside the model's run",
     "cpump": "charge pump: the same"

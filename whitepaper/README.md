@@ -21,6 +21,7 @@ here disagree, the markdown is the stale one.
 ```sh
 pdflatex spice2rnm-demos.tex
 pdflatex spice2rnm-demos.tex     # again, for the table of contents
+pdflatex spice2rnm-demos.tex     # and again: the contents page moves the pages after it
 ```
 
 Standard classes and packages only (`article`, `booktabs`, `listings`,
