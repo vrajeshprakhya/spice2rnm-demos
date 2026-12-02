@@ -6,7 +6,7 @@
 set -u
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$ROOT" || exit 1
-XEZIM="${XEZIM:-$HOME/xezim/target/release/xezim}"
+XEZIM="${XEZIM:-$HOME/gain_check/xezim_new/target/release/xezim}"
 
 # The sources by NAME, found on a search path, so this runs
 # from the tree it was generated in and from a copy of it.

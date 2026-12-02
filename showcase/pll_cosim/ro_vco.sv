@@ -15,15 +15,15 @@
 // scheduled is not retimed, exactly as a real oscillator behaves.
 //
 // Tuning curve: 16 points measured from SPICE over 0.49..2.80 V
-// (16.2..804.2 MHz). Each point is the period counted over whole
+// (12.6..801.9 MHz). Each point is the period counted over whole
 // cycles of a transient whose timestep is a fixed fraction of that point's
 // own period, re-run at half that step to show the number stopped moving.
-// Held-out error on the 14 midpoints between them: 5.217% of period (1907.1 ps), worst at 2.7689 V.
-// In the MEASURED OPERATING BAND 1.7946..1.9069 V, taken from a golden
+// Held-out error on the 14 midpoints between them: 7.046% of period (3157.0 ps), worst at 2.7689 V.
+// In the MEASURED OPERATING BAND 1.7946..1.9068 V, taken from a golden
 // co-simulation run before this model existed: 0.002% (0.1 ps) over 4
-// held-out point(s), worst at 1.8929 V.
+// held-out point(s), worst at 1.8928 V.
 // Measurement convergence: halving the timestep moved the
-// worst point by 0.015%. The held-out score above is
+// worst point by 0.016%. The held-out score above is
 // interpolation error ONLY -- it compares points measured one
 // way against a table built the same way, so it is blind to
 // anything the measurement gets wrong at every point alike.
@@ -36,25 +36,25 @@
 //======================================================================
 module ro_vco #(
   // Measured, at the control voltage this block was characterized around.
-  parameter real VDD_NOM  = 3.29838198,   // volts
-  parameter real DFDV_SUP = 4.508565716e+08,  // Hz per volt of supply
+  parameter real VDD_NOM  = 3.28673674,   // volts
+  parameter real DFDV_SUP = 4.523465527e+08,  // Hz per volt of supply
   // Sub-steps per half cycle. CHOSEN WHEN THIS FILE WAS GENERATED, from
   // the tuning table, the supply slope and the interval of any noise the
   // deck declares -- not from the ports at t = 0, which is what this
   // model used to do and which IEEE 1800 leaves unordered. The reasoning,
   // with the numbers it was made from:
   //   the deck declares 100 ps noise on dd. The fastest half period this
-  //   model can produce is 524.7 ps -- the table's 804.2 MHz plus 450.9
-  //   MHz/V over 10% of the 3.298 V nominal, no specification range being
+  //   model can produce is 526 ps -- the table's 801.9 MHz plus 452.3
+  //   MHz/V over 10% of the 3.287 V nominal, no specification range being
   //   given -- so tracking that noise at 2 samples per interval wants 10.5
-  //   sub-steps, and the next power of two is 16 (step 32.8 ps).
+  //   sub-steps, and the next power of two is 16 (step 32.88 ps).
   parameter int  SUB = 16,
   // THE FASTEST HALF PERIOD THIS MODEL CAN PRODUCE, in femtoseconds: the
   // tuning table's highest frequency plus the supply term at its assumed
   // margin. The table is clamped, so the tuning part cannot exceed it;
   // the supply part is linear in DFDV_SUP and can, which is why a margin
   // is carried rather than the nominal.
-  parameter real T_HALF_MIN_FS = 524734.601422,
+  parameter real T_HALF_MIN_FS = 526023.059722,
   // THE SUB-STEP. A constant, and written as an expression of the two
   // parameters above rather than as a number, so that overriding SUB at
   // instantiation rescales the step with it -- which is what the
@@ -111,22 +111,22 @@ module ro_vco #(
   // see an all-zero table.
   bit tab_loaded;
   function automatic void load_tab();
-      VC[0] = 0.495000; FO[0] = 8.041529254e+08;
-      VC[1] = 0.783750; FO[1] = 7.349756781e+08;
-      VC[2] = 1.072500; FO[2] = 6.630324957e+08;
-      VC[3] = 1.361250; FO[3] = 5.798316422e+08;
-      VC[4] = 1.650000; FO[4] = 4.766900840e+08;
-      VC[5] = 1.794596; FO[5] = 4.206242088e+08;
-      VC[6] = 1.822669; FO[6] = 4.097088746e+08;
-      VC[7] = 1.850742; FO[7] = 3.988304867e+08;
-      VC[8] = 1.878816; FO[8] = 3.880063828e+08;
-      VC[9] = 1.906889; FO[9] = 3.772498509e+08;
-      VC[10] = 1.938750; FO[10] = 3.651312667e+08;
-      VC[11] = 2.227500; FO[11] = 2.562239746e+08;
-      VC[12] = 2.516250; FO[12] = 1.357029687e+08;
-      VC[13] = 2.660625; FO[13] = 7.325508412e+07;
-      VC[14] = 2.732812; FO[14] = 4.152865941e+07;
-      VC[15] = 2.805000; FO[15] = 1.619399219e+07;
+      VC[0] = 0.495000; FO[0] = 8.018542679e+08;
+      VC[1] = 0.783750; FO[1] = 7.324709429e+08;
+      VC[2] = 1.072500; FO[2] = 6.600380793e+08;
+      VC[3] = 1.361250; FO[3] = 5.757996902e+08;
+      VC[4] = 1.650000; FO[4] = 4.715364282e+08;
+      VC[5] = 1.794585; FO[5] = 4.152755707e+08;
+      VC[6] = 1.822633; FO[6] = 4.043643667e+08;
+      VC[7] = 1.850680; FO[7] = 3.935001063e+08;
+      VC[8] = 1.878728; FO[8] = 3.826982603e+08;
+      VC[9] = 1.906776; FO[9] = 3.719682443e+08;
+      VC[10] = 1.938750; FO[10] = 3.598265046e+08;
+      VC[11] = 2.227500; FO[11] = 2.505263906e+08;
+      VC[12] = 2.516250; FO[12] = 1.290089694e+08;
+      VC[13] = 2.660625; FO[13] = 6.667915224e+07;
+      VC[14] = 2.732812; FO[14] = 3.538082598e+07;
+      VC[15] = 2.805000; FO[15] = 1.263783454e+07;
     tab_loaded = 1'b1;
   endfunction
 
@@ -206,7 +206,7 @@ module ro_vco #(
     f = freq_of(v) + DFDV_SUP * (supply_eff(vs) - VDD_NOM);
     // A zero delay here would spin the scheduler forever rather than model
     // a stopped oscillator, so floor it at the slowest tabulated rate.
-    if (f <= 0.0) return 1.0e15 / (2.0 * 1.619399219e+07);
+    if (f <= 0.0) return 1.0e15 / (2.0 * 1.263783454e+07);
     return 1.0e15 / (2.0 * f);
   endfunction
 
@@ -335,20 +335,20 @@ module ro_vco #(
   localparam real DOMAIN_EPS = 0.0; // exact -- no stimulus here overshoots, so no margin is earned
   bit domain_reported = 1'b0;
 
-  always @(cont) begin : domain_check
-    a_input_domain: assert (cont >= DOMAIN_LO - DOMAIN_EPS && cont <= DOMAIN_HI + DOMAIN_EPS)
+  always @(cont_v) begin : domain_check
+    a_input_domain: assert (cont_v >= DOMAIN_LO - DOMAIN_EPS && cont_v <= DOMAIN_HI + DOMAIN_EPS)
     else if (!domain_reported) begin
       domain_reported = 1'b1;
       $warning("%m: input %0.6g V is outside the characterized range %0.6g..%0.6g V. the table clamps at its measured end points, so this model keeps running and returns the endpoint value -- it is not extrapolating, and it is no longer evidence. Reported once.",
-               cont, DOMAIN_LO, DOMAIN_HI);
+               cont_v, DOMAIN_LO, DOMAIN_HI);
     end
   end
 
   bit in_nan_reported = 1'b0;
 
-  always @(cont) begin : input_health
+  always @(cont_v) begin : input_health
     // NaN is the one value that is not equal to itself.
-    a_input_finite: assert (cont == cont)
+    a_input_finite: assert (cont_v == cont_v)
     else if (!in_nan_reported) begin
       in_nan_reported = 1'b1;
       $error("%m: control input is NaN -- whatever drives this model diverged. Reported once.");
