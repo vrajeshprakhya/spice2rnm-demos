@@ -8,7 +8,7 @@
 # nettypes and the models together.
 set -u
 ROOT="$(cd "$(dirname "$0")" && pwd)"
-XEZIM=${XEZIM:-$HOME/xezim/target/release/xezim}
+XEZIM=${XEZIM:-$HOME/gain_check/xezim_new/target/release/xezim}
 UVM=${UVM_SRC:-}
 UVM_MS=${UVM_MS_LIB:-$HOME/uvm_ms_demo/ms}
 MAX_TIME=${MAX_TIME:-94us}

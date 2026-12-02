@@ -1,16 +1,16 @@
-Last curated: 2026-11-24T04:00:20Z  (pll_nocosim)
+Last curated: 2026-12-02T17:36:56Z  (pll_nocosim)
 Whole showcase: 2026-11-24T00:20:08Z  (last full refresh)
-spice2rnm:  067f697
-demos:      b9f30ee
-xezim:      d9d09b14
-xezim-core: c21c319
+spice2rnm:  73f1c09
+demos:      a1b6512
+xezim:      71944931
+xezim-core: a7ce84f
 
 Cases: when each was curated, at which revisions, from which run
   lpf2          2026-11-24T00:20:08Z  spice2rnm 067f697  demos a0058d3  xezim d9d09b14  xezim-core c21c319  run lpf2 finished 2026-11-23T23:26Z
   dcc2          2026-11-24T00:20:08Z  spice2rnm 067f697  demos a0058d3  xezim d9d09b14  xezim-core c21c319  run dcc2 finished 2026-11-23T23:29Z
   pi            2026-11-24T00:20:08Z  spice2rnm 067f697  demos a0058d3  xezim d9d09b14  xezim-core c21c319  run demo3_pi finished 2026-11-23T23:33Z
-  pll_cosim     2026-11-24T00:20:08Z  spice2rnm 067f697  demos a0058d3  xezim d9d09b14  xezim-core c21c319  run demo4_pll finished 2026-11-24T00:11Z
-  pll_nocosim   2026-11-24T04:00:20Z  spice2rnm 067f697  demos b9f30ee  xezim d9d09b14  xezim-core c21c319  run demo4b_pll finished 2026-11-23T23:04Z
+  pll_cosim     2026-12-02T17:35:12Z  spice2rnm 73f1c09  demos a1b6512  xezim 71944931  xezim-core a7ce84f  run demo4_pll finished 2026-12-02T07:08Z
+  pll_nocosim   2026-12-02T17:36:56Z  spice2rnm 73f1c09  demos a1b6512  xezim 71944931  xezim-core a7ce84f  run demo4b_pll finished 2026-12-02T16:52Z
   lpf2_house    2026-11-24T00:20:08Z  spice2rnm 067f697  demos a0058d3  xezim d9d09b14  xezim-core c21c319  run lpf2 finished 2026-11-23T23:26Z
   ctle_sparams  2026-11-24T00:20:08Z  spice2rnm 067f697  demos a0058d3  xezim d9d09b14  xezim-core c21c319  run ctle_sparams finished 2026-11-24T00:15Z
 

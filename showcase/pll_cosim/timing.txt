@@ -7,19 +7,18 @@ generated model. Each side gets one CPU core: ngspice is limited to
 1 thread, and the model uses one core as it is.
 
   what                     SPICE           model           simulated time          model is
-  inverter inv1            1.15 s          1.15 s          19.3 ns each            too close to call (0.997x)
-  inverter inv2            1.12 s          1.19 s          23.24 ns each           too close to call (0.944x)
-  loop filter lpfilt       0.0321 s        0.029 s         3.556 us each           1.11x faster
-  whole PLL, co-simulated  169 s           14.2 s          2.9 us each             11.9x faster
+  inverter inv1            0.605 s         0.832 s         19.32 ns each           1.38x SLOWER
+  inverter inv2            0.624 s         0.79 s          23.43 ns each           1.27x SLOWER
+  loop filter lpfilt       0.0204 s        0.0177 s        3.556 us each           1.15x faster
+  whole PLL, co-simulated  87.4 s          9.5 s           2.9 us each             9.2x faster
 
 Notes:
-  - inverter inv1: over 3 runs SPICE took 1.09 s to 1.28 s and the model 1.13 s to 1.49 s; the table shows the median of each.
-  - inverter inv2: over 3 runs SPICE took 1.09 s to 1.12 s and the model 1.17 s to 1.35 s; the table shows the median of each.
-  - loop filter lpfilt: over 3 runs SPICE took 0.0311 s to 0.0334 s and the model 0.0279 s to 0.0303 s; the table shows the median of each.
-  - whole PLL, co-simulated: over 3 runs SPICE took 163 s to 171 s and the model 13.9 s to 14.7 s; the table shows the median of each.
-  - too close to call: the two medians are within 10%, or the two sides' times overlap, so neither side is shown to be faster. The ratio in brackets is SPICE time over model time.
+  - inverter inv1: over 3 runs SPICE took 0.598 s to 0.721 s and the model 0.804 s to 0.874 s; the table shows the median of each.
+  - inverter inv2: over 3 runs SPICE took 0.613 s to 0.625 s and the model 0.761 s to 0.797 s; the table shows the median of each.
+  - loop filter lpfilt: over 3 runs SPICE took 0.0193 s to 0.0204 s and the model 0.0174 s to 0.0179 s; the table shows the median of each.
+  - whole PLL, co-simulated: over 3 runs SPICE took 86.9 s to 88.4 s and the model 9.37 s to 9.66 s; the table shows the median of each.
   - whole PLL, co-simulated: both halves run the design's own testbench and RTL, one with the transistors in ngspice and one with the generated models. Each half writes its own log files as part of the job. Every timed run locked, and logged as many boundary samples as the saved run, within 1%.
-  - whole PLL, co-simulated: result.json also holds the times spice2rnm recorded during the original run, 152 s for SPICE and 12.4 s for the model. That was one run with no limit on ngspice's threads, so those two times are not this race and their ratio should not be quoted.
+  - whole PLL, co-simulated: result.json also holds the times spice2rnm recorded during the original run, 81.4 s for SPICE and 9.04 s for the model. That was one run with no limit on ngspice's threads, so those two times are not this race and their ratio should not be quoted.
   - ro_vco: not raced, oscillator: its SPICE side is the characterisation sweep, not a deck kept beside the model's run.
   - cpump: not raced, charge pump: the same, its SPICE side is the characterisation sweep.
 
@@ -33,8 +32,8 @@ check left in the run directory, from a scratch copy.
 
 ngspice threads: 1, set in a .spiceinit beside each deck.
 Most cores used in any run (CPU time over wall time): SPICE 1.05, model 1.00.
-Measured 2026-11-29T19:50Z on 11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz (8 hardware threads).
-Run directory ~/s2r_runs/demo4_pll (finished 2026-11-24T00:11Z).
-Simulators: ngspice-46; xezim built as 531e42af-dirty (its checkout is at d9d09b14).
+Measured 2026-12-02T17:55Z on 11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz (8 hardware threads).
+Run directory ~/s2r_runs/demo4_pll (finished 2026-12-02T07:08Z).
+Simulators: ngspice-46; xezim built as 71944931 (its checkout is at 71944931).
 The model raced is the one in that run directory; STAMP says
 which spice2rnm revision made the run.

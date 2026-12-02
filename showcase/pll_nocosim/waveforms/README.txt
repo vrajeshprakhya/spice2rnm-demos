@@ -10,7 +10,7 @@ pll_nocosim_loop.html
   and divider, on one simulator. No transistors.
   Under the plots: the oscillator's cycle lengths as a histogram,
   and its phase noise against the oscillator left alone.
-  Locked: the divided clock runs at 10.001704 MHz against 10.001401 MHz asked for (+0.0030%, tolerance 2%), and the control voltage moved 0.192 mV across the measured window. Generated models around the design's own RTL: no transistors in this run.
+  Locked: the divided clock runs at 10.001654 MHz against 10.001401 MHz asked for (+0.0025%, tolerance 2%), and the control voltage moved 0.107 mV across the measured window. Generated models around the design's own RTL: no transistors in this run.
 
 pll_nocosim_inv1.html  (and pll_nocosim_inv1.fst, pll_nocosim_inv1.gtkw for GTKWave)
   An inverter, circuit (ngspice) against model (xezim).
@@ -18,7 +18,7 @@ pll_nocosim_inv1.html  (and pll_nocosim_inv1.fst, pll_nocosim_inv1.gtkw for GTKW
 
 pll_nocosim_inv2.html  (and pll_nocosim_inv2.fst, pll_nocosim_inv2.gtkw for GTKWave)
   An inverter, circuit (ngspice) against model (xezim).
-  rms error 2.17% of the circuit's swing (pass mark 15%), worst single point 17.6%: PASS
+  rms error 2.59% of the circuit's swing (pass mark 15%), worst single point 99.9%: PASS
 
 pll_nocosim_lpfilt.html
   The loop filter, circuit against model.

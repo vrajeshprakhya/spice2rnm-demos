@@ -5,7 +5,7 @@ set -u
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 UVM=${UVM_SRC:-$HOME/iverilog-unified/uvm-core/src}
 UVM_MS=${UVM_MS_LIB:-$HOME/uvm_ms_demo/ms}
-XEZIM_BIN=${XEZIM:-$HOME/xezim/target/release/xezim}
+XEZIM_BIN=${XEZIM:-$HOME/gain_check/xezim_new/target/release/xezim}
 for d in "$UVM/uvm_pkg.sv" "$UVM_MS/uvm_ms_pkg.sv"; do
   [ -f "$d" ] || { echo "ERROR: $d not found (set UVM_SRC / UVM_MS_LIB)." >&2; exit 1; }
 done
