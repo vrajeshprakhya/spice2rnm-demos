@@ -23,7 +23,7 @@ LOGDIR="${TMPDIR:-/tmp}/spice2rnm_demos"
 mkdir -p "$LOGDIR"
 
 DEMOS=(demo_1_lpf.sh demo_2_dcc.sh demo_3_pi.sh demo_4a_pll_cosim.sh
-       demo_5_sparams_ctle.sh)
+       demo_5_sparams_ctle.sh demo_7_sparams_bus12.sh)
 total=0
 ran=0
 RAN_THIS_TIME=""   # only these get reported; see below
@@ -116,6 +116,19 @@ if ran_this demo_4a_pll_cosim.sh && [ -f "$L" ]; then
   field "$L" system      'system       : [A-Z]+ -- [0-9]+ boundary signal\(s\), [0-9]+ failed'
   field "$L" vout        'vout worst \|diff\| [0-9.e-]+ V'
   field "$L" lock        'locked within [-0-9.]+% of [0-9.]+ MHz'
+fi
+
+L="$LOGDIR/demo_7_sparams_bus12.out"
+if ran_this demo_7_sparams_bus12.sh && [ -f "$L" ]; then
+  echo
+  echo '  demo 7  12-port bus'
+  field "$L" 'rule 1'    'rule 1 worst term: S[0-9]+ (all|held-out): rms [0-9.]+'
+  field "$L" 'rule 3'    'largest singular value [0-9.]+ on [0-9]+ points'
+  field "$L" 'rules 1-4' 'RULES 1-4: [A-Z]+'
+  field "$L" 'rules 5-8' 'RULES 5-8: [A-Z]+'
+  field "$L" 'circuit B' 'circuit B worst [0-9.]+ mV'
+  field "$L" quiet       'quiet-line worst [0-9.]+%'
+  field "$L" race        'model [0-9.]+ s, SPICE [0-9.]+ s: SPICE/model [0-9.]+x -> [a-zA-Z ]+\([A-Z ]+\)'
 fi
 
 echo
