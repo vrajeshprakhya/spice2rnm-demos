@@ -9,10 +9,11 @@ from cell matching rather than from any device staying in a linear region.
 Reports the same figures a PI is specified by: phase vs code, DNL, INL.
 """
 import subprocess, math, statistics
+import os
 from pathlib import Path
 
 HOME = Path.home()
-NGSPICE = HOME / "ngspice-install/bin/ngspice"
+NGSPICE = Path(os.environ.get("NGSPICE") or HOME / "ngspice-install/bin/ngspice")
 NETLIST = HOME / "spice2rnm/work/pi_therm.cir"
 OUT = HOME / "s2r_runs/demo_pi"
 OUT.mkdir(parents=True, exist_ok=True)

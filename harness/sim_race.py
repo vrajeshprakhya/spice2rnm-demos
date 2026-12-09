@@ -477,11 +477,16 @@ def cores_line(rows):
 def write_report(case, cfg, rows, recorded, outdir, rundir):
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
     cpu = "unknown CPU"
-    try:
+    try:                                    # Linux
         cpu = re.search(r"model name\s*:\s*(.+)",
                         Path("/proc/cpuinfo").read_text()).group(1).strip()
     except Exception:
-        pass
+        try:                                # macOS
+            cpu = subprocess.run(["sysctl", "-n", "machdep.cpu.brand_string"],
+                                 capture_output=True, text=True,
+                                 check=True).stdout.strip() or cpu
+        except Exception:
+            pass
     ng = subprocess.run([NGSPICE, "-v"], capture_output=True, text=True).stdout
     ngv = (re.search(r"(ngspice-\S+)", ng) or [None, "ngspice"])[1]
     finished = "not recorded: no result.json at its top"

@@ -11,11 +11,12 @@ Also reports the duty each side produces, which is the number an rms voltage
 comparison cannot see.
 """
 import subprocess, statistics
+import os
 from pathlib import Path
 
 HOME = Path.home()
-NGSPICE = HOME / "ngspice-install/bin/ngspice"
-XEZIM = HOME / "xezim/target/release/xezim"
+NGSPICE = Path(os.environ.get("NGSPICE") or HOME / "ngspice-install/bin/ngspice")
+XEZIM = Path(os.environ.get("XEZIM") or HOME / "xezim/target/release/xezim")
 NETLIST = HOME / "spice2rnm/work/dcc.cir"
 RNM = HOME / "s2r_runs/dcc2/dcc_rnm.sv"
 OUT = HOME / "s2r_runs/dcc2_vcd"
