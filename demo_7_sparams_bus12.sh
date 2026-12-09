@@ -57,7 +57,7 @@ fi
 # out of rounds and fail rule 3. Checked, not assumed.
 if [ -f "$S2R/spice2rnm/nport_fit.py" ] && \
    ! grep -q 'stall_k' "$S2R/spice2rnm/nport_fit.py"; then
-  echo "missing: $S2R has no staged energy fix (needs spice2rnm PR #101 or later)"
+  echo "missing: $S2R has no staged energy fix (needs spice2rnm master 3119eae or later, PR #101)"
   missing=1
 fi
 if [ "$missing" != 0 ]; then

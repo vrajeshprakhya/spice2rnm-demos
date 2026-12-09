@@ -58,8 +58,8 @@ per side.
 The bus is **synthetic** (made by `harness/make_bus.py`, constant R, no
 G), so the exact answer is known; it is not a measured part. The timings
 are the machine's the demo runs on, and the demo prints which. It needs
-spice2rnm with the staged energy fix -- PR #101 or later, until that is
-merged -- and numpy and scipy for `PYTHON` (default `python3`). Expect a
+spice2rnm with the staged energy fix (PR #101, in `master` from
+3119eae) and numpy and scipy for `PYTHON` (default `python3`). Expect a
 few minutes.
 
 The fit is sensitive to the last digits of its input. The same bus
