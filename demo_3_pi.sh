@@ -13,6 +13,9 @@
 set -u
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 HARNESS="$HERE/harness"
+# A wall-clock guard where the system has one (Linux does; stock macOS
+# does not). Without it the step simply runs to the end.
+limit() { if command -v timeout >/dev/null 2>&1; then timeout "$@"; else shift; "$@"; fi; }
 S2R="${S2R:-$HOME/spice2rnm}"
 NGSPICE="${NGSPICE:-$HOME/ngspice-install/bin/ngspice}"
 # The UVM and UVM-MS sources the generated environment compiles against.
@@ -133,7 +136,7 @@ echo
 # Kept, so the summary below can read what this act printed rather
 # than carry its own copy of the numbers.
 MS_LOG="$OUT/uvm_ms_run.log"
-( cd "$OUT" && timeout 3600 bash run_pi_therm_ms.sh > "$MS_LOG" 2>&1 )
+( cd "$OUT" && limit 3600 bash run_pi_therm_ms.sh > "$MS_LOG" 2>&1 )
 grep -E "SB_SUMMARY|UVM_ERROR :|UVM_FATAL :|COMPILE FAILED|^ERROR|=== " \
   "$MS_LOG" | sort -u | sed 's/^/    /' 
 echo

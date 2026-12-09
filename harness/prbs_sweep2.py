@@ -21,11 +21,12 @@ longer exists; the 10 tau window is kept so the figures stay comparable.
 Measured with that model: 0.53% to 0.96% rms from 5 to 320 Mb/s.
 """
 import subprocess, math, re
+import os
 from pathlib import Path
 
 HOME = Path.home()
-NGSPICE = HOME / "ngspice-install/bin/ngspice"
-XEZIM = HOME / "xezim/target/release/xezim"
+NGSPICE = Path(os.environ.get("NGSPICE") or HOME / "ngspice-install/bin/ngspice")
+XEZIM = Path(os.environ.get("XEZIM") or HOME / "xezim/target/release/xezim")
 NETLIST = HOME / "spice2rnm/work/rc_lpf2.cir"
 RNM = HOME / "s2r_runs/lpf2/rc_lpf2_rnm.sv"
 OUT = HOME / "s2r_runs/lpf2_sweep2"

@@ -23,6 +23,9 @@ UVM_SRC="${UVM_SRC:-$HOME/iverilog-unified/uvm-core/src}"
 NGSPICE="${NGSPICE:-$HOME/ngspice-install/bin/ngspice}"
 NGLIB="${NGLIB:-$HOME/ngspice-46-shared/src/.libs}"
 XEZIM="${XEZIM:-$HOME/xezim/target/release/xezim}"
+# A wall-clock guard where the system has one (Linux does; stock macOS
+# does not). Without it the step simply runs to the end.
+limit() { if command -v timeout >/dev/null 2>&1; then timeout "$@"; else shift; "$@"; fi; }
 BRIDGE="${BRIDGE:-$COSIM/ams_bridge.so}"
 OUT="$HOME/s2r_runs/demo4_pll"
 # START FROM EMPTY. A previous run's files linger otherwise, and the day
@@ -418,7 +421,7 @@ SYS_MS="$OUT/cosim/uvm_ms/run_pll_analog_sys_ms.sh"
 if [ -f "$SYS_MS" ]; then
   ( cd "$(dirname "$SYS_MS")" \
     && UVM_MS_LIB="$UVM_MS_LIB" UVM_SRC="$UVM_SRC" \
-       timeout 1800 bash "$(basename "$SYS_MS")" 2>&1 \
+       limit 1800 bash "$(basename "$SYS_MS")" 2>&1 \
     | grep -aE "SB_SUMMARY|SYS_JITTER|rms jitter|UVM_ERROR :|UVM_FATAL :|COMPILE FAILED|^ERROR" \
     | cut -c1-200 | sed 's/^/    /' )
 else

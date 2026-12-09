@@ -13,6 +13,10 @@ HARNESS="$HERE/harness"
 S2R="${S2R:-$HOME/spice2rnm}"
 NGSPICE="${NGSPICE:-$HOME/ngspice-install/bin/ngspice}"
 XEZIM="${XEZIM:-$HOME/xezim/target/release/xezim}"
+export NGSPICE XEZIM   # the harness scripts read these too
+# A wall-clock guard where the system has one (Linux does; stock macOS
+# does not). Without it the step simply runs to the end.
+limit() { if command -v timeout >/dev/null 2>&1; then timeout "$@"; else shift; "$@"; fi; }
 OUT="$HOME/s2r_runs/lpf2"          # prbs_vcd.py reads the model from here
 # START FROM EMPTY. A previous run's files linger otherwise, and the day
 # the tool stops emitting one of them, refresh.sh publishes the stale
@@ -111,7 +115,7 @@ echo
 ( cd "$OUT" && XEZIM="$XEZIM" \
     UVM_MS_LIB="$HOME/uvm_ms_demo/ms" \
     UVM_SRC="$HOME/iverilog-unified/uvm-core/src" \
-    timeout 3600 bash run_rc_lpf2_ms.sh 2>&1 \
+    limit 3600 bash run_rc_lpf2_ms.sh 2>&1 \
     | grep -E "SB_SUMMARY|UVM_ERROR|UVM_FATAL|compiling|running|COMPILE FAILED|^ERROR" \
     | head -12 | tee "$OUT/uvm_ms_summary.log" | sed 's/^/    /' )
 echo

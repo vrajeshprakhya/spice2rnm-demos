@@ -9,10 +9,11 @@ Duty is not visible to an rms-voltage comparison, which is the whole
 reason this block needed a timing metric.
 """
 import subprocess, statistics
+import os
 from pathlib import Path
 
 HOME = Path.home()
-NGSPICE = HOME / "ngspice-install/bin/ngspice"
+NGSPICE = Path(os.environ.get("NGSPICE") or HOME / "ngspice-install/bin/ngspice")
 NETLIST = HOME / "spice2rnm/work/dcc.cir"
 OUT = HOME / "s2r_runs/demo_dcc"
 OUT.mkdir(parents=True, exist_ok=True)

@@ -33,6 +33,9 @@ NGSPICE="${NGSPICE:-$HOME/ngspice-install/bin/ngspice}"
 UVM_MS_LIB="${UVM_MS_LIB:-$HOME/uvm_ms_demo/ms}"
 UVM_SRC="${UVM_SRC:-$HOME/iverilog-unified/uvm-core/src}"
 XEZIM="${XEZIM:-$HOME/xezim/target/release/xezim}"
+# A wall-clock guard where the system has one (Linux does; stock macOS
+# does not). Without it the step simply runs to the end.
+limit() { if command -v timeout >/dev/null 2>&1; then timeout "$@"; else shift; "$@"; fi; }
 OUT="$HOME/s2r_runs/demo4b_pll"
 # START FROM EMPTY, for the reason demos 1-4a do: a previous run's files
 # linger otherwise, and the day the tool stops emitting one of them a
@@ -453,7 +456,7 @@ else
     blk="$(basename "$scr" .sh)"; blk="${blk#run_}"; blk="${blk%_ms}"
     t0=$(date +%s)
     ( cd "$d" && UVM_MS_LIB="$UVM_MS_LIB" UVM_SRC="$UVM_SRC" \
-        timeout 1800 bash "$(basename "$scr")" > "$d/_ms_run.log" 2>&1 )
+        limit 1800 bash "$(basename "$scr")" > "$d/_ms_run.log" 2>&1 )
     rc=$?
     el=$(( $(date +%s) - t0 ))
     n_env=$(( n_env + 1 ))

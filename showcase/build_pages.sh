@@ -20,7 +20,7 @@ for f in "$HERE"/*/waveforms/*.html; do
   cp "$f" "$OUT/$case_name/"
   # the page's own <title> is already HTML-escaped
   title=$(sed -n 's:.*<title>\(.*\)</title>.*:\1:p' "$f" | head -1)
-  kb=$(( $(stat -c %s "$f") / 1024 ))
+  kb=$(( $(wc -c < "$f") / 1024 ))
   rows="$rows      <li><a href=\"$case_name/$(basename "$f")\">$title</a>
         <span>$case_name, $kb KB</span></li>
 "
