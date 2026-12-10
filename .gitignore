@@ -7,6 +7,9 @@
 # showcase` silently drops a newly curated case's logs (bus12_sparams lost
 # its race.log this way in #34).
 !showcase/**/*.log
+# ...but not a run's traces left inside a published environment: the
+# system environment writes its boundary.log where it runs.
+showcase/**/boundary.log
 __pycache__/
 *.pyc
 

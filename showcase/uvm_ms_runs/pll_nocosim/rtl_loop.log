@@ -1,64 +1,45 @@
 === running the UVM-MS loop environment for pll_analog on xezim ===
-=== xezim 0.10.5 ===
-git 531e42a (2026-09-11T07:58:43-07:00)
+=== xezim 0.11.6 ===
+git d9d09b14-dirty (2026-11-15T18:08:51-08:00)
 Max time: 94000 ns
 ------------------------------
-[PHASE] compilation: 362.5ms
-[EVENT-EDGE] ARMED mode ON: 7 input signals, 8 fanout edges
-[EVENT-EDGE] measure (timestamp): 9 edge blocks, 4 gateable, 0 gateable-with-EMPTY-data-reads, avg data-reads/gateable=2.00
+[compile] (1/11) parsing /Users/vrajeshprakhya/uvm-core/src/uvm_pkg.sv
+In file included from /Users/vrajeshprakhya/uvm-core/src/base/uvm_base.svh:77,
+                 from /Users/vrajeshprakhya/uvm-core/src/uvm_pkg.sv:57:
+/Users/vrajeshprakhya/uvm-core/src/base/uvm_config_db_implementation.svh:375:25: info: unknown escape sequence '\.' in string literal (IEEE 1800-2017 §5.9)
+    375 |             separator = "\.(" ;
+        |                         ^~~~~
+In file included from /Users/vrajeshprakhya/uvm-core/src/base/uvm_base.svh:125,
+                 from /Users/vrajeshprakhya/uvm-core/src/uvm_pkg.sv:57:
+/Users/vrajeshprakhya/uvm-core/src/base/uvm_component.svh:1753:7: info: unknown escape sequence '\%' in string literal (IEEE 1800-2017 §5.9)
+    1753 |       "the module name and component name: $sformatf(\"\%m.\%s\",\"",name,"\")."};
+         |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[compile]   /Users/vrajeshprakhya/uvm-core/src/uvm_pkg.sv: package uvm_pkg
+[compile] (2/11) parsing /Users/vrajeshprakhya/uvm_ms_demo/ms/uvm_ms_pkg.sv
+[compile]   /Users/vrajeshprakhya/uvm_ms_demo/ms/uvm_ms_pkg.sv: package uvm_ms_pkg
+[compile] (3/11) parsing ../../../netlist_top.sv
+[compile]   ../../../netlist_top.sv: module analog_top
+[compile] (4/11) parsing ../../../cpump.sv
+[compile]   ../../../cpump.sv: module cpump
+[compile] (5/11) parsing ../../../lpfilt.sv
+[compile]   ../../../lpfilt.sv: module lpfilt
+[compile] (6/11) parsing ../../ro_vco/ro_vco.sv
+[compile]   ../../ro_vco/ro_vco.sv: module ro_vco
+[compile] (7/11) parsing /Users/vrajeshprakhya/demos_refresh/rtl/pll/pfd.sv
+[compile]   /Users/vrajeshprakhya/demos_refresh/rtl/pll/pfd.sv: module pfd
+[compile] (8/11) parsing /Users/vrajeshprakhya/demos_refresh/rtl/pll/divn.sv
+[compile]   /Users/vrajeshprakhya/demos_refresh/rtl/pll/divn.sv: module divn
+[compile] (9/11) parsing pll_analog_loop_ms_proxy_pkg.sv
+[compile]   pll_analog_loop_ms_proxy_pkg.sv: package pll_analog_loop_ms_proxy_pkg
+[compile] (10/11) parsing pll_analog_loop_ms_pkg.sv
+[compile]   pll_analog_loop_ms_pkg.sv: package pll_analog_loop_ms_pkg
+[compile] (11/11) parsing top_pll_analog_loop_ms.sv
+[compile]   top_pll_analog_loop_ms.sv: module top_pll_analog_loop_ms
+[PHASE] compilation: 89.4ms
+[EVENT-EDGE] ARMED mode ON: 3 input signals, 4 fanout edges
+[EVENT-EDGE] measure (timestamp): 7 edge blocks, 3 gateable, 0 gateable-with-EMPTY-data-reads, avg data-reads/gateable=1.33
 [EVENT-EDGE] SKIP mode ON (sim_time >= 0) — skipping gateable flop fires with no data-input change
-[xezim][warning] a #delay evaluated to a pathological real value 9.2000e18 at /home/vraje/iverilog-unified/uvm-core/src/uvm_pkg.sv:41590 [preprocessed line; the file has 79 lines, so this code came from an `include or a multi-line macro] at time 0 — the process is parked far in the future, so a clock driven by it will appear to stop. This usually means the delay expression produced NaN/inf or IEEE-754 bit garbage.
-
-=================== xezim: DEAD-CLOCK WATCHDOG ===================
-Process pid 35 has been parked on 'window_done' for 19837441752 sim tick(s) with NO
-change to its awaited signal(s), while the design fired 1001397 edges in
-66s of wall time. 'window_done' looks like a DEAD clock/reset.
-Likely cause: an undriven net, an unresolved/black-boxed cell, or an
-ungenerated behavioral clock (PLL VCO) upstream — search the log for
-'[IMPLICIT NET' and '-v resolution summary' / 'unresolved definition'.
-The simulation is making no functional progress (X-churn).
-[xezim][hang-report] 1 event waiter(s), 9 condition waiter(s) parked at sim time 19879388972; oldest first:
-[xezim][hang-report]   pid 35 (fork child) waiting 19879388972 tick(s) (since t=0) on @(window_done (now x, UNCHANGED since parked)) — resumes at <unknown location>
-[xezim][hang-report]     'window_done' (now x) has NO driver — undriven (check for a dropped/unresolved instance driving it)
-[xezim][hang-report]   pid 448 blocked in wait(condition) — resumes at /home/vraje/iverilog-unified/uvm-core/src/uvm_pkg.sv:41651 [preprocessed line; the file has 79 lines, so this code came from an `include or a multi-line macro]
-[xezim][hang-report]   pid 16 blocked in wait(condition) — resumes at /home/vraje/iverilog-unified/uvm-core/src/uvm_pkg.sv:41235 [preprocessed line; the file has 79 lines, so this code came from an `include or a multi-line macro]
-[xezim][hang-report]   pid 30 blocked in wait(condition) — resumes at /home/vraje/iverilog-unified/uvm-core/src/uvm_pkg.sv:41441 [preprocessed line; the file has 79 lines, so this code came from an `include or a multi-line macro]
-[xezim][hang-report]   pid 419 blocked in wait(condition) — resumes at /home/vraje/iverilog-unified/uvm-core/src/uvm_pkg.sv:41441 [preprocessed line; the file has 79 lines, so this code came from an `include or a multi-line macro]
-[xezim][hang-report]   pid 446 blocked in wait(condition) — resumes at /home/vraje/iverilog-unified/uvm-core/src/uvm_pkg.sv:41457 [preprocessed line; the file has 79 lines, so this code came from an `include or a multi-line macro]
-[xezim][hang-report]   pid 94 blocked in wait(condition) — resumes at /home/vraje/iverilog-unified/uvm-core/src/uvm_pkg.sv:41457 [preprocessed line; the file has 79 lines, so this code came from an `include or a multi-line macro]
-[xezim][hang-report]   pid 56 blocked in wait(condition) — resumes at /home/vraje/iverilog-unified/uvm-core/src/uvm_pkg.sv:61613 [preprocessed line; the file has 79 lines, so this code came from an `include or a multi-line macro]
-[xezim][hang-report]   pid 13 blocked in wait(condition) — resumes at /home/vraje/iverilog-unified/uvm-core/src/uvm_pkg.sv:48284 [preprocessed line; the file has 79 lines, so this code came from an `include or a multi-line macro]
-Continuing (set XEZIM_STUCK_CLOCK=abort to stop here; =off to silence).
-=================================================================
-
-[PROF] settle=0.0ms edges=0.0ms nba=0.0ms process=0.0ms snap=0.0ms sched=0.0ms
-[PROF] edge_waiters=0.0ms edge_cg=0.0ms waiter_iters=3610800
-[PROF] clocks_only_detect=0 nba_elided=0 (iters with clocks-only scan / NBAs dropped at eval because value matched signal_table)
-[PROF] edge_detect=0.0ms edge_exec=0.0ms edges_fired=3785528 insns=1153210667 ns_per_insn=0.0 fallbacks=3001983
-[FUSE] array-read-NBA fusions (static sites): 0
-[FUSE] packed-loop NBA copies (static sites): 0
-[FUSE] packed blocking fills (dynamic executions): 0
-[FUSE] const-operand ALU fusions (static sites): Add=9 Eq=0 CaseEq=0 Xor=0 total=9
-[FUSE] Move-into-assign forwards (static sites): 0
-[FUSE] provably-unsigned scrubs elided (static sites): 7
-[FUSE] AddC2 superinstructions (static sites): 0
-[EVENT-EDGE] would-skip 0/782947 gateable main-clk flop-fires (0.0%) had NO data-input change since last posedge => event-driven edge could skip them
-[EVENT-EDGE] adaptive epoch-fast-exec=0 snapshot-checks=782943 healed=0
-[EVENT-EDGE] armed-fast-skips=0 shadow-checks=0
-[PROF] fallback_reason                      Assertion: count= 3001830 total= 26900.2ms avg=    9.0µs
-[PROF] fallback_reason               SystemCall_other: count=     153 total=     0.0ms avg=    0.0µs
-[PROF] settle_dc=0.0ms(6516275) settle_ca=12.8ms(2255) settle_ab=0.0ms(2689538)
-[PROF] engine=event
-[PROF] clock_tree: roots=0 entries=0 eager_evals=0
-[PROF] settle_calls=2620577 settle_iters=2373738 max_iters=1 entry_evals=9208068 unresolved_entries=0/21
-[PROF] settle_writes=6523053 (70.8% of evals changed a signal, 2685015 quiet) dep_edges=6893564 (1.1 per write)
-[PROF] two_state_evals=2254 (1 entries lowered)
-[PROF] two_state_bail warn_x=0 forced_write=0 x_read=1 run_abort=0
-[PROF] simulation_loop=251482.8ms iters=1773027 avg=141.84µs/iter
-[COV] assertions: 4 sites (assert=4, assume=0, cover=0) — 3001830 passes, 0 fails
-[COV] coverage: 0 covergroup instances, 0 samples, 0 unique coverpoint values, 0 unique cross tuples
-[COV] wrote coverage DB to xezim_cov.json
-UVM_INFO /home/vraje/iverilog-unified/uvm-core/src/base/uvm_root.svh(476) @ 0: reporter [UVM/RELNOTES] 
+UVM_INFO /Users/vrajeshprakhya/uvm-core/src/base/uvm_root.svh(476) @ 0: reporter [UVM/RELNOTES] 
   ***********       IMPORTANT RELEASE NOTES         ************
 
   This implementation of the UVM Library deviates from the 1800.2-2020
@@ -74,19 +55,19 @@ All Rights Reserved Worldwide
 
       (Specify +UVM_NO_RELNOTES to turn off this notice)
 
-UVM_WARNING /home/vraje/iverilog-unified/uvm-core/src/base/uvm_root.svh(551) @ 0: reporter [NO_DPI_USED] We are thinking of removing support for UVM_NO_DPI.  Please try this test without it and evaluate the impact
+UVM_WARNING /Users/vrajeshprakhya/uvm-core/src/base/uvm_root.svh(549) @ 0: reporter [NO_DPI_USED] We are thinking of removing support for UVM_NO_DPI.  Please try this test without it and evaluate the impact
 UVM_INFO @ 0: reporter [RNTST] Running test pll_analog_loop_ms_test...
-UVM_INFO /home/vraje/iverilog-unified/uvm-core/src/base/uvm_traversal.svh(349) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
-UVM_WARNING /home/vraje/iverilog-unified/uvm-core/src/base/uvm_traversal.svh(315) @ 0: reporter [NO_VISIT_CHECK] Because UVM_REGEX_NO_DPI is defined, no uvm component name constraints will be checked
-UVM_INFO pll_analog_loop_ms_scoreboard.svh(165) @ 24996496870: uvm_test_top.env.sb [SYS_WINDOW] nominal   ref 10.001402 MHz -> div 10.001342 MHz (-0.0006%, 50 edges), control 1.8488..1.8505 V ending 1.8493 V, measurement says 1.8495 V
-UVM_INFO pll_analog_loop_ms_scoreboard.svh(165) @ 49992993740: uvm_test_top.env.sb [SYS_WINDOW] stepped   ref 10.051409 MHz -> div 10.050600 MHz (-0.0080%, 50 edges), control 1.8435..1.8457 V ending 1.8452 V, measurement says 1.8444 V
-UVM_INFO pll_analog_loop_ms_scoreboard.svh(165) @ 74989490610: uvm_test_top.env.sb [SYS_WINDOW] returned  ref 10.001402 MHz -> div 10.000518 MHz (-0.0088%, 50 edges), control 1.8490..1.8506 V ending 1.8495 V, measurement says 1.8495 V
-UVM_INFO pll_analog_loop_ms_scoreboard.svh(181) @ 74989490611: uvm_test_top.env.sb [SB_SUMMARY] rate checks=3 failed=0 | worst +0.0088% against 2.000% [SPEC]
-UVM_INFO pll_analog_loop_ms_scoreboard.svh(185) @ 74989490611: uvm_test_top.env.sb [SB_SUMMARY] control-window checks=3 failed=0 | the specification states 1.7500..1.9500 V [SPEC]
-UVM_INFO pll_analog_loop_ms_scoreboard.svh(192) @ 74989490611: uvm_test_top.env.sb [SB_SUMMARY] tuning-curve checks=3 failed=0 | worst 0.89 mV from where the MEASURED curve puts that frequency [MEASURED]
-UVM_INFO pll_analog_loop_ms_scoreboard.svh(198) @ 74989490611: uvm_test_top.env.sb [SB_SUMMARY] finite checks=3 failed=0 [MEASURED]
-UVM_INFO pll_analog_loop_ms_scoreboard.svh(200) @ 74989490611: uvm_test_top.env.sb [SB_SUMMARY] no transistors were simulated here: a loop settling somewhere plausible and wrong passes all of the above
-UVM_INFO /home/vraje/iverilog-unified/uvm-core/src/base/uvm_report_server.svh(1010) @ 74989490611: reporter [UVM/REPORT/SERVER] 
+UVM_INFO /Users/vrajeshprakhya/uvm-core/src/base/uvm_traversal.svh(345) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+UVM_WARNING /Users/vrajeshprakhya/uvm-core/src/base/uvm_traversal.svh(314) @ 0: reporter [NO_VISIT_CHECK] Because UVM_REGEX_NO_DPI is defined, no uvm component name constraints will be checked
+UVM_INFO pll_analog_loop_ms_scoreboard.svh(165) @ 24996496760: uvm_test_top.env.sb [SYS_WINDOW] nominal   ref 10.001402 MHz -> div 10.001708 MHz (+0.0031%, 50 edges), control 1.8486..1.8505 V ending 1.8497 V, measurement says 1.8495 V
+UVM_INFO pll_analog_loop_ms_scoreboard.svh(165) @ 49992993520: uvm_test_top.env.sb [SYS_WINDOW] stepped   ref 10.051409 MHz -> div 10.050616 MHz (-0.0079%, 50 edges), control 1.8437..1.8457 V ending 1.8452 V, measurement says 1.8444 V
+UVM_INFO pll_analog_loop_ms_scoreboard.svh(165) @ 74989490280: uvm_test_top.env.sb [SYS_WINDOW] returned  ref 10.001402 MHz -> div 10.000465 MHz (-0.0094%, 50 edges), control 1.8491..1.8505 V ending 1.8493 V, measurement says 1.8495 V
+UVM_INFO pll_analog_loop_ms_scoreboard.svh(181) @ 74989490281: uvm_test_top.env.sb [SB_SUMMARY] rate checks=3 failed=0 | worst +0.0094% against 2.000% [SPEC]
+UVM_INFO pll_analog_loop_ms_scoreboard.svh(185) @ 74989490281: uvm_test_top.env.sb [SB_SUMMARY] control-window checks=3 failed=0 | the specification states 1.7500..1.9500 V [SPEC]
+UVM_INFO pll_analog_loop_ms_scoreboard.svh(192) @ 74989490281: uvm_test_top.env.sb [SB_SUMMARY] tuning-curve checks=3 failed=0 | worst 0.80 mV from where the MEASURED curve puts that frequency [MEASURED]
+UVM_INFO pll_analog_loop_ms_scoreboard.svh(198) @ 74989490281: uvm_test_top.env.sb [SB_SUMMARY] finite checks=3 failed=0 [MEASURED]
+UVM_INFO pll_analog_loop_ms_scoreboard.svh(200) @ 74989490281: uvm_test_top.env.sb [SB_SUMMARY] no transistors were simulated here: a loop settling somewhere plausible and wrong passes all of the above
+UVM_INFO /Users/vrajeshprakhya/uvm-core/src/base/uvm_report_server.svh(1009) @ 74989490281: reporter [UVM/REPORT/SERVER] 
 --- UVM Report Summary ---
 
 ** Report counts by severity
@@ -103,9 +84,53 @@ UVM_FATAL :    0
 [UVM/COMP/NAMECHECK]     1
 [UVM/RELNOTES]     1
 
-[PHASE] simulation: 251483.3ms
-[PHASE] total: 251845.9ms
+[PROF] settle=0.0ms edges=0.0ms nba=0.0ms process=0.0ms snap=0.0ms sched=0.0ms clocking=0.0ms cond=0.0ms late=0.0ms
+[PROF] condition_waiter_rechecks=9292529
+[PROF] vm_direct_calls=438
+[PROF] local_meta_reapplies=25473178
+[PROF] local_meta_swaps=7844 local_meta_scans=1
+[PROF] edge_waiters=0.0ms edge_cg=0.0ms waiter_iters=6265350
+[PROF] clocks_only_detect=0 nba_elided=0 (iters with clocks-only scan / NBAs dropped at eval because value matched signal_table)
+[PROF] edge_detect=0.0ms edge_exec=0.0ms edges_fired=2283486 insns=974632827 ns_per_insn=0.0 fallbacks=1504634
+[FUSE] array-read-NBA fusions (static sites): 0
+[FUSE] packed-loop NBA copies (static sites): 0
+[FUSE] packed blocking fills (dynamic executions): 0
+[FUSE] const-operand ALU fusions (static sites): Add=31 Eq=33 CaseEq=28 Xor=0 And=0 Or=0 Mul=62 Sub=21 total=175
+[FUSE] Move-into-assign forwards (static sites): 0
+[FUSE] copies forwarded into readers (static sites): 165
+[FUSE] provably-unsigned scrubs elided (static sites): 11
+[FUSE] AddC2 superinstructions (static sites): 0
+[EVENT-EDGE] would-skip 0/33053 gateable main-clk flop-fires (0.0%) had NO data-input change since last posedge => event-driven edge could skip them
+[EVENT-EDGE] adaptive epoch-fast-exec=0 snapshot-checks=0 healed=0
+[EVENT-EDGE] armed-fast-skips=0 shadow-checks=0
+[PROF] fallback_reason                      Assertion: count= 3001830 total=  2354.9ms avg=    0.8µs
+[PROF] fallback_reason                  Expr_Call_new: count=     382 total=    24.7ms avg=   64.5µs
+[PROF] fallback_reason Expr_Call_func_not_single_ident: count=     301 total=     4.2ms avg=   14.1µs
+[PROF] fallback_reason                   ident_lookup: count=     555 total=     2.3ms avg=    4.1µs
+[PROF] fallback_reason                  Expr_NamedArg: count=     161 total=     1.6ms avg=   10.0µs
+[PROF] fallback_reason                   Stmt_Foreach: count=     167 total=     0.5ms avg=    3.2µs
+[PROF] fallback_reason            method_class_shadow: count=     137 total=     0.3ms avg=    2.5µs
+[PROF] fallback_reason             Expr_syscall_other: count=     553 total=     0.3ms avg=    0.5µs
+[PROF] fallback_reason              Expr_MemberAccess: count=      57 total=     0.2ms avg=    3.6µs
+[PROF] fallback_reason          method_receiver_field: count=      35 total=     0.1ms avg=    4.1µs
+[PROF] fallback_reason                   EventTrigger: count=      72 total=     0.1ms avg=    1.8µs
+[PROF] fallback_reason               SystemCall_other: count=     169 total=     0.0ms avg=    0.2µs
+[PROF] fallback_reason          blocking_frame_target: count=       2 total=     0.0ms avg=   10.0µs
+[PROF] settle_dc=0.0ms(4261104) settle_ca=4.3ms(2255) settle_ab=0.0ms(4191383)
+[PROF] engine=event
+[PROF] tables: signals=939 sig_to_edge_pos=385 edge_signals=6 armed_input_ranges=385 dirty_signals=939 gate_lane_ops=1
+[PROF] vm_insns_total=974632827
+[PROF] write_observer: quiet=0 observed=0
+[PROF] clock_tree: roots=0 entries=0 eager_evals=0
+[PROF] settle_calls=2620252 settle_iters=2373732 max_iters=1 entry_evals=8454742 unresolved_entries=0/20
+[PROF] settle_writes=4267881 (50.5% of evals changed a signal, 4186861 quiet) dep_edges=6138752 (1.4 per write) repass_evals=0
+[PROF] two_state_evals=5259 (1 entries lowered)
+[PROF] simulation_loop=97474.9ms iters=3100285 avg=31.44µs/iter
+[COV] assertions: 6 sites (assert=6, assume=0, cover=0) — 3001830 passes, 0 fails
+[COV] coverage: 0 covergroup instances, 0 samples, 0 unique coverpoint values, 0 unique cross tuples
+[COV] wrote coverage DB to xezim_cov.json
+[PHASE] simulation: 97475.3ms
+[PHASE] total: 97564.8ms
 ------------------------------
 ------------------------------
-Simulation finished at time 74989490611
-($finish called)
+Simulation finished at time 74989490281 ($finish called)
