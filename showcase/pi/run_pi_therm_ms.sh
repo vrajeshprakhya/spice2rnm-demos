@@ -10,7 +10,7 @@
 set -u
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 XEZIM=${XEZIM:-$HOME/xezim/target/release/xezim}
-UVM=${UVM_SRC:-$HOME/iverilog-unified/uvm-core/src}
+UVM=${UVM_SRC:-$HOME/uvm-core/src}
 UVM_MS=${UVM_MS_LIB:-$HOME/uvm_ms_demo/ms}
 # A simulation-time ceiling, not a run length -- the run still ends at
 # $finish. Override with $MAX_TIME.
@@ -31,7 +31,11 @@ done
 cd "$ROOT"
 
 echo "=== running UVM-MS phase testbench for pi_therm_rnm on xezim ==="
-timeout "$WALL_TIMEOUT" "$XEZIM" --max-time "$MAX_TIME" -DUVM_NO_DPI \
+# A wall-clock guard where the system has one (Linux does; stock macOS
+# does not). Without it the run is still bounded by --max-time.
+GUARD=""
+command -v timeout >/dev/null 2>&1 && GUARD="timeout $WALL_TIMEOUT"
+$GUARD "$XEZIM" --max-time "$MAX_TIME" -DUVM_NO_DPI \
     -I "$UVM" -I "$UVM_MS" -I "$ROOT" \
     "$UVM/uvm_pkg.sv" \
     "$UVM_MS/uvm_ms_pkg.sv" \

@@ -20,7 +20,7 @@ Signals (all in volts):
 PRBS7 at 160 Mb/s through the two-pole RC filter
 ------------------------------------------------
 Stimulus: binary data: a PRBS7 bit pattern at 160 Mb/s, which the model was NOT fitted from; the filter's slow edges smear each bit into the next (inter-symbol interference).
-Score: rms error 0.67% of the circuit's swing (pass mark 15%), worst single point 1.8%: PASS.
+Score: rms error 0.77% of the circuit's swing (pass mark 15%), worst single point 1.9%: PASS.
 How it was scored: rms of (model - circuit) on 4000 points from 416 ns (10 time constants of the slower pole), divided by the circuit's swing (0.8916 V). The model opens settled at the stimulus's first value as ngspice does, so the first 416 ns are left out only to match the window prbs_vcd.py and prbs_sweep2.py score.
 Files: lpf2_prbs.fst, lpf2_prbs.gtkw, lpf2_prbs.svg, lpf2_prbs.html (0.2 MB of waveform; the page opens in any browser and zooms)
 
@@ -38,8 +38,8 @@ files; nothing was re-simulated to make this folder.
 The UVM-MS run (act 6), as waveforms
 ------------------------------------
 lpf2_uvm.html: open it in any browser. It shows what the UVM-MS environment drove into the model, what came out, and at every scoreboard check what ngspice says the reading should be.
-Verdicts: 49 DC checks and 15 AC checks against ngspice, 0 failed. Worst error: 37% of its tolerance.
-Recorded by re-running the generated environment with three lines added to a copy of top_rc_lpf2_ms.sv; the checks are that run's own log lines. AC gains re-measured from the recording agree with the scoreboard's to within 2.1e-04 dB.
+Verdicts: 47 DC checks and 19 AC checks against ngspice, 0 failed. Worst error: 36% of its tolerance.
+Recorded by re-running the generated environment with three lines added to a copy of top_rc_lpf2_ms.sv; the checks are that run's own log lines. AC gains re-measured from the recording agree with the scoreboard's to within 1.3e-04 dB.
 The bridge reads each AC sample at the middle of its drive step, so the phases carry no read bias of their own.
 
 Not in this folder (over 1 MB, so kept out of git history): download

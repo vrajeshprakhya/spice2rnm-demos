@@ -1,12 +1,12 @@
-# command : /home/vraje/gain_check/xezim_new/target/release/xezim /home/vraje/s2r_runs/demo4_pll/inv2/inv2.sv /home/vraje/s2r_runs/demo4_pll/inv2/equivalence/tb_equiv.sv
-# started : 2026-12-02T07:06:25.756098+00:00
-# finished: 2026-12-02T07:06:25.756110+00:00
+# command : /Users/vrajeshprakhya/xezim_fix/target/release/xezim /Users/vrajeshprakhya/s2r_runs/demo4_pll/inv2/inv2.sv /Users/vrajeshprakhya/s2r_runs/demo4_pll/inv2/equivalence/tb_equiv.sv
+# started : 2026-12-10T01:01:29.413673+00:00
+# finished: 2026-12-10T01:01:29.413682+00:00
 # exit    : 0
 
 --- stdout ---
-=== xezim 0.11.7 ===
-git 71944931 (2026-12-01T21:45:16-08:00)
-Simulation finished at time 23433371 ($finish called)
+=== xezim 0.11.6 ===
+git d9d09b14-dirty (2026-11-15T18:08:51-08:00)
+Simulation finished at time 22984169 ($finish called)
 
 --- stderr ---
 Note: $dumpfile ignored — this run has no waveform support. Re-run with `--wave` to dump VCD/FST.

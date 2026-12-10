@@ -120,7 +120,7 @@ package inv2_ms_pkg;
       37: gold_y = 5.15595482e-05;
       38: gold_y = 6.71747294e-06;
       39: gold_y = 8.19976609e-07;
-      40: gold_y = 9.84193439e-08;
+      40: gold_y = 9.84193441e-08;
       default: gold_y = 0.0;
     endcase
   endfunction

@@ -1,32 +1,35 @@
-  ngspice: /home/vraje/ngspice-install/bin/ngspice (--ngspice-bin)
-  xezim:   /home/vraje/xezim/target/release/xezim (a known install location)
-netlist: /home/vraje/spice2rnm-demos-wave/netlists/dcc.cir
-toolchain: ngspice=/home/vraje/ngspice-install/bin/ngspice  xezim=/home/vraje/xezim/target/release/xezim
+  ngspice: /Users/vrajeshprakhya/ngspice-install/bin/ngspice ($SPICE2RNM_NGSPICE)
+  xezim:   /Users/vrajeshprakhya/xezim_fix/target/release/xezim ($SPICE2RNM_XEZIM)
+netlist: /Users/vrajeshprakhya/demos_refresh/netlists/dcc.cir
+toolchain: ngspice=/Users/vrajeshprakhya/ngspice-install/bin/ngspice  xezim=/Users/vrajeshprakhya/xezim_fix/target/release/xezim
 stage reached: equivalence
 input_node: clk  output_node: vout
-fitted AC TF: gain=-26.617  zeros_hz=[]  poles_hz=[59087756.12306249]  rms_error_db=0.02686
+fitted AC TF: gain=-26.617  zeros_hz=[]  poles_hz=[59087756.12236261]  rms_error_db=0.02686
 input DC bias: 0.9
 fitted DC curve: tanh  domain=[0, 1.8]  rms_error=0.000586
-generated RNM: /home/vraje/s2r_runs/dcc2/dcc_rnm.sv
-equivalence check: checked=True  rms_error_norm=0.07446434161109415  max_error_norm=0.9983494845025879  threshold=0.15
-  normalization: composite_excursion  norm_value=1.8022  samples=40310
-  aligned waveforms: /home/vraje/s2r_runs/dcc2/equivalence/waveform_compare.csv
+generated RNM: /Users/vrajeshprakhya/s2r_runs/dcc2/dcc_rnm.sv
+equivalence check: checked=True  rms_error_norm=0.07444476903556413  max_error_norm=0.9982305853200806  threshold=0.15
+  normalization: composite_excursion  norm_value=1.8022  samples=40318
+  small signal at the bias: not judged: this model, or a block in it, is not meant to follow SPICE's small-signal response
+  aligned waveforms: /Users/vrajeshprakhya/s2r_runs/dcc2/equivalence/waveform_compare.csv
 warning: input node 'clk' taken from the netlist: it is the node the one source carrying a transient function or an AC magnitude drives, where this deck's supplies carry neither. Override with --input-node
 warning: output node 'vout' GUESSED FROM ITS NAME. Connectivity does not say which node you care about, and this deck declares no .save/.print/.probe, so this is a naming convention rather than a measurement -- name it with --output-node if it is wrong
+warning: at input bias 0.45 V the in-band gain collapses to 1.09e-15 of its value at the bias point: no pole to fit there, and the collapse itself marks the block LEVEL-DEPENDENT
+warning: at input bias 1.35 V the in-band gain collapses to 4.36e-17 of its value at the bias point: no pole to fit there, and the collapse itself marks the block LEVEL-DEPENDENT
 warning: collapsed the fitted 3p2z to ONE POLE at 5.909e+07 Hz so the dynamics can be SCHEDULED: in band (<= 1.195e+08 Hz) it costs 0.0269 dB vs 0.0139 dB, and the poles it drops sit above anything the comparison can drive
 warning: rise/fall SKEW 9.466e-11 s measured from the two full-swing traversals (the output falls in 2.394e-10 s and rises in 3.341e-10 s, each to its own 50% crossing): emitted as a direction-dependent output delay. Without it the model is symmetric about its threshold and returns exactly 50.000% duty for a 50% input, whatever the circuit does.
 warning: rise/fall asymmetry 0.8005 measured from the two full-swing traversals (2.067e+09 rising vs 2.582e+09 falling, 1/t63): the scheduled rate is split by the direction the output travels, because a rate indexed by input alone is symmetric about the threshold and returns exactly 50.000% duty for a 50% input.
 warning: LARGE-SIGNAL schedule measured at 33 of 33 operating points by stepping the input and timing the output: rate spans 1.299e+10 .. 5.097e+10 rad/s. Used in place of the AC pole schedule, which reports a stage's small-signal pole where its incremental gain has collapsed.
 warning: replaced value spec of input source 'VCLK' with PWL stimulus
   spec: no model credentials: set ANTHROPIC_API_KEY for Claude's own API, or AWS_REGION with AWS credentials for Amazon Bedrock; the spec cannot be read and every choice stays as it was
-generated UVM-MS testbench: 11 files in /home/vraje/s2r_runs/dcc2
-  run it: /home/vraje/s2r_runs/dcc2/run_dcc_ms.sh
-  UVM-MS library expected at: /home/vraje/uvm_ms_demo/ms
+generated UVM-MS testbench: 11 files in /Users/vrajeshprakhya/s2r_runs/dcc2
+  run it: /Users/vrajeshprakhya/s2r_runs/dcc2/run_dcc_ms.sh
+  UVM-MS library expected at: /Users/vrajeshprakhya/uvm_ms_demo/ms
   spec: no model credentials: set ANTHROPIC_API_KEY for Claude's own API, or AWS_REGION with AWS credentials for Amazon Bedrock; the spec cannot be read and every choice stays as it was
   duty goldens: the circuit carries a -73.7 ps rise/fall skew, measured as the output duty moving with clock rate at a fixed input duty. That is 0.218 pp at 2.954e+07 Hz and scales in proportion to the clock. The generated model forms are symmetric -- a symmetric static curve driving a symmetric lag returns exactly 50.000% for a 50% input -- so this skew is a floor on the duty error that no amount of fitting removes.
   duty goldens: 6 point(s) measured in ngspice, 1.477e+07..2.954e+07 Hz, input duty 40%..60%, output duty 39.74%..59.85%
   ac check: omitted: this model's small-signal gain at the bias is the static curve's local slope rather than H(0), so an ngspice .ac sweep is not a valid golden for it. The DC operating points are, and the large-signal behaviour is what the transient equivalence check covers.
   duty check: 6 point(s), 1.477e+07..2.954e+07 Hz, input duty 40%..60%; golden output duty spans 20.108 pp, tolerance 0.500 pp
-run log: /home/vraje/s2r_runs/dcc2/run.log
-result json: /home/vraje/s2r_runs/dcc2/result.json
+run log: /Users/vrajeshprakhya/s2r_runs/dcc2/run.log
+result json: /Users/vrajeshprakhya/s2r_runs/dcc2/result.json
 SUCCESS

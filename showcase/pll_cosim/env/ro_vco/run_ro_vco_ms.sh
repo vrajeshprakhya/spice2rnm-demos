@@ -6,7 +6,7 @@
 set -u
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 XEZIM=${XEZIM:-$HOME/xezim/target/release/xezim}
-UVM=${UVM_SRC:-}
+UVM=${UVM_SRC:-$HOME/uvm-core/src}
 UVM_MS=${UVM_MS_LIB:-$HOME/uvm_ms_demo/ms}
 MAX_TIME=${MAX_TIME:-50ms}
 # Wall-clock guard, seconds. A cap that fires truncates the run BEFORE the
@@ -25,7 +25,11 @@ done
 cd "$ROOT"
 
 echo "=== running UVM-MS VCO testbench for ro_vco on xezim ==="
-timeout "$WALL_TIMEOUT" "$XEZIM" --max-time "$MAX_TIME" -DUVM_NO_DPI \
+# A wall-clock guard where the system has one (Linux does; stock macOS
+# does not). Without it the run is still bounded by --max-time.
+GUARD=""
+command -v timeout >/dev/null 2>&1 && GUARD="timeout $WALL_TIMEOUT"
+$GUARD "$XEZIM" --max-time "$MAX_TIME" -DUVM_NO_DPI \
     -I "$UVM" -I "$UVM_MS" -I "$ROOT" \
     "$UVM/uvm_pkg.sv" \
     "$UVM_MS/uvm_ms_pkg.sv" \

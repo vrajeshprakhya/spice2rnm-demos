@@ -18,12 +18,12 @@
 // (16.7..804.5 MHz). Each point is the period counted over whole
 // cycles of a transient whose timestep is a fixed fraction of that point's
 // own period, re-run at half that step to show the number stopped moving.
-// Held-out error on the 14 midpoints between them: 4.986% of period (1774.5 ps), worst at 2.7689 V.
+// Held-out error on the 14 midpoints between them: 4.987% of period (1774.6 ps), worst at 2.7689 V.
 // In the MEASURED OPERATING BAND 1.6500..2.0500 V, taken from a golden
 // co-simulation run before this model existed: 0.023% (0.6 ps) over 5
 // held-out point(s), worst at 1.9000 V.
 // Measurement convergence: halving the timestep moved the
-// worst point by 0.015%. The held-out score above is
+// worst point by 0.016%. The held-out score above is
 // interpolation error ONLY -- it compares points measured one
 // way against a table built the same way, so it is blind to
 // anything the measurement gets wrong at every point alike.
@@ -37,7 +37,7 @@
 module ro_vco #(
   // Measured, at the control voltage this block was characterized around.
   parameter real VDD_NOM  = 3.3,   // volts
-  parameter real DFDV_SUP = 4.506279646e+08,  // Hz per volt of supply
+  parameter real DFDV_SUP = 4.506281480e+08,  // Hz per volt of supply
   // Sub-steps per half cycle. CHOSEN WHEN THIS FILE WAS GENERATED, from
   // the tuning table, the supply slope and the interval of any noise the
   // deck declares -- not from the ports at t = 0, which is what this
@@ -54,7 +54,7 @@ module ro_vco #(
   // margin. The table is clamped, so the tuning part cannot exceed it;
   // the supply part is linear in DFDV_SUP and can, which is why a margin
   // is carried rather than the nominal.
-  parameter real T_HALF_MIN_FS = 524559.868446,
+  parameter real T_HALF_MIN_FS = 524559.835059,
   // THE SUB-STEP. A constant, and written as an expression of the two
   // parameters above rather than as a number, so that overriding SUB at
   // instantiation rescales the step with it -- which is what the
@@ -111,21 +111,21 @@ module ro_vco #(
   // see an all-zero table.
   bit tab_loaded;
   function automatic void load_tab();
-      VC[0] = 0.495000; FO[0] = 8.044728186e+08;
-      VC[1] = 0.783750; FO[1] = 7.353222574e+08;
-      VC[2] = 1.072500; FO[2] = 6.634459647e+08;
-      VC[3] = 1.361250; FO[3] = 5.803862641e+08;
-      VC[4] = 1.650000; FO[4] = 4.774032573e+08;
-      VC[5] = 1.750000; FO[5] = 4.387292022e+08;
-      VC[6] = 1.850000; FO[6] = 3.998617212e+08;
-      VC[7] = 1.938750; FO[7] = 3.658689447e+08;
-      VC[8] = 1.950000; FO[8] = 3.616114645e+08;
-      VC[9] = 2.050000; FO[9] = 3.241480087e+08;
-      VC[10] = 2.227500; FO[10] = 2.570119652e+08;
-      VC[11] = 2.516250; FO[11] = 1.366251648e+08;
-      VC[12] = 2.660625; FO[12] = 7.416278165e+07;
-      VC[13] = 2.732812; FO[13] = 4.240882586e+07;
-      VC[14] = 2.805000; FO[14] = 1.673948453e+07;
+      VC[0] = 0.495000; FO[0] = 8.044728187e+08;
+      VC[1] = 0.783750; FO[1] = 7.353222108e+08;
+      VC[2] = 1.072500; FO[2] = 6.634460177e+08;
+      VC[3] = 1.361250; FO[3] = 5.803862710e+08;
+      VC[4] = 1.650000; FO[4] = 4.774033057e+08;
+      VC[5] = 1.750000; FO[5] = 4.387292569e+08;
+      VC[6] = 1.850000; FO[6] = 3.998617214e+08;
+      VC[7] = 1.938750; FO[7] = 3.658689448e+08;
+      VC[8] = 1.950000; FO[8] = 3.616114635e+08;
+      VC[9] = 2.050000; FO[9] = 3.241480118e+08;
+      VC[10] = 2.227500; FO[10] = 2.570118587e+08;
+      VC[11] = 2.516250; FO[11] = 1.366251630e+08;
+      VC[12] = 2.660625; FO[12] = 7.416278093e+07;
+      VC[13] = 2.732812; FO[13] = 4.240882206e+07;
+      VC[14] = 2.805000; FO[14] = 1.673963410e+07;
     tab_loaded = 1'b1;
   endfunction
 
@@ -205,7 +205,7 @@ module ro_vco #(
     f = freq_of(v) + DFDV_SUP * (supply_eff(vs) - VDD_NOM);
     // A zero delay here would spin the scheduler forever rather than model
     // a stopped oscillator, so floor it at the slowest tabulated rate.
-    if (f <= 0.0) return 1.0e15 / (2.0 * 1.673948453e+07);
+    if (f <= 0.0) return 1.0e15 / (2.0 * 1.673963410e+07);
     return 1.0e15 / (2.0 * f);
   endfunction
 

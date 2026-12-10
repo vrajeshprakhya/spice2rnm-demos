@@ -215,10 +215,10 @@ package dcc_ms_pkg;
     case (idx)
       0: duty_gold = 0.598522092;
       1: duty_gold = 0.498550548;
-      2: duty_gold = 0.39857502;
+      2: duty_gold = 0.398575019;
       3: duty_gold = 0.597520128;
-      4: duty_gold = 0.497424082;
-      5: duty_gold = 0.397439257;
+      4: duty_gold = 0.497424083;
+      5: duty_gold = 0.397439255;
       default: duty_gold = 0.0;
     endcase
   endfunction

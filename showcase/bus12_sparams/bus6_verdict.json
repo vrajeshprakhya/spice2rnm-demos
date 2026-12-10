@@ -1,0 +1,83 @@
+{
+ "source": "bus6.s12p",
+ "sha256": "1ea1d69405bb4032c33e30309cdf2a4337f642b42051e45eba9fe969f6a2ed98",
+ "module": "bus6",
+ "ports": {
+  "p1": 1,
+  "p2": 2,
+  "p3": 3,
+  "p4": 4,
+  "p5": 5,
+  "p6": 6,
+  "p7": 7,
+  "p8": 8,
+  "p9": 9,
+  "p10": 10,
+  "p11": 11,
+  "p12": 12
+ },
+ "through_delay_ns": 0.15394861374930874,
+ "dc_from": "physics",
+ "judged_band_ghz": [
+  0.01,
+  16.10040189489274
+ ],
+ "low_weight": 4,
+ "families": {
+  "R": {
+   "delay_steps": 0,
+   "pole_pairs": 18,
+   "real_poles": 4,
+   "held_out_rms": 5.3239940871076954e-05
+  },
+  "X": {
+   "delay_steps": 1,
+   "pole_pairs": 26,
+   "real_poles": 4,
+   "held_out_rms": 0.00011215579179044414
+  },
+  "T": {
+   "delay_steps": 26,
+   "pole_pairs": 14,
+   "real_poles": 4,
+   "held_out_rms": 0.00010713493074918175
+  },
+  "F": {
+   "delay_steps": 26,
+   "pole_pairs": 14,
+   "real_poles": 4,
+   "held_out_rms": 0.00019577402918371652
+  }
+ },
+ "rules_1_4": {
+  "overall": "PASS",
+  "rule1": "PASS",
+  "rule2": true,
+  "rule3": true,
+  "rule4": true,
+  "worst": 0.003693227232718971,
+  "worst_at": "S54 held-out: rms 0.00306, largest 0.00369 at 0.52 GHz PASS",
+  "unpredictable_share": 0.0,
+  "unpredictable_term": "",
+  "largest_pole": 0.9996858900749128,
+  "largest_singular_value": 0.9999942878604478,
+  "stepped_vs_fitted": 1.374858486018845e-13
+ },
+ "rules_5_8": {
+  "pass": true,
+  "rules": {
+   "5A": true,
+   "6A": true,
+   "5B": true,
+   "7": true,
+   "6B": true,
+   "8F1": true,
+   "8F2": true,
+   "8F3": true,
+   "8F4": true
+  }
+ },
+ "nettype": "s2r_nport_pkg::sum_net",
+ "crosstalk": [],
+ "verdict": "PASS"
+}

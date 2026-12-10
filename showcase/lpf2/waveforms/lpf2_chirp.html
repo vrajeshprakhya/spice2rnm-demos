@@ -71,7 +71,7 @@ footer { font-size: 12.5px; color: var(--muted); margin-top: 26px;
 </div>
 <footer>Every point the demo run wrote is in this page (times to 1 fs, voltages to 0.1 µV); nothing was re-simulated to make it, and it loads nothing from the network. Built by harness/wave_bundle.py in the spice2rnm demos. The same waveforms open in GTKWave from the .fst and .gtkw files.</footer>
 </main>
-<script type="application/json" id="meta">{"times": [{"off": 0, "n": 39478}, {"off": 78956, "n": 276350}], "traces": [{"key": "vin", "t": 0, "off": 39478, "n": 39478, "label": "stimulus", "color": "vin", "w": 1.2, "a": 1}, {"key": "circuit", "t": 1, "off": 355306, "n": 276350, "label": "circuit", "color": "circuit", "w": 6, "a": 0.45}, {"key": "model", "t": 1, "off": 631656, "n": 276350, "label": "model", "color": "model", "w": 1.6, "a": 1}, {"key": "error", "t": 1, "off": 908006, "n": 276350, "label": "error", "color": "error", "w": 1.2, "a": 1}], "tscale": 1e-15, "vscale": 1e-07, "gap": -2147483648, "panels": [{"id": "p-main", "ylabel": "volts", "keys": ["vin", "circuit", "model"], "mul": 1, "unit": "V", "sym": false, "skip": false, "ratio": false, "h": 340}, {"id": "p-err", "ylabel": "error (mV)", "keys": ["error"], "mul": 1000.0, "unit": "mV", "sym": true, "skip": true, "ratio": false, "h": 160}], "t0": 0.0, "t1": 7.84641845e-06, "settle": 0.0, "presets": [{"label": "Whole run", "a": 0.0, "b": 7.84641845e-06}, {"label": "Box A", "a": 3.814770823437499e-06, "b": 4.305171976562499e-06}, {"label": "Box B", "a": 7.356017296875e-06, "b": 7.84641845e-06}], "boxes": [{"label": "A", "a": 3.814770823437499e-06, "b": 4.305171976562499e-06}, {"label": "B", "a": 7.356017296875e-06, "b": 7.84641845e-06}], "shades": [], "hlines": [], "marks": []}</script>
+<script type="application/json" id="meta">{"times": [{"off": 0, "n": 39478}, {"off": 78956, "n": 276350}], "traces": [{"key": "vin", "t": 0, "off": 39478, "n": 39478, "label": "stimulus", "color": "vin", "w": 1.2, "a": 1}, {"key": "circuit", "t": 1, "off": 355306, "n": 276350, "label": "circuit", "color": "circuit", "w": 6, "a": 0.45}, {"key": "model", "t": 1, "off": 631656, "n": 276350, "label": "model", "color": "model", "w": 1.6, "a": 1}, {"key": "error", "t": 1, "off": 908006, "n": 276350, "label": "error", "color": "error", "w": 1.2, "a": 1}], "tscale": 1e-15, "vscale": 1e-07, "gap": -2147483648, "panels": [{"id": "p-main", "ylabel": "volts", "keys": ["vin", "circuit", "model"], "mul": 1, "unit": "V", "sym": false, "skip": false, "ratio": false, "dec": 2, "signed": true, "h": 340}, {"id": "p-err", "ylabel": "error (mV)", "keys": ["error"], "mul": 1000.0, "unit": "mV", "sym": true, "skip": true, "ratio": false, "dec": 2, "signed": true, "h": 160}], "t0": 0.0, "t1": 7.84641845e-06, "settle": 0.0, "presets": [{"label": "Whole run", "a": 0.0, "b": 7.84641845e-06}, {"label": "Box A", "a": 3.814770823437499e-06, "b": 4.305171976562499e-06}, {"label": "Box B", "a": 7.356017296875e-06, "b": 7.84641845e-06}], "boxes": [{"label": "A", "a": 3.814770823437499e-06, "b": 4.305171976562499e-06}, {"label": "B", "a": 7.356017296875e-06, "b": 7.84641845e-06}], "shades": [], "hlines": [], "marks": []}</script>
 <script type="text/plain" id="data">
 H4sIAAAAAAAC/+y9ediO1fv/qzSXBpmKUjSReVZkzjxkSmWeRaZMGcpMlAwRisiQoUypCEkhMiQZKypRCA0oQu332r3X/r33udf16Ps79t5/rc9xvI73ed9P
 H9ez1nPf17XOYZ0rVapUqVpclfr/oqXYlpb/w/f///5ZvFYcc5zfOL9xfuOY4/zGa8Uxx/mN8xuvFccc5zfObxxzvFYcc5zfOL/xWnHMcX7jteL8xjHH+Y3X
@@ -6745,7 +6745,10 @@ U996xtT/A3cSk2KQSUgA
   function fmtVal(k, v) {
     const p = PANELS.find(q => q.keys.includes(k));
     if (v !== v) return "–";
-    if (p && p.mul !== 1) { const x = v * p.mul; return (x >= 0 ? "+" : "−") + Math.abs(x).toFixed(2) + " " + p.unit; }
+    if (p && (p.mul !== 1 || p.unit !== "V")) {
+      const x = v * p.mul, s = p.signed ? (x >= 0 ? "+" : "−") : (x < 0 ? "−" : "");
+      return s + Math.abs(x).toFixed(p.dec) + (p.unit ? " " + p.unit : "");
+    }
     return v.toFixed(4) + " V";
   }
   function showReadout() {

@@ -477,7 +477,7 @@ module inv2 (
     LUT_X[397] = 3.27525; LUT_Y[397] = 1.85671047e-07;
     LUT_X[398] = 3.2835; LUT_Y[398] = 1.50215877e-07;
     LUT_X[399] = 3.29175; LUT_Y[399] = 1.21566186e-07;
-    LUT_X[400] = 3.3; LUT_Y[400] = 9.84193439e-08;
+    LUT_X[400] = 3.3; LUT_Y[400] = 9.84193441e-08;
     lut_loaded = 1'b1;
   endfunction
   function automatic real static_curve(input real xin);
@@ -549,10 +549,17 @@ module inv2 (
   // for why it is held rather than recomputed.
   real in_hold, wp_hold;
   bit  in_held;
+  // Sleep-when-quiet scheduler: self-ticks every TSTEP while active,
+  // sleeps once settled, and wakes immediately on any input change.
+  bit  step_tick = 1'b0;
+  bit  step_active = 1'b1;
+  int  quiet_n;
   initial begin
     y = static_curve(DC_BIAS);
     primed = 1'b0;
     in_held = 1'b0;
+    quiet_n = 0;
+    step_tick <= #(TSTEP) ~step_tick;
     for (int i = 0; i < NDEPTH; i++) dbuf[i] = y;
     dhead = 0; dir_up = 1'b0; yprev = y;
   end
@@ -563,8 +570,16 @@ module inv2 (
   real tgt_c;
   always_comb tgt_c = static_curve(in_v);
 
-  always #(TSTEP) begin : lag_step
-    real dt, k1, k2, k3, k4;
+  always @(in_v or tgt_c) begin
+    if (!step_active) begin
+      step_active = 1'b1;
+      step_tick <= #(TSTEP) ~step_tick;
+    end
+  end
+
+  always @(step_tick) begin : lag_step
+    real dt, k1, k2, k3, k4, err;
+    bit  in_moved;
     dt = DT_SECONDS;
     // Open at the DC solution for the stimulus's OWN first
     // value, which is what SPICE's t=0 operating point solves.
@@ -591,7 +606,8 @@ module inv2 (
     // EXACT, NOT AN APPROXIMATION: the same expressions, run
     // when their only argument changes, so a stored run's
     // numbers do not move.
-    if (!in_held || in_v != in_hold) begin
+    in_moved = (!in_held || in_v != in_hold);
+    if (in_moved) begin
       wp_hold  = wp_of(in_v);
       in_hold  = in_v;
       in_held  = 1'b1;
@@ -622,6 +638,18 @@ module inv2 (
     while (dtap >= NDEPTH) dtap = dtap - NDEPTH;
     out_v__d = dbuf[dtap];
     dhead = (dhead + 1) % NDEPTH;
+    err = tgt - y;
+    if (!in_moved && err < 1.0e-11 && err > -1.0e-11) begin
+      y = tgt;
+      quiet_n = quiet_n + 1;
+    end else begin
+      quiet_n = 0;
+    end
+    if (quiet_n >= NDEPTH + 2) begin
+      step_active = 1'b0;
+    end else begin
+      step_tick <= #(TSTEP) ~step_tick;
+    end
   end
 
   // Before the first step: the DC solution for the present input.

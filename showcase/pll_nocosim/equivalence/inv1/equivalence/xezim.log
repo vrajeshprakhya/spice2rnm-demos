@@ -1,11 +1,11 @@
-# command : /home/vraje/gain_check/xezim_new/target/release/xezim /home/vraje/s2r_runs/demo4b_pll/inv1/inv1.sv /home/vraje/s2r_runs/demo4b_pll/inv1/equivalence/tb_equiv.sv
-# started : 2026-12-02T16:50:49.624579+00:00
-# finished: 2026-12-02T16:50:49.624591+00:00
+# command : /Users/vrajeshprakhya/xezim_fix/target/release/xezim /Users/vrajeshprakhya/s2r_runs/demo4b_pll/inv1/inv1.sv /Users/vrajeshprakhya/s2r_runs/demo4b_pll/inv1/equivalence/tb_equiv.sv
+# started : 2026-12-10T00:54:49.963616+00:00
+# finished: 2026-12-10T00:54:49.963623+00:00
 # exit    : 0
 
 --- stdout ---
-=== xezim 0.11.7 ===
-git 71944931 (2026-12-01T21:45:16-08:00)
+=== xezim 0.11.6 ===
+git d9d09b14-dirty (2026-11-15T18:08:51-08:00)
 Simulation finished at time 14109550 ($finish called)
 
 --- stderr ---

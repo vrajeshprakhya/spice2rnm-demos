@@ -1,0 +1,26 @@
+# command : /Users/vrajeshprakhya/ngspice-install/bin/ngspice -b /Users/vrajeshprakhya/s2r_runs/lpf2/equivalence/small_signal/ac/characterize.cir
+# started : 2026-12-10T00:57:50.447097+00:00
+# finished: 2026-12-10T00:57:50.452649+00:00
+# exit    : 0
+
+--- stdout ---
+
+Note: No compatibility mode selected!
+
+
+Circuit: 2-pole passive rc low-pass filter -- fast-running rnm test case
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 53
+Note: Simulation executed from .control section
+
+--- stderr ---
+

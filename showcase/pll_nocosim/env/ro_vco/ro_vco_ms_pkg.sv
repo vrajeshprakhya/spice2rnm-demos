@@ -58,21 +58,21 @@ package ro_vco_ms_pkg;
   endfunction
   function automatic real bp_freq(input int i);
     case (i)
-      0: bp_freq = 8.044728186e+08;
-      1: bp_freq = 7.353222574e+08;
-      2: bp_freq = 6.634459647e+08;
-      3: bp_freq = 5.803862641e+08;
-      4: bp_freq = 4.774032573e+08;
-      5: bp_freq = 4.387292022e+08;
-      6: bp_freq = 3.998617212e+08;
-      7: bp_freq = 3.658689447e+08;
-      8: bp_freq = 3.616114645e+08;
-      9: bp_freq = 3.241480087e+08;
-      10: bp_freq = 2.570119652e+08;
-      11: bp_freq = 1.366251648e+08;
-      12: bp_freq = 7.416278165e+07;
-      13: bp_freq = 4.240882586e+07;
-      14: bp_freq = 1.673948453e+07;
+      0: bp_freq = 8.044728187e+08;
+      1: bp_freq = 7.353222108e+08;
+      2: bp_freq = 6.634460177e+08;
+      3: bp_freq = 5.803862710e+08;
+      4: bp_freq = 4.774033057e+08;
+      5: bp_freq = 4.387292569e+08;
+      6: bp_freq = 3.998617214e+08;
+      7: bp_freq = 3.658689448e+08;
+      8: bp_freq = 3.616114635e+08;
+      9: bp_freq = 3.241480118e+08;
+      10: bp_freq = 2.570118587e+08;
+      11: bp_freq = 1.366251630e+08;
+      12: bp_freq = 7.416278093e+07;
+      13: bp_freq = 4.240882206e+07;
+      14: bp_freq = 1.673963410e+07;
       default: bp_freq = 0.0;
     endcase
   endfunction
@@ -100,20 +100,20 @@ package ro_vco_ms_pkg;
   endfunction
   function automatic real ho_freq(input int i);
     case (i)
-      0: ho_freq = 7.699447053e+08;
-      1: ho_freq = 7.001850167e+08;
-      2: ho_freq = 6.240349333e+08;
-      3: ho_freq = 5.311898106e+08;
-      4: ho_freq = 4.581442318e+08;
-      5: ho_freq = 4.214532104e+08;
+      0: ho_freq = 7.699446721e+08;
+      1: ho_freq = 7.001849922e+08;
+      2: ho_freq = 6.240349077e+08;
+      3: ho_freq = 5.311898445e+08;
+      4: ho_freq = 4.581442869e+08;
+      5: ho_freq = 4.214532660e+08;
       6: ho_freq = 4.192644847e+08;
-      7: ho_freq = 3.806238208e+08;
-      8: ho_freq = 3.428134235e+08;
-      9: ho_freq = 3.117954549e+08;
-      10: ho_freq = 1.989275383e+08;
-      11: ho_freq = 1.051005546e+08;
-      12: ho_freq = 5.824655798e+07;
-      13: ho_freq = 2.809950505e+07;
+      7: ho_freq = 3.806238217e+08;
+      8: ho_freq = 3.428134224e+08;
+      9: ho_freq = 3.117954566e+08;
+      10: ho_freq = 1.989275388e+08;
+      11: ho_freq = 1.051005564e+08;
+      12: ho_freq = 5.824655794e+07;
+      13: ho_freq = 2.809950579e+07;
       default: ho_freq = 0.0;
     endcase
   endfunction

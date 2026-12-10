@@ -1,27 +1,27 @@
 {
   "meta": {
     "schema_version": 1,
-    "timestamp_utc": "2026-11-23T23:29:15.239414+00:00",
-    "python": "3.14.4",
-    "numpy": "2.5.1",
-    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "timestamp_utc": "2026-12-10T00:58:01.813357+00:00",
+    "python": "3.14.3",
+    "numpy": "2.5.5",
+    "platform": "macOS-15.6-arm64-arm-64bit-Mach-O",
     "argv": [
-      "/home/vraje/spice2rnm/spice2rnm/__main__.py",
-      "/home/vraje/spice2rnm-demos-wave/netlists/dcc.cir",
+      "/Users/vrajeshprakhya/spice2rnm/spice2rnm/__main__.py",
+      "/Users/vrajeshprakhya/demos_refresh/netlists/dcc.cir",
       "--out-dir",
-      "/home/vraje/s2r_runs/dcc2",
+      "/Users/vrajeshprakhya/s2r_runs/dcc2",
       "--ngspice-bin",
-      "/home/vraje/ngspice-install/bin/ngspice",
+      "/Users/vrajeshprakhya/ngspice-install/bin/ngspice",
       "--spec",
-      "/home/vraje/spice2rnm-demos-wave/specs/dcc_spec.md",
+      "/Users/vrajeshprakhya/demos_refresh/specs/dcc_spec.md",
       "--emit-uvm-ms",
       "--emit-assertions"
     ],
-    "cwd": "/home/vraje/spice2rnm",
+    "cwd": "/Users/vrajeshprakhya/spice2rnm",
     "license": "",
-    "netlist": "/home/vraje/spice2rnm-demos-wave/netlists/dcc.cir",
-    "ngspice_bin": "/home/vraje/ngspice-install/bin/ngspice",
-    "xezim_bin": "/home/vraje/xezim/target/release/xezim"
+    "netlist": "/Users/vrajeshprakhya/demos_refresh/netlists/dcc.cir",
+    "ngspice_bin": "/Users/vrajeshprakhya/ngspice-install/bin/ngspice",
+    "xezim_bin": "/Users/vrajeshprakhya/xezim_fix/target/release/xezim"
   },
   "result_type": "PipelineResult",
   "result": {
@@ -69,31 +69,31 @@
       },
       "netlist_used": {
         "__omitted__": "bulk field; written to its own file",
-        "chars": 2864
+        "chars": 2884
       }
     },
     "cost": {
       "pipeline": {
         "what": "the whole pipeline for this block",
-        "wall_s": 43.8488,
-        "cpu_s": 5.9462,
+        "wall_s": 2.8887,
+        "cpu_s": 1.0687,
         "scale": {}
       },
       "ac_sweep": {
         "what": "the .ac characterization sweep alone",
-        "wall_s": 0.0221,
-        "cpu_s": 0.0148,
+        "wall_s": 0.007,
+        "cpu_s": 0.0043,
         "scale": {}
       }
     },
     "tf": {
-      "gain": -26.61696552975084,
+      "gain": -26.61696552989655,
       "zeros_hz": [],
       "poles_hz": [
-        59087756.12306249
+        59087756.12236261
       ],
-      "rms_error_db": 0.02685949946841744,
-      "max_error_db": 0.13937831892004482
+      "rms_error_db": 0.026859499482646598,
+      "max_error_db": 0.13937831895303887
     },
     "tf_source": "",
     "tf_crosscheck": null,
@@ -133,182 +133,185 @@
       },
       "netlist_used": {
         "__omitted__": "bulk field; written to its own file",
-        "chars": 2792
+        "chars": 2802
       }
     },
     "dc_fit": {
       "is_lut": false,
       "kind": "tanh",
       "coeffs": [
-        -0.899971440658702,
-        630.844418415777,
-        0.8971323897807401,
-        0.8999699255675296
+        -0.8999714406607254,
+        630.8444166354171,
+        0.8971323897845764,
+        0.899969925565798
       ],
       "lut_x": [],
       "lut_y": [],
       "x_min": 0.0,
       "x_max": 1.8,
-      "rms_error": 0.0005859651312189696,
+      "rms_error": 0.0005859651312189753,
       "order": 4
     },
     "pole_schedule": [
       [
         0.0,
-        16226082324.539465
+        16226102717.774397
       ],
       [
         0.05625,
-        16533272069.727646
+        16533229684.295652
       ],
       [
         0.1125,
-        16801620323.111626
+        16801615404.546944
       ],
       [
         0.16875,
-        17096675204.557058
+        17096672482.681807
       ],
       [
         0.225,
-        17487762926.231255
+        17487762790.0575
       ],
       [
         0.28125,
-        17673714263.42911
+        17673713656.520023
       ],
       [
         0.3375,
-        17907810151.88918
+        17907805897.861706
       ],
       [
         0.39375,
-        18025817030.48459
+        18025815134.01546
       ],
       [
         0.45,
-        18081637617.478436
+        18081640173.44526
       ],
       [
         0.50625,
-        19301061626.791985
+        19301065079.659702
       ],
       [
         0.5625,
-        21257196777.1258
+        21257193533.151146
       ],
       [
         0.61875,
-        21731008853.523773
+        21731007399.59542
       ],
       [
         0.675,
-        22516373868.42406
+        22516376716.116047
       ],
       [
         0.7312500000000001,
-        22834260609.87031
+        22834258099.13408
       ],
       [
         0.7875,
-        23579322597.94066
+        23579318663.89072
       ],
       [
         0.84375,
-        25556870249.003365
+        25556872035.89043
       ],
       [
         0.9,
-        50970011653.88737
+        50970007999.85483
       ],
       [
         0.95625,
-        18645460571.141476
+        18645461087.877045
       ],
       [
         1.0125,
-        16920716839.122955
+        16920719348.404858
       ],
       [
         1.06875,
-        15858038768.498457
+        15858040416.927748
       ],
       [
         1.125,
-        15453829841.6314
+        15453829481.6498
       ],
       [
         1.1812500000000001,
-        15254432445.967083
+        15254432679.60341
       ],
       [
         1.2375,
-        15186867805.895235
+        15186869364.180561
       ],
       [
         1.29375,
-        14437682944.958485
+        14437682832.62572
       ],
       [
         1.35,
-        14161974586.6137
+        14161973894.887918
       ],
       [
         1.40625,
-        14069429839.790333
+        14069432667.71864
       ],
       [
         1.4625000000000001,
-        13926890987.626703
+        13926890648.19627
       ],
       [
         1.51875,
-        13746688072.306602
+        13746690138.821667
       ],
       [
         1.575,
-        13683661963.423767
+        13683662066.688913
       ],
       [
         1.63125,
-        13567104174.785496
+        13567106513.150986
       ],
       [
         1.6875,
-        13548383844.972633
+        13548379032.904413
       ],
       [
         1.7437500000000001,
-        13162050557.878231
+        13162053627.811485
       ],
       [
         1.8,
-        12989376976.301079
+        12989380380.43794
       ]
     ],
     "model_form": "scheduled_lag",
     "model_ports": null,
-    "band_hz": 119488199.11681677,
+    "band_hz": 119488212.82557976,
     "uvm_ms_environment": null,
     "uvm_ms_files": [],
     "dc_bias": 0.9,
-    "sv_path": "/home/vraje/s2r_runs/dcc2/dcc_rnm.sv",
+    "sv_path": "/Users/vrajeshprakhya/s2r_runs/dcc2/dcc_rnm.sv",
     "sv_text": {
       "__omitted__": "bulk field; written to its own file",
-      "chars": 9608
+      "chars": 10363
     },
     "equivalence": {
       "success": true,
       "checked": true,
-      "rms_error_norm": 0.07446434161109415,
-      "max_error_norm": 0.9983494845025879,
+      "rms_error_norm": 0.07444476903556413,
+      "max_error_norm": 0.9982305853200806,
       "threshold": 0.15,
+      "small_signal_error": null,
+      "small_signal_limit": null,
+      "small_signal_note": "not judged: this model, or a block in it, is not meant to follow SPICE's small-signal response",
       "timing": null,
       "spice_t": {
         "kind": "array",
-        "len": 40311,
+        "len": 40318,
         "shape": [
-          40311
+          40318
         ],
         "n_nonfinite": 0,
         "min": 0.0,
@@ -318,33 +321,33 @@
       },
       "spice_out": {
         "kind": "array",
-        "len": 40311,
+        "len": 40318,
         "shape": [
-          40311
+          40318
         ],
         "n_nonfinite": 0,
-        "min": -0.00112562952,
-        "max": 1.80107202,
+        "min": -0.00112566218,
+        "max": 1.80107234,
         "first": 1.8,
         "last": 1.80000003
       },
       "sv_t": {
         "kind": "array",
-        "len": 5759,
+        "len": 5760,
         "shape": [
-          5759
+          5760
         ],
         "n_nonfinite": 0,
         "min": 0.0,
-        "max": 5.07717408e-07,
+        "max": 5.07719199e-07,
         "first": 0.0,
-        "last": 5.07717408e-07
+        "last": 5.07719199e-07
       },
       "sv_out": {
         "kind": "array",
-        "len": 5759,
+        "len": 5760,
         "shape": [
-          5759
+          5760
         ],
         "n_nonfinite": 0,
         "min": -1.5151e-06,
@@ -356,31 +359,31 @@
       "cost": {
         "spice": {
           "what": "ngspice transient, the reference",
-          "wall_s": 1.447,
-          "cpu_s": 1.4137,
+          "wall_s": 0.2207,
+          "cpu_s": 0.2136,
           "scale": {
-            "span_s": 5.077193985420394e-07,
-            "points": 5759,
-            "step_s": 2.2040258662182646e-11
+            "span_s": 5.077193985480533e-07,
+            "points": 5760,
+            "step_s": 2.2036432228648144e-11
           }
         },
         "model": {
           "what": "xezim, the generated model",
-          "wall_s": 0.8718,
-          "cpu_s": 0.8676,
+          "wall_s": 0.2466,
+          "cpu_s": 0.2449,
           "scale": {
-            "span_s": 5.077193985420394e-07,
+            "span_s": 5.077193985480533e-07,
             "elaborates": 1
           }
         }
       },
       "timing_threshold_pp": null,
       "norm_mode": "composite_excursion",
-      "norm_value": 1.80219764952,
-      "n_compared": 40310,
-      "stim_min": -0.008310271899572182,
-      "stim_max": 1.8060700046889089,
-      "compare_csv_path": "/home/vraje/s2r_runs/dcc2/equivalence/waveform_compare.csv",
+      "norm_value": 1.80219800218,
+      "n_compared": 40318,
+      "stim_min": -0.008310442992155095,
+      "stim_max": 1.8060698605589152,
+      "compare_csv_path": "/Users/vrajeshprakhya/s2r_runs/dcc2/equivalence/waveform_compare.csv",
       "vcd_path": null,
       "warnings": [
         "replaced value spec of input source 'VCLK' with PWL stimulus"
@@ -390,6 +393,8 @@
     "warnings": [
       "input node 'clk' taken from the netlist: it is the node the one source carrying a transient function or an AC magnitude drives, where this deck's supplies carry neither. Override with --input-node",
       "output node 'vout' GUESSED FROM ITS NAME. Connectivity does not say which node you care about, and this deck declares no .save/.print/.probe, so this is a naming convention rather than a measurement -- name it with --output-node if it is wrong",
+      "at input bias 0.45 V the in-band gain collapses to 1.09e-15 of its value at the bias point: no pole to fit there, and the collapse itself marks the block LEVEL-DEPENDENT",
+      "at input bias 1.35 V the in-band gain collapses to 4.36e-17 of its value at the bias point: no pole to fit there, and the collapse itself marks the block LEVEL-DEPENDENT",
       "collapsed the fitted 3p2z to ONE POLE at 5.909e+07 Hz so the dynamics can be SCHEDULED: in band (<= 1.195e+08 Hz) it costs 0.0269 dB vs 0.0139 dB, and the poles it drops sit above anything the comparison can drive",
       "rise/fall SKEW 9.466e-11 s measured from the two full-swing traversals (the output falls in 2.394e-10 s and rises in 3.341e-10 s, each to its own 50% crossing): emitted as a direction-dependent output delay. Without it the model is symmetric about its threshold and returns exactly 50.000% duty for a 50% input, whatever the circuit does.",
       "rise/fall asymmetry 0.8005 measured from the two full-swing traversals (2.067e+09 rising vs 2.582e+09 falling, 1/t63): the scheduled rate is split by the direction the output travels, because a rate indexed by input alone is symmetric about the threshold and returns exactly 50.000% duty for a 50% input.",
@@ -412,17 +417,17 @@
       "duty check: 6 point(s), 1.477e+07..2.954e+07 Hz, input duty 40%..60%; golden output duty spans 20.108 pp, tolerance 0.500 pp"
     ],
     "files": [
-      "/home/vraje/s2r_runs/dcc2/dcc_bridge.sv",
-      "/home/vraje/s2r_runs/dcc2/dcc_bridge_core.sv",
-      "/home/vraje/s2r_runs/dcc2/dcc_dms.sv",
-      "/home/vraje/s2r_runs/dcc2/dcc_ms_pkg.sv",
-      "/home/vraje/s2r_runs/dcc2/dcc_ms_scoreboard.svh",
-      "/home/vraje/s2r_runs/dcc2/dcc_ms_tb.svh",
-      "/home/vraje/s2r_runs/dcc2/dcc_ms_test.svh",
-      "/home/vraje/s2r_runs/dcc2/dcc_ms_types_pkg.sv",
-      "/home/vraje/s2r_runs/dcc2/dcc_proxy_pkg.sv",
-      "/home/vraje/s2r_runs/dcc2/run_dcc_ms.sh",
-      "/home/vraje/s2r_runs/dcc2/top_dcc_ms.sv"
+      "/Users/vrajeshprakhya/s2r_runs/dcc2/dcc_bridge.sv",
+      "/Users/vrajeshprakhya/s2r_runs/dcc2/dcc_bridge_core.sv",
+      "/Users/vrajeshprakhya/s2r_runs/dcc2/dcc_dms.sv",
+      "/Users/vrajeshprakhya/s2r_runs/dcc2/dcc_ms_pkg.sv",
+      "/Users/vrajeshprakhya/s2r_runs/dcc2/dcc_ms_scoreboard.svh",
+      "/Users/vrajeshprakhya/s2r_runs/dcc2/dcc_ms_tb.svh",
+      "/Users/vrajeshprakhya/s2r_runs/dcc2/dcc_ms_test.svh",
+      "/Users/vrajeshprakhya/s2r_runs/dcc2/dcc_ms_types_pkg.sv",
+      "/Users/vrajeshprakhya/s2r_runs/dcc2/dcc_proxy_pkg.sv",
+      "/Users/vrajeshprakhya/s2r_runs/dcc2/run_dcc_ms.sh",
+      "/Users/vrajeshprakhya/s2r_runs/dcc2/top_dcc_ms.sv"
     ],
     "model_form": "scheduled_lag",
     "ac_omitted": true
