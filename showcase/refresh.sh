@@ -788,6 +788,22 @@ if prev_whole and not prev_lines:
                          if re.match(r"(spice2rnm|demos|xezim|xezim-core):", l))
     legacy = "%s  %s  (carried from the whole-showcase stamp)" % (prev_whole, old_revs)
 
+# NOTES CARRY OVER. Anything in the old top section that this script did
+# not generate -- its own lines are "Last curated", "Whole showcase" and
+# one per revision key it stamps -- is a note someone wrote (the xezim
+# build actually used, where the timings came from), and is copied
+# through verbatim. Rewriting the stamp used to drop them silently, so
+# every refresh erased the caveats the previous one had recorded.
+gen_keys = ("Last curated", "Whole showcase") + tuple(
+    p.split(" ", 1)[0] for p in revs.split("  "))
+notes = [l for l in prev_top
+         if l.strip() and not any(l.startswith(k + ":") for k in gen_keys)]
+if notes:
+    first = prev_top.index(notes[0])
+    notes = prev_top[first:]
+    while notes and not notes[-1].strip():
+        notes.pop()
+
 lines = {}
 for case in ORDER:
     if case in curated:
@@ -807,6 +823,9 @@ for part in revs.split("  "):
     k, v = part.split(" ", 1)
     out.append("%-11s %s" % (k + ":", v))
 out.append("")
+if notes:
+    out.extend(notes)
+    out.append("")
 out.append("Cases: when each was curated, at which revisions, from which run")
 w = max(len(c) for c in ORDER)
 for case in ORDER:
