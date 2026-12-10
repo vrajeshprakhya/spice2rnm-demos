@@ -27,7 +27,7 @@ module rc_lpf2_rnm(input real in_val, output real out_val);
     real xc;
     begin
       xc = (xin < 0.0) ? 0.0 : ((xin > 1.8) ? 1.8 : xin);
-      static_curve = -2.198363923e-16 + xc*(1.0);
+      static_curve = 0.0 + xc*(1.0);
     end
   endfunction
 
@@ -60,8 +60,12 @@ module rc_lpf2_rnm(input real in_val, output real out_val);
   real sec_out4_1;
   real yo_0;
   real yo_1;
-  real final_out;
-  bit  primed;
+  real final_out, prev_out, in_hold;
+  bit  primed, in_held;
+  bit  step_tick = 1'b0;
+  bit  step_active = 1'b1;
+  localparam real K1_TOL_0 = 1e-10;
+  localparam real K1_TOL_1 = 4.162674046e-18;
   real u_dev;
   real static_out;
   real dynamic_out;
@@ -70,11 +74,27 @@ module rc_lpf2_rnm(input real in_val, output real out_val);
     x_0 = 0.0;
     x_1 = 0.0;
     primed = 1'b0;
+    in_held = 1'b0;
+    prev_out = 0.0;
+    step_tick <= #(TSTEP) ~step_tick;
   end
 
-  always #(TSTEP) begin : rk4_step
-    real dt;
+  always @(in_val) begin
+    if (!step_active) begin
+      step_active = 1'b1;
+      step_tick <= #(TSTEP) ~step_tick;
+    end
+  end
+
+  always @(step_tick) begin : rk4_step
+    real dt, dy_out;
+    bit  in_moved, settled;
     dt = DT_SECONDS;
+    in_moved = (!in_held || in_val != in_hold);
+    if (in_moved) begin
+      in_hold = in_val;
+      in_held = 1'b1;
+    end
 
     u_dev = ((in_val) < IN_LO ? IN_LO : ((in_val) > IN_HI ? IN_HI : (in_val))) - DC_BIAS;
 
@@ -129,6 +149,14 @@ module rc_lpf2_rnm(input real in_val, output real out_val);
     static_out = static_curve(in_val);
     final_out = static_out + (dynamic_out - GAIN_DC*u_dev);
     out_val = final_out;
+    dy_out = final_out - prev_out;
+    prev_out = final_out;
+    settled = !in_moved && (dy_out < 1.0e-10 && dy_out > -1.0e-10) && (k1_0 < K1_TOL_0 && k1_0 > -K1_TOL_0) && (k1_1 < K1_TOL_1 && k1_1 > -K1_TOL_1);
+    if (settled) begin
+      step_active = 1'b0;
+    end else begin
+      step_tick <= #(TSTEP) ~step_tick;
+    end
   end
 
 `ifndef SPICE2RNM_NO_ASSERT

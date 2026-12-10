@@ -69,21 +69,21 @@ class pll_analog_loop_ms_scoreboard extends uvm_scoreboard;
   function automatic real tune_f(input int idx);
     case (idx)
       0: tune_f = 804472819;
-      1: tune_f = 735322257;
-      2: tune_f = 663445965;
-      3: tune_f = 580386264;
-      4: tune_f = 477403257;
-      5: tune_f = 438729202;
+      1: tune_f = 735322211;
+      2: tune_f = 663446018;
+      3: tune_f = 580386271;
+      4: tune_f = 477403306;
+      5: tune_f = 438729257;
       6: tune_f = 399861721;
       7: tune_f = 365868945;
       8: tune_f = 361611464;
-      9: tune_f = 324148009;
-      10: tune_f = 257011965;
-      11: tune_f = 136625165;
-      12: tune_f = 74162781.7;
-      13: tune_f = 42408825.9;
-      14: tune_f = 16739484.5;
-      default: tune_f = 16739484.5;
+      9: tune_f = 324148012;
+      10: tune_f = 257011859;
+      11: tune_f = 136625163;
+      12: tune_f = 74162780.9;
+      13: tune_f = 42408822.1;
+      14: tune_f = 16739634.1;
+      default: tune_f = 16739634.1;
     endcase
   endfunction
 

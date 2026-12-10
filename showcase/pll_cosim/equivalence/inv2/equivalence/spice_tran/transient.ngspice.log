@@ -1,6 +1,6 @@
-# command : /home/vraje/ngspice-install/bin/ngspice -b /home/vraje/s2r_runs/demo4_pll/inv2/equivalence/spice_tran/transient.cir
-# started : 2026-12-02T07:06:23.558787+00:00
-# finished: 2026-12-02T07:06:24.809020+00:00
+# command : /Users/vrajeshprakhya/ngspice-install/bin/ngspice -b /Users/vrajeshprakhya/s2r_runs/demo4_pll/inv2/equivalence/spice_tran/transient.cir
+# started : 2026-12-10T01:01:28.892549+00:00
+# finished: 2026-12-10T01:01:29.092334+00:00
 # exit    : 0
 
 --- stdout ---
@@ -31,44 +31,8 @@ vctx_sub#branch                     3.3012e-12
 vctx_ss#branch                     1.99875e-09
 vctx_dd#branch                    -2.00205e-09
 
- Reference value :  0.00000e+00
- Reference value :  2.68629e-10
- Reference value :  1.28898e-09
- Reference value :  2.29214e-09
- Reference value :  3.19384e-09
- Reference value :  4.10531e-09
- Reference value :  4.95219e-09
- Reference value :  5.78554e-09
- Reference value :  6.63104e-09
- Reference value :  7.17954e-09
- Reference value :  7.18259e-09
- Reference value :  7.18544e-09
- Reference value :  7.18950e-09
- Reference value :  7.83641e-09
- Reference value :  8.61331e-09
- Reference value :  9.37007e-09
- Reference value :  1.01496e-08
- Reference value :  1.09285e-08
- Reference value :  1.16973e-08
- Reference value :  1.24458e-08
- Reference value :  1.31785e-08
- Reference value :  1.39090e-08
- Reference value :  1.46023e-08
- Reference value :  1.53419e-08
- Reference value :  1.60587e-08
- Reference value :  1.67211e-08
- Reference value :  1.74054e-08
- Reference value :  1.78197e-08
- Reference value :  1.84843e-08
- Reference value :  1.91469e-08
- Reference value :  1.97415e-08
- Reference value :  2.04040e-08
- Reference value :  2.07798e-08
- Reference value :  2.13726e-08
- Reference value :  2.20273e-08
- Reference value :  2.26595e-08
- Reference value :  2.32765e-08
-No. of Data Rows : 40318
+
+No. of Data Rows : 40322
 Note: Simulation executed from .control section
 
 --- stderr ---

@@ -18,24 +18,24 @@ compared over 21 frequencies, 21 of them in band (where the transistors' |SDD21|
 over the WHOLE swept band, reported:
   worst |magnitude error|     0.0168 dB       at 10 GHz
   worst |phase error|         9.7910 degrees  at 10 GHz
-  worst |group-delay error|   6.0475 ps       at 15.85 MHz
+  worst |group-delay error|   6.0065 ps       at 39.81 MHz
 
 against the agreed bars, by band, from ctle_sp_spec.md:23:
   equaliser, up to 300 MHz  (13 points)
     magnitude       0.0076 dB  at 158.5 MHz    bar 0.25     PASS
     phase           0.2661 deg at 251.2 MHz    bar 1        PASS
-    group delay     6.0475 ps  at 15.85 MHz    bar 40       PASS
+    group delay     6.0065 ps  at 39.81 MHz    bar 40       PASS
   whole_sweep, up to 10 GHz  (21 points)
     magnitude       0.0168 dB  at 10 GHz       bar 0.25     PASS
     phase           9.7910 deg at 10 GHz       bar 20       PASS
-    group delay     6.0475 ps  at 15.85 MHz    bar 40       PASS
+    group delay     6.0065 ps  at 39.81 MHz    bar 40       PASS
 
 VERDICT: PASS
 
 the model under test integrates on a step whose ten-steps-per-period ceiling is 18 GHz, at or above the 10 GHz the last band is judged to, so every judged frequency gets at least ten steps a period
 
 measured, not modelled:
-  SDD11  input differential match          exactly zero at every frequency
+  SDD11  input differential match          worst -339.652 dB at 1 MHz
   SDD22  output differential match         worst -46.116 dB at 10 GHz
   SDC21  common in, differential out       exactly zero at every frequency
   SCD21  differential in, common out       worst -331.133 dB at 125.9 MHz
@@ -55,7 +55,7 @@ passivity and reciprocity, derived from the measured S-matrix:
     No bar, and the reason is physical: R, L and C make a reciprocal network and a transistor does not, so a
     limit here would fail every correct amplifier. A figure near zero on a deck of printed passives, though, is
     the claim that the measurement is of what the caller thinks -- which is why it is printed rather than dropped.
-  passivity, SHIPPED MODEL: worst |SDD21| 0.742897496 at 3.981 GHz against 1 + 1e-06   PASS
+  passivity, SHIPPED MODEL: worst |SDD21| 0.742897497 at 3.981 GHz against 1 + 1e-06   PASS
   reciprocity is NOT measured on the shipped model at all, and the reason is structural rather than a shortcut. The model
   is measured by driving its input and reading its output; an RNM port carries one real value in one direction, so the
   model's SDD12 is a slot left at zero rather than a measurement. Comparing a measurement against a placeholder would

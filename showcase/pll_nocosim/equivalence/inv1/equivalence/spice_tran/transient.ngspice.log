@@ -1,6 +1,6 @@
-# command : /home/vraje/ngspice-install/bin/ngspice -b /home/vraje/s2r_runs/demo4b_pll/inv1/equivalence/spice_tran/transient.cir
-# started : 2026-12-02T16:50:47.613463+00:00
-# finished: 2026-12-02T16:50:49.021462+00:00
+# command : /Users/vrajeshprakhya/ngspice-install/bin/ngspice -b /Users/vrajeshprakhya/s2r_runs/demo4b_pll/inv1/equivalence/spice_tran/transient.cir
+# started : 2026-12-10T00:54:49.586125+00:00
+# finished: 2026-12-10T00:54:49.780043+00:00
 # exit    : 0
 
 --- stdout ---
@@ -31,48 +31,7 @@ vctx_sub#branch                     3.3003e-12
 vctx_ss#branch                     6.64637e-10
 vctx_dd#branch                    -6.67938e-10
 
- Reference value :  5.58041e-10
- Reference value :  1.16642e-09
- Reference value :  1.58977e-09
- Reference value :  2.09934e-09
- Reference value :  2.54464e-09
- Reference value :  2.98645e-09
- Reference value :  3.44011e-09
- Reference value :  3.92684e-09
- Reference value :  4.39960e-09
- Reference value :  4.82717e-09
- Reference value :  5.26120e-09
- Reference value :  5.72172e-09
- Reference value :  6.18270e-09
- Reference value :  6.41541e-09
- Reference value :  6.83826e-09
- Reference value :  7.20950e-09
- Reference value :  7.59518e-09
- Reference value :  7.95282e-09
- Reference value :  8.30408e-09
- Reference value :  8.66901e-09
- Reference value :  8.98518e-09
- Reference value :  9.35580e-09
- Reference value :  9.75263e-09
- Reference value :  1.01539e-08
- Reference value :  1.04498e-08
- Reference value :  1.08369e-08
- Reference value :  1.12083e-08
- Reference value :  1.15811e-08
- Reference value :  1.18904e-08
- Reference value :  1.21280e-08
- Reference value :  1.24707e-08
- Reference value :  1.26936e-08
- Reference value :  1.27480e-08
- Reference value :  1.27749e-08
- Reference value :  1.28186e-08
- Reference value :  1.28651e-08
- Reference value :  1.29215e-08
- Reference value :  1.29802e-08
- Reference value :  1.30504e-08
- Reference value :  1.32408e-08
- Reference value :  1.36049e-08
- Reference value :  1.39507e-08
+
 No. of Data Rows : 40318
 Note: Simulation executed from .control section
 

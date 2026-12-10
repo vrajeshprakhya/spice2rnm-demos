@@ -469,6 +469,8 @@ module inv1 (
   // rather than an @(input) process for the same race.
   real in_hold, f_hold;
   bit  in_held;
+  bit  step_tick = 1'b0;
+  bit  step_active = 1'b1;
   // At DC the state settles to f/wp, which makes
   // y = FF*f + BX*f/wp = f*(wp/wz + 1 - wp/wz) = f. Starting there
   // means the model opens at its own operating point rather than
@@ -478,12 +480,22 @@ module inv1 (
     yv = static_curve(DC_BIAS);
     primed = 1'b0;
     in_held = 1'b0;
+    step_tick <= #(TSTEP) ~step_tick;
   end
 
-  always #(TSTEP) begin : wiener_step
-    real dt, f, k1, k2, k3, k4;
+  always @(in_v) begin
+    if (!step_active) begin
+      step_active = 1'b1;
+      step_tick <= #(TSTEP) ~step_tick;
+    end
+  end
+
+  always @(step_tick) begin : wiener_step
+    real dt, f, k1, k2, k3, k4, res;
+    bit  in_moved;
     dt = DT_SECONDS;
-    if (!in_held || in_v != in_hold) begin
+    in_moved = (!in_held || in_v != in_hold);
+    if (in_moved) begin
       f_hold  = static_curve(in_v);
       in_hold = in_v;
       in_held = 1'b1;
@@ -501,8 +513,17 @@ module inv1 (
     k3 = -WP_0*(x + 0.5*dt*k2) + f;
     k4 = -WP_0*(x + dt*k3) + f;
     x  = x + (dt/6.0)*(k1 + 2.0*k2 + 2.0*k3 + k4);
-    yv = FF_0*f + BX_0*x;
-    out_v__d = yv;
+    res = f - WP_0*x;
+    if (!in_moved && res < 1.0e-11 && res > -1.0e-11) begin
+      x  = f / WP_0;
+      yv = FF_0*f + BX_0*x;
+      out_v__d = yv;
+      step_active = 1'b0;
+    end else begin
+      yv = FF_0*f + BX_0*x;
+      out_v__d = yv;
+      step_tick <= #(TSTEP) ~step_tick;
+    end
   end
 
 

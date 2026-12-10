@@ -10,7 +10,8 @@
 #   ./refresh.sh --no-run     curate from the existing run directories
 #                             (only for iterating on the curation itself)
 #   ./refresh.sh --only CASE  curate ONE case (lpf2, dcc2, pi, pll_cosim,
-#                             pll_nocosim, ctle_sparams) and leave the
+#                             pll_nocosim, ctle_sparams, bus12_sparams)
+#                             and leave the
 #                             others alone.
 #                             Implies --no-run. STAMP is per case: this
 #                             rewrites that case's line and carries the
@@ -25,7 +26,7 @@ RUNS="$HOME/s2r_runs"
 ONLY=""
 if [ "${1:-}" = "--only" ]; then
   ONLY="${2:-}"
-  [ -n "$ONLY" ] || { echo "--only needs a case name: lpf2, dcc2, pi, pll_cosim, pll_nocosim or ctle_sparams"; exit 1; }
+  [ -n "$ONLY" ] || { echo "--only needs a case name: lpf2, dcc2, pi, pll_cosim, pll_nocosim, ctle_sparams or bus12_sparams"; exit 1; }
   set -- --no-run
 fi
 
@@ -121,7 +122,7 @@ curate_waveforms() {  # case, dest-name
   local f big=""
   for f in "$RUNS/$1_wave"/*.fst; do
     [ -e "$f" ] || continue
-    if [ "$(stat -c %s "$f")" -le 1048576 ]; then
+    if [ "$(wc -c < "$f" | tr -d " ")" -le 1048576 ]; then
       cp "$f" "${f%.fst}.gtkw" "$dst/"
       local old="$keep/$(basename "$f")"
       if [ -f "$old" ] && command -v fst2vcd >/dev/null \
@@ -453,22 +454,22 @@ curate_equivalence() {  # run-dir, dest-name, [subdir ...]
         # Traces that happen to be named like evidence. boundary.log is
         # 116,018 co-simulation samples; a coverage DB is not a verdict.
         *boundary.log|*xezim_cov.json)
-          printf '  %10s  %s\n' "$(stat -c %s "$d/$f")" "$sub/${f#./}" >> "$man" ;;
+          printf '  %10s  %s\n' "$(wc -c < "$d/$f" | tr -d " ")" "$sub/${f#./}" >> "$man" ;;
         # The comparison tables: one row per measured point, which is what
         # the verdict is computed from and what a reader would recompute
         # it from. Published whatever they are called.
         *_compare.csv|*compare.csv)
-          if [ "$(stat -c %s "$d/$f")" -le "$COMPARE_MAX_BYTES" ]; then
+          if [ "$(wc -c < "$d/$f" | tr -d " ")" -le "$COMPARE_MAX_BYTES" ]; then
             mkdir -p "$dst/$sub/$(dirname "$f")"
             cp "$d/$f" "$dst/$sub/$f"; n=$((n + 1))
           else
-            printf '  %10s  %s\n' "$(stat -c %s "$d/$f")" "$sub/${f#./}" >> "$man"
+            printf '  %10s  %s\n' "$(wc -c < "$d/$f" | tr -d " ")" "$sub/${f#./}" >> "$man"
           fi ;;
         *.log|*ngspice.log|*.json)
           mkdir -p "$dst/$sub/$(dirname "$f")"
           cp "$d/$f" "$dst/$sub/$f"; n=$((n + 1)) ;;
         *)
-          printf '  %10s  %s\n' "$(stat -c %s "$d/$f")" "$sub/${f#./}" >> "$man" ;;
+          printf '  %10s  %s\n' "$(wc -c < "$d/$f" | tr -d " ")" "$sub/${f#./}" >> "$man" ;;
       esac
     done
   done
@@ -582,6 +583,38 @@ curate_sparams() {  # src-dir, dest-name
   echo "  $2: $n files"
 }
 
+# The 12-port case is a MODEL from a Touchstone file, not a netlist: the
+# generated SystemVerilog and its package, the fitted model, the tool's
+# report and verdict on the eight n-port rules, the fit's log, and the race
+# against SPICE. What is not published is the input itself and the traces:
+# the Touchstone file is 28 MB and harness/make_bus.py writes it again,
+# byte for byte, in seconds; the waveform runs behind rules 5-8 are 18 MB.
+# Both are named with their sizes in MANIFEST.txt.
+curate_bus12() {  # src-dir, dest-name
+  local src="$RUNS/$1" dst="$HERE/$2"
+  [ -d "$src" ] || { echo "MISSING run dir: $src (run demo_7 first)"; return 0; }
+  rm -rf "$dst"; mkdir -p "$dst"
+  local n=0 f ts="$src/fit/touchstone"
+  for f in "$ts"/*.sv "$ts"/bus6_model.json "$ts"/bus6_report.txt \
+           "$ts"/bus6_verdict.json "$src"/fit.log "$src"/race.log; do
+    [ -f "$f" ] || continue
+    cp "$f" "$dst/"; n=$((n + 1))
+  done
+  {
+    echo "Not published for $2, with sizes in bytes:"
+    echo
+    printf '  %10s  %s\n' "$(wc -c < "$src/bus6.s12p")" \
+      "bus6.s12p  (python3 harness/make_bus.py 6 bus6.s12p writes it again)"
+    (cd "$src" && find fit/touchstone/waveforms race -type f 2>/dev/null | sort) |
+      while read -r f; do printf '  %10s  %s\n' "$(wc -c < "$src/$f")" "$f"; done
+  } > "$dst/MANIFEST.txt"
+  # Named, not counted: the model, the verdict on it, and the race.
+  for need in bus6.sv s2r_nport_pkg.sv bus6_verdict.json race.log; do
+    [ -f "$dst/$need" ] || { echo "curation for $2 has no $need"; exit 1; }
+  done
+  echo "  $2: $n files"
+}
+
 # ONLY is set by --only <name>: curate that case and leave the rest of the
 # showcase untouched. Re-publishing one case should not mean re-publishing
 # three others from whatever run directories happen to be lying around.
@@ -593,6 +626,7 @@ want pi   && curate demo3_pi  pi
 want pll_cosim && curate_pll demo4_pll pll_cosim
 want pll_nocosim && curate_nocosim demo4b_pll pll_nocosim
 want ctle_sparams && curate_sparams ctle_sparams ctle_sparams
+want bus12_sparams && curate_bus12 bus12_sparams bus12_sparams
 
 echo "curating waveform pictures:"
 want lpf2 && curate_waveforms lpf2 lpf2
@@ -640,6 +674,7 @@ done
 # happened; the generators were fixed, and this keeps them fixed.
 leaks=$(grep -rln "/home/$(id -un)" "$HERE"/lpf2 "$HERE"/dcc2 "$HERE"/pi \
           "$HERE"/lpf2_house "$HERE"/pll_cosim "$HERE"/pll_nocosim \
+          "$HERE"/bus12_sparams \
           --include='*.sv' --include='*.svh' --include='*.sh' \
           --include='*.svg' --include='*.html' --include='timing.*' \
           2>/dev/null || true)
@@ -664,7 +699,7 @@ fi
 if [ -n "${ONLY:-}" ]; then
   CURATED="$ONLY"
 else
-  CURATED="lpf2 dcc2 pi pll_cosim pll_nocosim lpf2_house ctle_sparams"
+  CURATED="lpf2 dcc2 pi pll_cosim pll_nocosim lpf2_house ctle_sparams bus12_sparams"
 fi
 
 XEZIM_BIN="${XEZIM:-$HOME/xezim/target/release/xezim}"
@@ -695,10 +730,10 @@ curated = curated.split()
 # ctle_sparams was curated and announced as "stamped" but never listed
 # here, so no STAMP said which revisions produced it.
 ORDER = ["lpf2", "dcc2", "pi", "pll_cosim", "pll_nocosim", "lpf2_house",
-         "ctle_sparams"]
+         "ctle_sparams", "bus12_sparams"]
 RUN_OF = {"lpf2": "lpf2", "dcc2": "dcc2", "pi": "demo3_pi", "pll_cosim": "demo4_pll",
           "pll_nocosim": "demo4b_pll", "lpf2_house": "lpf2",
-          "ctle_sparams": "ctle_sparams"}
+          "ctle_sparams": "ctle_sparams", "bus12_sparams": "bus12_sparams"}
 
 # What the previous stamp said, line by line per case, and its run summary.
 prev_lines, prev_summary, prev_whole, prev_top = {}, [], None, []
@@ -725,6 +760,9 @@ def run_finished(case):
     if not os.path.exists(rj):
         # the S-parameter demo writes its verdict, not a result.json
         rj = os.path.join(runs, RUN_OF[case], "verdict.txt")
+    if not os.path.exists(rj):
+        # the 12-port demo's verdict is the tool's, under fit/touchstone
+        rj = os.path.join(runs, RUN_OF[case], "fit", "touchstone", "bus6_verdict.json")
     if not os.path.exists(rj):
         return "run %s (no result.json)" % RUN_OF[case]
     t = time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime(os.path.getmtime(rj)))

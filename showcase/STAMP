@@ -1,39 +1,56 @@
-Last curated: 2026-12-02T17:36:56Z  (pll_nocosim)
-Whole showcase: 2026-11-24T00:20:08Z  (last full refresh)
-spice2rnm:  73f1c09
-demos:      a1b6512
-xezim:      71944931
-xezim-core: a7ce84f
+Last curated: 2026-12-10T01:16:38Z  (pll_nocosim)
+Whole showcase: 2026-12-10T01:07:57Z  (last full refresh)
+spice2rnm:  5b6178b
+demos:      7315887
+xezim:      d9d09b14
+xezim-core: unknown
+
+xezim note: the binary was d9d09b14 PLUS an uncommitted fix, not d9d09b14 as
+  the lines here say (they read the checkout's HEAD, which cannot see it). The
+  fix declines method compilation for a type-parameter formal bound to an
+  unpacked struct, so a struct sent through uvm_analysis_port#(T)::write no
+  longer reaches its subscribers zeroed. Branch fix-compiled-struct-typeparam
+  (patch sha256 c58c395d...4fbc on d9d09b14); rebased onto upstream main as
+  c09ffb31, for a PR to aionhw/xezim. Without it, pll_cosim's system UVM-MS
+  environment compares nothing (system checks=5 failed=5).
+Timing note: every timing.txt / timing.json here (lpf2, dcc2, pi, pll_cosim,
+  pll_nocosim) is KEPT from the laptop runs on the i7-1165G7; each file says
+  which machine and when. These artifacts were regenerated on an Apple M4 Max
+  (macOS, ngspice-46), whose races were not published, EXCEPT bus12_sparams,
+  which is new: its race.log was measured on the Apple M4 Max. The demo wall
+  times in the run summary below are also the M4's.
 
 Cases: when each was curated, at which revisions, from which run
-  lpf2          2026-11-24T00:20:08Z  spice2rnm 067f697  demos a0058d3  xezim d9d09b14  xezim-core c21c319  run lpf2 finished 2026-11-23T23:26Z
-  dcc2          2026-11-24T00:20:08Z  spice2rnm 067f697  demos a0058d3  xezim d9d09b14  xezim-core c21c319  run dcc2 finished 2026-11-23T23:29Z
-  pi            2026-11-24T00:20:08Z  spice2rnm 067f697  demos a0058d3  xezim d9d09b14  xezim-core c21c319  run demo3_pi finished 2026-11-23T23:33Z
-  pll_cosim     2026-12-02T17:35:12Z  spice2rnm 73f1c09  demos a1b6512  xezim 71944931  xezim-core a7ce84f  run demo4_pll finished 2026-12-02T07:08Z
-  pll_nocosim   2026-12-02T17:36:56Z  spice2rnm 73f1c09  demos a1b6512  xezim 71944931  xezim-core a7ce84f  run demo4b_pll finished 2026-12-02T16:52Z
-  lpf2_house    2026-11-24T00:20:08Z  spice2rnm 067f697  demos a0058d3  xezim d9d09b14  xezim-core c21c319  run lpf2 finished 2026-11-23T23:26Z
-  ctle_sparams  2026-11-24T00:20:08Z  spice2rnm 067f697  demos a0058d3  xezim d9d09b14  xezim-core c21c319  run ctle_sparams finished 2026-11-24T00:15Z
+  lpf2           2026-12-10T01:16:13Z  spice2rnm 5b6178b  demos 7315887  xezim d9d09b14  xezim-core unknown  run lpf2 finished 2026-12-10T00:57Z
+  dcc2           2026-12-10T01:07:57Z  spice2rnm 5b6178b  demos 7315887  xezim d9d09b14  xezim-core unknown  run dcc2 finished 2026-12-10T00:58Z
+  pi             2026-12-10T01:07:57Z  spice2rnm 5b6178b  demos 7315887  xezim d9d09b14  xezim-core unknown  run demo3_pi finished 2026-12-10T00:58Z
+  pll_cosim      2026-12-10T01:07:57Z  spice2rnm 5b6178b  demos 7315887  xezim d9d09b14  xezim-core unknown  run demo4_pll finished 2026-12-10T01:02Z
+  pll_nocosim    2026-12-10T01:16:38Z  spice2rnm 5b6178b  demos 7315887  xezim d9d09b14  xezim-core unknown  run demo4b_pll finished 2026-12-10T00:55Z
+  lpf2_house     2026-12-10T01:07:57Z  spice2rnm 5b6178b  demos 7315887  xezim d9d09b14  xezim-core unknown  run lpf2 finished 2026-12-10T00:57Z
+  ctle_sparams   2026-12-10T01:15:52Z  spice2rnm 5b6178b  demos 7315887  xezim d9d09b14  xezim-core unknown  run ctle_sparams finished 2026-12-10T01:15Z
+  bus12_sparams  2026-12-10T01:07:57Z  spice2rnm 5b6178b  demos 7315887  xezim d9d09b14  xezim-core unknown  run bus12_sparams finished 2026-12-10T01:04Z
 
-Run summary (from the last full refresh, 2026-11-24T00:20:08Z):
-    demo_1_lpf.sh     177 s   exit 0
-    demo_2_dcc.sh     294 s   exit 0
-    demo_3_pi.sh       38 s   exit 0
-    demo_4a_pll_cosim.sh 2395 s   exit 0
-    demo_5_sparams_ctle.sh   95 s   exit 0
-    TOTAL            2999 s
+Run summary (from the last full refresh, 2026-12-10T01:07:57Z):
+    demo_1_lpf.sh      15 s   exit 0
+    demo_2_dcc.sh       8 s   exit 0
+    demo_3_pi.sh        6 s   exit 0
+    demo_4a_pll_cosim.sh  249 s   exit 0
+    demo_5_sparams_ctle.sh   25 s   exit 0
+    demo_7_sparams_bus12.sh  110 s   exit 0
+    TOTAL             413 s
   
     demo 1  LPF
-      chirp          rms_error_norm=0.0007249666017660382
-      PRBS           rms 0.0067 normalized
-      DC             dc checks=49 failed=0
-      AC             ac checks=15 failed=0
+      chirp          rms_error_norm=0.0007249666017661338
+      PRBS           rms 0.0077 normalized
+      DC             dc checks=47 failed=0
+      AC             ac checks=19 failed=0
   
     demo 2  DCC
-      transient      rms_error_norm=0.07446434161109415
+      transient      rms_error_norm=0.07444476903556413
       duty null      50% duty null at vctrl = 1.1477 V
       DC             dc checks=46 failed=0
       AC             ac checks=0 (no AC golden
-      duty           duty checks=14 failed=0 | worst 0.316 pp
+      duty           duty checks=16 failed=0 | worst 0.309 pp
   
     demo 3  PI
       settings       measured 9 of 9 settings
@@ -45,10 +62,20 @@ Run summary (from the last full refresh, 2026-11-24T00:20:08Z):
       equivalence    equivalence  : 5 pass, 0 fail
       floor          floor        : PASS
       system         system       : PASS -- 4 boundary signal(s), 0 failed
-      vout           vout worst |diff| 0.004048 V
+      vout           vout worst |diff| 0.002386 V
       lock           locked within 0.00% of 400.00 MHz
+      UVM-MS env     UVM-MS env   : system checks=7 failed=0 inconclusive=1
+  
+    demo 7  12-port bus
+      rule 1         rule 1 worst term: S54 held-out: rms 0.00306
+      rule 3         largest singular value 0.99999429 on 220001 points
+      rules 1-4      RULES 1-4: PASS
+      rules 5-8      RULES 5-8: PASS
+      circuit B      circuit B worst 7.65 mV
+      quiet          quiet-line worst 8.7%
+      race           model 2.33 s, SPICE 6.28 s: SPICE/model 2.70x -> model faster (S PASS)
   
     problems
       none
   
-    logs: /tmp/spice2rnm_demos
+    logs: /var/folders/6p/vfh3sc6d6fd7d537s8s7jbxw0000gn/T//spice2rnm_demos

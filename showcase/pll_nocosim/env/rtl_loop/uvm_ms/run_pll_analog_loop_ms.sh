@@ -8,8 +8,8 @@
 # nettypes and the models together.
 set -u
 ROOT="$(cd "$(dirname "$0")" && pwd)"
-XEZIM=${XEZIM:-$HOME/gain_check/xezim_new/target/release/xezim}
-UVM=${UVM_SRC:-}
+XEZIM=${XEZIM:-$HOME/xezim_fix/target/release/xezim}
+UVM=${UVM_SRC:-$HOME/uvm-core/src}
 UVM_MS=${UVM_MS_LIB:-$HOME/uvm_ms_demo/ms}
 MAX_TIME=${MAX_TIME:-94us}
 # Wall-clock guard, seconds. A cap that fires truncates the run BEFORE
@@ -60,7 +60,11 @@ for f in pfd.sv divn.sv; do
 done
 
 echo "=== running the UVM-MS loop environment for pll_analog on xezim ==="
-timeout "$WALL_TIMEOUT" "$XEZIM" --max-time "$MAX_TIME" -DUVM_NO_DPI \
+# A wall-clock guard where the system has one (Linux does; stock macOS
+# does not). Without it the run is still bounded by --max-time.
+GUARD=""
+command -v timeout >/dev/null 2>&1 && GUARD="timeout $WALL_TIMEOUT"
+$GUARD "$XEZIM" --max-time "$MAX_TIME" -DUVM_NO_DPI \
     -I "$UVM" -I "$UVM_MS" -I "$ROOT" \
     "$UVM/uvm_pkg.sv" \
     "$UVM_MS/uvm_ms_pkg.sv" \

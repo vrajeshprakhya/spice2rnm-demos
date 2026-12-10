@@ -122,11 +122,17 @@ def record(run, work, wall):
     if src.count(end) != 1:
         raise SystemExit("%s: cannot find the end of module %s" % (top, name))
     top.write_text(src.replace(end, DUMP % name + end))
+    # The wall-clock cap is Python's, not GNU `timeout`, which stock macOS
+    # lacks. 124 is what `timeout` returns when it fires.
     with open(work / "loop.log", "w") as log:
-        r = subprocess.run(["timeout", str(wall), str(XEZIM), "--wave"]
-                           + [p.name for p in srcs], cwd=work, stdout=log,
-                           stderr=subprocess.STDOUT)
-    return r.returncode, name
+        try:
+            r = subprocess.run([str(XEZIM), "--wave"]
+                               + [p.name for p in srcs], cwd=work, stdout=log,
+                               stderr=subprocess.STDOUT, timeout=wall)
+            rc = r.returncode
+        except subprocess.TimeoutExpired:
+            rc = 124
+    return rc, name
 
 
 def rtl_lines(text):

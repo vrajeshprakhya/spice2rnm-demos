@@ -418,12 +418,27 @@ say "agent driving the composed model through an MS bridge, with a"
 say "scoreboard and a period-jitter monitor compiled at 1 fs."
 echo
 SYS_MS="$OUT/cosim/uvm_ms/run_pll_analog_sys_ms.sh"
+# THE ENVIRONMENT HAS TO REACH ITS SUMMARY, and saying nothing is not
+# passing. A scoreboard xezim refused to compile used to print NOTHING
+# here -- xezim words that "Strict check failed ... error:", which the
+# filter did not match -- and the demo still exited 0. The whole output
+# is kept beside the runner, and no [SB_SUMMARY] line fails the demo.
+SYS_LOG="$OUT/cosim/uvm_ms/run.log"
+sys_ran=0
 if [ -f "$SYS_MS" ]; then
   ( cd "$(dirname "$SYS_MS")" \
     && UVM_MS_LIB="$UVM_MS_LIB" UVM_SRC="$UVM_SRC" \
-       limit 1800 bash "$(basename "$SYS_MS")" 2>&1 \
-    | grep -aE "SB_SUMMARY|SYS_JITTER|rms jitter|UVM_ERROR :|UVM_FATAL :|COMPILE FAILED|^ERROR" \
-    | cut -c1-200 | sed 's/^/    /' )
+       limit 1800 bash "$(basename "$SYS_MS")" ) > "$SYS_LOG" 2>&1
+  grep -aE "SB_SUMMARY|SYS_JITTER|rms jitter|UVM_ERROR :|UVM_FATAL :|COMPILE FAILED|^ERROR|Strict check failed|error:|Simulation error" "$SYS_LOG" \
+    | cut -c1-200 | head -20 | sed 's/^/    /'
+  if grep -aq "SB_SUMMARY" "$SYS_LOG"; then
+    sys_ran=1
+  else
+    echo
+    say "THE GENERATED ENVIRONMENT DID NOT REACH ITS SUMMARY. Last lines of"
+    say "$SYS_LOG:"
+    tail -8 "$SYS_LOG" | cut -c1-200 | sed 's/^/    /'
+  fi
 else
   say "no generated system runner at $SYS_MS -- was --emit-uvm-ms passed?"
 fi
@@ -482,6 +497,11 @@ say "floor        : ${floor:-?}"
 say "system       : ${verdict:-?} -- $n_nodes boundary signal(s), $n_bad failed"
 [ -n "$vout" ] && say "               vout worst |diff| $vout V"
 [ -n "$lock" ] && say "               $lock"
+if [ "$sys_ran" = 1 ]; then
+  say "UVM-MS env   : $(grep -aoE 'system checks=[0-9]+ failed=[0-9]+ inconclusive=[0-9]+' "$SYS_LOG" | head -1)"
+else
+  say "UVM-MS env   : DID NOT RUN -- see $SYS_LOG"
+fi
 say ""
 say "The control voltage is the number to read: it is where the loop stores"
 say "its state, so a model that settles anywhere else disagrees there first."
@@ -493,3 +513,6 @@ say "one corner, one reference rate."
 say ""
 say "run: $OUT/result.json   log: $OUT.log"
 echo
+
+# Last, so the summary above is printed either way.
+[ "$sys_ran" = 1 ] || exit 1

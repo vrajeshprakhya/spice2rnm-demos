@@ -22,8 +22,8 @@ package pll_analog_loop_ms_pkg;
   localparam real REF_HZ     = 10001401.5;
   localparam int  NDIV       = 40;
   localparam real TOL_FRAC   = 0.02;
-  localparam real SETTLE_S   = 1.99971975e-05;
-  localparam real WINDOW_S   = 4.99929937e-06;
+  localparam real SETTLE_S   = 1.99971974e-05;
+  localparam real WINDOW_S   = 4.99929936e-06;
   localparam real STEP_FRAC  = 0.005;
   // The control window the specification states, if it states one.
   localparam bit  BAND_STATED = 1'b1;

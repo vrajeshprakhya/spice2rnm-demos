@@ -21,52 +21,52 @@ module dcc_rnm(input wreal in_val, output wreal out_val);
 
   localparam int  NW = 33;
   localparam real TSTEP = 3510.77; // femtoseconds, for #(...) only
-  localparam real DT_SECONDS = 3.510771675e-12;
+  localparam real DT_SECONDS = 3.51077018e-12;
   localparam real DC_BIAS = 0.9;
 
   real WX [0:NW-1];   // input value
   real WP [0:NW-1];   // measured pole there, rad/s
   initial begin
-    WX[0] = 0.0; WP[0] = 1.622608232e+10;
-    WX[1] = 0.05625; WP[1] = 1.653327207e+10;
-    WX[2] = 0.1125; WP[2] = 1.680162032e+10;
-    WX[3] = 0.16875; WP[3] = 1.70966752e+10;
-    WX[4] = 0.225; WP[4] = 1.748776293e+10;
-    WX[5] = 0.28125; WP[5] = 1.767371426e+10;
-    WX[6] = 0.3375; WP[6] = 1.790781015e+10;
-    WX[7] = 0.39375; WP[7] = 1.802581703e+10;
-    WX[8] = 0.45; WP[8] = 1.808163762e+10;
-    WX[9] = 0.50625; WP[9] = 1.930106163e+10;
-    WX[10] = 0.5625; WP[10] = 2.125719678e+10;
-    WX[11] = 0.61875; WP[11] = 2.173100885e+10;
-    WX[12] = 0.675; WP[12] = 2.251637387e+10;
-    WX[13] = 0.73125; WP[13] = 2.283426061e+10;
-    WX[14] = 0.7875; WP[14] = 2.35793226e+10;
-    WX[15] = 0.84375; WP[15] = 2.555687025e+10;
-    WX[16] = 0.9; WP[16] = 5.097001165e+10;
-    WX[17] = 0.95625; WP[17] = 1.864546057e+10;
-    WX[18] = 1.0125; WP[18] = 1.692071684e+10;
-    WX[19] = 1.06875; WP[19] = 1.585803877e+10;
-    WX[20] = 1.125; WP[20] = 1.545382984e+10;
-    WX[21] = 1.18125; WP[21] = 1.525443245e+10;
-    WX[22] = 1.2375; WP[22] = 1.518686781e+10;
-    WX[23] = 1.29375; WP[23] = 1.443768294e+10;
-    WX[24] = 1.35; WP[24] = 1.416197459e+10;
-    WX[25] = 1.40625; WP[25] = 1.406942984e+10;
-    WX[26] = 1.4625; WP[26] = 1.392689099e+10;
-    WX[27] = 1.51875; WP[27] = 1.374668807e+10;
-    WX[28] = 1.575; WP[28] = 1.368366196e+10;
-    WX[29] = 1.63125; WP[29] = 1.356710417e+10;
-    WX[30] = 1.6875; WP[30] = 1.354838384e+10;
-    WX[31] = 1.74375; WP[31] = 1.316205056e+10;
-    WX[32] = 1.8; WP[32] = 1.298937698e+10;
+    WX[0] = 0.0; WP[0] = 1.622610272e+10;
+    WX[1] = 0.05625; WP[1] = 1.653322968e+10;
+    WX[2] = 0.1125; WP[2] = 1.68016154e+10;
+    WX[3] = 0.16875; WP[3] = 1.709667248e+10;
+    WX[4] = 0.225; WP[4] = 1.748776279e+10;
+    WX[5] = 0.28125; WP[5] = 1.767371366e+10;
+    WX[6] = 0.3375; WP[6] = 1.79078059e+10;
+    WX[7] = 0.39375; WP[7] = 1.802581513e+10;
+    WX[8] = 0.45; WP[8] = 1.808164017e+10;
+    WX[9] = 0.50625; WP[9] = 1.930106508e+10;
+    WX[10] = 0.5625; WP[10] = 2.125719353e+10;
+    WX[11] = 0.61875; WP[11] = 2.17310074e+10;
+    WX[12] = 0.675; WP[12] = 2.251637672e+10;
+    WX[13] = 0.73125; WP[13] = 2.28342581e+10;
+    WX[14] = 0.7875; WP[14] = 2.357931866e+10;
+    WX[15] = 0.84375; WP[15] = 2.555687204e+10;
+    WX[16] = 0.9; WP[16] = 5.0970008e+10;
+    WX[17] = 0.95625; WP[17] = 1.864546109e+10;
+    WX[18] = 1.0125; WP[18] = 1.692071935e+10;
+    WX[19] = 1.06875; WP[19] = 1.585804042e+10;
+    WX[20] = 1.125; WP[20] = 1.545382948e+10;
+    WX[21] = 1.18125; WP[21] = 1.525443268e+10;
+    WX[22] = 1.2375; WP[22] = 1.518686936e+10;
+    WX[23] = 1.29375; WP[23] = 1.443768283e+10;
+    WX[24] = 1.35; WP[24] = 1.416197389e+10;
+    WX[25] = 1.40625; WP[25] = 1.406943267e+10;
+    WX[26] = 1.4625; WP[26] = 1.392689065e+10;
+    WX[27] = 1.51875; WP[27] = 1.374669014e+10;
+    WX[28] = 1.575; WP[28] = 1.368366207e+10;
+    WX[29] = 1.63125; WP[29] = 1.356710651e+10;
+    WX[30] = 1.6875; WP[30] = 1.354837903e+10;
+    WX[31] = 1.74375; WP[31] = 1.316205363e+10;
+    WX[32] = 1.8; WP[32] = 1.298938038e+10;
   end
 
   function automatic real static_curve(input real xin);
     real xc;
     begin
       xc = (xin < 0.0) ? 0.0 : ((xin > 1.8) ? 1.8 : xin);
-      static_curve = -0.8999714407 * $tanh(630.8444184 * (xc - (0.8971323898))) + 0.8999699256;
+      static_curve = -0.8999714407 * $tanh(630.8444166 * (xc - (0.8971323898))) + 0.8999699256;
     end
   endfunction
 
@@ -111,8 +111,8 @@ module dcc_rnm(input wreal in_val, output wreal out_val);
   // threshold returns exactly 50.000% duty for a 50% input,
   // whatever the circuit does. These come from the schedule's
   // two full-swing traversals and multiply to 1.
-  localparam real K_RISE = 0.8947203658;
-  localparam real K_FALL = 1.11766764;
+  localparam real K_RISE = 0.8947199208;
+  localparam real K_FALL = 1.117668196;
 
   real y, tgt, w;
   real out_val__d;   // what lag_step drives; see the assign at the end
@@ -121,10 +121,17 @@ module dcc_rnm(input wreal in_val, output wreal out_val);
   // for why it is held rather than recomputed.
   real in_hold, wp_hold;
   bit  in_held;
+  // Sleep-when-quiet scheduler: self-ticks every TSTEP while active,
+  // sleeps once settled, and wakes immediately on any input change.
+  bit  step_tick = 1'b0;
+  bit  step_active = 1'b1;
+  int  quiet_n;
   initial begin
     y = static_curve(DC_BIAS);
     primed = 1'b0;
     in_held = 1'b0;
+    quiet_n = 0;
+    step_tick <= #(TSTEP) ~step_tick;
     for (int i = 0; i < NDEPTH; i++) dbuf[i] = y;
     dhead = 0; dir_up = 1'b0; yprev = y;
   end
@@ -135,8 +142,16 @@ module dcc_rnm(input wreal in_val, output wreal out_val);
   real tgt_c;
   always_comb tgt_c = static_curve(in_val);
 
-  always #(TSTEP) begin : lag_step
-    real dt, k1, k2, k3, k4;
+  always @(in_val or tgt_c) begin
+    if (!step_active) begin
+      step_active = 1'b1;
+      step_tick <= #(TSTEP) ~step_tick;
+    end
+  end
+
+  always @(step_tick) begin : lag_step
+    real dt, k1, k2, k3, k4, err;
+    bit  in_moved;
     dt = DT_SECONDS;
     // Open at the DC solution for the stimulus's OWN first
     // value, which is what SPICE's t=0 operating point solves.
@@ -163,7 +178,8 @@ module dcc_rnm(input wreal in_val, output wreal out_val);
     // EXACT, NOT AN APPROXIMATION: the same expressions, run
     // when their only argument changes, so a stored run's
     // numbers do not move.
-    if (!in_held || in_val != in_hold) begin
+    in_moved = (!in_held || in_val != in_hold);
+    if (in_moved) begin
       wp_hold  = wp_of(in_val);
       in_hold  = in_val;
       in_held  = 1'b1;
@@ -194,6 +210,18 @@ module dcc_rnm(input wreal in_val, output wreal out_val);
     while (dtap >= NDEPTH) dtap = dtap - NDEPTH;
     out_val__d = dbuf[dtap];
     dhead = (dhead + 1) % NDEPTH;
+    err = tgt - y;
+    if (!in_moved && err < 1.0e-11 && err > -1.0e-11) begin
+      y = tgt;
+      quiet_n = quiet_n + 1;
+    end else begin
+      quiet_n = 0;
+    end
+    if (quiet_n >= NDEPTH + 2) begin
+      step_active = 1'b0;
+    end else begin
+      step_tick <= #(TSTEP) ~step_tick;
+    end
   end
 
   // Before the first step: the DC solution for the present input.

@@ -54,11 +54,11 @@
   "name": "pll_analog_rtl_loop",
   "ref_clk": {
     "signal": "ref_clk",
-    "hz": 10001401.465519262
+    "hz": 10001401.476310011
   },
   "rtl": [
     {
-      "file": "/home/vraje/s2r_runs/demo4b_pll_deck/pfd.sv",
+      "file": "/Users/vrajeshprakhya/s2r_runs/demo4b_pll_deck/pfd.sv",
       "module": "pfd",
       "instance": "u_pfd",
       "params": {},
@@ -70,7 +70,7 @@
       }
     },
     {
-      "file": "/home/vraje/s2r_runs/demo4b_pll_deck/divn.sv",
+      "file": "/Users/vrajeshprakhya/s2r_runs/demo4b_pll_deck/divn.sv",
       "module": "divn",
       "instance": "u_divn",
       "params": {
@@ -97,9 +97,9 @@
   },
   "lock": {
     "signal": "clk_out",
-    "expect_hz": 10001401.465519262,
-    "settle_s": 1.999719746172755e-05,
-    "window_s": 4.9992993654318876e-06,
+    "expect_hz": 10001401.476310011,
+    "settle_s": 1.99971974401521e-05,
+    "window_s": 4.999299360038025e-06,
     "tol_frac": 0.02,
     "control_band": [
       1.75,
