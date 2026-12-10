@@ -2,6 +2,11 @@
 # if anyone ever points a demo at its own directory.
 *.vcd
 *.log
+# ...except the showcase's, which refresh.sh publishes on purpose: a
+# case's fit and race logs ARE its evidence. Without this, `git add
+# showcase` silently drops a newly curated case's logs (bus12_sparams lost
+# its race.log this way in #34).
+!showcase/**/*.log
 __pycache__/
 *.pyc
 

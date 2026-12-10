@@ -1,0 +1,10 @@
+12 ports; pairs per family {'R': 19, 'X': 26, 'T': 15, 'F': 15}; pole-terms 1764; ladder N=50; 3 runs per side
+B run 0 sv    cpu    2.33 s wall    2.33 s load 1.32  largest gap 7.65 mV vs exact
+B run 0 spice cpu    6.33 s wall    6.33 s load 1.29  largest gap 7.75 mV vs exact
+B run 1 spice cpu    6.28 s wall    6.29 s load 1.35  largest gap 7.75 mV vs exact
+B run 1 sv    cpu    2.33 s wall    2.33 s load 1.32  largest gap 7.65 mV vs exact
+B run 2 sv    cpu    2.34 s wall    2.34 s load 1.46  largest gap 7.65 mV vs exact
+B run 2 spice cpu    6.27 s wall    6.28 s load 1.46  largest gap 7.75 mV vs exact
+B 30 ns, 12 ports: model 2.33 s, SPICE 6.28 s: SPICE/model 2.70x -> model faster (S PASS)
+
+Measured on Apple M4 Max (16 hardware threads), macOS 15.6, ngspice-46, xezim d9d09b14 + the struct fix (see ../STAMP); CPU time of each simulator only.
