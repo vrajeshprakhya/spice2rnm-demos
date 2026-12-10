@@ -116,6 +116,7 @@ if ran_this demo_4a_pll_cosim.sh && [ -f "$L" ]; then
   field "$L" system      'system       : [A-Z]+ -- [0-9]+ boundary signal\(s\), [0-9]+ failed'
   field "$L" vout        'vout worst \|diff\| [0-9.e-]+ V'
   field "$L" lock        'locked within [-0-9.]+% of [0-9.]+ MHz'
+  field "$L" 'UVM-MS env' 'UVM-MS env   : (system checks=[0-9]+ failed=[0-9]+ inconclusive=[0-9]+|DID NOT RUN)'
 fi
 
 L="$LOGDIR/demo_7_sparams_bus12.out"
