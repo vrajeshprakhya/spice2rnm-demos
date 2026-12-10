@@ -580,6 +580,17 @@ curate_sparams() {  # src-dir, dest-name
     [ -f "$dst/$need" ] || { echo "curation for $2 has no $need"; exit 1; }
   done
   [ "$n" -ge 8 ] || { echo "curation for $2 found only $n file(s)"; exit 1; }
+  # The measurement bench is not published, but listed, like every other
+  # case's benches: an unlisted file is one nobody knows to regenerate.
+  if [ -d "$src/model_sparams" ]; then
+    {
+      echo "Not published for $2, with sizes in bytes:"
+      echo
+      (cd "$src" && find model_sparams -type f | sort) | while read -r f; do
+        printf '  %10s  %s\n' "$(wc -c < "$src/$f" | tr -d " ")" "$f"
+      done
+    } > "$dst/MANIFEST.txt"
+  fi
   echo "  $2: $n files"
 }
 
@@ -642,13 +653,14 @@ want dcc2 && curate_equivalence "$HOME/s2r_runs/dcc2"     dcc2  equivalence
 want pi && curate_equivalence "$HOME/s2r_runs/demo3_pi" pi    code_sweep equivalence
 want pll_cosim && curate_equivalence "$HOME/s2r_runs/demo4_pll" pll_cosim \
     inv1/equivalence inv2/equivalence lpfilt/equivalence \
-    ro_vco/_vco_equiv cpump/_cp_equiv cosim/model cosim/golden
+    ro_vco/_vco_equiv cpump/_cp_equiv cosim/model cosim/golden \
+    ro_vco/_jitter_control ro_vco/_jitter_supply
 # The same five, minus the two a co-simulation would have produced:
 # cosim/model and cosim/golden are the design's own testbench run twice,
 # and this flow never runs it once.
 want pll_nocosim && curate_equivalence "$HOME/s2r_runs/demo4b_pll" pll_nocosim \
     inv1/equivalence inv2/equivalence lpfilt/equivalence \
-    ro_vco/_vco_equiv cpump/_cp_equiv
+    ro_vco/_vco_equiv cpump/_cp_equiv ro_vco/_jitter_control ro_vco/_jitter_supply
 
 # HOW MUCH FASTER, measured here every time rather than quoted. The
 # speed-up is the reason a model exists, and a figure carried from an old
