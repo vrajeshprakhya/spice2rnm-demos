@@ -1,6 +1,6 @@
 # command : /Users/vrajeshprakhya/xezim_fix/target/release/xezim /Users/vrajeshprakhya/s2r_runs/dcc2/dcc_rnm.sv /Users/vrajeshprakhya/s2r_runs/dcc2/equivalence/tb_equiv.sv
-# started : 2026-12-10T00:58:01.766183+00:00
-# finished: 2026-12-10T00:58:01.766190+00:00
+# started : 2026-12-10T02:56:29.200297+00:00
+# finished: 2026-12-10T02:56:29.200305+00:00
 # exit    : 0
 
 --- stdout ---
