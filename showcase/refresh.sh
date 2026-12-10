@@ -10,7 +10,8 @@
 #   ./refresh.sh --no-run     curate from the existing run directories
 #                             (only for iterating on the curation itself)
 #   ./refresh.sh --only CASE  curate ONE case (lpf2, dcc2, pi, pll_cosim,
-#                             pll_nocosim, ctle_sparams, bus12_sparams)
+#                             pll_nocosim, ctle_sparams, ctle_sparams_house,
+#                             bus12_sparams)
 #                             and leave the
 #                             others alone.
 #                             Implies --no-run. STAMP is per case: this
@@ -189,6 +190,37 @@ if [ "${1:-}" != "--no-run" ]; then
   n=$(ls "$HERE/lpf2_house" | wc -l)
   [ "$n" -ge 3 ] || { echo "house-style case produced only $n file(s)"; exit 1; }
   echo "  lpf2_house: $n files"
+
+  # The CTLE against the same library: demo 5's S-parameter run with
+  # --model-ports house. Still the one-way SDD21 model -- an amplifier is
+  # neither passive-reciprocal nor on one reference impedance, so the
+  # n-port model does not apply -- but its boundary is the house's
+  # summing ng_anet rather than wreal. Needs spice2rnm with #106: before
+  # it, this route dropped the flag silently and shipped real ports, so
+  # a missing boundary file stops the refresh rather than publishing that.
+  echo "generating the house-style CTLE:"
+  rm -rf "$HERE/ctle_sparams_house"
+  ( cd "$S2R" && python3 -m spice2rnm "$DEMOS/netlists/ctle_sp.cir" \
+      --sparam-ports "$DEMOS/netlists/ctle_sp_ports.json" \
+      --spec "$DEMOS/specs/ctle_sp_spec.md" \
+      --out-dir "$HERE/ctle_sparams_house" \
+      --ngspice-bin "$NGSPICE" \
+      --xezim-bin "${XEZIM:-$HOME/xezim/target/release/xezim}" \
+      --style-from "$HERE/house_lib" --model-ports house ) \
+    | grep -E "port boundary|^VERDICT" | sed 's/^/  /'
+  c="$HERE/ctle_sparams_house"
+  [ -f "$c/model/ctle_sp_ports_rnm_ng_anet.sv" ] || {
+    echo "house-style CTLE: no ng_anet boundary (spice2rnm without #106?)"; exit 1; }
+  mv "$c"/model/*.sv "$c"/
+  find "$c" -mindepth 1 -maxdepth 1 -type d -exec rm -rf {} +
+  find "$c" -mindepth 1 -maxdepth 1 -type f ! -name '*.sv' \
+    ! -name 'verdict.txt' ! -name 'sdd21_compare.csv' -delete
+  # The boundary has to compile against the library it claims to join.
+  "${XEZIM:-$HOME/xezim/target/release/xezim}" --max-time 1ns \
+      "$HERE/house_lib/ng_ams_pkg.sv" "$c/ctle_sp_ports_rnm.sv" \
+      "$c/ctle_sp_ports_rnm_ng_anet.sv" >/dev/null 2>&1 || {
+    echo "house-style CTLE: boundary does not compile against house_lib"; exit 1; }
+  echo "  ctle_sparams_house: $(ls "$c" | wc -l | tr -d ' ') files"
 fi
 
 # The PLL curates differently, for two reasons.
@@ -685,7 +717,7 @@ done
 # files the customer does not have. This gate exists because both have
 # happened; the generators were fixed, and this keeps them fixed.
 leaks=$(grep -rln "/home/$(id -un)" "$HERE"/lpf2 "$HERE"/dcc2 "$HERE"/pi \
-          "$HERE"/lpf2_house "$HERE"/pll_cosim "$HERE"/pll_nocosim \
+          "$HERE"/lpf2_house "$HERE"/ctle_sparams_house "$HERE"/pll_cosim "$HERE"/pll_nocosim \
           "$HERE"/bus12_sparams \
           --include='*.sv' --include='*.svh' --include='*.sh' \
           --include='*.svg' --include='*.html' --include='timing.*' \
@@ -711,7 +743,7 @@ fi
 if [ -n "${ONLY:-}" ]; then
   CURATED="$ONLY"
 else
-  CURATED="lpf2 dcc2 pi pll_cosim pll_nocosim lpf2_house ctle_sparams bus12_sparams"
+  CURATED="lpf2 dcc2 pi pll_cosim pll_nocosim lpf2_house ctle_sparams ctle_sparams_house bus12_sparams"
 fi
 
 XEZIM_BIN="${XEZIM:-$HOME/xezim/target/release/xezim}"
@@ -742,10 +774,11 @@ curated = curated.split()
 # ctle_sparams was curated and announced as "stamped" but never listed
 # here, so no STAMP said which revisions produced it.
 ORDER = ["lpf2", "dcc2", "pi", "pll_cosim", "pll_nocosim", "lpf2_house",
-         "ctle_sparams", "bus12_sparams"]
+         "ctle_sparams", "ctle_sparams_house", "bus12_sparams"]
 RUN_OF = {"lpf2": "lpf2", "dcc2": "dcc2", "pi": "demo3_pi", "pll_cosim": "demo4_pll",
           "pll_nocosim": "demo4b_pll", "lpf2_house": "lpf2",
-          "ctle_sparams": "ctle_sparams", "bus12_sparams": "bus12_sparams"}
+          "ctle_sparams": "ctle_sparams", "ctle_sparams_house": "ctle_sparams",
+          "bus12_sparams": "bus12_sparams"}
 
 # What the previous stamp said, line by line per case, and its run summary.
 prev_lines, prev_summary, prev_whole, prev_top = {}, [], None, []
