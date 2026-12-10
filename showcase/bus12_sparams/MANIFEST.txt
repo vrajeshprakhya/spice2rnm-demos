@@ -61,7 +61,7 @@ Not published for bus12_sparams, with sizes in bytes:
         1395  fit/touchstone/waveforms/faultF4_B/pkg.sv
         2219  fit/touchstone/waveforms/faultF4_B/tb.sv
          130  fit/touchstone/waveforms/faultF4_B/xezim.log
-         857  race/race.json
+         858  race/race.json
           18  race/spice_0/.spiceinit
       260047  race/spice_0/deck.cir
        43929  race/spice_0/ngspice.log
@@ -72,7 +72,7 @@ Not published for bus12_sparams, with sizes in bytes:
     11556746  race/spice_1/out.txt
           18  race/spice_2/.spiceinit
       260047  race/spice_2/deck.cir
-       43929  race/spice_2/ngspice.log
+       43961  race/spice_2/ngspice.log
     11556746  race/spice_2/out.txt
       144549  race/sv_0/drive.txt
       229783  race/sv_0/model.sv

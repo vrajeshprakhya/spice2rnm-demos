@@ -29,7 +29,7 @@ In file included from /Users/vrajeshprakhya/uvm-core/src/base/uvm_base.svh:125,
 [compile]   ro_vco_ms_pkg.sv: package ro_vco_ms_pkg
 [compile] (8/8) parsing top_ro_vco_ms.sv
 [compile]   top_ro_vco_ms.sv: module top
-[PHASE] compilation: 87.6ms
+[PHASE] compilation: 86.4ms
 [EVENT-EDGE] ARMED mode ON: 0 input signals, 0 fanout edges
 [EVENT-EDGE] measure (timestamp): 1 edge blocks, 0 gateable, 0 gateable-with-EMPTY-data-reads, avg data-reads/gateable=0.00
 [EVENT-EDGE] SKIP mode ON (sim_time >= 0) — skipping gateable flop fires with no data-input change
@@ -54,54 +54,53 @@ UVM_WARNING /Users/vrajeshprakhya/uvm-core/src/base/uvm_root.svh(549) @ 0: repor
 UVM_INFO @ 0: reporter [RNTST] Running test ro_vco_ms_test...
 UVM_INFO /Users/vrajeshprakhya/uvm-core/src/base/uvm_traversal.svh(345) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
 UVM_WARNING /Users/vrajeshprakhya/uvm-core/src/base/uvm_traversal.svh(314) @ 0: reporter [NO_VISIT_CHECK] Because UVM_REGEX_NO_DPI is defined, no uvm component name constraints will be checked
-UVM_INFO ro_vco_ms_env.svh(69) @ 250171830: uvm_test_top.tb.agent.monitor [ro_vco_ms_monitor] breakpoint 0.4950 V -> 8.05446e+08 Hz (golden 8.05439e+08 Hz)
-UVM_INFO ro_vco_ms_env.svh(69) @ 524487437: uvm_test_top.tb.agent.monitor [ro_vco_ms_monitor] breakpoint 0.7837 V -> 7.36373e+08 Hz (golden 7.36366e+08 Hz)
-UVM_INFO ro_vco_ms_env.svh(69) @ 828385378: uvm_test_top.tb.agent.monitor [ro_vco_ms_monitor] breakpoint 1.0725 V -> 6.64696e+08 Hz (golden 6.6469e+08 Hz)
-UVM_INFO ro_vco_ms_env.svh(69) @ 1175428112: uvm_test_top.tb.agent.monitor [ro_vco_ms_monitor] breakpoint 1.3613 V -> 5.82058e+08 Hz (golden 5.82053e+08 Hz)
-UVM_INFO ro_vco_ms_env.svh(69) @ 1596648284: uvm_test_top.tb.agent.monitor [ro_vco_ms_monitor] breakpoint 1.6500 V -> 4.79557e+08 Hz (golden 4.79553e+08 Hz)
-UVM_INFO ro_vco_ms_env.svh(69) @ 2074491648: uvm_test_top.tb.agent.monitor [ro_vco_ms_monitor] breakpoint 1.7969 V -> 4.22731e+08 Hz (golden 4.22727e+08 Hz)
-UVM_INFO ro_vco_ms_env.svh(69) @ 2564456302: uvm_test_top.tb.agent.monitor [ro_vco_ms_monitor] breakpoint 1.8238 V -> 4.12274e+08 Hz (golden 4.12271e+08 Hz)
-UVM_INFO ro_vco_ms_env.svh(69) @ 3067135317: uvm_test_top.tb.agent.monitor [ro_vco_ms_monitor] breakpoint 1.8507 V -> 4.01846e+08 Hz (golden 4.01843e+08 Hz)
-UVM_INFO ro_vco_ms_env.svh(69) @ 3583146052: uvm_test_top.tb.agent.monitor [ro_vco_ms_monitor] breakpoint 1.8776 V -> 3.91464e+08 Hz (golden 3.91461e+08 Hz)
-UVM_INFO ro_vco_ms_env.svh(69) @ 4113134495: uvm_test_top.tb.agent.monitor [ro_vco_ms_monitor] breakpoint 1.9045 V -> 3.8114e+08 Hz (golden 3.81137e+08 Hz)
-UVM_INFO ro_vco_ms_env.svh(69) @ 4661895390: uvm_test_top.tb.agent.monitor [ro_vco_ms_monitor] breakpoint 1.9387 V -> 3.68101e+08 Hz (golden 3.68098e+08 Hz)
-UVM_INFO ro_vco_ms_env.svh(69) @ 5440637497: uvm_test_top.tb.agent.monitor [ro_vco_ms_monitor] breakpoint 2.2275 V -> 2.59389e+08 Hz (golden 2.59387e+08 Hz)
-UVM_INFO ro_vco_ms_env.svh(69) @ 6889390559: uvm_test_top.tb.agent.monitor [ro_vco_ms_monitor] breakpoint 2.5162 V -> 1.39428e+08 Hz (golden 1.39427e+08 Hz)
-UVM_INFO ro_vco_ms_env.svh(69) @ 9516349298: uvm_test_top.tb.agent.monitor [ro_vco_ms_monitor] breakpoint 2.6606 V -> 7.68944e+07 Hz (golden 7.68937e+07 Hz)
-UVM_INFO ro_vco_ms_env.svh(69) @ 13995286518: uvm_test_top.tb.agent.monitor [ro_vco_ms_monitor] breakpoint 2.7328 V -> 4.50999e+07 Hz (golden 4.50997e+07 Hz)
-UVM_INFO ro_vco_ms_env.svh(69) @ 24938297427: uvm_test_top.tb.agent.monitor [ro_vco_ms_monitor] breakpoint 2.8050 V -> 1.84593e+07 Hz (golden 1.84591e+07 Hz)
-UVM_INFO ro_vco_ms_env.svh(69) @ 25200352034: uvm_test_top.tb.agent.monitor [ro_vco_ms_monitor] held-out 0.6394 V -> 7.7091e+08 Hz (golden 7.70941e+08 Hz)
-UVM_INFO ro_vco_ms_scoreboard.svh(73) @ 25200352034: uvm_test_top.tb.sb [VCO_CHECK] outside the measured operating band 1.7969..1.9045 V: 0.6394 V is 0.004% of period (ngspice 7.70941e+08 Hz, model 7.7091e+08 Hz). Reported, not failed.
-UVM_INFO ro_vco_ms_env.svh(69) @ 25488701160: uvm_test_top.tb.agent.monitor [ro_vco_ms_monitor] held-out 0.9281 V -> 7.00534e+08 Hz (golden 7.01311e+08 Hz)
-UVM_INFO ro_vco_ms_scoreboard.svh(73) @ 25488701160: uvm_test_top.tb.sb [VCO_CHECK] outside the measured operating band 1.7969..1.9045 V: 0.9281 V is 0.111% of period (ngspice 7.01311e+08 Hz, model 7.00534e+08 Hz). Reported, not failed.
-UVM_INFO ro_vco_ms_env.svh(69) @ 25812739968: uvm_test_top.tb.agent.monitor [ro_vco_ms_monitor] held-out 1.2169 V -> 6.23377e+08 Hz (golden 6.2545e+08 Hz)
-UVM_INFO ro_vco_ms_scoreboard.svh(73) @ 25812739968: uvm_test_top.tb.sb [VCO_CHECK] outside the measured operating band 1.7969..1.9045 V: 1.2169 V is 0.332% of period (ngspice 6.2545e+08 Hz, model 6.23377e+08 Hz). Reported, not failed.
-UVM_INFO ro_vco_ms_env.svh(69) @ 26193286829: uvm_test_top.tb.agent.monitor [ro_vco_ms_monitor] held-out 1.5056 V -> 5.30808e+08 Hz (golden 5.33137e+08 Hz)
-UVM_INFO ro_vco_ms_scoreboard.svh(73) @ 26193286829: uvm_test_top.tb.sb [VCO_CHECK] outside the measured operating band 1.7969..1.9045 V: 1.5056 V is 0.439% of period (ngspice 5.33137e+08 Hz, model 5.30808e+08 Hz). Reported, not failed.
-UVM_INFO ro_vco_ms_env.svh(69) @ 26670037087: uvm_test_top.tb.agent.monitor [ro_vco_ms_monitor] held-out 1.7944 V -> 4.23695e+08 Hz (golden 4.23696e+08 Hz)
-UVM_INFO ro_vco_ms_scoreboard.svh(73) @ 26670037087: uvm_test_top.tb.sb [VCO_CHECK] outside the measured operating band 1.7969..1.9045 V: 1.7944 V is 0.000% of period (ngspice 4.23696e+08 Hz, model 4.23695e+08 Hz). Reported, not failed.
-UVM_INFO ro_vco_ms_env.svh(69) @ 27153866026: uvm_test_top.tb.agent.monitor [ro_vco_ms_monitor] held-out 1.8103 V -> 4.17503e+08 Hz (golden 4.17496e+08 Hz)
-UVM_INFO ro_vco_ms_env.svh(69) @ 27650106993: uvm_test_top.tb.agent.monitor [ro_vco_ms_monitor] held-out 1.8372 V -> 4.0706e+08 Hz (golden 4.07052e+08 Hz)
-UVM_INFO ro_vco_ms_env.svh(69) @ 28159364815: uvm_test_top.tb.agent.monitor [ro_vco_ms_monitor] held-out 1.8641 V -> 3.96655e+08 Hz (golden 3.96645e+08 Hz)
-UVM_INFO ro_vco_ms_env.svh(69) @ 28682271067: uvm_test_top.tb.agent.monitor [ro_vco_ms_monitor] held-out 1.8911 V -> 3.86302e+08 Hz (golden 3.86291e+08 Hz)
-UVM_INFO ro_vco_ms_env.svh(69) @ 29326105249: uvm_test_top.tb.agent.monitor [ro_vco_ms_monitor] held-out 2.0831 V -> 3.13745e+08 Hz (golden 3.14032e+08 Hz)
-UVM_INFO ro_vco_ms_scoreboard.svh(73) @ 29326105249: uvm_test_top.tb.sb [VCO_CHECK] outside the measured operating band 1.7969..1.9045 V: 2.0831 V is 0.091% of period (ngspice 3.14032e+08 Hz, model 3.13745e+08 Hz). Reported, not failed.
-UVM_INFO ro_vco_ms_env.svh(69) @ 30339097676: uvm_test_top.tb.agent.monitor [ro_vco_ms_monitor] held-out 2.3719 V -> 1.99409e+08 Hz (golden 2.01507e+08 Hz)
-UVM_INFO ro_vco_ms_scoreboard.svh(73) @ 30339097676: uvm_test_top.tb.sb [VCO_CHECK] outside the measured operating band 1.7969..1.9045 V: 2.3719 V is 1.052% of period (ngspice 2.01507e+08 Hz, model 1.99409e+08 Hz). Reported, not failed.
-UVM_INFO ro_vco_ms_env.svh(69) @ 32206681183: uvm_test_top.tb.agent.monitor [ro_vco_ms_monitor] held-out 2.5884 V -> 1.08161e+08 Hz (golden 1.07791e+08 Hz)
-UVM_INFO ro_vco_ms_scoreboard.svh(73) @ 32206681183: uvm_test_top.tb.sb [VCO_CHECK] outside the measured operating band 1.7969..1.9045 V: 2.5884 V is 0.342% of period (ngspice 1.07791e+08 Hz, model 1.08161e+08 Hz). Reported, not failed.
-UVM_INFO ro_vco_ms_env.svh(69) @ 35518311506: uvm_test_top.tb.agent.monitor [ro_vco_ms_monitor] held-out 2.6967 V -> 6.09971e+07 Hz (golden 6.10506e+07 Hz)
-UVM_INFO ro_vco_ms_scoreboard.svh(73) @ 35518311506: uvm_test_top.tb.sb [VCO_CHECK] outside the measured operating band 1.7969..1.9045 V: 2.6967 V is 0.088% of period (ngspice 6.10506e+07 Hz, model 6.09971e+07 Hz). Reported, not failed.
-UVM_INFO ro_vco_ms_env.svh(69) @ 41874569548: uvm_test_top.tb.agent.monitor [ro_vco_ms_monitor] held-out 2.7689 V -> 3.17796e+07 Hz (golden 3.04079e+07 Hz)
-UVM_INFO ro_vco_ms_scoreboard.svh(73) @ 41874569548: uvm_test_top.tb.sb [VCO_CHECK] outside the measured operating band 1.7969..1.9045 V: 2.7689 V is 4.316% of period (ngspice 3.04079e+07 Hz, model 3.17796e+07 Hz). Reported, not failed.
-UVM_INFO ro_vco_ms_scoreboard.svh(111) @ 41874569548: uvm_test_top.tb.sb [SB_SUMMARY] vco breakpoint checks=16 failed=0 | worst 0.001% of period
-UVM_INFO ro_vco_ms_scoreboard.svh(114) @ 41874569548: uvm_test_top.tb.sb [SB_SUMMARY] vco held-out checks=4 failed=0 | worst 0.003% at 1.8911 V (tol 2.000%), judged inside the measured band 1.7969..1.9045 V
-UVM_INFO ro_vco_ms_scoreboard.svh(124) @ 41874569548: uvm_test_top.tb.sb [SB_SUMMARY] vco outside the band: 10 point(s) reported, worst 4.316% at 2.7689 V -- where the loop does not go
-UVM_INFO /Users/vrajeshprakhya/uvm-core/src/base/uvm_report_server.svh(1009) @ 41874569548: reporter [UVM/REPORT/SERVER] 
+UVM_INFO ro_vco_ms_env.svh(69) @ 250272153: uvm_test_top.tb.agent.monitor [ro_vco_ms_monitor] breakpoint 0.4950 V -> 8.05124e+08 Hz (golden 8.05134e+08 Hz)
+UVM_INFO ro_vco_ms_env.svh(69) @ 524718010: uvm_test_top.tb.agent.monitor [ro_vco_ms_monitor] breakpoint 0.7837 V -> 7.36028e+08 Hz (golden 7.36037e+08 Hz)
+UVM_INFO ro_vco_ms_env.svh(69) @ 828800947: uvm_test_top.tb.agent.monitor [ro_vco_ms_monitor] breakpoint 1.0725 V -> 6.64289e+08 Hz (golden 6.64298e+08 Hz)
+UVM_INFO ro_vco_ms_env.svh(69) @ 1176165861: uvm_test_top.tb.agent.monitor [ro_vco_ms_monitor] breakpoint 1.3613 V -> 5.8152e+08 Hz (golden 5.81527e+08 Hz)
+UVM_INFO ro_vco_ms_env.svh(69) @ 1597988797: uvm_test_top.tb.agent.monitor [ro_vco_ms_monitor] breakpoint 1.6500 V -> 4.78868e+08 Hz (golden 4.78874e+08 Hz)
+UVM_INFO ro_vco_ms_env.svh(69) @ 2075451179: uvm_test_top.tb.agent.monitor [ro_vco_ms_monitor] breakpoint 1.7942 V -> 4.23067e+08 Hz (golden 4.23072e+08 Hz)
+UVM_INFO ro_vco_ms_env.svh(69) @ 2565615775: uvm_test_top.tb.agent.monitor [ro_vco_ms_monitor] breakpoint 1.8224 V -> 4.12106e+08 Hz (golden 4.12111e+08 Hz)
+UVM_INFO ro_vco_ms_env.svh(69) @ 3069132392: uvm_test_top.tb.agent.monitor [ro_vco_ms_monitor] breakpoint 1.8506 V -> 4.01178e+08 Hz (golden 4.01183e+08 Hz)
+UVM_INFO ro_vco_ms_env.svh(69) @ 3586682297: uvm_test_top.tb.agent.monitor [ro_vco_ms_monitor] breakpoint 1.8788 V -> 3.903e+08 Hz (golden 3.90306e+08 Hz)
+UVM_INFO ro_vco_ms_env.svh(69) @ 4118977105: uvm_test_top.tb.agent.monitor [ro_vco_ms_monitor] breakpoint 1.9070 V -> 3.79489e+08 Hz (golden 3.79494e+08 Hz)
+UVM_INFO ro_vco_ms_env.svh(69) @ 4668803325: uvm_test_top.tb.agent.monitor [ro_vco_ms_monitor] breakpoint 1.9387 V -> 3.67388e+08 Hz (golden 3.67393e+08 Hz)
+UVM_INFO ro_vco_ms_env.svh(69) @ 5449822696: uvm_test_top.tb.agent.monitor [ro_vco_ms_monitor] breakpoint 2.2275 V -> 2.58633e+08 Hz (golden 2.58637e+08 Hz)
+UVM_INFO ro_vco_ms_env.svh(69) @ 6907883744: uvm_test_top.tb.agent.monitor [ro_vco_ms_monitor] breakpoint 2.5162 V -> 1.3854e+08 Hz (golden 1.38542e+08 Hz)
+UVM_INFO ro_vco_ms_env.svh(69) @ 9564678863: uvm_test_top.tb.agent.monitor [ro_vco_ms_monitor] breakpoint 2.6606 V -> 7.60308e+07 Hz (golden 7.60318e+07 Hz)
+UVM_INFO ro_vco_ms_env.svh(69) @ 14130347661: uvm_test_top.tb.agent.monitor [ro_vco_ms_monitor] breakpoint 2.7328 V -> 4.42431e+07 Hz (golden 4.42439e+07 Hz)
+UVM_INFO ro_vco_ms_env.svh(69) @ 25413222039: uvm_test_top.tb.agent.monitor [ro_vco_ms_monitor] breakpoint 2.8050 V -> 1.79032e+07 Hz (golden 1.79035e+07 Hz)
+UVM_INFO ro_vco_ms_env.svh(69) @ 25675381976: uvm_test_top.tb.agent.monitor [ro_vco_ms_monitor] held-out 0.6394 V -> 7.70576e+08 Hz (golden 7.70626e+08 Hz)
+UVM_INFO ro_vco_ms_scoreboard.svh(73) @ 25675381976: uvm_test_top.tb.sb [VCO_CHECK] outside the measured operating band 1.7942..1.9070 V: 0.6394 V is 0.007% of period (ngspice 7.70626e+08 Hz, model 7.70576e+08 Hz). Reported, not failed.
+UVM_INFO ro_vco_ms_env.svh(69) @ 25963885320: uvm_test_top.tb.agent.monitor [ro_vco_ms_monitor] held-out 0.9281 V -> 7.00158e+08 Hz (golden 7.00956e+08 Hz)
+UVM_INFO ro_vco_ms_scoreboard.svh(73) @ 25963885320: uvm_test_top.tb.sb [VCO_CHECK] outside the measured operating band 1.7942..1.9070 V: 0.9281 V is 0.114% of period (ngspice 7.00956e+08 Hz, model 7.00158e+08 Hz). Reported, not failed.
+UVM_INFO ro_vco_ms_env.svh(69) @ 26288172189: uvm_test_top.tb.agent.monitor [ro_vco_ms_monitor] held-out 1.2169 V -> 6.22905e+08 Hz (golden 6.25003e+08 Hz)
+UVM_INFO ro_vco_ms_scoreboard.svh(73) @ 26288172189: uvm_test_top.tb.sb [VCO_CHECK] outside the measured operating band 1.7942..1.9070 V: 1.2169 V is 0.337% of period (ngspice 6.25003e+08 Hz, model 6.22905e+08 Hz). Reported, not failed.
+UVM_INFO ro_vco_ms_env.svh(69) @ 26669164191: uvm_test_top.tb.agent.monitor [ro_vco_ms_monitor] held-out 1.5056 V -> 5.30194e+08 Hz (golden 5.32523e+08 Hz)
+UVM_INFO ro_vco_ms_scoreboard.svh(73) @ 26669164191: uvm_test_top.tb.sb [VCO_CHECK] outside the measured operating band 1.7942..1.9070 V: 1.5056 V is 0.439% of period (ngspice 5.32523e+08 Hz, model 5.30194e+08 Hz). Reported, not failed.
+UVM_INFO ro_vco_ms_env.svh(69) @ 27146722491: uvm_test_top.tb.agent.monitor [ro_vco_ms_monitor] held-out 1.7944 V -> 4.22982e+08 Hz (golden 4.22987e+08 Hz)
+UVM_INFO ro_vco_ms_env.svh(69) @ 27630454491: uvm_test_top.tb.agent.monitor [ro_vco_ms_monitor] held-out 1.8083 V -> 4.17587e+08 Hz (golden 4.17589e+08 Hz)
+UVM_INFO ro_vco_ms_env.svh(69) @ 28127205353: uvm_test_top.tb.agent.monitor [ro_vco_ms_monitor] held-out 1.8365 V -> 4.06642e+08 Hz (golden 4.06642e+08 Hz)
+UVM_INFO ro_vco_ms_env.svh(69) @ 28637641908: uvm_test_top.tb.agent.monitor [ro_vco_ms_monitor] held-out 1.8647 V -> 3.95739e+08 Hz (golden 3.95737e+08 Hz)
+UVM_INFO ro_vco_ms_env.svh(69) @ 29162460949: uvm_test_top.tb.agent.monitor [ro_vco_ms_monitor] held-out 1.8929 V -> 3.84895e+08 Hz (golden 3.84891e+08 Hz)
+UVM_INFO ro_vco_ms_env.svh(69) @ 29807803027: uvm_test_top.tb.agent.monitor [ro_vco_ms_monitor] held-out 2.0831 V -> 3.13011e+08 Hz (golden 3.13325e+08 Hz)
+UVM_INFO ro_vco_ms_scoreboard.svh(73) @ 29807803027: uvm_test_top.tb.sb [VCO_CHECK] outside the measured operating band 1.7942..1.9070 V: 2.0831 V is 0.100% of period (ngspice 3.13325e+08 Hz, model 3.13011e+08 Hz). Reported, not failed.
+UVM_INFO ro_vco_ms_env.svh(69) @ 30824990029: uvm_test_top.tb.agent.monitor [ro_vco_ms_monitor] held-out 2.3719 V -> 1.98587e+08 Hz (golden 2.00692e+08 Hz)
+UVM_INFO ro_vco_ms_scoreboard.svh(73) @ 30824990029: uvm_test_top.tb.sb [VCO_CHECK] outside the measured operating band 1.7942..1.9070 V: 2.3719 V is 1.060% of period (ngspice 2.00692e+08 Hz, model 1.98587e+08 Hz). Reported, not failed.
+UVM_INFO ro_vco_ms_env.svh(69) @ 32707814167: uvm_test_top.tb.agent.monitor [ro_vco_ms_monitor] held-out 2.5884 V -> 1.07285e+08 Hz (golden 1.06941e+08 Hz)
+UVM_INFO ro_vco_ms_scoreboard.svh(73) @ 32707814167: uvm_test_top.tb.sb [VCO_CHECK] outside the measured operating band 1.7942..1.9070 V: 2.5884 V is 0.321% of period (ngspice 1.06941e+08 Hz, model 1.07285e+08 Hz). Reported, not failed.
+UVM_INFO ro_vco_ms_env.svh(69) @ 36066808686: uvm_test_top.tb.agent.monitor [ro_vco_ms_monitor] held-out 2.6967 V -> 6.01369e+07 Hz (golden 6.01638e+07 Hz)
+UVM_INFO ro_vco_ms_scoreboard.svh(73) @ 36066808686: uvm_test_top.tb.sb [VCO_CHECK] outside the measured operating band 1.7942..1.9070 V: 2.6967 V is 0.045% of period (ngspice 6.01638e+07 Hz, model 6.01369e+07 Hz). Reported, not failed.
+UVM_INFO ro_vco_ms_env.svh(69) @ 42567586052: uvm_test_top.tb.agent.monitor [ro_vco_ms_monitor] held-out 2.7689 V -> 3.10732e+07 Hz (golden 2.96683e+07 Hz)
+UVM_INFO ro_vco_ms_scoreboard.svh(73) @ 42567586052: uvm_test_top.tb.sb [VCO_CHECK] outside the measured operating band 1.7942..1.9070 V: 2.7689 V is 4.521% of period (ngspice 2.96683e+07 Hz, model 3.10732e+07 Hz). Reported, not failed.
+UVM_INFO ro_vco_ms_scoreboard.svh(111) @ 42567586052: uvm_test_top.tb.sb [SB_SUMMARY] vco breakpoint checks=16 failed=0 | worst 0.002% of period
+UVM_INFO ro_vco_ms_scoreboard.svh(114) @ 42567586052: uvm_test_top.tb.sb [SB_SUMMARY] vco held-out checks=5 failed=0 | worst 0.001% at 1.7944 V (tol 2.000%), judged inside the measured band 1.7942..1.9070 V
+UVM_INFO ro_vco_ms_scoreboard.svh(124) @ 42567586052: uvm_test_top.tb.sb [SB_SUMMARY] vco outside the band: 9 point(s) reported, worst 4.521% at 2.7689 V -- where the loop does not go
+UVM_INFO /Users/vrajeshprakhya/uvm-core/src/base/uvm_report_server.svh(1009) @ 42567586052: reporter [UVM/REPORT/SERVER] 
 --- UVM Report Summary ---
 
 ** Report counts by severity
-UVM_INFO :   47
+UVM_INFO :   46
 UVM_WARNING :    2
 UVM_ERROR :    0
 UVM_FATAL :    0
@@ -113,17 +112,17 @@ UVM_FATAL :    0
 [TOP_MS]     1
 [UVM/COMP/NAMECHECK]     1
 [UVM/RELNOTES]     1
-[VCO_CHECK]    10
+[VCO_CHECK]     9
 [ro_vco_ms_monitor]    30
 
 [PROF] settle=0.0ms edges=0.0ms nba=0.0ms process=0.0ms snap=0.0ms sched=0.0ms clocking=0.0ms cond=0.0ms late=0.0ms
-[PROF] condition_waiter_rechecks=3873282
+[PROF] condition_waiter_rechecks=3935454
 [PROF] vm_direct_calls=438
-[PROF] local_meta_reapplies=10335852
-[PROF] local_meta_swaps=45873 local_meta_scans=1
-[PROF] edge_waiters=0.0ms edge_cg=0.0ms waiter_iters=5163090
+[PROF] local_meta_reapplies=10501628
+[PROF] local_meta_swaps=45868 local_meta_scans=1
+[PROF] edge_waiters=0.0ms edge_cg=0.0ms waiter_iters=5245986
 [PROF] clocks_only_detect=0 nba_elided=0 (iters with clocks-only scan / NBAs dropped at eval because value matched signal_table)
-[PROF] edge_detect=0.0ms edge_exec=0.0ms edges_fired=30 insns=8313572 ns_per_insn=0.0 fallbacks=3066
+[PROF] edge_detect=0.0ms edge_exec=0.0ms edges_fired=30 insns=8437898 ns_per_insn=0.0 fallbacks=3066
 [FUSE] array-read-NBA fusions (static sites): 0
 [FUSE] packed-loop NBA copies (static sites): 0
 [FUSE] packed blocking fills (dynamic executions): 0
@@ -132,34 +131,34 @@ UVM_FATAL :    0
 [FUSE] copies forwarded into readers (static sites): 91
 [FUSE] provably-unsigned scrubs elided (static sites): 11
 [FUSE] AddC2 superinstructions (static sites): 0
-[PROF] fallback_reason                  Expr_Call_new: count=     382 total=    24.4ms avg=   64.0µs
-[PROF] fallback_reason                   ident_lookup: count=     663 total=     6.8ms avg=   10.2µs
-[PROF] fallback_reason Expr_Call_func_not_single_ident: count=     517 total=     4.5ms avg=    8.7µs
-[PROF] fallback_reason                  Expr_NamedArg: count=     161 total=     1.5ms avg=    9.5µs
+[PROF] fallback_reason                  Expr_Call_new: count=     382 total=    24.4ms avg=   63.8µs
+[PROF] fallback_reason                   ident_lookup: count=     663 total=     6.5ms avg=    9.8µs
+[PROF] fallback_reason Expr_Call_func_not_single_ident: count=     517 total=     4.4ms avg=    8.6µs
+[PROF] fallback_reason                  Expr_NamedArg: count=     161 total=     1.5ms avg=    9.6µs
 [PROF] fallback_reason                   Stmt_Foreach: count=     167 total=     0.5ms avg=    3.1µs
-[PROF] fallback_reason             Expr_syscall_other: count=     580 total=     0.3ms avg=    0.6µs
+[PROF] fallback_reason             Expr_syscall_other: count=     580 total=     0.3ms avg=    0.5µs
 [PROF] fallback_reason            method_class_shadow: count=     137 total=     0.3ms avg=    2.3µs
-[PROF] fallback_reason                   EventTrigger: count=     180 total=     0.2ms avg=    1.2µs
 [PROF] fallback_reason              Expr_MemberAccess: count=      57 total=     0.2ms avg=    3.5µs
-[PROF] fallback_reason               SystemCall_other: count=     124 total=     0.2ms avg=    1.5µs
-[PROF] fallback_reason                      Assertion: count=      61 total=     0.2ms avg=    2.8µs
+[PROF] fallback_reason                   EventTrigger: count=     180 total=     0.2ms avg=    1.0µs
+[PROF] fallback_reason               SystemCall_other: count=     124 total=     0.2ms avg=    1.4µs
+[PROF] fallback_reason                      Assertion: count=      61 total=     0.1ms avg=    2.4µs
 [PROF] fallback_reason          method_receiver_field: count=      35 total=     0.1ms avg=    3.8µs
 [PROF] fallback_reason          blocking_frame_target: count=       2 total=     0.0ms avg=    8.6µs
 [PROF] settle_dc=0.0ms(24333) settle_ca=0.0ms(0) settle_ab=0.0ms(24270)
 [PROF] engine=event
 [PROF] tables: signals=754 sig_to_edge_pos=276 edge_signals=1 armed_input_ranges=0 dirty_signals=754 gate_lane_ops=1
-[PROF] vm_insns_total=8313572
+[PROF] vm_insns_total=8437898
 [PROF] write_observer: quiet=0 observed=0
 [PROF] clock_tree: roots=0 entries=0 eager_evals=0
 [PROF] settle_calls=63145 settle_iters=24299 max_iters=1 entry_evals=48603 unresolved_entries=0/7
 [PROF] settle_writes=36449 (75.0% of evals changed a signal, 12154 quiet) dep_edges=12210 (0.3 per write) repass_evals=0
 [PROF] two_state_evals=24241 (1 entries lowered)
-[PROF] simulation_loop=45384.3ms iters=1290654 avg=35.16µs/iter
+[PROF] simulation_loop=44835.5ms iters=1311378 avg=34.19µs/iter
 [COV] assertions: 2 sites (assert=2, assume=0, cover=0) — 61 passes, 0 fails
 [COV] coverage: 0 covergroup instances, 0 samples, 0 unique coverpoint values, 0 unique cross tuples
 [COV] wrote coverage DB to xezim_cov.json
-[PHASE] simulation: 45384.8ms
-[PHASE] total: 45472.4ms
+[PHASE] simulation: 44836.0ms
+[PHASE] total: 44922.4ms
 ------------------------------
 ------------------------------
-Simulation finished at time 41874569548 ($finish called)
+Simulation finished at time 42567586052 ($finish called)

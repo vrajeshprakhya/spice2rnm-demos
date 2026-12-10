@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": 1,
-    "timestamp_utc": "2026-12-10T00:58:01.813357+00:00",
+    "timestamp_utc": "2026-12-10T02:56:29.247044+00:00",
     "python": "3.14.3",
     "numpy": "2.5.5",
     "platform": "macOS-15.6-arm64-arm-64bit-Mach-O",
@@ -75,14 +75,14 @@
     "cost": {
       "pipeline": {
         "what": "the whole pipeline for this block",
-        "wall_s": 2.8887,
-        "cpu_s": 1.0687,
+        "wall_s": 2.8663,
+        "cpu_s": 1.0584,
         "scale": {}
       },
       "ac_sweep": {
         "what": "the .ac characterization sweep alone",
-        "wall_s": 0.007,
-        "cpu_s": 0.0043,
+        "wall_s": 0.0064,
+        "cpu_s": 0.0042,
         "scale": {}
       }
     },
@@ -359,8 +359,8 @@
       "cost": {
         "spice": {
           "what": "ngspice transient, the reference",
-          "wall_s": 0.2207,
-          "cpu_s": 0.2136,
+          "wall_s": 0.2259,
+          "cpu_s": 0.2188,
           "scale": {
             "span_s": 5.077193985480533e-07,
             "points": 5760,
@@ -369,8 +369,8 @@
         },
         "model": {
           "what": "xezim, the generated model",
-          "wall_s": 0.2466,
-          "cpu_s": 0.2449,
+          "wall_s": 0.2419,
+          "cpu_s": 0.2404,
           "scale": {
             "span_s": 5.077193985480533e-07,
             "elaborates": 1
@@ -405,16 +405,25 @@
   },
   "spec": {
     "notes": [
-      "no model credentials: set ANTHROPIC_API_KEY for Claude's own API, or AWS_REGION with AWS credentials for Amazon Bedrock; the spec cannot be read and every choice stays as it was"
+      "the phase environment needs a discrete control setting to sweep and this block has 0, so it was refused. A spec that rules out small-signal verification is saying NOT dc_ac, which is not the same as saying phase.",
+      "spec conflict: the spec says this block operates up to 4e+08 Hz, but the fitted model is only valid below 1.195e+08 Hz -- 3.3x lower. The duty check is held at the band: a model checked above the range it was fitted over fails for reasons that are nothing to do with the model. Either the spec's range is outside what this characterization covers, or the characterization needs to be run wider.",
+      "spec assertions: the document states no operating limit narrower than the characterized range; nothing to add beyond the measured checks",
+      "accepted kind, metric, clock_max_hz, clock_min_hz, input_duty_min, input_duty_max, duty_tolerance_pp, swing_lo, swing_hi",
+      "read as: Document titles the block \"DCC \u2014 Duty Cycle Corrector\"; \"Clock frequency | 50 | 200 | 400 | MHz\" gives min/max; \"Input duty cycle | 35 | 50 | 65 | %\"; \"Input and output swing rail to rail, 0 V to VDD\" with typical VDD 1.80 V; \"shall track the input duty cycle to within 1 percentage point\"; \"What matters is where the edges land, not the waveform shape\" and \"No AC specification\" imply timing metric and a phase/edge-based environment."
     ]
   },
   "uvm_ms": {
     "notes": [
-      "spec: no model credentials: set ANTHROPIC_API_KEY for Claude's own API, or AWS_REGION with AWS credentials for Amazon Bedrock; the spec cannot be read and every choice stays as it was",
-      "duty goldens: the circuit carries a -73.7 ps rise/fall skew, measured as the output duty moving with clock rate at a fixed input duty. That is 0.218 pp at 2.954e+07 Hz and scales in proportion to the clock. The generated model forms are symmetric -- a symmetric static curve driving a symmetric lag returns exactly 50.000% for a 50% input -- so this skew is a floor on the duty error that no amount of fitting removes.",
-      "duty goldens: 6 point(s) measured in ngspice, 1.477e+07..2.954e+07 Hz, input duty 40%..60%, output duty 39.74%..59.85%",
+      "spec: the phase environment needs a discrete control setting to sweep and this block has 0, so it was refused. A spec that rules out small-signal verification is saying NOT dc_ac, which is not the same as saying phase.",
+      "spec conflict: the spec says this block operates up to 4e+08 Hz, but the fitted model is only valid below 1.195e+08 Hz -- 3.3x lower. The duty check is held at the band: a model checked above the range it was fitted over fails for reasons that are nothing to do with the model. Either the spec's range is outside what this characterization covers, or the characterization needs to be run wider.",
+      "spec assertions: the document states no operating limit narrower than the characterized range; nothing to add beyond the measured checks",
+      "spec: accepted kind, metric, clock_max_hz, clock_min_hz, input_duty_min, input_duty_max, duty_tolerance_pp, swing_lo, swing_hi",
+      "read as: Document titles the block \"DCC \u2014 Duty Cycle Corrector\"; \"Clock frequency | 50 | 200 | 400 | MHz\" gives min/max; \"Input duty cycle | 35 | 50 | 65 | %\"; \"Input and output swing rail to rail, 0 V to VDD\" with typical VDD 1.80 V; \"shall track the input duty cycle to within 1 percentage point\"; \"What matters is where the edges land, not the waveform shape\" and \"No AC specification\" imply timing metric and a phase/edge-based environment.",
+      "duty goldens: clocked at 5e+07, 1.195e+08 Hz, from the spec's stated operating range rather than from the fitted poles",
+      "duty goldens: the circuit carries a -104.2 ps rise/fall skew, measured as the output duty moving with clock rate at a fixed input duty. That is 1.246 pp at 1.195e+08 Hz and scales in proportion to the clock. The generated model forms are symmetric -- a symmetric static curve driving a symmetric lag returns exactly 50.000% for a 50% input -- so this skew is a floor on the duty error that no amount of fitting removes.",
+      "duty goldens: 6 point(s) measured in ngspice, 5e+07..1.195e+08 Hz, input duty 35%..65%, output duty 33.86%..64.59%",
       "ac check: omitted: this model's small-signal gain at the bias is the static curve's local slope rather than H(0), so an ngspice .ac sweep is not a valid golden for it. The DC operating points are, and the large-signal behaviour is what the transient equivalence check covers.",
-      "duty check: 6 point(s), 1.477e+07..2.954e+07 Hz, input duty 40%..60%; golden output duty spans 20.108 pp, tolerance 0.500 pp"
+      "duty check: 6 point(s), 5e+07..1.195e+08 Hz, input duty 35%..65%; golden output duty spans 30.725 pp, tolerance 1.000 pp"
     ],
     "files": [
       "/Users/vrajeshprakhya/s2r_runs/dcc2/dcc_bridge.sv",

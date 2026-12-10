@@ -1,6 +1,6 @@
 # command : /Users/vrajeshprakhya/xezim_fix/target/release/xezim /Users/vrajeshprakhya/s2r_runs/lpf2/rc_lpf2_rnm.sv /Users/vrajeshprakhya/s2r_runs/lpf2/equivalence/small_signal/tb_small_signal.sv
-# started : 2026-12-10T00:57:50.604415+00:00
-# finished: 2026-12-10T00:57:50.604424+00:00
+# started : 2026-12-10T02:56:17.852841+00:00
+# finished: 2026-12-10T02:56:17.852851+00:00
 # exit    : 0
 
 --- stdout ---

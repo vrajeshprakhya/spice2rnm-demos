@@ -15,15 +15,15 @@
 // scheduled is not retimed, exactly as a real oscillator behaves.
 //
 // Tuning curve: 16 points measured from SPICE over 0.49..2.80 V
-// (18.5..805.4 MHz). Each point is the period counted over whole
+// (17.9..805.1 MHz). Each point is the period counted over whole
 // cycles of a transient whose timestep is a fixed fraction of that point's
 // own period, re-run at half that step to show the number stopped moving.
-// Held-out error on the 14 midpoints between them: 4.316% of period (1419.3 ps), worst at 2.7689 V.
-// In the MEASURED OPERATING BAND 1.7969..1.9045 V, taken from a golden
-// co-simulation run before this model existed: 0.002% (0.1 ps) over 4
-// held-out point(s), worst at 1.8911 V.
+// Held-out error on the 14 midpoints between them: 4.523% of period (1524.4 ps), worst at 2.7689 V.
+// In the MEASURED OPERATING BAND 1.7942..1.9070 V, taken from a golden
+// co-simulation run before this model existed: 0.002% (0.1 ps) over 5
+// held-out point(s), worst at 1.8929 V.
 // Measurement convergence: halving the timestep moved the
-// worst point by 0.053%. The held-out score above is
+// worst point by 0.044%. The held-out score above is
 // interpolation error ONLY -- it compares points measured one
 // way against a table built the same way, so it is blind to
 // anything the measurement gets wrong at every point alike.
@@ -36,25 +36,25 @@
 //======================================================================
 module ro_vco #(
   // Measured, at the control voltage this block was characterized around.
-  parameter real VDD_NOM  = 3.30489357,   // volts
-  parameter real DFDV_SUP = 4.499147891e+08,  // Hz per volt of supply
+  parameter real VDD_NOM  = 3.30334489,   // volts
+  parameter real DFDV_SUP = 4.501459076e+08,  // Hz per volt of supply
   // Sub-steps per half cycle. CHOSEN WHEN THIS FILE WAS GENERATED, from
   // the tuning table, the supply slope and the interval of any noise the
   // deck declares -- not from the ports at t = 0, which is what this
   // model used to do and which IEEE 1800 leaves unordered. The reasoning,
   // with the numbers it was made from:
   //   the deck declares 100 ps noise on dd. The fastest half period this
-  //   model can produce is 524 ps -- the table's 805.4 MHz plus 449.9
-  //   MHz/V over 10% of the 3.305 V nominal, no specification range being
+  //   model can produce is 524.2 ps -- the table's 805.1 MHz plus 450.1
+  //   MHz/V over 10% of the 3.303 V nominal, no specification range being
   //   given -- so tracking that noise at 2 samples per interval wants 10.5
-  //   sub-steps, and the next power of two is 16 (step 32.75 ps).
+  //   sub-steps, and the next power of two is 16 (step 32.76 ps).
   parameter int  SUB = 16,
   // THE FASTEST HALF PERIOD THIS MODEL CAN PRODUCE, in femtoseconds: the
   // tuning table's highest frequency plus the supply term at its assumed
   // margin. The table is clamped, so the tuning part cannot exceed it;
   // the supply part is linear in DFDV_SUP and can, which is why a margin
   // is carried rather than the nominal.
-  parameter real T_HALF_MIN_FS = 524036.816411,
+  parameter real T_HALF_MIN_FS = 524201.081210,
   // THE SUB-STEP. A constant, and written as an expression of the two
   // parameters above rather than as a number, so that overriding SUB at
   // instantiation rescales the step with it -- which is what the
@@ -111,22 +111,22 @@ module ro_vco #(
   // see an all-zero table.
   bit tab_loaded;
   function automatic void load_tab();
-      VC[0] = 0.495000; FO[0] = 8.054393864e+08;
-      VC[1] = 0.783750; FO[1] = 7.363663985e+08;
-      VC[2] = 1.072500; FO[2] = 6.646902117e+08;
-      VC[3] = 1.361250; FO[3] = 5.820530399e+08;
-      VC[4] = 1.650000; FO[4] = 4.795527436e+08;
-      VC[5] = 1.796867; FO[5] = 4.227273360e+08;
-      VC[6] = 1.823778; FO[6] = 4.122705571e+08;
-      VC[7] = 1.850689; FO[7] = 4.018429376e+08;
-      VC[8] = 1.877601; FO[8] = 3.914606515e+08;
-      VC[9] = 1.904512; FO[9] = 3.811366099e+08;
-      VC[10] = 1.938750; FO[10] = 3.680980932e+08;
-      VC[11] = 2.227500; FO[11] = 2.593867550e+08;
-      VC[12] = 2.516250; FO[12] = 1.394266643e+08;
-      VC[13] = 2.660625; FO[13] = 7.689365754e+07;
-      VC[14] = 2.732812; FO[14] = 4.509969891e+07;
-      VC[15] = 2.805000; FO[15] = 1.845908856e+07;
+      VC[0] = 0.495000; FO[0] = 8.051337286e+08;
+      VC[1] = 0.783750; FO[1] = 7.360367826e+08;
+      VC[2] = 1.072500; FO[2] = 6.642975638e+08;
+      VC[3] = 1.361250; FO[3] = 5.815274135e+08;
+      VC[4] = 1.650000; FO[4] = 4.788739043e+08;
+      VC[5] = 1.794157; FO[5] = 4.230723195e+08;
+      VC[6] = 1.822357; FO[6] = 4.121114727e+08;
+      VC[7] = 1.850558; FO[7] = 4.011830732e+08;
+      VC[8] = 1.878758; FO[8] = 3.903056021e+08;
+      VC[9] = 1.906959; FO[9] = 3.794935660e+08;
+      VC[10] = 1.938750; FO[10] = 3.673931353e+08;
+      VC[11] = 2.227500; FO[11] = 2.586368373e+08;
+      VC[12] = 2.516250; FO[12] = 1.385415152e+08;
+      VC[13] = 2.660625; FO[13] = 7.603177695e+07;
+      VC[14] = 2.732812; FO[14] = 4.424388432e+07;
+      VC[15] = 2.805000; FO[15] = 1.790346589e+07;
     tab_loaded = 1'b1;
   endfunction
 
@@ -206,7 +206,7 @@ module ro_vco #(
     f = freq_of(v) + DFDV_SUP * (supply_eff(vs) - VDD_NOM);
     // A zero delay here would spin the scheduler forever rather than model
     // a stopped oscillator, so floor it at the slowest tabulated rate.
-    if (f <= 0.0) return 1.0e15 / (2.0 * 1.845908856e+07);
+    if (f <= 0.0) return 1.0e15 / (2.0 * 1.790346589e+07);
     return 1.0e15 / (2.0 * f);
   endfunction
 

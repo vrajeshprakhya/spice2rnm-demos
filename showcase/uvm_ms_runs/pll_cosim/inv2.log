@@ -33,7 +33,7 @@ In file included from /Users/vrajeshprakhya/uvm-core/src/base/uvm_base.svh:125,
 [compile]   inv2_ms_pkg.sv: package inv2_ms_pkg
 [compile] (10/10) parsing top_inv2_ms.sv
 [compile]   top_inv2_ms.sv: module top
-[PHASE] compilation: 119.2ms
+[PHASE] compilation: 115.8ms
 [EVENT-EDGE] ARMED mode ON: 0 input signals, 0 fanout edges
 [EVENT-EDGE] measure (timestamp): 3 edge blocks, 0 gateable, 0 gateable-with-EMPTY-data-reads, avg data-reads/gateable=0.00
 [EVENT-EDGE] SKIP mode ON (sim_time >= 0) — skipping gateable flop fires with no data-input change
@@ -59,64 +59,64 @@ UVM_INFO @ 0: reporter [RNTST] Running test inv2_ms_test...
 UVM_INFO /Users/vrajeshprakhya/uvm-core/src/base/uvm_traversal.svh(345) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
 UVM_WARNING /Users/vrajeshprakhya/uvm-core/src/base/uvm_traversal.svh(314) @ 0: reporter [NO_VISIT_CHECK] Because UVM_REGEX_NO_DPI is defined, no uvm component name constraints will be checked
 UVM_INFO inv2_ms_pkg.sv(330) @ 0: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 0, level = 0.000000 V, response = 0.000000 V
-UVM_INFO inv2_ms_pkg.sv(330) @ 1097400: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 1, level = 0.087324 V, response = 0.000000 V
-UVM_INFO inv2_ms_pkg.sv(330) @ 1829000: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 2, level = 0.174648 V, response = 0.000000 V
-UVM_INFO inv2_ms_pkg.sv(330) @ 2560600: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 3, level = 0.261973 V, response = 0.000000 V
-UVM_INFO inv2_ms_pkg.sv(330) @ 3292200: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 4, level = 0.349297 V, response = 0.000000 V
-UVM_INFO inv2_ms_pkg.sv(330) @ 4389600: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 5, level = 0.436621 V, response = 0.000000 V
-UVM_INFO inv2_ms_pkg.sv(330) @ 5487000: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 6, level = 0.523945 V, response = 0.000000 V
-UVM_INFO inv2_ms_pkg.sv(330) @ 6584400: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 7, level = 0.611269 V, response = 0.000000 V
-UVM_INFO inv2_ms_pkg.sv(330) @ 7681800: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 8, level = 0.698594 V, response = 0.000000 V
-UVM_INFO inv2_ms_pkg.sv(330) @ 8779200: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 9, level = 0.785918 V, response = 0.000000 V
-UVM_INFO inv2_ms_pkg.sv(330) @ 9876600: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 10, level = 0.873242 V, response = 0.000000 V
-UVM_INFO inv2_ms_pkg.sv(330) @ 10974000: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 11, level = 0.960566 V, response = 0.000000 V
-UVM_INFO inv2_ms_pkg.sv(330) @ 12071400: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 12, level = 1.047890 V, response = 0.000000 V
-UVM_INFO inv2_ms_pkg.sv(330) @ 13168800: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 13, level = 1.135215 V, response = 0.000000 V
-UVM_INFO inv2_ms_pkg.sv(330) @ 14266200: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 14, level = 1.222539 V, response = 0.000000 V
-UVM_INFO inv2_ms_pkg.sv(330) @ 15363600: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 15, level = 1.309863 V, response = 0.000000 V
-UVM_INFO inv2_ms_pkg.sv(330) @ 16461000: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 16, level = 1.397187 V, response = 0.000000 V
-UVM_INFO inv2_ms_pkg.sv(330) @ 17558400: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 17, level = 1.484511 V, response = 0.000000 V
-UVM_INFO inv2_ms_pkg.sv(330) @ 18655800: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 18, level = 1.571836 V, response = 0.000000 V
-UVM_INFO inv2_ms_pkg.sv(330) @ 19753200: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 19, level = 1.659160 V, response = 0.000000 V
-UVM_INFO inv2_ms_pkg.sv(330) @ 20850600: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 20, level = 1.746484 V, response = 0.000000 V
-UVM_INFO inv2_ms_pkg.sv(330) @ 21948000: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 21, level = 1.833808 V, response = 0.000000 V
-UVM_INFO inv2_ms_pkg.sv(330) @ 23045400: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 22, level = 1.921132 V, response = 0.000000 V
-UVM_INFO inv2_ms_pkg.sv(330) @ 24142800: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 23, level = 2.008457 V, response = 0.000000 V
-UVM_INFO inv2_ms_pkg.sv(330) @ 25240200: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 24, level = 2.095781 V, response = 0.000000 V
-UVM_INFO inv2_ms_pkg.sv(330) @ 26337600: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 25, level = 2.183105 V, response = 0.000000 V
-UVM_INFO inv2_ms_pkg.sv(330) @ 27435000: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 26, level = 2.270429 V, response = 0.000000 V
-UVM_INFO inv2_ms_pkg.sv(330) @ 28532400: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 27, level = 2.357753 V, response = 0.000000 V
-UVM_INFO inv2_ms_pkg.sv(330) @ 29629800: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 28, level = 2.445078 V, response = 0.000000 V
-UVM_INFO inv2_ms_pkg.sv(330) @ 30727200: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 29, level = 2.532402 V, response = 0.000000 V
-UVM_INFO inv2_ms_pkg.sv(330) @ 31824600: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 30, level = 2.619726 V, response = 0.000000 V
-UVM_INFO inv2_ms_pkg.sv(330) @ 32922000: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 31, level = 2.707050 V, response = 0.000000 V
-UVM_INFO inv2_ms_pkg.sv(330) @ 34019400: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 32, level = 2.794374 V, response = 0.000000 V
-UVM_INFO inv2_ms_pkg.sv(330) @ 35116800: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 33, level = 2.881699 V, response = 0.000000 V
-UVM_INFO inv2_ms_pkg.sv(330) @ 36214200: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 34, level = 2.969023 V, response = 0.000000 V
-UVM_INFO inv2_ms_pkg.sv(330) @ 37311600: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 35, level = 3.056347 V, response = 0.000000 V
-UVM_INFO inv2_ms_pkg.sv(330) @ 38043200: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 36, level = 3.143671 V, response = 0.000000 V
-UVM_INFO inv2_ms_pkg.sv(330) @ 38774800: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 37, level = 3.230995 V, response = 0.000000 V
-UVM_INFO inv2_ms_pkg.sv(330) @ 39506400: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 38, level = 3.318320 V, response = 0.000000 V
-UVM_INFO inv2_ms_pkg.sv(330) @ 40238000: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 39, level = 3.405644 V, response = 0.000000 V
-UVM_INFO inv2_ms_pkg.sv(330) @ 40969600: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 40, level = 3.492968 V, response = 0.000000 V
-UVM_INFO inv2_ms_pkg.sv(330) @ 41701200: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 1, level = 0.087324 V, response = 0.000000 V
-UVM_INFO inv2_ms_pkg.sv(330) @ 42798600: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 34, level = 2.969023 V, response = 0.000000 V
-UVM_INFO inv2_ms_pkg.sv(330) @ 43896000: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 8, level = 0.698594 V, response = 0.000000 V
-UVM_INFO inv2_ms_pkg.sv(330) @ 44993400: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 11, level = 0.960566 V, response = 0.000000 V
-UVM_INFO inv2_ms_pkg.sv(330) @ 46090800: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 11, level = 0.960566 V, response = 0.000000 V
-UVM_INFO inv2_ms_pkg.sv(330) @ 46822400: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 14, level = 1.222539 V, response = 0.000000 V
-UVM_INFO inv2_ms_pkg.sv(330) @ 47919800: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 33, level = 2.881699 V, response = 0.000000 V
-UVM_INFO inv2_ms_pkg.sv(330) @ 49017200: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 32, level = 2.794374 V, response = 0.000000 V
-UVM_INFO inv2_ms_pkg.sv(330) @ 50114600: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 37, level = 3.230995 V, response = 0.000000 V
-UVM_INFO inv2_ms_pkg.sv(330) @ 51212000: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 14, level = 1.222539 V, response = 0.000000 V
-UVM_INFO inv2_ms_pkg.sv(330) @ 52309400: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 35, level = 3.056347 V, response = 0.000000 V
-UVM_INFO inv2_ms_pkg.sv(330) @ 53406800: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 17, level = 1.484511 V, response = 0.000000 V
-UVM_INFO inv2_ms_pkg.sv(330) @ 54504200: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 25, level = 2.183105 V, response = 0.000000 V
-UVM_INFO inv2_ms_pkg.sv(330) @ 55601600: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 27, level = 2.357753 V, response = 0.000000 V
-UVM_INFO inv2_ms_pkg.sv(330) @ 56699000: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 19, level = 1.659160 V, response = 0.000000 V
-UVM_INFO inv2_ms_scoreboard.svh(241) @ 63649194: uvm_test_top.tb.sb [SB_SUMMARY] dc checks=56 failed=0 | worst err 0.000000 V at in = 0.000000 V (tol 0.006600 V)
-UVM_INFO inv2_ms_scoreboard.svh(250) @ 63649194: uvm_test_top.tb.sb [SB_SUMMARY] ac checks=0 (no AC golden was generated for this model)
-UVM_INFO /Users/vrajeshprakhya/uvm-core/src/base/uvm_report_server.svh(1009) @ 63649194: reporter [UVM/REPORT/SERVER] 
+UVM_INFO inv2_ms_pkg.sv(330) @ 1109469: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 1, level = 0.087074 V, response = 0.000000 V
+UVM_INFO inv2_ms_pkg.sv(330) @ 1849115: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 2, level = 0.174148 V, response = 0.000000 V
+UVM_INFO inv2_ms_pkg.sv(330) @ 2588761: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 3, level = 0.261222 V, response = 0.000000 V
+UVM_INFO inv2_ms_pkg.sv(330) @ 3328407: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 4, level = 0.348296 V, response = 0.000000 V
+UVM_INFO inv2_ms_pkg.sv(330) @ 4437876: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 5, level = 0.435370 V, response = 0.000000 V
+UVM_INFO inv2_ms_pkg.sv(330) @ 5547345: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 6, level = 0.522444 V, response = 0.000000 V
+UVM_INFO inv2_ms_pkg.sv(330) @ 7026637: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 7, level = 0.609518 V, response = 0.000000 V
+UVM_INFO inv2_ms_pkg.sv(330) @ 8505929: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 8, level = 0.696592 V, response = 0.000000 V
+UVM_INFO inv2_ms_pkg.sv(330) @ 9985221: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 9, level = 0.783666 V, response = 0.000000 V
+UVM_INFO inv2_ms_pkg.sv(330) @ 11464513: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 10, level = 0.870740 V, response = 0.000000 V
+UVM_INFO inv2_ms_pkg.sv(330) @ 12943805: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 11, level = 0.957814 V, response = 0.000000 V
+UVM_INFO inv2_ms_pkg.sv(330) @ 14423097: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 12, level = 1.044888 V, response = 0.000000 V
+UVM_INFO inv2_ms_pkg.sv(330) @ 15902389: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 13, level = 1.131962 V, response = 0.000000 V
+UVM_INFO inv2_ms_pkg.sv(330) @ 17381681: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 14, level = 1.219036 V, response = 0.000000 V
+UVM_INFO inv2_ms_pkg.sv(330) @ 18860973: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 15, level = 1.306110 V, response = 0.000000 V
+UVM_INFO inv2_ms_pkg.sv(330) @ 20340265: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 16, level = 1.393184 V, response = 0.000000 V
+UVM_INFO inv2_ms_pkg.sv(330) @ 21819557: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 17, level = 1.480258 V, response = 0.000000 V
+UVM_INFO inv2_ms_pkg.sv(330) @ 23298849: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 18, level = 1.567332 V, response = 0.000000 V
+UVM_INFO inv2_ms_pkg.sv(330) @ 24778141: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 19, level = 1.654406 V, response = 0.000000 V
+UVM_INFO inv2_ms_pkg.sv(330) @ 26627256: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 20, level = 1.741480 V, response = 0.000000 V
+UVM_INFO inv2_ms_pkg.sv(330) @ 28476371: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 21, level = 1.828554 V, response = 0.000000 V
+UVM_INFO inv2_ms_pkg.sv(330) @ 30325486: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 22, level = 1.915628 V, response = 0.000000 V
+UVM_INFO inv2_ms_pkg.sv(330) @ 32174601: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 23, level = 2.002702 V, response = 0.000000 V
+UVM_INFO inv2_ms_pkg.sv(330) @ 33653893: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 24, level = 2.089776 V, response = 0.000000 V
+UVM_INFO inv2_ms_pkg.sv(330) @ 35133185: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 25, level = 2.176850 V, response = 0.000000 V
+UVM_INFO inv2_ms_pkg.sv(330) @ 36612477: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 26, level = 2.263924 V, response = 0.000000 V
+UVM_INFO inv2_ms_pkg.sv(330) @ 38091769: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 27, level = 2.350998 V, response = 0.000000 V
+UVM_INFO inv2_ms_pkg.sv(330) @ 39571061: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 28, level = 2.438072 V, response = 0.000000 V
+UVM_INFO inv2_ms_pkg.sv(330) @ 41050353: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 29, level = 2.525146 V, response = 0.000000 V
+UVM_INFO inv2_ms_pkg.sv(330) @ 42529645: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 30, level = 2.612220 V, response = 0.000000 V
+UVM_INFO inv2_ms_pkg.sv(330) @ 44008937: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 31, level = 2.699294 V, response = 0.000000 V
+UVM_INFO inv2_ms_pkg.sv(330) @ 45488229: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 32, level = 2.786368 V, response = 0.000000 V
+UVM_INFO inv2_ms_pkg.sv(330) @ 46967521: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 33, level = 2.873442 V, response = 0.000000 V
+UVM_INFO inv2_ms_pkg.sv(330) @ 48446813: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 34, level = 2.960516 V, response = 0.000000 V
+UVM_INFO inv2_ms_pkg.sv(330) @ 49556282: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 35, level = 3.047590 V, response = 0.000000 V
+UVM_INFO inv2_ms_pkg.sv(330) @ 50665751: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 36, level = 3.134664 V, response = 0.000000 V
+UVM_INFO inv2_ms_pkg.sv(330) @ 51405397: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 37, level = 3.221738 V, response = 0.000000 V
+UVM_INFO inv2_ms_pkg.sv(330) @ 52145043: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 38, level = 3.308812 V, response = 0.000000 V
+UVM_INFO inv2_ms_pkg.sv(330) @ 52884689: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 39, level = 3.395886 V, response = 0.000000 V
+UVM_INFO inv2_ms_pkg.sv(330) @ 53624335: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 40, level = 3.482960 V, response = 0.000000 V
+UVM_INFO inv2_ms_pkg.sv(330) @ 54363981: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 1, level = 0.087074 V, response = 0.000000 V
+UVM_INFO inv2_ms_pkg.sv(330) @ 56213096: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 34, level = 2.960516 V, response = 0.000000 V
+UVM_INFO inv2_ms_pkg.sv(330) @ 58062211: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 8, level = 0.696592 V, response = 0.000000 V
+UVM_INFO inv2_ms_pkg.sv(330) @ 59911326: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 11, level = 0.957814 V, response = 0.000000 V
+UVM_INFO inv2_ms_pkg.sv(330) @ 61390618: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 11, level = 0.957814 V, response = 0.000000 V
+UVM_INFO inv2_ms_pkg.sv(330) @ 62130264: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 14, level = 1.219036 V, response = 0.000000 V
+UVM_INFO inv2_ms_pkg.sv(330) @ 63609556: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 33, level = 2.873442 V, response = 0.000000 V
+UVM_INFO inv2_ms_pkg.sv(330) @ 65458671: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 32, level = 2.786368 V, response = 0.000000 V
+UVM_INFO inv2_ms_pkg.sv(330) @ 66937963: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 37, level = 3.221738 V, response = 0.000000 V
+UVM_INFO inv2_ms_pkg.sv(330) @ 68417255: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 14, level = 1.219036 V, response = 0.000000 V
+UVM_INFO inv2_ms_pkg.sv(330) @ 70266370: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 35, level = 3.047590 V, response = 0.000000 V
+UVM_INFO inv2_ms_pkg.sv(330) @ 72115485: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 17, level = 1.480258 V, response = 0.000000 V
+UVM_INFO inv2_ms_pkg.sv(330) @ 73964600: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 25, level = 2.176850 V, response = 0.000000 V
+UVM_INFO inv2_ms_pkg.sv(330) @ 75813715: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 27, level = 2.350998 V, response = 0.000000 V
+UVM_INFO inv2_ms_pkg.sv(330) @ 77293007: uvm_test_top.tb.agent.driver [inv2_ms_driver] pushing DC  idx = 19, level = 1.654406 V, response = 0.000000 V
+UVM_INFO inv2_ms_scoreboard.svh(241) @ 85059291: uvm_test_top.tb.sb [SB_SUMMARY] dc checks=56 failed=0 | worst err 0.000001 V at in = 1.567332 V (tol 0.006600 V)
+UVM_INFO inv2_ms_scoreboard.svh(250) @ 85059291: uvm_test_top.tb.sb [SB_SUMMARY] ac checks=0 (no AC golden was generated for this model)
+UVM_INFO /Users/vrajeshprakhya/uvm-core/src/base/uvm_report_server.svh(1009) @ 85059291: reporter [UVM/REPORT/SERVER] 
 --- UVM Report Summary ---
 
 ** Report counts by severity
@@ -135,51 +135,51 @@ UVM_FATAL :    0
 [inv2_ms_driver]    56
 
 [PROF] settle=0.0ms edges=0.0ms nba=0.0ms process=0.0ms snap=0.0ms sched=0.0ms clocking=0.0ms cond=0.0ms late=0.0ms
-[PROF] condition_waiter_rechecks=2269
+[PROF] condition_waiter_rechecks=2434
 [PROF] vm_direct_calls=438
-[PROF] local_meta_reapplies=39896
+[PROF] local_meta_reapplies=36688
 [PROF] local_meta_swaps=11967 local_meta_scans=1
-[PROF] edge_waiters=0.0ms edge_cg=0.0ms waiter_iters=140190
+[PROF] edge_waiters=0.0ms edge_cg=0.0ms waiter_iters=111878
 [PROF] clocks_only_detect=0 nba_elided=0 (iters with clocks-only scan / NBAs dropped at eval because value matched signal_table)
-[PROF] edge_detect=0.0ms edge_exec=0.0ms edges_fired=17099 insns=4014730 ns_per_insn=0.0 fallbacks=36746
+[PROF] edge_detect=0.0ms edge_exec=0.0ms edges_fired=13449 insns=2531783 ns_per_insn=0.0 fallbacks=31480
 [FUSE] array-read-NBA fusions (static sites): 0
 [FUSE] packed-loop NBA copies (static sites): 0
 [FUSE] packed blocking fills (dynamic executions): 0
-[FUSE] const-operand ALU fusions (static sites): Add=21 Eq=33 CaseEq=28 Xor=0 And=0 Or=0 Mul=7 Sub=14 total=103
+[FUSE] const-operand ALU fusions (static sites): Add=20 Eq=33 CaseEq=28 Xor=0 And=0 Or=0 Mul=7 Sub=14 total=102
 [FUSE] Move-into-assign forwards (static sites): 0
-[FUSE] copies forwarded into readers (static sites): 167
+[FUSE] copies forwarded into readers (static sites): 149
 [FUSE] provably-unsigned scrubs elided (static sites): 20
 [FUSE] AddC2 superinstructions (static sites): 0
-[PROF] fallback_reason                  Expr_Call_new: count=     382 total=    24.3ms avg=   63.6µs
-[PROF] fallback_reason                      Assertion: count=   15007 total=    16.5ms avg=    1.1µs
-[PROF] fallback_reason                   ident_lookup: count=     995 total=    16.1ms avg=   16.2µs
-[PROF] fallback_reason               nba_intra_timing: count=   16932 total=     9.9ms avg=    0.6µs
-[PROF] fallback_reason Expr_Call_func_not_single_ident: count=    1183 total=     5.2ms avg=    4.4µs
-[PROF] fallback_reason               Expr_Call_impure: count=      56 total=     3.3ms avg=   59.5µs
-[PROF] fallback_reason                  Expr_NamedArg: count=     161 total=     1.6ms avg=   10.1µs
+[PROF] fallback_reason                  Expr_Call_new: count=     382 total=    24.3ms avg=   63.5µs
+[PROF] fallback_reason                   ident_lookup: count=     995 total=    15.9ms avg=   16.0µs
+[PROF] fallback_reason                      Assertion: count=   13392 total=    14.4ms avg=    1.1µs
+[PROF] fallback_reason               nba_intra_timing: count=   13335 total=     7.8ms avg=    0.6µs
+[PROF] fallback_reason Expr_Call_func_not_single_ident: count=    1183 total=     5.1ms avg=    4.3µs
+[PROF] fallback_reason                  Expr_NamedArg: count=     161 total=     1.6ms avg=    9.8µs
 [PROF] fallback_reason                   Stmt_Foreach: count=     169 total=     0.6ms avg=    3.4µs
 [PROF] fallback_reason               SystemCall_other: count=     456 total=     0.5ms avg=    1.1µs
-[PROF] fallback_reason             Expr_syscall_other: count=     607 total=     0.3ms avg=    0.6µs
+[PROF] fallback_reason             Expr_syscall_other: count=     607 total=     0.3ms avg=    0.5µs
 [PROF] fallback_reason            method_class_shadow: count=     137 total=     0.3ms avg=    2.3µs
 [PROF] fallback_reason                   EventTrigger: count=     512 total=     0.3ms avg=    0.5µs
-[PROF] fallback_reason              Expr_MemberAccess: count=      58 total=     0.2ms avg=    3.7µs
-[PROF] fallback_reason          method_receiver_field: count=      35 total=     0.1ms avg=    3.8µs
-[PROF] fallback_reason          blocking_frame_target: count=       2 total=     0.0ms avg=    8.5µs
-[PROF] settle_dc=0.0ms(45020) settle_ca=0.0ms(0) settle_ab=0.0ms(15007)
+[PROF] fallback_reason              Expr_MemberAccess: count=      58 total=     0.2ms avg=    3.6µs
+[PROF] fallback_reason          method_receiver_field: count=      35 total=     0.1ms avg=    3.7µs
+[PROF] fallback_reason          blocking_frame_target: count=       2 total=     0.0ms avg=    8.6µs
+[PROF] fallback_reason               Expr_Call_impure: count=      55 total=     0.0ms avg=    0.0µs
+[PROF] settle_dc=0.0ms(40123) settle_ca=0.0ms(0) settle_ab=0.0ms(13336)
 [PROF] engine=event
-[PROF] tables: signals=1691 sig_to_edge_pos=363 edge_signals=3 armed_input_ranges=0 dirty_signals=1691 gate_lane_ops=0
-[PROF] vm_insns_total=4014730
+[PROF] tables: signals=1578 sig_to_edge_pos=354 edge_signals=2 armed_input_ranges=0 dirty_signals=1578 gate_lane_ops=0
+[PROF] vm_insns_total=2531783
 [PROF] write_observer: quiet=0 observed=0
 [PROF] clock_tree: roots=0 entries=0 eager_evals=0
-[PROF] settle_calls=17532 settle_iters=15061 max_iters=1 entry_evals=60027 unresolved_entries=0/7
-[PROF] settle_writes=45823 (76.3% of evals changed a signal, 14204 quiet) dep_edges=45823 (1.0 per write) repass_evals=0
+[PROF] settle_calls=13828 settle_iters=13447 max_iters=1 entry_evals=53459 unresolved_entries=0/6
+[PROF] settle_writes=40120 (75.0% of evals changed a signal, 13339 quiet) dep_edges=40064 (1.0 per write) repass_evals=0
 [PROF] two_state_evals=56 (0 entries lowered)
-[PROF] simulation_loop=541.8ms iters=17203 avg=31.49µs/iter
-[COV] assertions: 4 sites (assert=4, assume=0, cover=0) — 15007 passes, 0 fails
+[PROF] simulation_loop=527.1ms iters=13609 avg=38.73µs/iter
+[COV] assertions: 5 sites (assert=5, assume=0, cover=0) — 13392 passes, 0 fails
 [COV] coverage: 0 covergroup instances, 0 samples, 0 unique coverpoint values, 0 unique cross tuples
 [COV] wrote coverage DB to xezim_cov.json
-[PHASE] simulation: 542.3ms
-[PHASE] total: 661.5ms
+[PHASE] simulation: 527.6ms
+[PHASE] total: 643.4ms
 ------------------------------
 ------------------------------
-Simulation finished at time 63649194 ($finish called)
+Simulation finished at time 85059291 ($finish called)

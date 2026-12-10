@@ -279,7 +279,7 @@ rules 5-8: the model in circuits, in xezim
     model against the file, port 12: signal -7 to 7 mV, largest gap 0.428 mV at 4.340 ns, rms 0.082 mV  within
     SystemVerilog against Python: 1.53e-14 V  PASS
   circuit B: p1 src 10, p2 10000, p3 50, p4 10000, p5 50, p6 10000, p7 50, p8 10000, p9 50, p10 10000, p11 50, p12 10000
-    xezim: 2.3 s for 6000 steps
+    xezim: 2.4 s for 6000 steps
     model against the file, port 1: signal -412 to 415 mV, largest gap 0.575 mV at 5.335 ns, rms 0.110 mV  within
     model against the file, port 2: signal -590 to 486 mV, largest gap 7.145 mV at 4.945 ns, rms 1.747 mV  within | quiet line: rms gap 1.7% of its 105.66 mV rms signal  within
     model against the file, port 3: signal -81 to 73 mV, largest gap 2.295 mV at 5.345 ns, rms 0.462 mV  within | quiet line: rms gap 3.1% of its 14.76 mV rms signal  within

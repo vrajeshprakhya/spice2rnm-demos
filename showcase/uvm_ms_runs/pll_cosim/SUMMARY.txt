@@ -1,27 +1,27 @@
 UVM-MS environments of pll_cosim, run from the sources published in ../../pll_cosim/env/.
-Written by showcase/run_uvm_ms.sh at 2026-12-10T02:41:02Z.
+Written by showcase/run_uvm_ms.sh at 2026-12-10T03:06:09Z.
 xezim: xezim version 0.11.6 (git d9d09b14)
 UVM:   /Users/vrajeshprakhya/uvm-core/src
 
 The time is the simulator's own [PHASE] total from each log, not wall clock.
 
-  cosim      finished     20464.4ms  UVM_ERROR=0 UVM_FATAL=0  (no UVM report summary: $finish pre-empts report_phase)
-    [SB_SUMMARY] system checks=7 failed=0 inconclusive=1 | 116012 boundary crossings observed through the MS bridge
-    aout: 1151 periods, mean 2.500810 ns, rms jitter 12.1898 ps, pk-pk 74.7210 ps
+  cosim      finished     19600.6ms  UVM_ERROR=0 UVM_FATAL=0  (no UVM report summary: $finish pre-empts report_phase)
+    [SB_SUMMARY] system checks=7 failed=0 inconclusive=0 | 116012 boundary crossings observed through the MS bridge
+    aout: 1151 periods, mean 2.500817 ns, rms jitter 12.1459 ps, pk-pk 76.1470 ps
 
-  inv1       finished       665.7ms  UVM_ERROR=0 UVM_FATAL=0
-    [SB_SUMMARY] dc checks=56 failed=0 | worst err 0.000000 V at in = 0.000000 V (tol 0.006600 V)
+  inv1       finished       646.5ms  UVM_ERROR=0 UVM_FATAL=0
+    [SB_SUMMARY] dc checks=56 failed=0 | worst err 0.000001 V at in = 1.598132 V (tol 0.006600 V)
     [SB_SUMMARY] ac checks=0 (no AC golden was generated for this model)
     [SB_SUMMARY]     2
 
-  inv2       finished       661.5ms  UVM_ERROR=0 UVM_FATAL=0
-    [SB_SUMMARY] dc checks=56 failed=0 | worst err 0.000000 V at in = 0.000000 V (tol 0.006600 V)
+  inv2       finished       643.4ms  UVM_ERROR=0 UVM_FATAL=0
+    [SB_SUMMARY] dc checks=56 failed=0 | worst err 0.000001 V at in = 1.567332 V (tol 0.006600 V)
     [SB_SUMMARY] ac checks=0 (no AC golden was generated for this model)
     [SB_SUMMARY]     2
 
-  ro_vco     finished     45472.4ms  UVM_ERROR=0 UVM_FATAL=0
-    [SB_SUMMARY] vco breakpoint checks=16 failed=0 | worst 0.001% of period
-    [SB_SUMMARY] vco held-out checks=4 failed=0 | worst 0.003% at 1.8911 V (tol 2.000%), judged inside the measured band 1.7969..1.9045 V
-    [SB_SUMMARY] vco outside the band: 10 point(s) reported, worst 4.316% at 2.7689 V -- where the loop does not go
+  ro_vco     finished     44922.4ms  UVM_ERROR=0 UVM_FATAL=0
+    [SB_SUMMARY] vco breakpoint checks=16 failed=0 | worst 0.002% of period
+    [SB_SUMMARY] vco held-out checks=5 failed=0 | worst 0.001% at 1.7944 V (tol 2.000%), judged inside the measured band 1.7942..1.9070 V
+    [SB_SUMMARY] vco outside the band: 9 point(s) reported, worst 4.521% at 2.7689 V -- where the loop does not go
     [SB_SUMMARY]     3
 
