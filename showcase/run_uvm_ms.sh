@@ -46,6 +46,9 @@ export UVM_SRC=${UVM_SRC:-$HOME/iverilog-unified/uvm-core/src}
 export UVM_MS_LIB=${UVM_MS_LIB:-$HOME/uvm_ms_demo/ms}
 export XEZIM=${XEZIM:-$HOME/xezim/target/release/xezim}
 export RTL_DIR=${RTL_DIR:-$HOME/s2r_runs/demo4_pll_deck}
+# The summary's time column is the simulator's own [PHASE] total, which
+# xezim prints only when asked (it used to by default).
+export XEZIM_VERBOSE=${XEZIM_VERBOSE:-1}
 
 ONLY=""; SUMMARY_ONLY=0
 while [ $# -gt 0 ]; do
@@ -161,9 +164,18 @@ for case_dir in "$HERE"/*/; do
   } > "$sum"
   echo "== $c"
 
-  for envdir in "$case_dir"env/*/uvm_ms/; do
-    [ -d "$envdir" ] || continue
-    blk=$(basename "$(dirname "$envdir")")
+  # An environment is published either in env/<blk>/uvm_ms/ or flat in
+  # env/<blk>/ (the oscillator's, since its range checks moved to a real
+  # port). Looking only for uvm_ms/ skipped the flat one silently.
+  for blkdir in "$case_dir"env/*/; do
+    blk=$(basename "$blkdir")
+    if [ -d "${blkdir}uvm_ms" ]; then
+      envdir="${blkdir}uvm_ms/"
+    elif ls "$blkdir"run_*_ms.sh >/dev/null 2>&1; then
+      envdir="$blkdir"
+    else
+      continue
+    fi
     script=$(cd "$envdir" && ls run_*.sh 2>/dev/null | head -1)
     [ -n "$script" ] || continue
     log="$out/$blk.log"
