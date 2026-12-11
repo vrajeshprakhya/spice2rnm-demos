@@ -36,6 +36,7 @@ merely describing what that would look like. Its own README says so.
 | [`lpf2_house/`](lpf2_house/) | the filter again | the same circuit generated against an existing model library — see below |
 | [`pll_cosim/`](pll_cosim/) | phase-locked loop | five blocks by four characterisation routes, composed and checked against the transistors in SV–SPICE co-simulation |
 | [`pll_nocosim/`](pll_nocosim/) | the same PLL | the same netlist with **no SPICE in the loop**: bands off the deck and the specification, and the loop closed around the customer's RTL in pure SystemVerilog |
+| [`bus12_sparams/`](bus12_sparams/) | 6-wire coupled bus, 12-port Touchstone | **S-parameters**: all 144 terms — reflections, throughs and crosstalk — in one SystemVerilog model on summing user-defined-nettype ports, built from the file alone with no netlist; the eight n-port rules pass, and the model is raced against SPICE on the same circuit (`race.log`) |
 
 The two PLL cases are the same circuit answered two ways, and the
 difference is what each is for.
