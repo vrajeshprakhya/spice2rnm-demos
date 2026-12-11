@@ -7,10 +7,10 @@
 # MODEL THAT PASSES THE EIGHT N-PORT RULES AND SIMULATES FASTER THAN SPICE
 # ON THE SAME CIRCUIT.
 #
-# Demo 5 models one transmission of a four-port. This one models every
-# term of a twelve-port: 144 of them, reflections, throughs and the
-# crosstalk between every pair of wires, in one model whose ports are
-# real-number nets you wire into a testbench.
+# This demo models every term of a twelve-port: 144 of them,
+# reflections, throughs and the crosstalk between every pair of wires,
+# in one model whose ports are real-number nets you wire into a
+# testbench.
 #
 # The file is SYNTHETIC, made in act 1 from a coupled-line model. That is
 # deliberate -- the exact answer is known at every frequency -- and it is

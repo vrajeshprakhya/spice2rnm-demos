@@ -36,31 +36,6 @@ merely describing what that would look like. Its own README says so.
 | [`lpf2_house/`](lpf2_house/) | the filter again | the same circuit generated against an existing model library — see below |
 | [`pll_cosim/`](pll_cosim/) | phase-locked loop | five blocks by four characterisation routes, composed and checked against the transistors in SV–SPICE co-simulation |
 | [`pll_nocosim/`](pll_nocosim/) | the same PLL | the same netlist with **no SPICE in the loop**: bands off the deck and the specification, and the loop closed around the customer's RTL in pure SystemVerilog |
-| [`ctle_sparams/`](ctle_sparams/) | CTLE equaliser | **S-parameters**: the differential transmission SDD21 measured from the transistors and from the shipped model, compared — with the port match and the mode conversion measured and reported as *not modelled* |
-| [`ctle_sparams_house/`](ctle_sparams_house/) | the CTLE again | the same S-parameter run against the same library: the one-way SDD21 model on the house's `ng_anet` instead of `wreal` — see below |
-
-`ctle_sparams/` is the only case here whose deliverable is a
-**measurement rather than a model**, and the only one that states in its
-own verdict what it does not cover.
-
-Both sides of its comparison are simulations. SDD21 of the circuit comes
-from ngspice's `.sp` analysis with four RF ports on the deck; SDD21 of
-the model comes from driving the generated SystemVerilog with a sine at
-each frequency and reading its amplitude and phase back out by I/Q
-demodulation — never from evaluating the fitted equation, which would
-describe the fit rather than the file that ships. The two decks are the
-same netlist under the same ports, built by one function, so the
-comparison does not rest on two code paths having agreed about what the
-terminations were.
-
-What it does not claim is in `verdict.txt` next to what it does: the
-input match, the output match and both mode-conversion terms are
-measured from the transistors and printed, because an S-parameter port
-carries two travelling waves and a real-number net carries one value per
-tick, so a reflection coefficient has nowhere to live in it. The bars
-cover the whole measured sweep, up to 10 GHz: the model's integration
-step is sized from those bars, so ten of its steps fit in every period
-it is judged at.
 
 The two PLL cases are the same circuit answered two ways, and the
 difference is what each is for.
@@ -174,7 +149,6 @@ lpf2/
 | a model with **wreal** ports | [`lpf2/rc_lpf2_rnm.sv`](lpf2/rc_lpf2_rnm.sv) — what `--model-ports wreal` emits, and the default here |
 | a model with plain **`real`** ports | [`lpf2_house/rc_lpf2_rnm.sv`](lpf2_house/rc_lpf2_rnm.sv) |
 | a model with **UDN** ports, on a library's own nettype | [`lpf2_house/rc_lpf2_rnm_ng_anet.sv`](lpf2_house/rc_lpf2_rnm_ng_anet.sv) |
-| an **S-parameter** model with **UDN** ports, on a library's own nettype | [`ctle_sparams_house/ctle_sp_ports_rnm_ng_anet.sv`](ctle_sparams_house/ctle_sp_ports_rnm_ng_anet.sv) |
 | a **UDN declaration** the tool generated | [`lpf2/rc_lpf2_ms_types_pkg.sv`](lpf2/rc_lpf2_ms_types_pkg.sv) |
 | a **UDN declaration** a customer already had | [`house_lib/ng_ams_pkg.sv`](house_lib/ng_ams_pkg.sv) |
 | an environment on **its own** nettype | [`lpf2/top_rc_lpf2_ms.sv`](lpf2/top_rc_lpf2_ms.sv) |
@@ -318,26 +292,6 @@ then verified: which of several declared nettypes is the living standard
 is often stated only in a comment, and whatever the tool concludes is
 re-checked against the file that supposedly shows it before anything uses
 it. A claim the file does not support is refused, and the run says so.
-
-The CTLE joins the same library the same way.
-[`ctle_sparams_house/`](ctle_sparams_house/) is demo 5's S-parameter run
-again, with `--style-from house_lib --model-ports house`. Its verdict
-is the same as `ctle_sparams/`'s. The core differs only in its ports
-(`real` here, `wreal` there), and
-`ctle_sp_ports_rnm_ng_anet.sv` presents it on `ng_anet`. The refresh
-compiles that boundary against `house_lib/ng_ams_pkg.sv` before
-publishing it.
-
-It is still the **one-way SDD21 model**, not the n-port model
-`bus12_sparams/` uses, and that is deliberate. A UDN n-port carries
-every S-term on summing nets, so energy flows both ways, which is
-right for a passive, reciprocal interconnect. The CTLE is an
-amplifier. Its file is not reciprocal (|S<sub>ij</sub> − S<sub>ji</sub>|
-reaches 0.37) and its ports are not on one reference impedance
-(50/50/1000/1000 Ω), so spice2rnm refuses `--touchstone-model nport`
-for it. What the house net changes is how the model *connects*, not
-what it models: port match and mode conversion are still measured and
-reported, not modelled.
 
 ## Running the environments yourself
 

@@ -12,7 +12,6 @@ one question.
 | `demo_4a_pll_cosim.sh` | phase-locked loop | three characterisation problems in one netlist, composed and checked against the transistors on the design's own co-simulation testbench |
 | `demo_4b_pll_nocosim.sh` | the same PLL | the same circuit with no co-simulation anywhere: operating bands read off the deck and the specification instead of probed, and the loop closed around the customer's RTL in pure SystemVerilog |
 | `demo_4c_pll_knob_noise.sh` | the same PLL, noise on the knob | demo 4a with the shake moved from the supply to the loop filter's resistors: the filter model carries that noise, each source is replay-checked, and the loop is checked against the transistors again |
-| `demo_5_sparams_ctle.sh` | CTLE, four ports | S-parameters from the transistors: the differential transmission SDD21 modelled and measured from the shipped model in the simulator; port match and mode conversion measured and reported, not modelled |
 | `demo_7_sparams_bus12.sh` | 6-wire coupled bus, 12-port Touchstone | every one of the 144 S-parameter terms in one SystemVerilog model: the eight n-port rules passed, and the model raced against SPICE on the same circuit |
 
 Demos 4a and 4b are the same circuit from opposite ends. Demo 4a starts from a
@@ -114,7 +113,7 @@ install.
 ```
 demo_1_lpf.sh  demo_2_dcc.sh  demo_3_pi.sh
 demo_4a_pll_cosim.sh  demo_4b_pll_nocosim.sh  demo_4c_pll_knob_noise.sh
-demo_5_sparams_ctle.sh  demo_7_sparams_bus12.sh
+demo_7_sparams_bus12.sh
 netlists/
   rc_lpf2.cir    the two-pole filter: demo 1's input
   dcc.cir        the duty-cycle corrector: demo 2
@@ -124,8 +123,6 @@ netlists/
   pll_analog_knob.cir  demo 4c's deck: the same PLL, quiet supply,
                  thermal noise (1000x, a stress case) on the loop
                  filter's three resistors
-  ctle_sp.cir    the CTLE: demo 5's deck
-  ctle_sp_ports.json  its four ports: net, reference impedance, role
 rtl/
   pll/           the PLL's digital half: pfd.sv and divn.sv, the RTL
                  both PLL demos instantiate, and tb_pll.sv, the
@@ -156,7 +153,6 @@ specs/
   rc_lpf2_spec.md  the filter's specification, in English
   dcc_spec.md      the duty-cycle corrector's -- demo 2 reads it
   pll_spec.md      the PLL's -- demo 4b's third input
-  ctle_sp_spec.md  the CTLE's bands and bars -- demo 5 judges by it
 ```
 
 The harness scripts write under `~/s2r_runs/` and are called by the demos

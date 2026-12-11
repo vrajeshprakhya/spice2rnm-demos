@@ -134,12 +134,6 @@ CASES = {
 }
 
 NOT_RACED_CASES = {
-    "ctle_sparams": (
-        "Not raced. SPICE answers this question in the frequency domain, one "
-        "small-signal solve per frequency, while the model has to be run in "
-        "time until each tone settles. The two are different calculations, "
-        "so a ratio of their run times would not mean 'the model is N times "
-        "faster' at anything a user would do."),
     "lpf2_house": (
         "Not raced separately: the same circuit and the same model as lpf2, "
         "generated in the house style. See ../lpf2/timing.txt."),

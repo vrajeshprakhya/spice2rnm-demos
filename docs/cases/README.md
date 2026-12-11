@@ -72,14 +72,3 @@ and a *shared* libngspice, which is a different ngspice build from the
 standalone binary the first three cases use. The script looks for each piece
 before it does any work, and if one is missing it stops there and says which
 piece and where to get it, rather than failing twelve minutes into a run.
-
-## One case the whitepaper does not cover
-
-[`../../showcase/ctle_sparams/`](../../showcase/ctle_sparams/) is a fifth
-demonstration, added after the whitepaper build these pages quote. It is the
-only case in the repository whose deliverable is a **measurement rather than
-a model**: the differential transmission SDD21 of a CTLE equaliser, measured
-from the transistors and from the shipped model and compared, with the port
-match and the mode conversion measured and reported as *not modelled*. It is
-described in [`../../showcase/README.md`](../../showcase/README.md) and run by
-`demo_5_sparams_ctle.sh`.
