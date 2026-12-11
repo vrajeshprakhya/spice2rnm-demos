@@ -1,7 +1,7 @@
-Last curated: 2026-12-10T22:54:41Z  (ctle_sparams_house)
+Last curated: 2026-12-11T02:02:14Z  (pll_nocosim)
 Whole showcase: 2026-12-10T03:06:08Z  (last full refresh)
-spice2rnm:  3f4b61a
-demos:      7e5aadb
+spice2rnm:  9759908
+demos:      0ceb298
 xezim:      d9d09b14
 xezim-core: unknown
 
@@ -30,13 +30,13 @@ LLM note: this refresh ran with spice2rnm's model options REACHABLE (the
   the previous stamp of these cases recorded.
 
 Cases: when each was curated, at which revisions, from which run
-  lpf2                2026-12-10T03:06:08Z  spice2rnm 5b6178b  demos 99ec5d0  xezim d9d09b14  xezim-core unknown  run lpf2 finished 2026-12-10T02:56Z
-  dcc2                2026-12-10T03:06:08Z  spice2rnm 5b6178b  demos 99ec5d0  xezim d9d09b14  xezim-core unknown  run dcc2 finished 2026-12-10T02:56Z
-  pi                  2026-12-10T03:06:08Z  spice2rnm 5b6178b  demos 99ec5d0  xezim d9d09b14  xezim-core unknown  run demo3_pi finished 2026-12-10T02:56Z
-  pll_cosim           2026-12-10T03:06:08Z  spice2rnm 5b6178b  demos 99ec5d0  xezim d9d09b14  xezim-core unknown  run demo4_pll finished 2026-12-10T03:00Z
-  pll_nocosim         2026-12-10T03:06:08Z  spice2rnm 5b6178b  demos 99ec5d0  xezim d9d09b14  xezim-core unknown  run demo4b_pll finished 2026-12-10T02:53Z
-  lpf2_house          2026-12-10T03:06:08Z  spice2rnm 5b6178b  demos 99ec5d0  xezim d9d09b14  xezim-core unknown  run lpf2 finished 2026-12-10T02:56Z
-  bus12_sparams       2026-12-10T03:06:08Z  spice2rnm 5b6178b  demos 99ec5d0  xezim d9d09b14  xezim-core unknown  run bus12_sparams finished 2026-12-10T03:02Z
+  lpf2           2026-12-10T03:06:08Z  spice2rnm 5b6178b  demos 99ec5d0  xezim d9d09b14  xezim-core unknown  run lpf2 finished 2026-12-10T02:56Z
+  dcc2           2026-12-10T03:06:08Z  spice2rnm 5b6178b  demos 99ec5d0  xezim d9d09b14  xezim-core unknown  run dcc2 finished 2026-12-10T02:56Z
+  pi             2026-12-10T03:06:08Z  spice2rnm 5b6178b  demos 99ec5d0  xezim d9d09b14  xezim-core unknown  run demo3_pi finished 2026-12-10T02:56Z
+  pll_cosim      2026-12-10T03:06:08Z  spice2rnm 5b6178b  demos 99ec5d0  xezim d9d09b14  xezim-core unknown  run demo4_pll finished 2026-12-10T03:00Z
+  pll_nocosim    2026-12-11T02:02:14Z  spice2rnm 9759908  demos 0ceb298  xezim d9d09b14  xezim-core unknown  run demo4b_pll finished 2026-12-11T01:59Z
+  lpf2_house     2026-12-10T03:06:08Z  spice2rnm 5b6178b  demos 99ec5d0  xezim d9d09b14  xezim-core unknown  run lpf2 finished 2026-12-10T02:56Z
+  bus12_sparams  2026-12-10T03:06:08Z  spice2rnm 5b6178b  demos 99ec5d0  xezim d9d09b14  xezim-core unknown  run bus12_sparams finished 2026-12-10T03:02Z
 
 Run summary (from the last full refresh, 2026-12-10T03:06:08Z):
     demo_1_lpf.sh      16 s   exit 0

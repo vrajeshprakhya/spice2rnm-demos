@@ -7,14 +7,14 @@ generated model. Each side gets one CPU core: ngspice is limited to
 1 thread, and the model uses one core as it is.
 
   what                SPICE           model           simulated time          model is
-  inverter inv1       0.568 s         0.388 s         14.11 ns each           1.46x faster
-  inverter inv2       0.613 s         0.761 s         21.12 ns each           1.24x SLOWER
-  loop filter lpfilt  0.0208 s        0.0172 s        3.556 us each           too close to call (1.21x)
+  inverter inv1       0.192 s         0.137 s         14.11 ns each           1.4x faster
+  inverter inv2       0.193 s         0.273 s         21.12 ns each           1.41x SLOWER
+  loop filter lpfilt  0.00814 s       0.00779 s       3.556 us each           too close to call (1.04x)
 
 Notes:
-  - inverter inv1: over 3 runs SPICE took 0.564 s to 0.573 s and the model 0.382 s to 0.421 s; the table shows the median of each.
-  - inverter inv2: over 3 runs SPICE took 0.579 s to 0.618 s and the model 0.745 s to 0.778 s; the table shows the median of each.
-  - loop filter lpfilt: over 3 runs SPICE took 0.0181 s to 0.027 s and the model 0.0162 s to 0.027 s; the table shows the median of each.
+  - inverter inv1: over 3 runs SPICE took 0.191 s to 0.197 s and the model 0.136 s to 0.137 s; the table shows the median of each.
+  - inverter inv2: over 3 runs SPICE took 0.192 s to 0.194 s and the model 0.272 s to 0.273 s; the table shows the median of each.
+  - loop filter lpfilt: over 3 runs SPICE took 0.00797 s to 0.00839 s and the model 0.00727 s to 0.00807 s; the table shows the median of each.
   - too close to call: the two medians are within 10%, or the two sides' times overlap, so neither side is shown to be faster. The ratio in brackets is SPICE time over model time.
   - ro_vco: not raced, oscillator: its SPICE side is the characterisation sweep, not a deck kept beside the model's run.
   - cpump: not raced, charge pump: the same.
@@ -28,8 +28,8 @@ check left in the run directory, from a scratch copy.
 
 ngspice threads: 1, set in a .spiceinit beside each deck.
 Most cores used in any run (CPU time over wall time): SPICE 1.00, model 1.00.
-Measured 2026-12-02T18:05Z on 11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz (8 hardware threads).
-Run directory ~/s2r_runs/demo4b_pll (finished 2026-12-02T16:52Z).
-Simulators: ngspice-46; xezim built as 71944931 (its checkout is at 71944931).
+Measured 2026-12-11T02:02Z on Apple M4 Max (16 hardware threads).
+Run directory ~/s2r_runs/demo4b_pll (finished 2026-12-11T01:59Z).
+Simulators: ngspice-46; xezim built as d9d09b14-dirty (its checkout is at d9d09b14).
 The model raced is the one in that run directory; STAMP says
 which spice2rnm revision made the run.
