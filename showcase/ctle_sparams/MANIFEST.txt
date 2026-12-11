@@ -1,4 +1,0 @@
-Not published for ctle_sparams, with sizes in bytes:
-
-        2022  model_sparams/sparam_model.log
-        5297  model_sparams/tb_ctle_sp_ports_rnm_sparam.sv

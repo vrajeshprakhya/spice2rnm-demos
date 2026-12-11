@@ -10,8 +10,7 @@
 #   ./refresh.sh --no-run     curate from the existing run directories
 #                             (only for iterating on the curation itself)
 #   ./refresh.sh --only CASE  curate ONE case (lpf2, dcc2, pi, pll_cosim,
-#                             pll_nocosim, ctle_sparams, ctle_sparams_house,
-#                             bus12_sparams)
+#                             pll_nocosim, bus12_sparams)
 #                             and leave the
 #                             others alone.
 #                             Implies --no-run. STAMP is per case: this
@@ -27,7 +26,7 @@ RUNS="$HOME/s2r_runs"
 ONLY=""
 if [ "${1:-}" = "--only" ]; then
   ONLY="${2:-}"
-  [ -n "$ONLY" ] || { echo "--only needs a case name: lpf2, dcc2, pi, pll_cosim, pll_nocosim, ctle_sparams or bus12_sparams"; exit 1; }
+  [ -n "$ONLY" ] || { echo "--only needs a case name: lpf2, dcc2, pi, pll_cosim, pll_nocosim or bus12_sparams"; exit 1; }
   set -- --no-run
 fi
 
@@ -191,36 +190,6 @@ if [ "${1:-}" != "--no-run" ]; then
   [ "$n" -ge 3 ] || { echo "house-style case produced only $n file(s)"; exit 1; }
   echo "  lpf2_house: $n files"
 
-  # The CTLE against the same library: demo 5's S-parameter run with
-  # --model-ports house. Still the one-way SDD21 model -- an amplifier is
-  # neither passive-reciprocal nor on one reference impedance, so the
-  # n-port model does not apply -- but its boundary is the house's
-  # summing ng_anet rather than wreal. Needs spice2rnm with #106: before
-  # it, this route dropped the flag silently and shipped real ports, so
-  # a missing boundary file stops the refresh rather than publishing that.
-  echo "generating the house-style CTLE:"
-  rm -rf "$HERE/ctle_sparams_house"
-  ( cd "$S2R" && python3 -m spice2rnm "$DEMOS/netlists/ctle_sp.cir" \
-      --sparam-ports "$DEMOS/netlists/ctle_sp_ports.json" \
-      --spec "$DEMOS/specs/ctle_sp_spec.md" \
-      --out-dir "$HERE/ctle_sparams_house" \
-      --ngspice-bin "$NGSPICE" \
-      --xezim-bin "${XEZIM:-$HOME/xezim/target/release/xezim}" \
-      --style-from "$HERE/house_lib" --model-ports house ) \
-    | grep -E "port boundary|^VERDICT" | sed 's/^/  /'
-  c="$HERE/ctle_sparams_house"
-  [ -f "$c/model/ctle_sp_ports_rnm_ng_anet.sv" ] || {
-    echo "house-style CTLE: no ng_anet boundary (spice2rnm without #106?)"; exit 1; }
-  mv "$c"/model/*.sv "$c"/
-  find "$c" -mindepth 1 -maxdepth 1 -type d -exec rm -rf {} +
-  find "$c" -mindepth 1 -maxdepth 1 -type f ! -name '*.sv' \
-    ! -name 'verdict.txt' ! -name 'sdd21_compare.csv' -delete
-  # The boundary has to compile against the library it claims to join.
-  "${XEZIM:-$HOME/xezim/target/release/xezim}" --max-time 1ns \
-      "$HERE/house_lib/ng_ams_pkg.sv" "$c/ctle_sp_ports_rnm.sv" \
-      "$c/ctle_sp_ports_rnm_ng_anet.sv" >/dev/null 2>&1 || {
-    echo "house-style CTLE: boundary does not compile against house_lib"; exit 1; }
-  echo "  ctle_sparams_house: $(ls "$c" | wc -l | tr -d ' ') files"
 fi
 
 # The PLL curates differently, for two reasons.
@@ -588,44 +557,6 @@ PY
   echo "  $name/equivalence: $n file(s) published, $(grep -c '^  ' "$man") trace(s) manifested"
 }
 
-# The S-parameter case curates differently again: its deliverables are
-# not models but MEASUREMENTS -- two Touchstone files from the
-# transistors, one from the shipped model, the comparison as CSV and as
-# a verdict, and the overlays. The generated model comes too, because
-# the claim is about that file and a reader should be able to open the
-# thing being claimed about. The run's scratch (the characterisation
-# decks, the raw .sp data, the harness logs) does not.
-curate_sparams() {  # src-dir, dest-name
-  local src="$RUNS/$1" dst="$HERE/$2"
-  [ -d "$src" ] || { echo "MISSING run dir: $src (run demo_5 first)"; return 0; }
-  rm -rf "$dst"; mkdir -p "$dst"
-  local n=0 f
-  for f in "$src"/*.s*p "$src"/sdd21_compare.csv "$src"/verdict.txt \
-           "$src"/sparam_verify.json "$src"/*.png \
-           "$src"/ctle_sp_ports.cir "$src"/model/*_rnm.sv \
-           "$DEMOS"/netlists/ctle_sp.cir "$DEMOS"/netlists/ctle_sp_ports.json; do
-    [ -f "$f" ] || continue
-    cp "$f" "$dst/"; n=$((n + 1))
-  done
-  # A measurement case with no measurement in it is a broken refresh.
-  for need in verdict.txt sdd21_compare.csv ctle_sp.s4p; do
-    [ -f "$dst/$need" ] || { echo "curation for $2 has no $need"; exit 1; }
-  done
-  [ "$n" -ge 8 ] || { echo "curation for $2 found only $n file(s)"; exit 1; }
-  # The measurement bench is not published, but listed, like every other
-  # case's benches: an unlisted file is one nobody knows to regenerate.
-  if [ -d "$src/model_sparams" ]; then
-    {
-      echo "Not published for $2, with sizes in bytes:"
-      echo
-      (cd "$src" && find model_sparams -type f | sort) | while read -r f; do
-        printf '  %10s  %s\n' "$(wc -c < "$src/$f" | tr -d " ")" "$f"
-      done
-    } > "$dst/MANIFEST.txt"
-  fi
-  echo "  $2: $n files"
-}
-
 # The 12-port case is a MODEL from a Touchstone file, not a netlist: the
 # generated SystemVerilog and its package, the fitted model, the tool's
 # report and verdict on the eight n-port rules, the fit's log, and the race
@@ -668,7 +599,6 @@ want dcc2 && curate dcc2      dcc2
 want pi   && curate demo3_pi  pi
 want pll_cosim && curate_pll demo4_pll pll_cosim
 want pll_nocosim && curate_nocosim demo4b_pll pll_nocosim
-want ctle_sparams && curate_sparams ctle_sparams ctle_sparams
 want bus12_sparams && curate_bus12 bus12_sparams bus12_sparams
 
 echo "curating waveform pictures:"
@@ -709,7 +639,7 @@ race() {  # case
     | grep -E "racing|x faster|x SLOWER|too close to call \(|NOT TIMED|Not raced|no run directory" \
     | sed "s/^ */  $1: /" || true
 }
-for c in lpf2 dcc2 pi pll_cosim pll_nocosim ctle_sparams lpf2_house; do
+for c in lpf2 dcc2 pi pll_cosim pll_nocosim lpf2_house; do
   if want "$c" && [ -d "$HERE/$c" ]; then race "$c"; fi
 done
 
@@ -717,7 +647,7 @@ done
 # files the customer does not have. This gate exists because both have
 # happened; the generators were fixed, and this keeps them fixed.
 leaks=$(grep -rln "/home/$(id -un)" "$HERE"/lpf2 "$HERE"/dcc2 "$HERE"/pi \
-          "$HERE"/lpf2_house "$HERE"/ctle_sparams_house "$HERE"/pll_cosim "$HERE"/pll_nocosim \
+          "$HERE"/lpf2_house "$HERE"/pll_cosim "$HERE"/pll_nocosim \
           "$HERE"/bus12_sparams \
           --include='*.sv' --include='*.svh' --include='*.sh' \
           --include='*.svg' --include='*.html' --include='timing.*' \
@@ -743,7 +673,7 @@ fi
 if [ -n "${ONLY:-}" ]; then
   CURATED="$ONLY"
 else
-  CURATED="lpf2 dcc2 pi pll_cosim pll_nocosim lpf2_house ctle_sparams ctle_sparams_house bus12_sparams"
+  CURATED="lpf2 dcc2 pi pll_cosim pll_nocosim lpf2_house bus12_sparams"
 fi
 
 XEZIM_BIN="${XEZIM:-$HOME/xezim/target/release/xezim}"
@@ -771,13 +701,10 @@ python3 - "$HERE/STAMP" "$NOW" "$REVS" "$CURATED" "$RUNS" \
 import os, re, sys, time
 path, now, revs, curated, runs, mode, summary = sys.argv[1:8]
 curated = curated.split()
-# ctle_sparams was curated and announced as "stamped" but never listed
-# here, so no STAMP said which revisions produced it.
 ORDER = ["lpf2", "dcc2", "pi", "pll_cosim", "pll_nocosim", "lpf2_house",
-         "ctle_sparams", "ctle_sparams_house", "bus12_sparams"]
+         "bus12_sparams"]
 RUN_OF = {"lpf2": "lpf2", "dcc2": "dcc2", "pi": "demo3_pi", "pll_cosim": "demo4_pll",
           "pll_nocosim": "demo4b_pll", "lpf2_house": "lpf2",
-          "ctle_sparams": "ctle_sparams", "ctle_sparams_house": "ctle_sparams",
           "bus12_sparams": "bus12_sparams"}
 
 # What the previous stamp said, line by line per case, and its run summary.
