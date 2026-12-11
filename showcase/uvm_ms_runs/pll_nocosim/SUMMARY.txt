@@ -1,27 +1,27 @@
 UVM-MS environments of pll_nocosim, run from the sources published in ../../pll_nocosim/env/.
-Written by showcase/run_uvm_ms.sh at 2026-12-10T03:07:15Z.
+Written by showcase/run_uvm_ms.sh at 2026-12-11T02:02:14Z.
 xezim: xezim version 0.11.6 (git d9d09b14)
 UVM:   /Users/vrajeshprakhya/uvm-core/src
 
 The time is the simulator's own [PHASE] total from each log, not wall clock.
 
-  inv1       finished       645.2ms  UVM_ERROR=0 UVM_FATAL=0
+  inv1       finished       648.6ms  UVM_ERROR=0 UVM_FATAL=0
     [SB_SUMMARY] dc checks=56 failed=0 | worst err 0.000001 V at in = 1.567500 V (tol 0.006600 V)
     [SB_SUMMARY] ac checks=0 (no AC golden was generated for this model)
     [SB_SUMMARY]     2
 
-  inv2       finished       666.3ms  UVM_ERROR=0 UVM_FATAL=0
+  inv2       finished       667.6ms  UVM_ERROR=0 UVM_FATAL=0
     [SB_SUMMARY] dc checks=56 failed=0 | worst err 0.000000 V at in = 0.000000 V (tol 0.006600 V)
     [SB_SUMMARY] ac checks=0 (no AC golden was generated for this model)
     [SB_SUMMARY]     2
 
-  ro_vco     finished     44699.4ms  UVM_ERROR=0 UVM_FATAL=0
+  ro_vco     finished     45275.9ms  UVM_ERROR=0 UVM_FATAL=0
     [SB_SUMMARY] vco breakpoint checks=15 failed=0 | worst 0.000% of period
-    [SB_SUMMARY] vco held-out checks=5 failed=0 | worst 0.023% at 1.9000 V (tol 2.000%), judged inside the measured band 1.6500..2.0500 V
+    [SB_SUMMARY] vco held-out checks=5 failed=0 | worst 0.023% at 1.9000 V (tol 2.000%), judged inside the declared band 1.6500..2.0500 V
     [SB_SUMMARY] vco outside the band: 9 point(s) reported, worst 4.986% at 2.7689 V -- where the loop does not go
     [SB_SUMMARY]     3
 
-  rtl_loop   finished     96097.8ms  UVM_ERROR=0 UVM_FATAL=0
+  rtl_loop   finished     96776.0ms  UVM_ERROR=0 UVM_FATAL=0
     [SB_SUMMARY] rate checks=3 failed=0 | worst +0.0094% against 2.000% [SPEC]
     [SB_SUMMARY] control-window checks=3 failed=0 | the specification states 1.7500..1.9500 V [SPEC]
     [SB_SUMMARY] tuning-curve checks=3 failed=0 | worst 0.80 mV from where the MEASURED curve puts that frequency [MEASURED]
