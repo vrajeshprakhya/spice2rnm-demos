@@ -1,4 +1,4 @@
-# command : /Users/vrajeshprakhya/xezim/target/release/xezim /Users/vrajeshprakhya/s2r_runs/dcc2/dcc_rnm.sv /Users/vrajeshprakhya/s2r_runs/dcc2/equivalence/tb_equiv.sv
+# command : ~/xezim/target/release/xezim ~/s2r_runs/dcc2/dcc_rnm.sv ~/s2r_runs/dcc2/equivalence/tb_equiv.sv
 # started : 2026-12-14T04:55:36.931757+00:00
 # finished: 2026-12-14T04:55:36.931766+00:00
 # exit    : 0

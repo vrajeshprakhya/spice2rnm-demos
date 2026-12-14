@@ -6,30 +6,30 @@
     "numpy": "2.5.5",
     "platform": "macOS-15.6-arm64-arm-64bit-Mach-O",
     "argv": [
-      "/Users/vrajeshprakhya/spice2rnm/spice2rnm/__main__.py",
-      "/Users/vrajeshprakhya/s2r_runs/demo4b_pll_deck/pll_analog.cir",
-      "/Users/vrajeshprakhya/s2r_runs/demo4b_pll_deck/pfd.sv",
-      "/Users/vrajeshprakhya/s2r_runs/demo4b_pll_deck/divn.sv",
+      "~/spice2rnm/spice2rnm/__main__.py",
+      "~/s2r_runs/demo4b_pll_deck/pll_analog.cir",
+      "~/s2r_runs/demo4b_pll_deck/pfd.sv",
+      "~/s2r_runs/demo4b_pll_deck/divn.sv",
       "--hierarchical",
       "--emit-assertions",
       "--spec",
-      "/Users/vrajeshprakhya/s2r_runs/demo4b_pll_deck/pll_spec.md",
+      "~/s2r_runs/demo4b_pll_deck/pll_spec.md",
       "--derive-pll-loop",
       "--emit-uvm-ms",
       "--uvm-ms-lib",
-      "/Users/vrajeshprakhya/uvm_ms_demo/ms",
+      "~/uvm_ms_demo/ms",
       "--out-dir",
-      "/Users/vrajeshprakhya/s2r_runs/demo4b_pll",
+      "~/s2r_runs/demo4b_pll",
       "--ngspice-bin",
-      "/Users/vrajeshprakhya/ngspice-install/bin/ngspice",
+      "~/ngspice-install/bin/ngspice",
       "--xezim-bin",
-      "/Users/vrajeshprakhya/xezim_fix/target/release/xezim"
+      "~/xezim_fix/target/release/xezim"
     ],
-    "cwd": "/Users/vrajeshprakhya/spice2rnm",
+    "cwd": "~/spice2rnm",
     "license": "",
-    "netlist": "/Users/vrajeshprakhya/s2r_runs/demo4b_pll_deck/pll_analog.cir",
-    "ngspice_bin": "/Users/vrajeshprakhya/ngspice-install/bin/ngspice",
-    "xezim_bin": "/Users/vrajeshprakhya/xezim_fix/target/release/xezim"
+    "netlist": "~/s2r_runs/demo4b_pll_deck/pll_analog.cir",
+    "ngspice_bin": "~/ngspice-install/bin/ngspice",
+    "xezim_bin": "~/xezim_fix/target/release/xezim"
   },
   "result_type": "HierarchicalPipelineResult",
   "result": {
@@ -1008,20 +1008,20 @@
           "band_hz": 24701595524.877,
           "uvm_ms_environment": null,
           "uvm_ms_files": [
-            "/Users/vrajeshprakhya/s2r_runs/demo4b_pll/inv1/uvm_ms/inv1_ms_types_pkg.sv",
-            "/Users/vrajeshprakhya/s2r_runs/demo4b_pll/inv1/uvm_ms/inv1_proxy_pkg.sv",
-            "/Users/vrajeshprakhya/s2r_runs/demo4b_pll/inv1/uvm_ms/inv1_dms.sv",
-            "/Users/vrajeshprakhya/s2r_runs/demo4b_pll/inv1/uvm_ms/inv1_bridge_core.sv",
-            "/Users/vrajeshprakhya/s2r_runs/demo4b_pll/inv1/uvm_ms/inv1_bridge.sv",
-            "/Users/vrajeshprakhya/s2r_runs/demo4b_pll/inv1/uvm_ms/inv1_ms_pkg.sv",
-            "/Users/vrajeshprakhya/s2r_runs/demo4b_pll/inv1/uvm_ms/inv1_ms_scoreboard.svh",
-            "/Users/vrajeshprakhya/s2r_runs/demo4b_pll/inv1/uvm_ms/inv1_ms_tb.svh",
-            "/Users/vrajeshprakhya/s2r_runs/demo4b_pll/inv1/uvm_ms/inv1_ms_test.svh",
-            "/Users/vrajeshprakhya/s2r_runs/demo4b_pll/inv1/uvm_ms/top_inv1_ms.sv",
-            "/Users/vrajeshprakhya/s2r_runs/demo4b_pll/inv1/uvm_ms/run_inv1_ms.sh"
+            "~/s2r_runs/demo4b_pll/inv1/uvm_ms/inv1_ms_types_pkg.sv",
+            "~/s2r_runs/demo4b_pll/inv1/uvm_ms/inv1_proxy_pkg.sv",
+            "~/s2r_runs/demo4b_pll/inv1/uvm_ms/inv1_dms.sv",
+            "~/s2r_runs/demo4b_pll/inv1/uvm_ms/inv1_bridge_core.sv",
+            "~/s2r_runs/demo4b_pll/inv1/uvm_ms/inv1_bridge.sv",
+            "~/s2r_runs/demo4b_pll/inv1/uvm_ms/inv1_ms_pkg.sv",
+            "~/s2r_runs/demo4b_pll/inv1/uvm_ms/inv1_ms_scoreboard.svh",
+            "~/s2r_runs/demo4b_pll/inv1/uvm_ms/inv1_ms_tb.svh",
+            "~/s2r_runs/demo4b_pll/inv1/uvm_ms/inv1_ms_test.svh",
+            "~/s2r_runs/demo4b_pll/inv1/uvm_ms/top_inv1_ms.sv",
+            "~/s2r_runs/demo4b_pll/inv1/uvm_ms/run_inv1_ms.sh"
           ],
           "dc_bias": 1.65,
-          "sv_path": "/Users/vrajeshprakhya/s2r_runs/demo4b_pll/inv1/inv1.sv",
+          "sv_path": "~/s2r_runs/demo4b_pll/inv1/inv1.sv",
           "sv_text": {
             "__omitted__": "bulk field; written to its own file",
             "chars": 35446
@@ -1112,7 +1112,7 @@
             "n_compared": 40318,
             "stim_min": -0.02988738279796538,
             "stim_max": 3.324041817865412,
-            "compare_csv_path": "/Users/vrajeshprakhya/s2r_runs/demo4b_pll/inv1/equivalence/waveform_compare.csv",
+            "compare_csv_path": "~/s2r_runs/demo4b_pll/inv1/equivalence/waveform_compare.csv",
             "vcd_path": null,
             "warnings": [
               "replaced value spec of input source 'VCTX_IN' with PWL stimulus"
@@ -2231,20 +2231,20 @@
           "band_hz": 20555605659.188087,
           "uvm_ms_environment": null,
           "uvm_ms_files": [
-            "/Users/vrajeshprakhya/s2r_runs/demo4b_pll/inv2/uvm_ms/inv2_ms_types_pkg.sv",
-            "/Users/vrajeshprakhya/s2r_runs/demo4b_pll/inv2/uvm_ms/inv2_proxy_pkg.sv",
-            "/Users/vrajeshprakhya/s2r_runs/demo4b_pll/inv2/uvm_ms/inv2_dms.sv",
-            "/Users/vrajeshprakhya/s2r_runs/demo4b_pll/inv2/uvm_ms/inv2_bridge_core.sv",
-            "/Users/vrajeshprakhya/s2r_runs/demo4b_pll/inv2/uvm_ms/inv2_bridge.sv",
-            "/Users/vrajeshprakhya/s2r_runs/demo4b_pll/inv2/uvm_ms/inv2_ms_pkg.sv",
-            "/Users/vrajeshprakhya/s2r_runs/demo4b_pll/inv2/uvm_ms/inv2_ms_scoreboard.svh",
-            "/Users/vrajeshprakhya/s2r_runs/demo4b_pll/inv2/uvm_ms/inv2_ms_tb.svh",
-            "/Users/vrajeshprakhya/s2r_runs/demo4b_pll/inv2/uvm_ms/inv2_ms_test.svh",
-            "/Users/vrajeshprakhya/s2r_runs/demo4b_pll/inv2/uvm_ms/top_inv2_ms.sv",
-            "/Users/vrajeshprakhya/s2r_runs/demo4b_pll/inv2/uvm_ms/run_inv2_ms.sh"
+            "~/s2r_runs/demo4b_pll/inv2/uvm_ms/inv2_ms_types_pkg.sv",
+            "~/s2r_runs/demo4b_pll/inv2/uvm_ms/inv2_proxy_pkg.sv",
+            "~/s2r_runs/demo4b_pll/inv2/uvm_ms/inv2_dms.sv",
+            "~/s2r_runs/demo4b_pll/inv2/uvm_ms/inv2_bridge_core.sv",
+            "~/s2r_runs/demo4b_pll/inv2/uvm_ms/inv2_bridge.sv",
+            "~/s2r_runs/demo4b_pll/inv2/uvm_ms/inv2_ms_pkg.sv",
+            "~/s2r_runs/demo4b_pll/inv2/uvm_ms/inv2_ms_scoreboard.svh",
+            "~/s2r_runs/demo4b_pll/inv2/uvm_ms/inv2_ms_tb.svh",
+            "~/s2r_runs/demo4b_pll/inv2/uvm_ms/inv2_ms_test.svh",
+            "~/s2r_runs/demo4b_pll/inv2/uvm_ms/top_inv2_ms.sv",
+            "~/s2r_runs/demo4b_pll/inv2/uvm_ms/run_inv2_ms.sh"
           ],
           "dc_bias": 1.65,
-          "sv_path": "/Users/vrajeshprakhya/s2r_runs/demo4b_pll/inv2/inv2.sv",
+          "sv_path": "~/s2r_runs/demo4b_pll/inv2/inv2.sv",
           "sv_text": {
             "__omitted__": "bulk field; written to its own file",
             "chars": 31709
@@ -2335,7 +2335,7 @@
             "n_compared": 40314,
             "stim_min": -0.029887382797965642,
             "stim_max": 3.324041817865412,
-            "compare_csv_path": "/Users/vrajeshprakhya/s2r_runs/demo4b_pll/inv2/equivalence/waveform_compare.csv",
+            "compare_csv_path": "~/s2r_runs/demo4b_pll/inv2/equivalence/waveform_compare.csv",
             "vcd_path": null,
             "warnings": [
               "replaced value spec of input source 'VCTX_IN' with PWL stimulus"
@@ -2535,9 +2535,9 @@
       "ro_vco": {
         "success": true,
         "stage": "equivalence",
-        "netlist": "/Users/vrajeshprakhya/s2r_runs/demo4b_pll/ro_vco/vco_char.cir",
+        "netlist": "~/s2r_runs/demo4b_pll/ro_vco/vco_char.cir",
         "module_name": "ro_vco",
-        "sv_path": "/Users/vrajeshprakhya/s2r_runs/demo4b_pll/ro_vco/ro_vco.sv",
+        "sv_path": "~/s2r_runs/demo4b_pll/ro_vco/ro_vco.sv",
         "tuning": {
           "success": true,
           "control_source": "vctrl",
@@ -3081,15 +3081,15 @@
           "errors": []
         },
         "uvm_ms_files": [
-          "/Users/vrajeshprakhya/s2r_runs/demo4b_pll/ro_vco/ro_vco_ms_types_pkg.sv",
-          "/Users/vrajeshprakhya/s2r_runs/demo4b_pll/ro_vco/ro_vco_ms_proxy_pkg.sv",
-          "/Users/vrajeshprakhya/s2r_runs/demo4b_pll/ro_vco/ro_vco_dms.sv",
-          "/Users/vrajeshprakhya/s2r_runs/demo4b_pll/ro_vco/ro_vco_ms_pkg.sv",
-          "/Users/vrajeshprakhya/s2r_runs/demo4b_pll/ro_vco/ro_vco_ms_scoreboard.svh",
-          "/Users/vrajeshprakhya/s2r_runs/demo4b_pll/ro_vco/ro_vco_ms_env.svh",
-          "/Users/vrajeshprakhya/s2r_runs/demo4b_pll/ro_vco/ro_vco_ms_test.svh",
-          "/Users/vrajeshprakhya/s2r_runs/demo4b_pll/ro_vco/top_ro_vco_ms.sv",
-          "/Users/vrajeshprakhya/s2r_runs/demo4b_pll/ro_vco/run_ro_vco_ms.sh"
+          "~/s2r_runs/demo4b_pll/ro_vco/ro_vco_ms_types_pkg.sv",
+          "~/s2r_runs/demo4b_pll/ro_vco/ro_vco_ms_proxy_pkg.sv",
+          "~/s2r_runs/demo4b_pll/ro_vco/ro_vco_dms.sv",
+          "~/s2r_runs/demo4b_pll/ro_vco/ro_vco_ms_pkg.sv",
+          "~/s2r_runs/demo4b_pll/ro_vco/ro_vco_ms_scoreboard.svh",
+          "~/s2r_runs/demo4b_pll/ro_vco/ro_vco_ms_env.svh",
+          "~/s2r_runs/demo4b_pll/ro_vco/ro_vco_ms_test.svh",
+          "~/s2r_runs/demo4b_pll/ro_vco/top_ro_vco_ms.sv",
+          "~/s2r_runs/demo4b_pll/ro_vco/run_ro_vco_ms.sh"
         ],
         "warnings": [
           "refinement pass 1: 1 interval(s) missed 2%; adding their measured midpoints to the table and re-scoring on fresh points",
@@ -3181,7 +3181,7 @@
         },
         "noise": [],
         "dc_gain_to_out": null,
-        "sv_path": "/Users/vrajeshprakhya/s2r_runs/demo4b_pll/lpfilt/lpfilt.sv",
+        "sv_path": "~/s2r_runs/demo4b_pll/lpfilt/lpfilt.sv",
         "module_name": "lpfilt",
         "equivalence": {
           "success": true,
@@ -3195,7 +3195,7 @@
           "i_step_a": 0.004358878570676369,
           "t_end_s": 3.555960495039636e-06,
           "n_compared": 1000,
-          "compare_csv_path": "/Users/vrajeshprakhya/s2r_runs/demo4b_pll/lpfilt/equivalence/rc_compare.csv",
+          "compare_csv_path": "~/s2r_runs/demo4b_pll/lpfilt/equivalence/rc_compare.csv",
           "noise": [],
           "warnings": [],
           "errors": []
@@ -3210,9 +3210,9 @@
       "cpump": {
         "success": true,
         "stage": "equivalence",
-        "netlist": "/Users/vrajeshprakhya/s2r_runs/demo4b_pll/cpump/cp_char.cir",
+        "netlist": "~/s2r_runs/demo4b_pll/cpump/cp_char.cir",
         "module_name": "cpump",
-        "sv_path": "/Users/vrajeshprakhya/s2r_runs/demo4b_pll/cpump/cpump.sv",
+        "sv_path": "~/s2r_runs/demo4b_pll/cpump/cpump.sv",
         "char": {
           "success": true,
           "controls": [
@@ -3804,8 +3804,8 @@
       "block 'lpfilt' is not a transfer function: only resistors and capacitors (6), so its state space is exact and needs no fitting. Skipped by the hierarchical path; run the RC path, which extracts a state space from the topology rather than measuring it",
       "block 'lpfilt' (rc): no DC path to ground: a constant injected current ramps the output without settling. That is what a charge pump into a capacitive filter does, and it is why this is modelled as a state space rather than a DC gain",
       "block 'lpfilt' (rc): equivalence PASS -- the emitted model tracks SPICE to 0.019% of the output's own 1.353 V excursion (rms 0.008%), under a 0.004359 A step into 'dra' over 3.556e-06 s",
-      "block 'lpfilt': 3-state current-driven network (c1, int1, vout), current into 'dra' and voltage out of 'vout' by topology (no capacitance on 'dra') -- exact from the topology, nothing fitted -> /Users/vrajeshprakhya/s2r_runs/demo4b_pll/lpfilt/lpfilt.sv",
-      "block 'cpump': 4 control state(s) measured as I(V) onto 'dra', 0.549% held out -> /Users/vrajeshprakhya/s2r_runs/demo4b_pll/cpump/cpump.sv",
+      "block 'lpfilt': 3-state current-driven network (c1, int1, vout), current into 'dra' and voltage out of 'vout' by topology (no capacitance on 'dra') -- exact from the topology, nothing fitted -> ~/s2r_runs/demo4b_pll/lpfilt/lpfilt.sv",
+      "block 'cpump': 4 control state(s) measured as I(V) onto 'dra', 0.549% held out -> ~/s2r_runs/demo4b_pll/cpump/cpump.sv",
       "block 'ro_vco': control port 'cont' is net 'vout', which a spec DECLARES as 1.7500..1.9500 V, not measured (the specification's 'Control voltage' row reads | Control voltage    | 1.75 | 1.85 | 1.95 | V    |) -- 8.7% of the 0.495..2.805 V being swept. Adding 5 measured points across 1.6500..2.0500 V (the band plus margin for acquisition); the full range is still swept, because the loop leaves the band on its way in and a table that stopped at the edge would clamp there.",
       "block 'ro_vco' (vco): refinement pass 1: 1 interval(s) missed 2%; adding their measured midpoints to the table and re-scoring on fresh points",
       "block 'ro_vco' (vco): refinement pass 1: the worst held-out error did not improve (3.286% -> 6.694%). Subdividing is not converging here, which is what a curve bending faster than the grid can follow looks like -- each new midpoint lands somewhere harder. More passes would not fix it; a different range or a different interpolant would.",

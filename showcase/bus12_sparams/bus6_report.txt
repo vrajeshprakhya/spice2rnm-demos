@@ -258,9 +258,9 @@ A full S-parameter model from bus6.s12p, with no netlist
   RULES 1-4: PASS
 
 [4/4] writing the model
-  wrote /Users/vrajeshprakhya/s2r_runs/bus12_sparams/fit/touchstone/bus6.sv
-  wrote /Users/vrajeshprakhya/s2r_runs/bus12_sparams/fit/touchstone/s2r_nport_pkg.sv
-  wrote /Users/vrajeshprakhya/s2r_runs/bus12_sparams/fit/touchstone/bus6_model.json
+  wrote ~/s2r_runs/bus12_sparams/fit/touchstone/bus6.sv
+  wrote ~/s2r_runs/bus12_sparams/fit/touchstone/s2r_nport_pkg.sv
+  wrote ~/s2r_runs/bus12_sparams/fit/touchstone/bus6_model.json
 
 rules 5-8: the model in circuits, in xezim
   circuit A: p1 src 25, p2 src 25, p3 300, p4 40, p5 75, p6 120, p7 33, p8 60, p9 200, p10 47, p11 150, p12 27

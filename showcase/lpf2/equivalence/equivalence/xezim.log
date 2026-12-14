@@ -1,4 +1,4 @@
-# command : /Users/vrajeshprakhya/xezim/target/release/xezim /Users/vrajeshprakhya/s2r_runs/lpf2/rc_lpf2_rnm.sv /Users/vrajeshprakhya/s2r_runs/lpf2/equivalence/tb_equiv.sv
+# command : ~/xezim/target/release/xezim ~/s2r_runs/lpf2/rc_lpf2_rnm.sv ~/s2r_runs/lpf2/equivalence/tb_equiv.sv
 # started : 2026-12-14T04:55:25.227111+00:00
 # finished: 2026-12-14T04:55:25.227120+00:00
 # exit    : 0

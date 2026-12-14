@@ -6,22 +6,22 @@
     "numpy": "2.5.5",
     "platform": "macOS-15.6-arm64-arm-64bit-Mach-O",
     "argv": [
-      "/Users/vrajeshprakhya/spice2rnm/spice2rnm/__main__.py",
-      "/Users/vrajeshprakhya/demos-refresh-1213/netlists/dcc.cir",
+      "~/spice2rnm/spice2rnm/__main__.py",
+      "~/demos-refresh-1213/netlists/dcc.cir",
       "--out-dir",
-      "/Users/vrajeshprakhya/s2r_runs/dcc2",
+      "~/s2r_runs/dcc2",
       "--ngspice-bin",
-      "/Users/vrajeshprakhya/ngspice-install/bin/ngspice",
+      "~/ngspice-install/bin/ngspice",
       "--spec",
-      "/Users/vrajeshprakhya/demos-refresh-1213/specs/dcc_spec.md",
+      "~/demos-refresh-1213/specs/dcc_spec.md",
       "--emit-uvm-ms",
       "--emit-assertions"
     ],
-    "cwd": "/Users/vrajeshprakhya/spice2rnm",
+    "cwd": "~/spice2rnm",
     "license": "",
-    "netlist": "/Users/vrajeshprakhya/demos-refresh-1213/netlists/dcc.cir",
-    "ngspice_bin": "/Users/vrajeshprakhya/ngspice-install/bin/ngspice",
-    "xezim_bin": "/Users/vrajeshprakhya/xezim/target/release/xezim"
+    "netlist": "~/demos-refresh-1213/netlists/dcc.cir",
+    "ngspice_bin": "~/ngspice-install/bin/ngspice",
+    "xezim_bin": "~/xezim/target/release/xezim"
   },
   "result_type": "PipelineResult",
   "result": {
@@ -293,7 +293,7 @@
     "uvm_ms_environment": null,
     "uvm_ms_files": [],
     "dc_bias": 0.9,
-    "sv_path": "/Users/vrajeshprakhya/s2r_runs/dcc2/dcc_rnm.sv",
+    "sv_path": "~/s2r_runs/dcc2/dcc_rnm.sv",
     "sv_text": {
       "__omitted__": "bulk field; written to its own file",
       "chars": 10363
@@ -384,7 +384,7 @@
       "n_compared": 40318,
       "stim_min": -0.008310442992155095,
       "stim_max": 1.8060698605589152,
-      "compare_csv_path": "/Users/vrajeshprakhya/s2r_runs/dcc2/equivalence/waveform_compare.csv",
+      "compare_csv_path": "~/s2r_runs/dcc2/equivalence/waveform_compare.csv",
       "vcd_path": null,
       "warnings": [
         "replaced value spec of input source 'VCLK' with PWL stimulus"
@@ -427,17 +427,17 @@
       "duty check: 6 point(s), 5e+07..1.195e+08 Hz, input duty 35%..65%; golden output duty spans 30.725 pp, tolerance 1.000 pp"
     ],
     "files": [
-      "/Users/vrajeshprakhya/s2r_runs/dcc2/dcc_bridge.sv",
-      "/Users/vrajeshprakhya/s2r_runs/dcc2/dcc_bridge_core.sv",
-      "/Users/vrajeshprakhya/s2r_runs/dcc2/dcc_dms.sv",
-      "/Users/vrajeshprakhya/s2r_runs/dcc2/dcc_ms_pkg.sv",
-      "/Users/vrajeshprakhya/s2r_runs/dcc2/dcc_ms_scoreboard.svh",
-      "/Users/vrajeshprakhya/s2r_runs/dcc2/dcc_ms_tb.svh",
-      "/Users/vrajeshprakhya/s2r_runs/dcc2/dcc_ms_test.svh",
-      "/Users/vrajeshprakhya/s2r_runs/dcc2/dcc_ms_types_pkg.sv",
-      "/Users/vrajeshprakhya/s2r_runs/dcc2/dcc_proxy_pkg.sv",
-      "/Users/vrajeshprakhya/s2r_runs/dcc2/run_dcc_ms.sh",
-      "/Users/vrajeshprakhya/s2r_runs/dcc2/top_dcc_ms.sv"
+      "~/s2r_runs/dcc2/dcc_bridge.sv",
+      "~/s2r_runs/dcc2/dcc_bridge_core.sv",
+      "~/s2r_runs/dcc2/dcc_dms.sv",
+      "~/s2r_runs/dcc2/dcc_ms_pkg.sv",
+      "~/s2r_runs/dcc2/dcc_ms_scoreboard.svh",
+      "~/s2r_runs/dcc2/dcc_ms_tb.svh",
+      "~/s2r_runs/dcc2/dcc_ms_test.svh",
+      "~/s2r_runs/dcc2/dcc_ms_types_pkg.sv",
+      "~/s2r_runs/dcc2/dcc_proxy_pkg.sv",
+      "~/s2r_runs/dcc2/run_dcc_ms.sh",
+      "~/s2r_runs/dcc2/top_dcc_ms.sv"
     ],
     "model_form": "scheduled_lag",
     "ac_omitted": true

@@ -6,28 +6,28 @@
     "numpy": "2.5.5",
     "platform": "macOS-15.6-arm64-arm-64bit-Mach-O",
     "argv": [
-      "/Users/vrajeshprakhya/spice2rnm/spice2rnm/__main__.py",
+      "~/spice2rnm/spice2rnm/__main__.py",
       "work/rc_lpf2.cir",
       "--out-dir",
-      "/Users/vrajeshprakhya/demos-refresh-1213/showcase/lpf2_house",
+      "~/demos-refresh-1213/showcase/lpf2_house",
       "--input-node",
       "vin",
       "--output-node",
       "vout",
       "--ngspice-bin",
-      "/Users/vrajeshprakhya/ngspice-install/bin/ngspice",
+      "~/ngspice-install/bin/ngspice",
       "--emit-uvm-ms",
       "--emit-assertions",
       "--style-from",
-      "/Users/vrajeshprakhya/demos-refresh-1213/showcase/house_lib",
+      "~/demos-refresh-1213/showcase/house_lib",
       "--model-ports",
       "house"
     ],
-    "cwd": "/Users/vrajeshprakhya/spice2rnm",
+    "cwd": "~/spice2rnm",
     "license": "",
     "netlist": "work/rc_lpf2.cir",
-    "ngspice_bin": "/Users/vrajeshprakhya/ngspice-install/bin/ngspice",
-    "xezim_bin": "/Users/vrajeshprakhya/xezim/target/release/xezim"
+    "ngspice_bin": "~/ngspice-install/bin/ngspice",
+    "xezim_bin": "~/xezim/target/release/xezim"
   },
   "result_type": "PipelineResult",
   "result": {
@@ -165,7 +165,7 @@
     "uvm_ms_environment": null,
     "uvm_ms_files": [],
     "dc_bias": 0.9,
-    "sv_path": "/Users/vrajeshprakhya/demos-refresh-1213/showcase/lpf2_house/rc_lpf2_rnm.sv",
+    "sv_path": "~/demos-refresh-1213/showcase/lpf2_house/rc_lpf2_rnm.sv",
     "sv_text": {
       "__omitted__": "bulk field; written to its own file",
       "chars": 6785
@@ -256,7 +256,7 @@
       "n_compared": 276350,
       "stim_min": -0.017988476486080717,
       "stim_max": 1.8146546792023766,
-      "compare_csv_path": "/Users/vrajeshprakhya/demos-refresh-1213/showcase/lpf2_house/equivalence/waveform_compare.csv",
+      "compare_csv_path": "~/demos-refresh-1213/showcase/lpf2_house/equivalence/waveform_compare.csv",
       "vcd_path": null,
       "warnings": [
         "replaced value spec of input source 'VIN' with PWL stimulus"
@@ -270,8 +270,8 @@
   },
   "style": {
     "notes": [
-      "adopting nettype ng_anet (resolver ng_sum) from package ng_ams_pkg [/Users/vrajeshprakhya/demos-refresh-1213/showcase/house_lib/ng_ams_pkg.sv:19]. The generated environment's analog nets use it and its types package is not emitted. Single-driver nets, so any sane resolver behaves identically there.",
-      "the library's timescale is 1ns/1ps [/Users/vrajeshprakhya/demos-refresh-1213/showcase/house_lib/ng_ams_pkg.sv:1]. Generated files keep 1fs/1fs: their delays are computed real femtosecond values, and timescale is per compilation unit, so the two interoperate unchanged.",
+      "adopting nettype ng_anet (resolver ng_sum) from package ng_ams_pkg [~/demos-refresh-1213/showcase/house_lib/ng_ams_pkg.sv:19]. The generated environment's analog nets use it and its types package is not emitted. Single-driver nets, so any sane resolver behaves identically there.",
+      "the library's timescale is 1ns/1ps [~/demos-refresh-1213/showcase/house_lib/ng_ams_pkg.sv:1]. Generated files keep 1fs/1fs: their delays are computed real femtosecond values, and timescale is per compilation unit, so the two interoperate unchanged.",
       "advisor reads the port discipline as real, but the module count says udn ({'real': 0, 'wreal': 0, 'udn': 2}) and the count wins; recorded, not adopted"
     ]
   },
@@ -281,16 +281,16 @@
       "house style: environment nets use ng_anet from ng_ams_pkg; rc_lpf2_ms_types_pkg.sv not emitted; the run script compiles ../house_lib/ng_ams_pkg.sv (override with HOUSE_NET_SRC)"
     ],
     "files": [
-      "/Users/vrajeshprakhya/demos-refresh-1213/showcase/lpf2_house/rc_lpf2_bridge.sv",
-      "/Users/vrajeshprakhya/demos-refresh-1213/showcase/lpf2_house/rc_lpf2_bridge_core.sv",
-      "/Users/vrajeshprakhya/demos-refresh-1213/showcase/lpf2_house/rc_lpf2_dms.sv",
-      "/Users/vrajeshprakhya/demos-refresh-1213/showcase/lpf2_house/rc_lpf2_ms_pkg.sv",
-      "/Users/vrajeshprakhya/demos-refresh-1213/showcase/lpf2_house/rc_lpf2_ms_scoreboard.svh",
-      "/Users/vrajeshprakhya/demos-refresh-1213/showcase/lpf2_house/rc_lpf2_ms_tb.svh",
-      "/Users/vrajeshprakhya/demos-refresh-1213/showcase/lpf2_house/rc_lpf2_ms_test.svh",
-      "/Users/vrajeshprakhya/demos-refresh-1213/showcase/lpf2_house/rc_lpf2_proxy_pkg.sv",
-      "/Users/vrajeshprakhya/demos-refresh-1213/showcase/lpf2_house/run_rc_lpf2_ms.sh",
-      "/Users/vrajeshprakhya/demos-refresh-1213/showcase/lpf2_house/top_rc_lpf2_ms.sv"
+      "~/demos-refresh-1213/showcase/lpf2_house/rc_lpf2_bridge.sv",
+      "~/demos-refresh-1213/showcase/lpf2_house/rc_lpf2_bridge_core.sv",
+      "~/demos-refresh-1213/showcase/lpf2_house/rc_lpf2_dms.sv",
+      "~/demos-refresh-1213/showcase/lpf2_house/rc_lpf2_ms_pkg.sv",
+      "~/demos-refresh-1213/showcase/lpf2_house/rc_lpf2_ms_scoreboard.svh",
+      "~/demos-refresh-1213/showcase/lpf2_house/rc_lpf2_ms_tb.svh",
+      "~/demos-refresh-1213/showcase/lpf2_house/rc_lpf2_ms_test.svh",
+      "~/demos-refresh-1213/showcase/lpf2_house/rc_lpf2_proxy_pkg.sv",
+      "~/demos-refresh-1213/showcase/lpf2_house/run_rc_lpf2_ms.sh",
+      "~/demos-refresh-1213/showcase/lpf2_house/top_rc_lpf2_ms.sv"
     ],
     "model_form": "additive",
     "ac_omitted": false

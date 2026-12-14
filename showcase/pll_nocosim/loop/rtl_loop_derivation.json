@@ -58,7 +58,7 @@
   },
   "rtl": [
     {
-      "file": "/Users/vrajeshprakhya/s2r_runs/demo4b_pll_deck/pfd.sv",
+      "file": "~/s2r_runs/demo4b_pll_deck/pfd.sv",
       "module": "pfd",
       "instance": "u_pfd",
       "params": {},
@@ -70,7 +70,7 @@
       }
     },
     {
-      "file": "/Users/vrajeshprakhya/s2r_runs/demo4b_pll_deck/divn.sv",
+      "file": "~/s2r_runs/demo4b_pll_deck/divn.sv",
       "module": "divn",
       "instance": "u_divn",
       "params": {
