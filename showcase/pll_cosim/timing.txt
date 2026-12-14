@@ -7,18 +7,19 @@ generated model. Each side gets one CPU core: ngspice is limited to
 1 thread, and the model uses one core as it is.
 
   what                     SPICE           model           simulated time          model is
-  inverter inv1            0.605 s         0.832 s         19.32 ns each           1.38x SLOWER
-  inverter inv2            0.624 s         0.79 s          23.43 ns each           1.27x SLOWER
-  loop filter lpfilt       0.0204 s        0.0177 s        3.556 us each           1.15x faster
-  whole PLL, co-simulated  87.4 s          9.5 s           2.9 us each             9.2x faster
+  inverter inv1            0.0293 s        0.0143 s        10.01 ns each           2.05x faster
+  inverter inv2            0.0308 s        0.0135 s        10 ns each              2.28x faster
+  loop filter lpfilt       0.00809 s       0.00765 s       3.556 us each           too close to call (1.06x)
+  whole PLL, co-simulated  25.6 s          3.2 s           2.9 us each             8.01x faster
 
 Notes:
-  - inverter inv1: over 3 runs SPICE took 0.598 s to 0.721 s and the model 0.804 s to 0.874 s; the table shows the median of each.
-  - inverter inv2: over 3 runs SPICE took 0.613 s to 0.625 s and the model 0.761 s to 0.797 s; the table shows the median of each.
-  - loop filter lpfilt: over 3 runs SPICE took 0.0193 s to 0.0204 s and the model 0.0174 s to 0.0179 s; the table shows the median of each.
-  - whole PLL, co-simulated: over 3 runs SPICE took 86.9 s to 88.4 s and the model 9.37 s to 9.66 s; the table shows the median of each.
+  - inverter inv1: over 3 runs SPICE took 0.0292 s to 0.0299 s and the model 0.0135 s to 0.0143 s; the table shows the median of each.
+  - inverter inv2: over 3 runs SPICE took 0.0299 s to 0.0333 s and the model 0.0135 s to 0.014 s; the table shows the median of each.
+  - loop filter lpfilt: over 3 runs SPICE took 0.00795 s to 0.00821 s and the model 0.00733 s to 0.00772 s; the table shows the median of each.
+  - whole PLL, co-simulated: over 3 runs SPICE took 25.6 s to 25.6 s and the model 3.2 s to 3.21 s; the table shows the median of each.
+  - too close to call: the two medians are within 10%, or the two sides' times overlap, so neither side is shown to be faster. The ratio in brackets is SPICE time over model time.
   - whole PLL, co-simulated: both halves run the design's own testbench and RTL, one with the transistors in ngspice and one with the generated models. Each half writes its own log files as part of the job. Every timed run locked, and logged as many boundary samples as the saved run, within 1%.
-  - whole PLL, co-simulated: result.json also holds the times spice2rnm recorded during the original run, 81.4 s for SPICE and 9.04 s for the model. That was one run with no limit on ngspice's threads, so those two times are not this race and their ratio should not be quoted.
+  - whole PLL, co-simulated: result.json also holds the times spice2rnm recorded during the original run, 25.6 s for SPICE and 3.22 s for the model. That was one run with no limit on ngspice's threads, so those two times are not this race and their ratio should not be quoted.
   - ro_vco: not raced, oscillator: its SPICE side is the characterisation sweep, not a deck kept beside the model's run.
   - cpump: not raced, charge pump: the same, its SPICE side is the characterisation sweep.
 
@@ -31,9 +32,9 @@ Both read the pair the equivalence
 check left in the run directory, from a scratch copy.
 
 ngspice threads: 1, set in a .spiceinit beside each deck.
-Most cores used in any run (CPU time over wall time): SPICE 1.05, model 1.00.
-Measured 2026-12-02T17:55Z on 11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz (8 hardware threads).
-Run directory ~/s2r_runs/demo4_pll (finished 2026-12-02T07:08Z).
-Simulators: ngspice-46; xezim built as 71944931 (its checkout is at 71944931).
+Most cores used in any run (CPU time over wall time): SPICE 1.07, model 1.00.
+Measured 2026-12-14T05:04Z on Apple M4 Max (16 hardware threads).
+Run directory ~/s2r_runs/demo4_pll (finished 2026-12-14T05:00Z).
+Simulators: ngspice-46; xezim built as d9d09b14-dirty (its checkout is at d9d09b14).
 The model raced is the one in that run directory; STAMP says
 which spice2rnm revision made the run.

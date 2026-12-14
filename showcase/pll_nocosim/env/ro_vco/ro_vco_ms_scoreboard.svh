@@ -29,7 +29,7 @@ class ro_vco_ms_scoreboard extends uvm_scoreboard;
 
   int  n_bp, n_bp_fail;
   int  n_ho, n_ho_fail;
-  int  n_ho_out;            // held-out points outside the measured band
+  int  n_ho_out;            // held-out points outside the band
   real worst_out, worst_out_v;
   real worst_bp, worst_ho;
   real worst_ho_v;
@@ -71,7 +71,7 @@ class ro_vco_ms_scoreboard extends uvm_scoreboard;
         n_ho_out++;
         if (frac > worst_out) begin worst_out = frac; worst_out_v = v; end
         `uvm_info("VCO_CHECK",
-                  $sformatf("outside the measured operating band %0.4f..%0.4f V: %0.4f V is %0.3f%% of period (ngspice %0.6g Hz, model %0.6g Hz). Reported, not failed.",
+                  $sformatf("outside the declared operating band %0.4f..%0.4f V: %0.4f V is %0.3f%% of period (ngspice %0.6g Hz, model %0.6g Hz). Reported, not failed.",
                             BAND_LO, BAND_HI, v, frac*100.0, want_f, got_f),
                   UVM_LOW)
       end else begin
@@ -115,7 +115,7 @@ class ro_vco_ms_scoreboard extends uvm_scoreboard;
               $sformatf("vco held-out checks=%0d failed=%0d | worst %0.3f%% at %0.4f V (tol %0.3f%%)%s",
                         n_ho - n_ho_out, n_ho_fail, worst_ho*100.0, worst_ho_v,
                         TOL_FRAC*100.0,
-                        HAS_BAND ? $sformatf(", judged inside the measured band %0.4f..%0.4f V",
+                        HAS_BAND ? $sformatf(", judged inside the declared band %0.4f..%0.4f V",
                                              BAND_LO, BAND_HI) : ""),
               UVM_LOW)
     // The wider figure is printed rather than dropped: a reader should see
@@ -126,6 +126,6 @@ class ro_vco_ms_scoreboard extends uvm_scoreboard;
                           n_ho_out, worst_out*100.0, worst_out_v), UVM_LOW)
     if (HAS_BAND && n_ho == n_ho_out && n_ho > 0)
       `uvm_warning("SB_SUMMARY",
-                   "every held-out point fell outside the measured operating band, so nothing inside it was scored")
+                   "every held-out point fell outside the declared operating band, so nothing inside it was scored")
   endfunction
 endclass

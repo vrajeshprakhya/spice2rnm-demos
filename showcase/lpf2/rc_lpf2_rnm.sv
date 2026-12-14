@@ -7,9 +7,7 @@
 
 module rc_lpf2_rnm(input wreal in_val, output wreal out_val);
 
-  // A net cannot be assigned procedurally, so the body computes into
-  // this variable and one continuous assignment drives the port --
-  // the net/variable step the separate boundary file used to perform.
+  // A procedure cannot assign a net: the logic writes out_val__d and this assign drives out_val.
   real out_val__d;
   assign out_val = out_val__d;
 

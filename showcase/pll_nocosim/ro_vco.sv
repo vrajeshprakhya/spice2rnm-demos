@@ -19,8 +19,8 @@
 // cycles of a transient whose timestep is a fixed fraction of that point's
 // own period, re-run at half that step to show the number stopped moving.
 // Held-out error on the 14 midpoints between them: 4.987% of period (1774.6 ps), worst at 2.7689 V.
-// In the MEASURED OPERATING BAND 1.6500..2.0500 V, taken from a golden
-// co-simulation run before this model existed: 0.023% (0.6 ps) over 5
+// In the DECLARED OPERATING BAND 1.6500..2.0500 V, declared by the
+// specification, not measured: 0.023% (0.6 ps) over 5
 // held-out point(s), worst at 1.9000 V.
 // Measurement convergence: halving the timestep moved the
 // worst point by 0.016%. The held-out score above is

@@ -17,11 +17,14 @@ package ro_vco_ms_pkg;
   localparam int  NPT       = 15;      // table breakpoints
   localparam int  NHO       = 14;      // held-out midpoints
 
-  // THE BAND THE LOOP ACTUALLY USES, measured by the golden probe against
-  // the transistors -- not a range anyone chose. A tuning curve is swept
-  // wider than the design drives it, because a table that stopped at the
-  // band's edge would clamp there; but a verdict taken over the whole
-  // sweep fails a model for disagreeing where the loop never goes.
+  // THE BAND THE LOOP USES, DECLARED by the specification -- NOT
+  // measured: no golden run against the transistors was available, so
+  // nothing has shown the loop staying inside it.
+  //
+  // A tuning curve is swept wider than the design drives it, because a
+  // table that stopped at the band's edge would clamp there; but a
+  // verdict taken over the whole sweep fails a model for disagreeing
+  // where the loop never goes.
   //
   // The pipeline takes its verdict inside this band and REPORTS the wider
   // figure. This environment did neither: it applied one flat tolerance

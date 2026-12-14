@@ -1,13 +1,13 @@
 {
   "meta": {
     "schema_version": 1,
-    "timestamp_utc": "2026-12-10T02:56:49.453662+00:00",
+    "timestamp_utc": "2026-12-14T04:55:57.043915+00:00",
     "python": "3.14.3",
     "numpy": "2.5.5",
     "platform": "macOS-15.6-arm64-arm-64bit-Mach-O",
     "argv": [
       "/Users/vrajeshprakhya/spice2rnm/spice2rnm/__main__.py",
-      "/Users/vrajeshprakhya/demos_refresh/netlists/pi_therm.cir",
+      "/Users/vrajeshprakhya/demos-refresh-1213/netlists/pi_therm.cir",
       "--out-dir",
       "/Users/vrajeshprakhya/s2r_runs/demo3_pi",
       "--output-node",
@@ -30,7 +30,7 @@
   "result": {
     "success": true,
     "stage": "code_phase",
-    "netlist": "/Users/vrajeshprakhya/demos_refresh/netlists/pi_therm.cir",
+    "netlist": "/Users/vrajeshprakhya/demos-refresh-1213/netlists/pi_therm.cir",
     "output_node": "vout",
     "period": 2e-09,
     "n_codes": 9,

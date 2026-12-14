@@ -17,11 +17,13 @@ package ro_vco_ms_pkg;
   localparam int  NPT       = 16;      // table breakpoints
   localparam int  NHO       = 14;      // held-out midpoints
 
-  // THE BAND THE LOOP ACTUALLY USES, measured by the golden probe against
-  // the transistors -- not a range anyone chose. A tuning curve is swept
-  // wider than the design drives it, because a table that stopped at the
-  // band's edge would clamp there; but a verdict taken over the whole
-  // sweep fails a model for disagreeing where the loop never goes.
+  // THE BAND THE LOOP USES, measured by the golden probe against the
+  // transistors -- not a range anyone chose.
+  //
+  // A tuning curve is swept wider than the design drives it, because a
+  // table that stopped at the band's edge would clamp there; but a
+  // verdict taken over the whole sweep fails a model for disagreeing
+  // where the loop never goes.
   //
   // The pipeline takes its verdict inside this band and REPORTS the wider
   // figure. This environment did neither: it applied one flat tolerance
@@ -30,8 +32,8 @@ package ro_vco_ms_pkg;
   // good. A generated environment that contradicts the report shipped
   // beside it is worse than no environment.
   localparam bit  HAS_BAND  = 1'b1;
-  localparam real BAND_LO   = 1.79415678;
-  localparam real BAND_HI   = 1.90695897;
+  localparam real BAND_LO   = 1.79510498;
+  localparam real BAND_HI   = 1.90700696;
   localparam real TOL_FRAC  = 0.02; // of period
   localparam int  MEAS_CYC  = 200;
 
@@ -43,11 +45,11 @@ package ro_vco_ms_pkg;
       2: bp_volt = 1.072500000e+00;
       3: bp_volt = 1.361250000e+00;
       4: bp_volt = 1.650000000e+00;
-      5: bp_volt = 1.794156782e+00;
-      6: bp_volt = 1.822357329e+00;
-      7: bp_volt = 1.850557876e+00;
-      8: bp_volt = 1.878758423e+00;
-      9: bp_volt = 1.906958970e+00;
+      5: bp_volt = 1.795104975e+00;
+      6: bp_volt = 1.823080472e+00;
+      7: bp_volt = 1.851055968e+00;
+      8: bp_volt = 1.879031465e+00;
+      9: bp_volt = 1.907006962e+00;
       10: bp_volt = 1.938750000e+00;
       11: bp_volt = 2.227500000e+00;
       12: bp_volt = 2.516250000e+00;
@@ -59,22 +61,22 @@ package ro_vco_ms_pkg;
   endfunction
   function automatic real bp_freq(input int i);
     case (i)
-      0: bp_freq = 8.051337286e+08;
-      1: bp_freq = 7.360367826e+08;
-      2: bp_freq = 6.642975638e+08;
-      3: bp_freq = 5.815274135e+08;
-      4: bp_freq = 4.788739043e+08;
-      5: bp_freq = 4.230723195e+08;
-      6: bp_freq = 4.121114727e+08;
-      7: bp_freq = 4.011830732e+08;
-      8: bp_freq = 3.903056021e+08;
-      9: bp_freq = 3.794935660e+08;
-      10: bp_freq = 3.673931353e+08;
-      11: bp_freq = 2.586368373e+08;
-      12: bp_freq = 1.385415152e+08;
-      13: bp_freq = 7.603177695e+07;
-      14: bp_freq = 4.424388432e+07;
-      15: bp_freq = 1.790346589e+07;
+      0: bp_freq = 8.039440934e+08;
+      1: bp_freq = 7.347490996e+08;
+      2: bp_freq = 6.627622295e+08;
+      3: bp_freq = 5.794685723e+08;
+      4: bp_freq = 4.762238934e+08;
+      5: bp_freq = 4.199405265e+08;
+      6: bp_freq = 4.090628456e+08;
+      7: bp_freq = 3.982231289e+08;
+      8: bp_freq = 3.874383406e+08;
+      9: bp_freq = 3.767211724e+08;
+      10: bp_freq = 3.646495585e+08;
+      11: bp_freq = 2.557092977e+08;
+      12: bp_freq = 1.350901338e+08;
+      13: bp_freq = 7.266156584e+07;
+      14: bp_freq = 4.095683306e+07;
+      15: bp_freq = 1.584634810e+07;
       default: bp_freq = 0.0;
     endcase
   endfunction
@@ -88,10 +90,10 @@ package ro_vco_ms_pkg;
       2: ho_volt = 1.216875000e+00;
       3: ho_volt = 1.505625000e+00;
       4: ho_volt = 1.794375000e+00;
-      5: ho_volt = 1.808257056e+00;
-      6: ho_volt = 1.836457603e+00;
-      7: ho_volt = 1.864658149e+00;
-      8: ho_volt = 1.892858696e+00;
+      5: ho_volt = 1.809092723e+00;
+      6: ho_volt = 1.837068220e+00;
+      7: ho_volt = 1.865043717e+00;
+      8: ho_volt = 1.893019213e+00;
       9: ho_volt = 2.083125000e+00;
       10: ho_volt = 2.371875000e+00;
       11: ho_volt = 2.588437500e+00;
@@ -102,20 +104,20 @@ package ro_vco_ms_pkg;
   endfunction
   function automatic real ho_freq(input int i);
     case (i)
-      0: ho_freq = 7.706263303e+08;
-      1: ho_freq = 7.009557421e+08;
-      2: ho_freq = 6.250033763e+08;
-      3: ho_freq = 5.325228287e+08;
-      4: ho_freq = 4.229874354e+08;
-      5: ho_freq = 4.175891012e+08;
-      6: ho_freq = 4.066420622e+08;
-      7: ho_freq = 3.957369940e+08;
-      8: ho_freq = 3.848907610e+08;
-      9: ho_freq = 3.133251586e+08;
-      10: ho_freq = 2.006922380e+08;
-      11: ho_freq = 1.069410627e+08;
-      12: ho_freq = 6.016375208e+07;
-      13: ho_freq = 2.966830622e+07;
+      0: ho_freq = 7.693981167e+08;
+      1: ho_freq = 6.995666610e+08;
+      2: ho_freq = 6.232565461e+08;
+      3: ho_freq = 5.301189873e+08;
+      4: ho_freq = 4.202246266e+08;
+      5: ho_freq = 4.144981288e+08;
+      6: ho_freq = 4.036371347e+08;
+      7: ho_freq = 3.928229129e+08;
+      8: ho_freq = 3.820706735e+08;
+      9: ho_freq = 3.105699390e+08;
+      10: ho_freq = 1.975126405e+08;
+      11: ho_freq = 1.036247983e+08;
+      12: ho_freq = 5.671399475e+07;
+      13: ho_freq = 2.687510805e+07;
       default: ho_freq = 0.0;
     endcase
   endfunction
