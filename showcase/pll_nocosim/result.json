@@ -1,12 +1,12 @@
 {
   "meta": {
     "schema_version": 1,
-    "timestamp_utc": "2026-12-14T05:19:45.618184+00:00",
+    "timestamp_utc": "2026-12-14T17:11:15.342056+00:00",
     "python": "3.14.3",
     "numpy": "2.5.5",
     "platform": "macOS-15.6-arm64-arm-64bit-Mach-O",
     "argv": [
-      "~/spice2rnm/spice2rnm/__main__.py",
+      "~/s2r_324008b/spice2rnm/__main__.py",
       "~/s2r_runs/demo4b_pll_deck/pll_analog.cir",
       "~/s2r_runs/demo4b_pll_deck/pfd.sv",
       "~/s2r_runs/demo4b_pll_deck/divn.sv",
@@ -25,7 +25,7 @@
       "--xezim-bin",
       "~/xezim_fix/target/release/xezim"
     ],
-    "cwd": "~/spice2rnm",
+    "cwd": "~/s2r_324008b",
     "license": "",
     "netlist": "~/s2r_runs/demo4b_pll_deck/pll_analog.cir",
     "ngspice_bin": "~/ngspice-install/bin/ngspice",
@@ -112,13 +112,13 @@
           "cost": {
             "pipeline": {
               "what": "the whole pipeline for this block",
-              "wall_s": 8.7773,
-              "cpu_s": 0.3518,
+              "wall_s": 8.7446,
+              "cpu_s": 0.3602,
               "scale": {}
             },
             "ac_sweep": {
               "what": "the .ac characterization sweep alone",
-              "wall_s": 0.0068,
+              "wall_s": 0.0071,
               "cpu_s": 0.0043,
               "scale": {}
             }
@@ -995,6 +995,7 @@
           "pole_schedule": null,
           "model_form": "wiener",
           "edge_output_s": null,
+          "edge_load_f": null,
           "model_ports": {
             "in": "in_v",
             "out": "out_v",
@@ -1088,8 +1089,8 @@
             "cost": {
               "spice": {
                 "what": "ngspice transient, the reference",
-                "wall_s": 0.2029,
-                "cpu_s": 0.1949,
+                "wall_s": 0.2009,
+                "cpu_s": 0.1927,
                 "scale": {
                   "span_s": 1.410703994626569e-08,
                   "points": 5760,
@@ -1098,8 +1099,8 @@
               },
               "model": {
                 "what": "xezim, the generated model",
-                "wall_s": 0.1418,
-                "cpu_s": 0.1397,
+                "wall_s": 0.1536,
+                "cpu_s": 0.1502,
                 "scale": {
                   "span_s": 1.410703994626569e-08,
                   "elaborates": 1
@@ -1204,14 +1205,14 @@
           "cost": {
             "pipeline": {
               "what": "the whole pipeline for this block",
-              "wall_s": 9.3912,
-              "cpu_s": 1.0367,
+              "wall_s": 9.3145,
+              "cpu_s": 1.0375,
               "scale": {}
             },
             "ac_sweep": {
               "what": "the .ac characterization sweep alone",
-              "wall_s": 0.0064,
-              "cpu_s": 0.0042,
+              "wall_s": 0.0062,
+              "cpu_s": 0.004,
               "scale": {}
             }
           },
@@ -2218,6 +2219,7 @@
           ],
           "model_form": "scheduled_lag",
           "edge_output_s": null,
+          "edge_load_f": null,
           "model_ports": {
             "in": "in_v",
             "out": "out_v",
@@ -2311,8 +2313,8 @@
             "cost": {
               "spice": {
                 "what": "ngspice transient, the reference",
-                "wall_s": 0.2084,
-                "cpu_s": 0.2005,
+                "wall_s": 0.2031,
+                "cpu_s": 0.1949,
                 "scale": {
                   "span_s": 2.11209403996995e-08,
                   "points": 5760,
@@ -2321,8 +2323,8 @@
               },
               "model": {
                 "what": "xezim, the generated model",
-                "wall_s": 0.2775,
-                "cpu_s": 0.2748,
+                "wall_s": 0.2752,
+                "cpu_s": 0.2725,
                 "scale": {
                   "span_s": 2.11209403996995e-08,
                   "elaborates": 1
@@ -2625,11 +2627,11 @@
         "holdout_pct": 4.986511522704643,
         "holdout_ps": 1774.590471627769,
         "intrinsic_jitter": {
-          "n_cycles": 199,
-          "mean_period_s": 2.5046532712653985e-09,
-          "rms_s": 1.1376124188178594e-11,
-          "pk_pk_s": 6.034014392898096e-11,
-          "rel_uncertainty": 0.05012547071170855,
+          "n_cycles": 200,
+          "mean_period_s": 2.50522431867822e-09,
+          "rms_s": 1.2038250267107602e-11,
+          "pk_pk_s": 6.879889234021744e-11,
+          "rel_uncertainty": 0.05,
           "control_v": 1.8499999999999999,
           "sources": [
             "VBIAS2"
@@ -2638,7 +2640,7 @@
         "isf_jitter": {
           "usable": false,
           "measured": false,
-          "why_not": "the declared source is worth 11.38 ps rms at this oscillator, and its own measurement carries 5%. Because the two add in quadrature, an intrinsic contribution would have to exceed 3.602 ps -- 0.00144 of the period -- before it changed the total by as much as that uncertainty, and a ring does not reach 0.00144 of its period. Sixteen transients would refine a number no reader could see move"
+          "why_not": "the declared source is worth 12.04 ps rms at this oscillator, and its own measurement carries 5%. Because the two add in quadrature, an intrinsic contribution would have to exceed 3.807 ps -- 0.00152 of the period -- before it changed the total by as much as that uncertainty, and a ring does not reach 0.00152 of its period. Sixteen transients would refine a number no reader could see move"
         },
         "supply_sensitivity": {
           "source": "VBIAS2",
@@ -2692,7 +2694,7 @@
               "source": "vctrl",
               "replay_node": "cont",
               "model_port": "cont",
-              "worst_ratio": 1.1364354859927206,
+              "worst_ratio": 0.9016205196356996,
               "worst_sigma_v": 0.005,
               "tol_frac": 0.25,
               "floor_spice_s": 5.039342734735275e-14,
@@ -2710,33 +2712,33 @@
                 },
                 {
                   "sigma_v": 0.005,
-                  "spice_rms_s": 2.2602884602021607e-12,
-                  "model_rms_s": 2.5686720147535806e-12,
+                  "spice_rms_s": 2.409675875220896e-12,
+                  "model_rms_s": 2.1726132147702733e-12,
                   "spice_cycles": 199,
                   "model_cycles": 200,
-                  "ratio": 1.1364354859927206,
+                  "ratio": 0.9016205196356996,
                   "judged": true,
-                  "note": "model 2.569 ps against reference 2.26 ps over 199 cycles"
+                  "note": "model 2.173 ps against reference 2.41 ps over 199 cycles"
                 },
                 {
                   "sigma_v": 0.02,
-                  "spice_rms_s": 9.87452130197314e-12,
-                  "model_rms_s": 1.038558854620516e-11,
-                  "spice_cycles": 199,
+                  "spice_rms_s": 9.911686492101285e-12,
+                  "model_rms_s": 9.264213812217096e-12,
+                  "spice_cycles": 200,
                   "model_cycles": 200,
-                  "ratio": 1.0517561539038756,
+                  "ratio": 0.9346758313632936,
                   "judged": true,
-                  "note": "model 10.39 ps against reference 9.875 ps over 199 cycles"
+                  "note": "model 9.264 ps against reference 9.912 ps over 200 cycles"
                 },
                 {
                   "sigma_v": 0.05,
-                  "spice_rms_s": 2.404800614420087e-11,
-                  "model_rms_s": 2.3893722645174703e-11,
+                  "spice_rms_s": 2.4774372310355858e-11,
+                  "model_rms_s": 2.30944016670292e-11,
                   "spice_cycles": 200,
                   "model_cycles": 200,
-                  "ratio": 0.9935843538087513,
+                  "ratio": 0.932189174269234,
                   "judged": true,
-                  "note": "model 23.89 ps against reference 24.05 ps over 200 cycles"
+                  "note": "model 23.09 ps against reference 24.77 ps over 200 cycles"
                 }
               ],
               "replay_interval_s": 1.0003458161100527e-10,
@@ -2753,8 +2755,8 @@
               "source": "VBIAS2",
               "replay_node": "dd",
               "model_port": "vdd",
-              "worst_ratio": 0.9583734250875806,
-              "worst_sigma_v": 0.005,
+              "worst_ratio": 0.9648523964232362,
+              "worst_sigma_v": 0.02,
               "tol_frac": 0.25,
               "floor_spice_s": 5.039342734735275e-14,
               "floor_model_s": 4.958830447501812e-16,
@@ -2771,33 +2773,33 @@
                 },
                 {
                   "sigma_v": 0.005,
-                  "spice_rms_s": 2.840276241565698e-12,
-                  "model_rms_s": 2.7220452698241986e-12,
+                  "spice_rms_s": 2.7605177945527584e-12,
+                  "model_rms_s": 2.710767512522985e-12,
                   "spice_cycles": 200,
                   "model_cycles": 200,
-                  "ratio": 0.9583734250875806,
+                  "ratio": 0.9819779165604569,
                   "judged": true,
-                  "note": "model 2.722 ps against reference 2.84 ps over 200 cycles"
+                  "note": "model 2.711 ps against reference 2.761 ps over 200 cycles"
                 },
                 {
                   "sigma_v": 0.02,
-                  "spice_rms_s": 1.104156408827796e-11,
-                  "model_rms_s": 1.0747901979525592e-11,
+                  "spice_rms_s": 1.1676659779491615e-11,
+                  "model_rms_s": 1.1266253170461302e-11,
                   "spice_cycles": 200,
                   "model_cycles": 200,
-                  "ratio": 0.9734039392965959,
+                  "ratio": 0.9648523964232362,
                   "judged": true,
-                  "note": "model 10.75 ps against reference 11.04 ps over 200 cycles"
+                  "note": "model 11.27 ps against reference 11.68 ps over 200 cycles"
                 },
                 {
                   "sigma_v": 0.05,
-                  "spice_rms_s": 2.8085989285286113e-11,
-                  "model_rms_s": 2.83649258339906e-11,
+                  "spice_rms_s": 2.7770390559078293e-11,
+                  "model_rms_s": 2.7705494106867797e-11,
                   "spice_cycles": 199,
                   "model_cycles": 200,
-                  "ratio": 1.0099315194444876,
+                  "ratio": 0.9976631062471939,
                   "judged": true,
-                  "note": "model 28.36 ps against reference 28.09 ps over 199 cycles"
+                  "note": "model 27.71 ps against reference 27.77 ps over 199 cycles"
                 }
               ],
               "replay_interval_s": 1.0003458161100527e-10,
@@ -2809,7 +2811,7 @@
             }
           ],
           "source": "vctrl",
-          "worst_ratio": 1.1364354859927206,
+          "worst_ratio": 0.9016205196356996,
           "worst_sigma_v": 0.005,
           "worst_path": "control",
           "tol_frac": 0.25,
@@ -2826,33 +2828,33 @@
             },
             {
               "sigma_v": 0.005,
-              "spice_rms_s": 2.2602884602021607e-12,
-              "model_rms_s": 2.5686720147535806e-12,
+              "spice_rms_s": 2.409675875220896e-12,
+              "model_rms_s": 2.1726132147702733e-12,
               "spice_cycles": 199,
               "model_cycles": 200,
-              "ratio": 1.1364354859927206,
+              "ratio": 0.9016205196356996,
               "judged": true,
-              "note": "model 2.569 ps against reference 2.26 ps over 199 cycles"
+              "note": "model 2.173 ps against reference 2.41 ps over 199 cycles"
             },
             {
               "sigma_v": 0.02,
-              "spice_rms_s": 9.87452130197314e-12,
-              "model_rms_s": 1.038558854620516e-11,
-              "spice_cycles": 199,
+              "spice_rms_s": 9.911686492101285e-12,
+              "model_rms_s": 9.264213812217096e-12,
+              "spice_cycles": 200,
               "model_cycles": 200,
-              "ratio": 1.0517561539038756,
+              "ratio": 0.9346758313632936,
               "judged": true,
-              "note": "model 10.39 ps against reference 9.875 ps over 199 cycles"
+              "note": "model 9.264 ps against reference 9.912 ps over 200 cycles"
             },
             {
               "sigma_v": 0.05,
-              "spice_rms_s": 2.404800614420087e-11,
-              "model_rms_s": 2.3893722645174703e-11,
+              "spice_rms_s": 2.4774372310355858e-11,
+              "model_rms_s": 2.30944016670292e-11,
               "spice_cycles": 200,
               "model_cycles": 200,
-              "ratio": 0.9935843538087513,
+              "ratio": 0.932189174269234,
               "judged": true,
-              "note": "model 23.89 ps against reference 24.05 ps over 200 cycles"
+              "note": "model 23.09 ps against reference 24.77 ps over 200 cycles"
             }
           ],
           "errors": []
@@ -3096,14 +3098,14 @@
           "refinement pass 1: the worst held-out error did not improve (3.286% -> 6.694%). Subdividing is not converging here, which is what a curve bending faster than the grid can follow looks like -- each new midpoint lands somewhere harder. More passes would not fix it; a different range or a different interpolant would.",
           "refinement pass 2: 1 interval(s) missed 2%; adding their measured midpoints to the table and re-scoring on fresh points",
           "intrinsic jitter: the top-level deck declares transient noise on dd, which this block is wired to, so it was restored onto VBIAS2 for the measurement -- extraction had rebuilt that rail as a plain DC source and the condition would otherwise not be measured at all",
-          "intrinsic jitter at 1.85 V: 11.38 ps rms over 199 cycles (60.34 ps peak-to-peak, mean period 2505 ps), from the noise this deck declares on VBIAS2. The rms carries about 5% uncertainty at this cycle count.",
+          "intrinsic jitter at 1.85 V: 12.04 ps rms over 200 cycles (68.8 ps peak-to-peak, mean period 2505 ps), from the noise this deck declares on VBIAS2. The rms carries about 5% uncertainty at this cycle count.",
           "supply sensitivity at 1.85 V control: 450.6 MHz/V from 'VBIAS2' (nominal 3.3 V, 3 points). For scale, 100 mV of droop is worth 45.06 MHz here -- a model without this input cannot show that at all.",
-          "ISF: not measured -- the declared source is worth 11.38 ps rms at this oscillator, and its own measurement carries 5%. Because the two add in quadrature, an intrinsic contribution would have to exceed 3.602 ps -- 0.00144 of the period -- before it changed the total by as much as that uncertainty, and a ring does not reach 0.00144 of its period. Sixteen transients would refine a number no reader could see move",
-          "model jitter: none emitted, and none is wanted. The 11.38 ps rms measured here comes from VBIAS2, a top-level source, and the generated composition drives that source itself -- so the disturbance reaches this model through its own input, exactly as it does in the netlist. A model emitting it as well would count it twice.",
+          "ISF: not measured -- the declared source is worth 12.04 ps rms at this oscillator, and its own measurement carries 5%. Because the two add in quadrature, an intrinsic contribution would have to exceed 3.807 ps -- 0.00152 of the period -- before it changed the total by as much as that uncertainty, and a ring does not reach 0.00152 of its period. Sixteen transients would refine a number no reader could see move",
+          "model jitter: none emitted, and none is wanted. The 12.04 ps rms measured here comes from VBIAS2, a top-level source, and the generated composition drives that source itself -- so the disturbance reaches this model through its own input, exactly as it does in the netlist. A model emitting it as well would count it twice.",
           "model timing: SUB = 16, step 32.78 ps, from a fastest half period of 524.6 ps (953.2 MHz: the table's 804.5 MHz plus 450.6 MHz/V over 0.33 V of assumed supply margin). Noise of 100 ps on dd sets it. For scale, the step used to be read from the ports at t = 0, where this deck's control voltage decides between 621.5 ps and 2.987e+04 ps depending on an ordering IEEE 1800 leaves undefined.",
           "held-out frequency error is 0.023% inside the declared operating band 1.6500..2.0500 V (5 point(s)), which is what this gate judges. Over the WHOLE characterized range it reaches 4.986% at 2.7689 V -- outside the band, where the curve bends hardest and the loop does not go. That is reported, not failed.",
-          "jitter transfer (control): jitter transfer on 'vctrl': 3 amplitude(s) judged, worst ratio 1.14 at 0.005 V rms (tolerance +/-25%). The reference floor with nothing injected is 0.05039 ps.",
-          "jitter transfer (supply): jitter transfer on 'VBIAS2': 3 amplitude(s) judged, worst ratio 0.96 at 0.005 V rms (tolerance +/-25%). The reference floor with nothing injected is 0.05039 ps.",
+          "jitter transfer (control): jitter transfer on 'vctrl': 3 amplitude(s) judged, worst ratio 0.90 at 0.005 V rms (tolerance +/-25%). The reference floor with nothing injected is 0.05039 ps.",
+          "jitter transfer (supply): jitter transfer on 'VBIAS2': 3 amplitude(s) judged, worst ratio 0.96 at 0.02 V rms (tolerance +/-25%). The reference floor with nothing injected is 0.05039 ps.",
           "jitter transfer: run because the top-level deck declares transient noise on dd, which this block is wired to, so this design is asking for noise to be simulated -- the block's own fragment shows a plain DC source there because extraction rebuilt it -- 2 path(s) exercised (control, supply)"
         ],
         "errors": []
@@ -3811,14 +3813,14 @@
       "block 'ro_vco' (vco): refinement pass 1: the worst held-out error did not improve (3.286% -> 6.694%). Subdividing is not converging here, which is what a curve bending faster than the grid can follow looks like -- each new midpoint lands somewhere harder. More passes would not fix it; a different range or a different interpolant would.",
       "block 'ro_vco' (vco): refinement pass 2: 1 interval(s) missed 2%; adding their measured midpoints to the table and re-scoring on fresh points",
       "block 'ro_vco' (vco): intrinsic jitter: the top-level deck declares transient noise on dd, which this block is wired to, so it was restored onto VBIAS2 for the measurement -- extraction had rebuilt that rail as a plain DC source and the condition would otherwise not be measured at all",
-      "block 'ro_vco' (vco): intrinsic jitter at 1.85 V: 11.38 ps rms over 199 cycles (60.34 ps peak-to-peak, mean period 2505 ps), from the noise this deck declares on VBIAS2. The rms carries about 5% uncertainty at this cycle count.",
+      "block 'ro_vco' (vco): intrinsic jitter at 1.85 V: 12.04 ps rms over 200 cycles (68.8 ps peak-to-peak, mean period 2505 ps), from the noise this deck declares on VBIAS2. The rms carries about 5% uncertainty at this cycle count.",
       "block 'ro_vco' (vco): supply sensitivity at 1.85 V control: 450.6 MHz/V from 'VBIAS2' (nominal 3.3 V, 3 points). For scale, 100 mV of droop is worth 45.06 MHz here -- a model without this input cannot show that at all.",
-      "block 'ro_vco' (vco): ISF: not measured -- the declared source is worth 11.38 ps rms at this oscillator, and its own measurement carries 5%. Because the two add in quadrature, an intrinsic contribution would have to exceed 3.602 ps -- 0.00144 of the period -- before it changed the total by as much as that uncertainty, and a ring does not reach 0.00144 of its period. Sixteen transients would refine a number no reader could see move",
-      "block 'ro_vco' (vco): model jitter: none emitted, and none is wanted. The 11.38 ps rms measured here comes from VBIAS2, a top-level source, and the generated composition drives that source itself -- so the disturbance reaches this model through its own input, exactly as it does in the netlist. A model emitting it as well would count it twice.",
+      "block 'ro_vco' (vco): ISF: not measured -- the declared source is worth 12.04 ps rms at this oscillator, and its own measurement carries 5%. Because the two add in quadrature, an intrinsic contribution would have to exceed 3.807 ps -- 0.00152 of the period -- before it changed the total by as much as that uncertainty, and a ring does not reach 0.00152 of its period. Sixteen transients would refine a number no reader could see move",
+      "block 'ro_vco' (vco): model jitter: none emitted, and none is wanted. The 12.04 ps rms measured here comes from VBIAS2, a top-level source, and the generated composition drives that source itself -- so the disturbance reaches this model through its own input, exactly as it does in the netlist. A model emitting it as well would count it twice.",
       "block 'ro_vco' (vco): model timing: SUB = 16, step 32.78 ps, from a fastest half period of 524.6 ps (953.2 MHz: the table's 804.5 MHz plus 450.6 MHz/V over 0.33 V of assumed supply margin). Noise of 100 ps on dd sets it. For scale, the step used to be read from the ports at t = 0, where this deck's control voltage decides between 621.5 ps and 2.987e+04 ps depending on an ordering IEEE 1800 leaves undefined.",
       "block 'ro_vco' (vco): held-out frequency error is 0.023% inside the declared operating band 1.6500..2.0500 V (5 point(s)), which is what this gate judges. Over the WHOLE characterized range it reaches 4.986% at 2.7689 V -- outside the band, where the curve bends hardest and the loop does not go. That is reported, not failed.",
-      "block 'ro_vco' (vco): jitter transfer (control): jitter transfer on 'vctrl': 3 amplitude(s) judged, worst ratio 1.14 at 0.005 V rms (tolerance +/-25%). The reference floor with nothing injected is 0.05039 ps.",
-      "block 'ro_vco' (vco): jitter transfer (supply): jitter transfer on 'VBIAS2': 3 amplitude(s) judged, worst ratio 0.96 at 0.005 V rms (tolerance +/-25%). The reference floor with nothing injected is 0.05039 ps.",
+      "block 'ro_vco' (vco): jitter transfer (control): jitter transfer on 'vctrl': 3 amplitude(s) judged, worst ratio 0.90 at 0.005 V rms (tolerance +/-25%). The reference floor with nothing injected is 0.05039 ps.",
+      "block 'ro_vco' (vco): jitter transfer (supply): jitter transfer on 'VBIAS2': 3 amplitude(s) judged, worst ratio 0.96 at 0.02 V rms (tolerance +/-25%). The reference floor with nothing injected is 0.05039 ps.",
       "block 'ro_vco' (vco): jitter transfer: run because the top-level deck declares transient noise on dd, which this block is wired to, so this design is asking for noise to be simulated -- the block's own fragment shows a plain DC source there because extraction rebuilt it -- 2 path(s) exercised (control, supply)",
       "block 'ro_vco' characterized on the VCO path: 15-point tuning curve, 4.987% held-out error",
       "block 'inv1': input port 'in' is net 'xvco.outm1', which the deck itself gives as 0.0000..3.3000 V (a complementary pair drives it between 0 V and 3.3 V), derived and not measured -- 100% of the 3.3 V rail. The comparison below is judged over the whole range, which is what this block uses.",
@@ -3832,7 +3834,7 @@
   },
   "spec": {
     "notes": [
-      "read as: Document states \"PLL \u2014 400 MHz ring-oscillator phase-locked loop\", \"Multiplies a 10 MHz reference up to 400 MHz\" with Output typ 400 MHz and Reference typ 10 MHz; \"the loop shall hold 400 MHz to within 2%\"; \"20 mV rms of wideband noise is specified on it\"; control voltage 1.75\u20131.95 V around 1.85 V; \"No small-signal specification... Do not verify any of them against a frequency response\" and the oscillator is characterized as a frequency, implying a VCO environment with timing-based comparison.",
+      "read as: Document states \"PLL \u2014 400 MHz ring-oscillator phase-locked loop\" with a seven-stage differential ring whose \"behaviour is a frequency, not a gain\" \u2192 oscillator/vco environment; \"Output ... 400 MHz\" is the highest stated frequency; \"Reference ... 10 MHz\" is the lowest; \"20 mV rms of wideband noise is specified on it\" \u2192 supply noise; \"hold 400 MHz to within 2%\"; control voltage range 1.75\u20131.95 V is the swing that matters; \"No small-signal specification ... Do not verify any of them against a frequency response\" plus the control voltage being the number to read \u2192 timing metric.",
       "the document states 20 mV rms of supply noise as a condition to work under. That is a property of this block's environment, so it belongs in the stimulus rather than in the model"
     ]
   }
