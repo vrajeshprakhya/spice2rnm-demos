@@ -29,7 +29,7 @@ class ro_vco_ms_scoreboard extends uvm_scoreboard;
 
   int  n_bp, n_bp_fail;
   int  n_ho, n_ho_fail;
-  int  n_ho_out;            // held-out points outside the measured band
+  int  n_ho_out;            // held-out points outside the band
   real worst_out, worst_out_v;
   real worst_bp, worst_ho;
   real worst_ho_v;
