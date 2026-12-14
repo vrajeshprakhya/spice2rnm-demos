@@ -3,20 +3,20 @@
 git d9d09b14-dirty (2026-11-15T18:08:51-08:00)
 Max time: 50000000 ns
 ------------------------------
-[compile] (1/8) parsing /Users/vrajeshprakhya/uvm-core/src/uvm_pkg.sv
-In file included from /Users/vrajeshprakhya/uvm-core/src/base/uvm_base.svh:77,
-                 from /Users/vrajeshprakhya/uvm-core/src/uvm_pkg.sv:57:
-/Users/vrajeshprakhya/uvm-core/src/base/uvm_config_db_implementation.svh:375:25: info: unknown escape sequence '\.' in string literal (IEEE 1800-2017 §5.9)
+[compile] (1/8) parsing ~/uvm-core/src/uvm_pkg.sv
+In file included from ~/uvm-core/src/base/uvm_base.svh:77,
+                 from ~/uvm-core/src/uvm_pkg.sv:57:
+~/uvm-core/src/base/uvm_config_db_implementation.svh:375:25: info: unknown escape sequence '\.' in string literal (IEEE 1800-2017 §5.9)
     375 |             separator = "\.(" ;
         |                         ^~~~~
-In file included from /Users/vrajeshprakhya/uvm-core/src/base/uvm_base.svh:125,
-                 from /Users/vrajeshprakhya/uvm-core/src/uvm_pkg.sv:57:
-/Users/vrajeshprakhya/uvm-core/src/base/uvm_component.svh:1753:7: info: unknown escape sequence '\%' in string literal (IEEE 1800-2017 §5.9)
+In file included from ~/uvm-core/src/base/uvm_base.svh:125,
+                 from ~/uvm-core/src/uvm_pkg.sv:57:
+~/uvm-core/src/base/uvm_component.svh:1753:7: info: unknown escape sequence '\%' in string literal (IEEE 1800-2017 §5.9)
     1753 |       "the module name and component name: $sformatf(\"\%m.\%s\",\"",name,"\")."};
          |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-[compile]   /Users/vrajeshprakhya/uvm-core/src/uvm_pkg.sv: package uvm_pkg
-[compile] (2/8) parsing /Users/vrajeshprakhya/uvm_ms_demo/ms/uvm_ms_pkg.sv
-[compile]   /Users/vrajeshprakhya/uvm_ms_demo/ms/uvm_ms_pkg.sv: package uvm_ms_pkg
+[compile]   ~/uvm-core/src/uvm_pkg.sv: package uvm_pkg
+[compile] (2/8) parsing ~/uvm_ms_demo/ms/uvm_ms_pkg.sv
+[compile]   ~/uvm_ms_demo/ms/uvm_ms_pkg.sv: package uvm_ms_pkg
 [compile] (3/8) parsing ro_vco_ms_types_pkg.sv
 [compile]   ro_vco_ms_types_pkg.sv: package ro_vco_ms_types_pkg
 [compile] (4/8) parsing ro_vco_ms_proxy_pkg.sv
@@ -33,7 +33,7 @@ In file included from /Users/vrajeshprakhya/uvm-core/src/base/uvm_base.svh:125,
 [EVENT-EDGE] ARMED mode ON: 0 input signals, 0 fanout edges
 [EVENT-EDGE] measure (timestamp): 1 edge blocks, 0 gateable, 0 gateable-with-EMPTY-data-reads, avg data-reads/gateable=0.00
 [EVENT-EDGE] SKIP mode ON (sim_time >= 0) — skipping gateable flop fires with no data-input change
-UVM_INFO /Users/vrajeshprakhya/uvm-core/src/base/uvm_root.svh(476) @ 0: reporter [UVM/RELNOTES] 
+UVM_INFO ~/uvm-core/src/base/uvm_root.svh(476) @ 0: reporter [UVM/RELNOTES] 
   ***********       IMPORTANT RELEASE NOTES         ************
 
   This implementation of the UVM Library deviates from the 1800.2-2020
@@ -50,10 +50,10 @@ All Rights Reserved Worldwide
       (Specify +UVM_NO_RELNOTES to turn off this notice)
 
 UVM_INFO top_ro_vco_ms.sv(90) @ 0: reporter [TOP_MS] UVM-MS VCO testbench for ro_vco: goldens are ngspice frequency measurements
-UVM_WARNING /Users/vrajeshprakhya/uvm-core/src/base/uvm_root.svh(549) @ 0: reporter [NO_DPI_USED] We are thinking of removing support for UVM_NO_DPI.  Please try this test without it and evaluate the impact
+UVM_WARNING ~/uvm-core/src/base/uvm_root.svh(549) @ 0: reporter [NO_DPI_USED] We are thinking of removing support for UVM_NO_DPI.  Please try this test without it and evaluate the impact
 UVM_INFO @ 0: reporter [RNTST] Running test ro_vco_ms_test...
-UVM_INFO /Users/vrajeshprakhya/uvm-core/src/base/uvm_traversal.svh(345) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
-UVM_WARNING /Users/vrajeshprakhya/uvm-core/src/base/uvm_traversal.svh(314) @ 0: reporter [NO_VISIT_CHECK] Because UVM_REGEX_NO_DPI is defined, no uvm component name constraints will be checked
+UVM_INFO ~/uvm-core/src/base/uvm_traversal.svh(345) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+UVM_WARNING ~/uvm-core/src/base/uvm_traversal.svh(314) @ 0: reporter [NO_VISIT_CHECK] Because UVM_REGEX_NO_DPI is defined, no uvm component name constraints will be checked
 UVM_INFO ro_vco_ms_env.svh(69) @ 250272153: uvm_test_top.tb.agent.monitor [ro_vco_ms_monitor] breakpoint 0.4950 V -> 8.05124e+08 Hz (golden 8.05134e+08 Hz)
 UVM_INFO ro_vco_ms_env.svh(69) @ 524718010: uvm_test_top.tb.agent.monitor [ro_vco_ms_monitor] breakpoint 0.7837 V -> 7.36028e+08 Hz (golden 7.36037e+08 Hz)
 UVM_INFO ro_vco_ms_env.svh(69) @ 828800947: uvm_test_top.tb.agent.monitor [ro_vco_ms_monitor] breakpoint 1.0725 V -> 6.64289e+08 Hz (golden 6.64298e+08 Hz)
@@ -96,7 +96,7 @@ UVM_INFO ro_vco_ms_scoreboard.svh(73) @ 42567586052: uvm_test_top.tb.sb [VCO_CHE
 UVM_INFO ro_vco_ms_scoreboard.svh(111) @ 42567586052: uvm_test_top.tb.sb [SB_SUMMARY] vco breakpoint checks=16 failed=0 | worst 0.002% of period
 UVM_INFO ro_vco_ms_scoreboard.svh(114) @ 42567586052: uvm_test_top.tb.sb [SB_SUMMARY] vco held-out checks=5 failed=0 | worst 0.001% at 1.7944 V (tol 2.000%), judged inside the measured band 1.7942..1.9070 V
 UVM_INFO ro_vco_ms_scoreboard.svh(124) @ 42567586052: uvm_test_top.tb.sb [SB_SUMMARY] vco outside the band: 9 point(s) reported, worst 4.521% at 2.7689 V -- where the loop does not go
-UVM_INFO /Users/vrajeshprakhya/uvm-core/src/base/uvm_report_server.svh(1009) @ 42567586052: reporter [UVM/REPORT/SERVER] 
+UVM_INFO ~/uvm-core/src/base/uvm_report_server.svh(1009) @ 42567586052: reporter [UVM/REPORT/SERVER] 
 --- UVM Report Summary ---
 
 ** Report counts by severity

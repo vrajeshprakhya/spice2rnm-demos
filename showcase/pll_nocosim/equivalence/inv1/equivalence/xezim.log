@@ -1,6 +1,6 @@
-# command : /Users/vrajeshprakhya/xezim_fix/target/release/xezim /Users/vrajeshprakhya/s2r_runs/demo4b_pll/inv1/inv1.sv /Users/vrajeshprakhya/s2r_runs/demo4b_pll/inv1/equivalence/tb_equiv.sv
-# started : 2026-12-14T05:19:09.807356+00:00
-# finished: 2026-12-14T05:19:09.807365+00:00
+# command : ~/xezim_fix/target/release/xezim ~/s2r_runs/demo4b_pll/inv1/inv1.sv ~/s2r_runs/demo4b_pll/inv1/equivalence/tb_equiv.sv
+# started : 2026-12-14T17:10:38.631063+00:00
+# finished: 2026-12-14T17:10:38.631075+00:00
 # exit    : 0
 
 --- stdout ---

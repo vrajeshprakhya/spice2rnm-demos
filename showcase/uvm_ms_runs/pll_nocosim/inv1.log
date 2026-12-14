@@ -3,20 +3,20 @@
 git d9d09b14-dirty (2026-11-15T18:08:51-08:00)
 Max time: 50000000 ns
 ------------------------------
-[compile] (1/10) parsing /Users/vrajeshprakhya/uvm-core/src/uvm_pkg.sv
-In file included from /Users/vrajeshprakhya/uvm-core/src/base/uvm_base.svh:77,
-                 from /Users/vrajeshprakhya/uvm-core/src/uvm_pkg.sv:57:
-/Users/vrajeshprakhya/uvm-core/src/base/uvm_config_db_implementation.svh:375:25: info: unknown escape sequence '\.' in string literal (IEEE 1800-2017 §5.9)
+[compile] (1/10) parsing ~/uvm-core/src/uvm_pkg.sv
+In file included from ~/uvm-core/src/base/uvm_base.svh:77,
+                 from ~/uvm-core/src/uvm_pkg.sv:57:
+~/uvm-core/src/base/uvm_config_db_implementation.svh:375:25: info: unknown escape sequence '\.' in string literal (IEEE 1800-2017 §5.9)
     375 |             separator = "\.(" ;
         |                         ^~~~~
-In file included from /Users/vrajeshprakhya/uvm-core/src/base/uvm_base.svh:125,
-                 from /Users/vrajeshprakhya/uvm-core/src/uvm_pkg.sv:57:
-/Users/vrajeshprakhya/uvm-core/src/base/uvm_component.svh:1753:7: info: unknown escape sequence '\%' in string literal (IEEE 1800-2017 §5.9)
+In file included from ~/uvm-core/src/base/uvm_base.svh:125,
+                 from ~/uvm-core/src/uvm_pkg.sv:57:
+~/uvm-core/src/base/uvm_component.svh:1753:7: info: unknown escape sequence '\%' in string literal (IEEE 1800-2017 §5.9)
     1753 |       "the module name and component name: $sformatf(\"\%m.\%s\",\"",name,"\")."};
          |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-[compile]   /Users/vrajeshprakhya/uvm-core/src/uvm_pkg.sv: package uvm_pkg
-[compile] (2/10) parsing /Users/vrajeshprakhya/uvm_ms_demo/ms/uvm_ms_pkg.sv
-[compile]   /Users/vrajeshprakhya/uvm_ms_demo/ms/uvm_ms_pkg.sv: package uvm_ms_pkg
+[compile]   ~/uvm-core/src/uvm_pkg.sv: package uvm_pkg
+[compile] (2/10) parsing ~/uvm_ms_demo/ms/uvm_ms_pkg.sv
+[compile]   ~/uvm_ms_demo/ms/uvm_ms_pkg.sv: package uvm_ms_pkg
 [compile] (3/10) parsing inv1_ms_types_pkg.sv
 [compile]   inv1_ms_types_pkg.sv: package inv1_ms_types_pkg
 [compile] (4/10) parsing inv1_proxy_pkg.sv
@@ -37,7 +37,7 @@ In file included from /Users/vrajeshprakhya/uvm-core/src/base/uvm_base.svh:125,
 [EVENT-EDGE] ARMED mode ON: 0 input signals, 0 fanout edges
 [EVENT-EDGE] measure (timestamp): 3 edge blocks, 0 gateable, 0 gateable-with-EMPTY-data-reads, avg data-reads/gateable=0.00
 [EVENT-EDGE] SKIP mode ON (sim_time >= 0) — skipping gateable flop fires with no data-input change
-UVM_INFO /Users/vrajeshprakhya/uvm-core/src/base/uvm_root.svh(476) @ 0: reporter [UVM/RELNOTES] 
+UVM_INFO ~/uvm-core/src/base/uvm_root.svh(476) @ 0: reporter [UVM/RELNOTES] 
   ***********       IMPORTANT RELEASE NOTES         ************
 
   This implementation of the UVM Library deviates from the 1800.2-2020
@@ -54,10 +54,10 @@ All Rights Reserved Worldwide
       (Specify +UVM_NO_RELNOTES to turn off this notice)
 
 UVM_INFO top_inv1_ms.sv(59) @ 0: reporter [TOP_MS] UVM-MS testbench for inv1: bridge instantiated, DC goldens from ngspice
-UVM_WARNING /Users/vrajeshprakhya/uvm-core/src/base/uvm_root.svh(549) @ 0: reporter [NO_DPI_USED] We are thinking of removing support for UVM_NO_DPI.  Please try this test without it and evaluate the impact
+UVM_WARNING ~/uvm-core/src/base/uvm_root.svh(549) @ 0: reporter [NO_DPI_USED] We are thinking of removing support for UVM_NO_DPI.  Please try this test without it and evaluate the impact
 UVM_INFO @ 0: reporter [RNTST] Running test inv1_ms_test...
-UVM_INFO /Users/vrajeshprakhya/uvm-core/src/base/uvm_traversal.svh(345) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
-UVM_WARNING /Users/vrajeshprakhya/uvm-core/src/base/uvm_traversal.svh(314) @ 0: reporter [NO_VISIT_CHECK] Because UVM_REGEX_NO_DPI is defined, no uvm component name constraints will be checked
+UVM_INFO ~/uvm-core/src/base/uvm_traversal.svh(345) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+UVM_WARNING ~/uvm-core/src/base/uvm_traversal.svh(314) @ 0: reporter [NO_VISIT_CHECK] Because UVM_REGEX_NO_DPI is defined, no uvm component name constraints will be checked
 UVM_INFO inv1_ms_pkg.sv(330) @ 0: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing DC  idx = 0, level = 0.000000 V, response = 0.000000 V
 UVM_INFO inv1_ms_pkg.sv(330) @ 673563: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing DC  idx = 1, level = 0.082500 V, response = 0.000000 V
 UVM_INFO inv1_ms_pkg.sv(330) @ 1122605: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing DC  idx = 2, level = 0.165000 V, response = 0.000000 V
@@ -116,7 +116,7 @@ UVM_INFO inv1_ms_pkg.sv(330) @ 48721057: uvm_test_top.tb.agent.driver [inv1_ms_d
 UVM_INFO inv1_ms_pkg.sv(330) @ 49843662: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing DC  idx = 6, level = 0.495000 V, response = 0.000000 V
 UVM_INFO inv1_ms_scoreboard.svh(241) @ 54783116: uvm_test_top.tb.sb [SB_SUMMARY] dc checks=56 failed=0 | worst err 0.000001 V at in = 1.567500 V (tol 0.006600 V)
 UVM_INFO inv1_ms_scoreboard.svh(250) @ 54783116: uvm_test_top.tb.sb [SB_SUMMARY] ac checks=0 (no AC golden was generated for this model)
-UVM_INFO /Users/vrajeshprakhya/uvm-core/src/base/uvm_report_server.svh(1009) @ 54783116: reporter [UVM/REPORT/SERVER] 
+UVM_INFO ~/uvm-core/src/base/uvm_report_server.svh(1009) @ 54783116: reporter [UVM/REPORT/SERVER] 
 --- UVM Report Summary ---
 
 ** Report counts by severity

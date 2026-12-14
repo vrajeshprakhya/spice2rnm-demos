@@ -3,20 +3,20 @@
 git d9d09b14-dirty (2026-11-15T18:08:51-08:00)
 Max time: 94000 ns
 ------------------------------
-[compile] (1/11) parsing /Users/vrajeshprakhya/uvm-core/src/uvm_pkg.sv
-In file included from /Users/vrajeshprakhya/uvm-core/src/base/uvm_base.svh:77,
-                 from /Users/vrajeshprakhya/uvm-core/src/uvm_pkg.sv:57:
-/Users/vrajeshprakhya/uvm-core/src/base/uvm_config_db_implementation.svh:375:25: info: unknown escape sequence '\.' in string literal (IEEE 1800-2017 §5.9)
+[compile] (1/11) parsing ~/uvm-core/src/uvm_pkg.sv
+In file included from ~/uvm-core/src/base/uvm_base.svh:77,
+                 from ~/uvm-core/src/uvm_pkg.sv:57:
+~/uvm-core/src/base/uvm_config_db_implementation.svh:375:25: info: unknown escape sequence '\.' in string literal (IEEE 1800-2017 §5.9)
     375 |             separator = "\.(" ;
         |                         ^~~~~
-In file included from /Users/vrajeshprakhya/uvm-core/src/base/uvm_base.svh:125,
-                 from /Users/vrajeshprakhya/uvm-core/src/uvm_pkg.sv:57:
-/Users/vrajeshprakhya/uvm-core/src/base/uvm_component.svh:1753:7: info: unknown escape sequence '\%' in string literal (IEEE 1800-2017 §5.9)
+In file included from ~/uvm-core/src/base/uvm_base.svh:125,
+                 from ~/uvm-core/src/uvm_pkg.sv:57:
+~/uvm-core/src/base/uvm_component.svh:1753:7: info: unknown escape sequence '\%' in string literal (IEEE 1800-2017 §5.9)
     1753 |       "the module name and component name: $sformatf(\"\%m.\%s\",\"",name,"\")."};
          |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-[compile]   /Users/vrajeshprakhya/uvm-core/src/uvm_pkg.sv: package uvm_pkg
-[compile] (2/11) parsing /Users/vrajeshprakhya/uvm_ms_demo/ms/uvm_ms_pkg.sv
-[compile]   /Users/vrajeshprakhya/uvm_ms_demo/ms/uvm_ms_pkg.sv: package uvm_ms_pkg
+[compile]   ~/uvm-core/src/uvm_pkg.sv: package uvm_pkg
+[compile] (2/11) parsing ~/uvm_ms_demo/ms/uvm_ms_pkg.sv
+[compile]   ~/uvm_ms_demo/ms/uvm_ms_pkg.sv: package uvm_ms_pkg
 [compile] (3/11) parsing ../../../netlist_top.sv
 [compile]   ../../../netlist_top.sv: module analog_top
 [compile] (4/11) parsing ../../../cpump.sv
@@ -25,10 +25,10 @@ In file included from /Users/vrajeshprakhya/uvm-core/src/base/uvm_base.svh:125,
 [compile]   ../../../lpfilt.sv: module lpfilt
 [compile] (6/11) parsing ../../ro_vco/ro_vco.sv
 [compile]   ../../ro_vco/ro_vco.sv: module ro_vco
-[compile] (7/11) parsing /Users/vrajeshprakhya/demos_refresh/rtl/pll/pfd.sv
-[compile]   /Users/vrajeshprakhya/demos_refresh/rtl/pll/pfd.sv: module pfd
-[compile] (8/11) parsing /Users/vrajeshprakhya/demos_refresh/rtl/pll/divn.sv
-[compile]   /Users/vrajeshprakhya/demos_refresh/rtl/pll/divn.sv: module divn
+[compile] (7/11) parsing ~/demos_refresh/rtl/pll/pfd.sv
+[compile]   ~/demos_refresh/rtl/pll/pfd.sv: module pfd
+[compile] (8/11) parsing ~/demos_refresh/rtl/pll/divn.sv
+[compile]   ~/demos_refresh/rtl/pll/divn.sv: module divn
 [compile] (9/11) parsing pll_analog_loop_ms_proxy_pkg.sv
 [compile]   pll_analog_loop_ms_proxy_pkg.sv: package pll_analog_loop_ms_proxy_pkg
 [compile] (10/11) parsing pll_analog_loop_ms_pkg.sv
@@ -39,7 +39,7 @@ In file included from /Users/vrajeshprakhya/uvm-core/src/base/uvm_base.svh:125,
 [EVENT-EDGE] ARMED mode ON: 3 input signals, 4 fanout edges
 [EVENT-EDGE] measure (timestamp): 7 edge blocks, 3 gateable, 0 gateable-with-EMPTY-data-reads, avg data-reads/gateable=1.33
 [EVENT-EDGE] SKIP mode ON (sim_time >= 0) — skipping gateable flop fires with no data-input change
-UVM_INFO /Users/vrajeshprakhya/uvm-core/src/base/uvm_root.svh(476) @ 0: reporter [UVM/RELNOTES] 
+UVM_INFO ~/uvm-core/src/base/uvm_root.svh(476) @ 0: reporter [UVM/RELNOTES] 
   ***********       IMPORTANT RELEASE NOTES         ************
 
   This implementation of the UVM Library deviates from the 1800.2-2020
@@ -55,10 +55,10 @@ All Rights Reserved Worldwide
 
       (Specify +UVM_NO_RELNOTES to turn off this notice)
 
-UVM_WARNING /Users/vrajeshprakhya/uvm-core/src/base/uvm_root.svh(549) @ 0: reporter [NO_DPI_USED] We are thinking of removing support for UVM_NO_DPI.  Please try this test without it and evaluate the impact
+UVM_WARNING ~/uvm-core/src/base/uvm_root.svh(549) @ 0: reporter [NO_DPI_USED] We are thinking of removing support for UVM_NO_DPI.  Please try this test without it and evaluate the impact
 UVM_INFO @ 0: reporter [RNTST] Running test pll_analog_loop_ms_test...
-UVM_INFO /Users/vrajeshprakhya/uvm-core/src/base/uvm_traversal.svh(345) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
-UVM_WARNING /Users/vrajeshprakhya/uvm-core/src/base/uvm_traversal.svh(314) @ 0: reporter [NO_VISIT_CHECK] Because UVM_REGEX_NO_DPI is defined, no uvm component name constraints will be checked
+UVM_INFO ~/uvm-core/src/base/uvm_traversal.svh(345) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+UVM_WARNING ~/uvm-core/src/base/uvm_traversal.svh(314) @ 0: reporter [NO_VISIT_CHECK] Because UVM_REGEX_NO_DPI is defined, no uvm component name constraints will be checked
 UVM_INFO pll_analog_loop_ms_scoreboard.svh(165) @ 24996496760: uvm_test_top.env.sb [SYS_WINDOW] nominal   ref 10.001402 MHz -> div 10.001708 MHz (+0.0031%, 50 edges), control 1.8486..1.8505 V ending 1.8497 V, measurement says 1.8495 V
 UVM_INFO pll_analog_loop_ms_scoreboard.svh(165) @ 49992993520: uvm_test_top.env.sb [SYS_WINDOW] stepped   ref 10.051409 MHz -> div 10.050616 MHz (-0.0079%, 50 edges), control 1.8437..1.8457 V ending 1.8452 V, measurement says 1.8444 V
 UVM_INFO pll_analog_loop_ms_scoreboard.svh(165) @ 74989490280: uvm_test_top.env.sb [SYS_WINDOW] returned  ref 10.001402 MHz -> div 10.000465 MHz (-0.0094%, 50 edges), control 1.8491..1.8505 V ending 1.8493 V, measurement says 1.8495 V
@@ -67,7 +67,7 @@ UVM_INFO pll_analog_loop_ms_scoreboard.svh(185) @ 74989490281: uvm_test_top.env.
 UVM_INFO pll_analog_loop_ms_scoreboard.svh(192) @ 74989490281: uvm_test_top.env.sb [SB_SUMMARY] tuning-curve checks=3 failed=0 | worst 0.80 mV from where the MEASURED curve puts that frequency [MEASURED]
 UVM_INFO pll_analog_loop_ms_scoreboard.svh(198) @ 74989490281: uvm_test_top.env.sb [SB_SUMMARY] finite checks=3 failed=0 [MEASURED]
 UVM_INFO pll_analog_loop_ms_scoreboard.svh(200) @ 74989490281: uvm_test_top.env.sb [SB_SUMMARY] no transistors were simulated here: a loop settling somewhere plausible and wrong passes all of the above
-UVM_INFO /Users/vrajeshprakhya/uvm-core/src/base/uvm_report_server.svh(1009) @ 74989490281: reporter [UVM/REPORT/SERVER] 
+UVM_INFO ~/uvm-core/src/base/uvm_report_server.svh(1009) @ 74989490281: reporter [UVM/REPORT/SERVER] 
 --- UVM Report Summary ---
 
 ** Report counts by severity

@@ -662,12 +662,20 @@ done
 # No generated file may point back at this machine or at product source
 # files the customer does not have. This gate exists because both have
 # happened; the generators were fixed, and this keeps them fixed.
-leaks=$(grep -rln "$HOME" "$HERE"/lpf2 "$HERE"/dcc2 "$HERE"/pi \
-          "$HERE"/lpf2_house "$HERE"/pll_cosim "$HERE"/pll_nocosim \
-          "$HERE"/bus12_sparams \
-          --include='*.sv' --include='*.svh' --include='*.sh' \
-          --include='*.svg' --include='*.html' --include='timing.*' \
-          2>/dev/null || true)
+# Logs and result files copied from a run name its paths; those are
+# rewritten to ~ first (a literal replace in text files only). The gate then
+# reads EVERY file, so a path left in a binary still stops the stamp.
+CASE_DIRS=("$HERE"/lpf2 "$HERE"/dcc2 "$HERE"/pi "$HERE"/lpf2_house \
+           "$HERE"/pll_cosim "$HERE"/pll_nocosim "$HERE"/bus12_sparams)
+grep -rlIF "$HOME" "${CASE_DIRS[@]}" 2>/dev/null \
+  | H="$HOME" python3 -c '
+import os, sys
+h = os.environ["H"]
+for p in sys.stdin.read().splitlines():
+    s = open(p, encoding="utf-8").read()
+    open(p, "w", encoding="utf-8").write(s.replace(h + "/", "~/").replace(h, "~"))
+'
+leaks=$(grep -rlF "$HOME" "${CASE_DIRS[@]}" 2>/dev/null || true)
 if [ -n "$leaks" ]; then
   echo "REFUSING to stamp: local paths leaked into generated files:"
   echo "$leaks" | sed 's/^/    /'

@@ -29,6 +29,8 @@ module inv2_dms import inv2_ms_types_pkg::*; (
   // declared by the subcircuit, unread by the model
   wreal dd_v, ss_v, sub_v, well_v;
 
-  inv2 u_rnm (.in_v(ain), .out_v(aout), .dd_v(dd_v), .ss_v(ss_v), .sub_v(sub_v), .well_v(well_v));
+  // C_LOAD_F = 0: the goldens are the block's own deck, with nothing on
+  // its output, so the model runs at that load.
+  inv2 #(.C_LOAD_F(0.0)) u_rnm (.in_v(ain), .out_v(aout), .dd_v(dd_v), .ss_v(ss_v), .sub_v(sub_v), .well_v(well_v));
 
 endmodule : inv2_dms

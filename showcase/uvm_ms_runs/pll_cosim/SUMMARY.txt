@@ -1,7 +1,7 @@
 UVM-MS environments of pll_cosim, run from the sources published in ../../pll_cosim/env/.
 Written by showcase/run_uvm_ms.sh at 2026-12-10T03:06:09Z.
 xezim: xezim version 0.11.6 (git d9d09b14)
-UVM:   /Users/vrajeshprakhya/uvm-core/src
+UVM:   ~/uvm-core/src
 
 The time is the simulator's own [PHASE] total from each log, not wall clock.
 
