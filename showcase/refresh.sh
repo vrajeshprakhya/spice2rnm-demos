@@ -505,6 +505,22 @@ def eq(e, label):
         print("%-22s %s  metric=%s  worst=%.4g ps at code %s  tolerance=%.4g ps"
               % (label, verdict, metric, e["worst_error_s"] * 1e12,
                  e.get("worst_code"), (e.get("tolerance_s") or 0.0) * 1e12))
+    elif metric == "timing" and (e.get("timing") or {}).get("duty_error_pp") is not None:
+        # A timing verdict is decided by duty error. The rms figure is
+        # printed after it as reported, not judged, as the oscillator line
+        # does for its whole-range number.
+        tm = e["timing"]
+        extra = ""
+        for d in ("rise", "fall"):
+            if tm.get("edge_mean_%s_s" % d) is not None:
+                extra += "  %s_mean=%+.2fps worst=%+.2fps" % (
+                    d, tm["edge_mean_%s_s" % d] * 1e12,
+                    tm["edge_worst_%s_s" % d] * 1e12)
+        print("%-22s %s  metric=timing  duty_error=%.3fpp  threshold=%.3fpp%s"
+              "  (rms %.4g against %s, reported not judged)"
+              % (label, verdict, abs(tm["duty_error_pp"]),
+                 e.get("timing_threshold_pp") or 0.5, extra,
+                 e.get("rms_error_norm"), e.get("threshold")))
     elif e.get("rms_error_norm") is not None:
         print("%-22s %s  metric=%s  rms=%s  max=%s  threshold=%s"
               % (label, verdict, metric, e.get("rms_error_norm"),
@@ -646,7 +662,7 @@ done
 # No generated file may point back at this machine or at product source
 # files the customer does not have. This gate exists because both have
 # happened; the generators were fixed, and this keeps them fixed.
-leaks=$(grep -rln "/home/$(id -un)" "$HERE"/lpf2 "$HERE"/dcc2 "$HERE"/pi \
+leaks=$(grep -rln "$HOME" "$HERE"/lpf2 "$HERE"/dcc2 "$HERE"/pi \
           "$HERE"/lpf2_house "$HERE"/pll_cosim "$HERE"/pll_nocosim \
           "$HERE"/bus12_sparams \
           --include='*.sv' --include='*.svh' --include='*.sh' \
