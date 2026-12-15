@@ -34,7 +34,7 @@ class inv1_ms_test extends uvm_test;
     rand_seq.start(tb.agent.sequencer);
 
     // Let the last push settle and be collected before the run ends.
-    #(4898810.8);
+    #(4852249.92);
 
     phase.drop_objection(this, "inv1 operating-point sweep");
   endtask

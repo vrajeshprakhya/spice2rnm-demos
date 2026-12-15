@@ -1,27 +1,35 @@
 UVM-MS environments of pll_cosim, run from the sources published in ../../pll_cosim/env/.
-Written by showcase/run_uvm_ms.sh at 2026-12-10T03:06:09Z.
+Written by showcase/run_uvm_ms.sh at 2026-12-15T00:34:53Z.
 xezim: xezim version 0.11.6 (git d9d09b14)
-UVM:   ~/uvm-core/src
+UVM:   ~/iverilog-unified/uvm-core/src
 
 The time is the simulator's own [PHASE] total from each log, not wall clock.
 
-  cosim      finished     19600.6ms  UVM_ERROR=0 UVM_FATAL=0  (no UVM report summary: $finish pre-empts report_phase)
-    [SB_SUMMARY] system checks=7 failed=0 inconclusive=0 | 116012 boundary crossings observed through the MS bridge
-    aout: 1151 periods, mean 2.500817 ns, rms jitter 12.1459 ps, pk-pk 76.1470 ps
+  cosim      finished    127426.7ms  UVM_ERROR=0 UVM_FATAL=0  (no UVM report summary: $finish pre-empts report_phase)
+    [SB_SUMMARY] system checks=5 failed=0 inconclusive=1 | 116012 boundary crossings observed through the MS bridge
+    aout: 1151 periods, mean 2.500824 ns, rms jitter 12.1221 ps, pk-pk 75.6330 ps
 
-  inv1       finished       646.5ms  UVM_ERROR=0 UVM_FATAL=0
-    [SB_SUMMARY] dc checks=56 failed=0 | worst err 0.000001 V at in = 1.598132 V (tol 0.006600 V)
+  inv1       finished      6278.5ms  UVM_ERROR=0 UVM_FATAL=0
+    [SB_SUMMARY] dc checks=45 failed=0 | worst err 0.000900 V at in = 1.856143 V (tol 0.006600 V)
     [SB_SUMMARY] ac checks=0 (no AC golden was generated for this model)
-    [SB_SUMMARY]     2
+    [SB_SUMMARY] duty checks=6 failed=0 | worst 0.023 pp at 3.99662e+08 Hz (tol 0.500 pp)
+    [SB_SUMMARY] edge checks=23 failed=0 | worst delay err rise -3.79 ps at slew 537.9 ps, load 10.18 fF, fall -3.51 ps at slew 537.9 ps, load 10.18 fF (tol 10.51 ps); worst 25-75% err rise 6.23 ps at slew 537.9 ps, load 122.20 fF, fall -7.22 ps at slew 139.1 ps, load 122.20 fF (tol 8.00 ps)
+    [SB_SUMMARY] clamp checks=12 failed=0 | outside the slew table, ngspice differs from the held delay by up to -105.87 ps (reported, not judged)
+    [SB_SUMMARY] pulse checks=9 failed=0 | wiggle checks=5 failed=0, worst settled err -0.000924 V (tol 0.006600 V) | range checks=14 failed=0
+    [SB_SUMMARY]     6
 
-  inv2       finished       643.4ms  UVM_ERROR=0 UVM_FATAL=0
-    [SB_SUMMARY] dc checks=56 failed=0 | worst err 0.000001 V at in = 1.567332 V (tol 0.006600 V)
+  inv2       finished      7920.0ms  UVM_ERROR=0 UVM_FATAL=0
+    [SB_SUMMARY] dc checks=46 failed=0 | worst err 0.000440 V at in = 1.825552 V (tol 0.006600 V)
     [SB_SUMMARY] ac checks=0 (no AC golden was generated for this model)
-    [SB_SUMMARY]     2
+    [SB_SUMMARY] duty checks=11 failed=0 | worst 0.024 pp at 1.99917e+08 Hz (tol 0.500 pp)
+    [SB_SUMMARY] edge checks=21 failed=0 | worst delay err rise -5.14 ps at slew 370.3 ps, load 50.00 fF, fall -4.04 ps at slew 370.3 ps, load 50.00 fF (tol 13.09 ps); worst 25-75% err rise -5.45 ps at slew 117.0 ps, load 600.00 fF, fall -10.92 ps at slew 117.0 ps, load 600.00 fF (tol 11.34 ps)
+    [SB_SUMMARY] clamp checks=12 failed=0 | outside the slew table, ngspice differs from the held delay by up to -103.27 ps (reported, not judged)
+    [SB_SUMMARY] pulse checks=5 failed=0 | wiggle checks=5 failed=0, worst settled err 0.000241 V (tol 0.006600 V) | range checks=14 failed=0
+    [SB_SUMMARY]     6
 
-  ro_vco     finished     44922.4ms  UVM_ERROR=0 UVM_FATAL=0
-    [SB_SUMMARY] vco breakpoint checks=16 failed=0 | worst 0.002% of period
-    [SB_SUMMARY] vco held-out checks=5 failed=0 | worst 0.001% at 1.7944 V (tol 2.000%), judged inside the measured band 1.7942..1.9070 V
-    [SB_SUMMARY] vco outside the band: 9 point(s) reported, worst 4.521% at 2.7689 V -- where the loop does not go
+  ro_vco     finished    193725.0ms  UVM_ERROR=0 UVM_FATAL=0
+    [SB_SUMMARY] vco breakpoint checks=16 failed=0 | worst 0.000% of period
+    [SB_SUMMARY] vco held-out checks=4 failed=0 | worst 0.003% at 1.8929 V (tol 2.000%), judged inside the measured band 1.7949..1.9069 V
+    [SB_SUMMARY] vco outside the band: 10 point(s) reported, worst 4.718% at 2.7689 V -- where the loop does not go
     [SB_SUMMARY]     3
 

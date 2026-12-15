@@ -1,9 +1,9 @@
-Last curated: 2026-12-14T17:52:50Z  (pll_cosim)
+Last curated: 2026-12-15T00:34:41Z  (pll_cosim)
 Whole showcase: 2026-12-14T17:23:53Z  (last full refresh)
-spice2rnm:  324008b
-demos:      0447c5a
+spice2rnm:  95089a1
+demos:      5ac1ee3
 xezim:      d9d09b14
-xezim-core: unknown
+xezim-core: c21c319
 
 xezim note: the binary was d9d09b14 PLUS an uncommitted fix, not d9d09b14 as
   the lines here say (they read the checkout's HEAD, which cannot see it). The
@@ -52,7 +52,7 @@ Cases: when each was curated, at which revisions, from which run
   lpf2           2026-12-14T17:23:53Z  spice2rnm 324008b  demos 0447c5a  xezim d9d09b14  xezim-core unknown  run lpf2 finished 2026-12-14T17:13Z
   dcc2           2026-12-14T17:23:53Z  spice2rnm 324008b  demos 0447c5a  xezim d9d09b14  xezim-core unknown  run dcc2 finished 2026-12-14T17:14Z
   pi             2026-12-14T17:23:53Z  spice2rnm 324008b  demos 0447c5a  xezim d9d09b14  xezim-core unknown  run demo3_pi finished 2026-12-14T17:14Z
-  pll_cosim      2026-12-14T17:52:50Z  spice2rnm 324008b  demos 0447c5a  xezim d9d09b14  xezim-core unknown  run demo4_pll finished 2026-12-14T17:50Z
+  pll_cosim      2026-12-15T00:34:41Z  spice2rnm 95089a1  demos 5ac1ee3  xezim d9d09b14  xezim-core c21c319  run demo4_pll finished 2026-12-15T00:26Z
   pll_nocosim    2026-12-14T17:23:53Z  spice2rnm 324008b  demos 0447c5a  xezim d9d09b14  xezim-core unknown  run demo4b_pll finished 2026-12-14T17:11Z
   lpf2_house     2026-12-14T17:23:53Z  spice2rnm 324008b  demos 0447c5a  xezim d9d09b14  xezim-core unknown  run lpf2 finished 2026-12-14T17:13Z
   bus12_sparams  2026-12-14T17:23:53Z  spice2rnm 324008b  demos 0447c5a  xezim d9d09b14  xezim-core unknown  run bus12_sparams finished 2026-12-14T17:20Z

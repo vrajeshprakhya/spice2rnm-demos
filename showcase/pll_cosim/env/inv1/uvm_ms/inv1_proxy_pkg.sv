@@ -51,6 +51,47 @@ package inv1_proxy_pkg;
                                          input real v_hi,
                                          input real vth);
 
+
+    // 6.2.4 push -- an EDGE point: from the low input rail, ramp to the
+    // high one with 10%-90% time `slew_s`, hold, ramp back, hold, on DUT
+    // instance `dut`. Measures delay and 25%-75% time of both output edges.
+    pure virtual function void push_edge(input real slew_s, input int dut,
+                                         input real hold_s);
+
+    // 6.2.4 push -- a PULSE point: an input pulse of `width_s` at
+    // V_THRESHOLD, high (polarity 1) or low (-1), edges at `slew_s`.
+    pure virtual function void push_pulse(input real width_s,
+                                          input int polarity,
+                                          input real slew_s, input int dut,
+                                          input real hold_s);
+
+    // 6.2.4 push -- a WIGGLE point: approach `level` from the rail on the
+    // side of `far_v`, move between `level` and `far_v` WIG_COUNT times,
+    // end at `level` and sample the settled output.
+    pure virtual function void push_wiggle(input real level,
+                                           input real far_v,
+                                           input real slew_s, input int dut,
+                                           input real hold_s);
+
+    // 6.2.6 pull -- edge-form results. Times in seconds, negative when the
+    // crossing was not seen.
+    pure virtual function int  get_edge_kind();   // 0 none, 1 edge, 2 pulse, 3 wiggle
+    pure virtual function real get_slew();
+    pure virtual function int  get_dut();
+    pure virtual function real get_pd_rise();
+    pure virtual function real get_pd_fall();
+    pure virtual function real get_tt_rise();
+    pure virtual function real get_tt_fall();
+    pure virtual function real get_width();
+    pure virtual function int  get_polarity();
+    pure virtual function int  get_mid_cross();   // output V_MID crossings
+    pure virtual function real get_level();
+    pure virtual function real get_far();
+
+    // 6.2.6 pull -- the model's range warnings, read from the context
+    // instance. Each is set once, by the first stimulus outside its range.
+    pure virtual function bit get_slew_warned();
+    pure virtual function bit get_domain_warned();
     // 6.2.6 pull -- read back what was driven and what was measured.
     pure virtual function real get_stimulus();
     pure virtual function real get_response();

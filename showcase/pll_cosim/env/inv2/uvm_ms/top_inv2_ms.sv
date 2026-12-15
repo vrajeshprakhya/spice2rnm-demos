@@ -44,13 +44,17 @@ module top;
                             // support has. `wreal` is Verilog-AMS, not
                             // 1800, and is not universally available.
 
+  inv2_wire lsel_net;   // DUT instance select, bridge core drives it
+
   //--- MS bridge and DUT ----------------------------------------------
   inv2_bridge u_bridge (
+    .lsel (lsel_net),
     .ain  (ain_net),
     .aout (aout_net)
   );
 
   inv2_dms u_dut (
+    .lsel (lsel_net),
     .ain  (ain_net),
     .aout (aout_net)
   );

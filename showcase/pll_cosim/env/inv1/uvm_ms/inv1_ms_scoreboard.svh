@@ -32,11 +32,179 @@ class inv1_ms_scoreboard extends uvm_scoreboard;
   real worst_deg    = 0.0;
   real worst_deg_at = 0.0;
 
+  int  edge_checks = 0;
+  int  edge_failures = 0;
+  real worst_pd_rise = 0.0, worst_pd_fall = 0.0;   // s
+  real worst_tt_rise = 0.0, worst_tt_fall = 0.0;   // s
+  string worst_pd_rise_at = "-", worst_pd_fall_at = "-";
+  string worst_tt_rise_at = "-", worst_tt_fall_at = "-";
+  int  clamp_checks = 0;
+  int  clamp_failures = 0;
+  real worst_oot_pd = 0.0;   // s, ngspice error where the slew is clamped (reported)
+  int  pulse_checks = 0;
+  int  pulse_failures = 0;
+  int  wig_checks = 0;
+  int  wig_failures = 0;
+  real worst_wig = 0.0;      // V
+  int  range_checks = 0;
+  int  range_failures = 0;
+  bit  seen_oot_slew = 1'b0;     // an edge outside the slew table was driven
+  bit  seen_oor_input = 1'b0;    // a DC level outside the input range was driven
+
+  // Functional coverage, sampled on every checked transaction. The hit
+  // counters mirror the covergroup's bins so report_phase can list each
+  // bin and fail on an expected bin that was never hit.
+  int cov_kind;         // op_kind_e of the sample
+  int cov_dc_region;    // 0 below VIL, 1 between, 2 above VIH
+  int cov_dir;          // 0 rising output, 1 falling
+  int cov_slew_bin;
+  int cov_load_bin;
+  int cov_pulse;        // 0 swallowed, 1 passed
+  int cov_range;        // 0 input out of range, 1 slew out of table
+
+  covergroup edge_cov;
+    cp_dc: coverpoint cov_dc_region iff (cov_kind == OP_DC) {
+      bins below_vil  = {0};
+      bins transition = {1};
+      bins above_vih  = {2};
+    }
+    cp_dir: coverpoint cov_dir iff (cov_kind == OP_EDGE) {
+      bins rise = {0};
+      bins fall = {1};
+    }
+    cp_slew: coverpoint cov_slew_bin iff (cov_kind == OP_EDGE) {
+      bins slew[] = {[0:N_SLEW_BINS-1]};
+    }
+    cp_load: coverpoint cov_load_bin iff (cov_kind == OP_EDGE) {
+      bins load[] = {[0:N_LOAD_BINS-1]};
+    }
+    x_edge: cross cp_dir, cp_slew, cp_load;
+    cp_pulse: coverpoint cov_pulse iff (cov_kind == OP_PULSE) {
+      bins swallowed = {0};
+      bins passed    = {1};
+    }
+    cp_wiggle: coverpoint cov_kind {
+      bins seen = {OP_WIGGLE};
+    }
+    cp_range: coverpoint cov_range {
+      bins input_out_of_range = {0};
+      bins slew_out_of_table  = {1};
+    }
+  endgroup
+
+  int hit_dc[3];
+  int hit_edge[2][N_SLEW_BINS][N_LOAD_BINS];
+  int hit_pulse[2];
+  int hit_wiggle;
+  int hit_range[2];
+
   `uvm_component_utils(inv1_ms_scoreboard)
 
   function new(string name, uvm_component parent);
     super.new(name, parent);
     sb_imp = new("sb_imp", this);
+    edge_cov = new;
+  endfunction
+
+  function automatic int nearest_edge(input real slew_s, input int dut);
+    int  best = 0;
+    real best_d = 1.0e30;
+    real d;
+    for (int i = 0; i < EDGE_N; i++) begin
+      if (edge_dut(i) != dut) continue;
+      d = (slew_s - edge_slew(i)) / edge_slew(i);
+      if (d < 0.0) d = -d;
+      if (d < best_d) begin
+        best_d = d;
+        best   = i;
+      end
+    end
+    return best;
+  endfunction
+
+  function automatic int nearest_pulse(input real width_s, input int polarity);
+    int  best = 0;
+    real best_d = 1.0e30;
+    real d;
+    for (int i = 0; i < PULSE_N; i++) begin
+      if (pulse_pol(i) != polarity) continue;
+      d = width_s - pulse_width(i);
+      if (d < 0.0) d = -d;
+      if (d < best_d) begin
+        best_d = d;
+        best   = i;
+      end
+    end
+    return best;
+  endfunction
+
+  function automatic int nearest_wiggle(input real level);
+    int  best = 0;
+    real best_d = 1.0e30;
+    real d;
+    for (int i = 0; i < WIG_N; i++) begin
+      d = level - wig_level(i);
+      if (d < 0.0) d = -d;
+      if (d < best_d) begin
+        best_d = d;
+        best   = i;
+      end
+    end
+    return best;
+  endfunction
+
+  function void sample_cov(input int kind, input int a = 0, input int b = 0,
+                           input int c = 0);
+    cov_kind = kind;
+    cov_dc_region = -1; cov_dir = -1; cov_slew_bin = -1; cov_load_bin = -1;
+    cov_pulse = -1; cov_range = -1;
+    case (kind)
+      OP_DC:    begin cov_dc_region = a; hit_dc[a]++; end
+      OP_EDGE:  begin cov_dir = a; cov_slew_bin = b; cov_load_bin = c;
+                      hit_edge[a][b][c]++; end
+      OP_PULSE: begin cov_pulse = a; hit_pulse[a]++; end
+      OP_WIGGLE: hit_wiggle++;
+      default: ;
+    endcase
+    edge_cov.sample();
+  endfunction
+
+  function void sample_range(input int which);
+    cov_kind = -1;
+    cov_range = which;
+    hit_range[which]++;
+    edge_cov.sample();
+  endfunction
+
+  // One output direction of an edge point. Returns 1 when it failed.
+  function bit check_dir(input string dir, input real got_pd, input real exp_pd,
+                         input real got_tt, input real exp_tt, input string at,
+                         inout real worst_pd, inout string worst_pd_at,
+                         inout real worst_tt, inout string worst_tt_at);
+    real e_pd, e_tt;
+    if (got_pd < 0.0 || got_tt < 0.0) begin
+      `uvm_error("EDGE_CHECK", $sformatf("FAIL %s %s: the model's output did not complete the edge", dir, at))
+      return 1;
+    end
+    e_pd = got_pd - exp_pd;
+    e_tt = got_tt - exp_tt;
+    if ((e_pd < 0.0 ? -e_pd : e_pd) > (worst_pd < 0.0 ? -worst_pd : worst_pd)) begin
+      worst_pd = e_pd; worst_pd_at = at;
+    end
+    if ((e_tt < 0.0 ? -e_tt : e_tt) > (worst_tt < 0.0 ? -worst_tt : worst_tt)) begin
+      worst_tt = e_tt; worst_tt_at = at;
+    end
+    if ((e_pd < 0.0 ? -e_pd : e_pd) > TOL_PD_S || (e_tt < 0.0 ? -e_tt : e_tt) > TOL_TT_S) begin
+      `uvm_error("EDGE_CHECK",
+                 $sformatf("FAIL %s %s: delay ngspice %0.2f ps, model %0.2f ps (tol %0.2f ps); 25-75%% ngspice %0.2f ps, model %0.2f ps (tol %0.2f ps)",
+                           dir, at, PS_PER_S * exp_pd, PS_PER_S * got_pd, PS_PER_S * TOL_PD_S,
+                           PS_PER_S * exp_tt, PS_PER_S * got_tt, PS_PER_S * TOL_TT_S))
+      return 1;
+    end
+    `uvm_info("EDGE_CHECK",
+              $sformatf("PASS %s %s: delay err %0.2f ps, 25-75%% err %0.2f ps",
+                        dir, at, PS_PER_S * e_pd, PS_PER_S * e_tt), UVM_HIGH)
+    return 0;
   endfunction
 
   // The driven level comes back through the monitor as a real, so match
@@ -106,6 +274,106 @@ class inv1_ms_scoreboard extends uvm_scoreboard;
     real expected, err;
     real exp_db, err_db, exp_deg, err_deg;
     real exp_duty, err_pp;
+
+    if (txn.kind == OP_EDGE) begin
+      int  i;
+      bit  bad;
+      string at;
+      real e;
+      i  = nearest_edge(txn.slew_s, txn.dut);
+      at = $sformatf("slew %0.1f ps, load %0.2f fF", PS_PER_S * txn.slew_s,
+                     FF_PER_F * dut_load(txn.dut));
+      sample_cov(OP_EDGE, 0, edge_slew_bin(i), edge_load_bin(i));
+      sample_cov(OP_EDGE, 1, edge_slew_bin(i), edge_load_bin(i));
+      if (!edge_in_table(i)) begin
+        // Outside the slew table the model holds its table end and warns
+        // once: checked as that, with ngspice reported alongside.
+        seen_oot_slew = 1'b1;
+        sample_range(1);
+        clamp_checks++;
+        range_checks++;
+        bad = 0;
+        if (!txn.slew_warned) begin
+          range_failures++;
+          `uvm_error("RANGE_CHECK", $sformatf("FAIL %s: outside the slew table and the model gave no warning", at))
+        end
+        e = txn.pd_rise_s - edge_clamp_rise(i);
+        if ((e < 0.0 ? -e : e) > TOL_CLAMP_S) bad = 1;
+        e = txn.pd_fall_s - edge_clamp_fall(i);
+        if ((e < 0.0 ? -e : e) > TOL_CLAMP_S) bad = 1;
+        if (bad) begin
+          clamp_failures++;
+          `uvm_error("CLAMP_CHECK",
+                     $sformatf("FAIL %s: delay rise/fall %0.2f/%0.2f ps, table end %0.2f/%0.2f ps",
+                               at, PS_PER_S * txn.pd_rise_s, PS_PER_S * txn.pd_fall_s,
+                               PS_PER_S * edge_clamp_rise(i), PS_PER_S * edge_clamp_fall(i)))
+        end
+        e = txn.pd_rise_s - edge_pd_rise(i);
+        if ((e < 0.0 ? -e : e) > (worst_oot_pd < 0.0 ? -worst_oot_pd : worst_oot_pd)) worst_oot_pd = e;
+        e = txn.pd_fall_s - edge_pd_fall(i);
+        if ((e < 0.0 ? -e : e) > (worst_oot_pd < 0.0 ? -worst_oot_pd : worst_oot_pd)) worst_oot_pd = e;
+        `uvm_info("CLAMP_CHECK",
+                  $sformatf("%s: delay rise/fall model %0.2f/%0.2f ps, ngspice %0.2f/%0.2f ps (reported, not judged)",
+                            at, PS_PER_S * txn.pd_rise_s, PS_PER_S * txn.pd_fall_s,
+                            PS_PER_S * edge_pd_rise(i), PS_PER_S * edge_pd_fall(i)), UVM_MEDIUM)
+        return;
+      end
+      if (txn.slew_warned && !seen_oot_slew) begin
+        range_failures++;
+        `uvm_error("RANGE_CHECK", $sformatf("FAIL %s: inside the slew table and the model warned that it is outside", at))
+      end
+      edge_checks++;
+      bad = check_dir("rise", txn.pd_rise_s, edge_pd_rise(i), txn.tt_rise_s,
+                      edge_tt_rise(i), at, worst_pd_rise, worst_pd_rise_at,
+                      worst_tt_rise, worst_tt_rise_at);
+      bad = check_dir("fall", txn.pd_fall_s, edge_pd_fall(i), txn.tt_fall_s,
+                      edge_tt_fall(i), at, worst_pd_fall, worst_pd_fall_at,
+                      worst_tt_fall, worst_tt_fall_at) | bad;
+      if (bad) edge_failures++;
+      return;
+    end
+
+    if (txn.kind == OP_PULSE) begin
+      int i;
+      bit got;
+      i = nearest_pulse(txn.width_s, txn.polarity);
+      got = (txn.mid_cross >= 2);
+      pulse_checks++;
+      sample_cov(OP_PULSE, pulse_passed(i));
+      if (got != pulse_passed(i)) begin
+        pulse_failures++;
+        `uvm_error("PULSE_CHECK",
+                   $sformatf("FAIL %0.1f ps %s pulse: ngspice %s, model %s (%0d output crossings)",
+                             PS_PER_S * txn.width_s, txn.polarity > 0 ? "high" : "low",
+                             pulse_passed(i) ? "passed" : "swallowed",
+                             got ? "passed" : "swallowed", txn.mid_cross))
+      end else
+        `uvm_info("PULSE_CHECK",
+                  $sformatf("PASS %0.1f ps %s pulse: %s", PS_PER_S * txn.width_s,
+                            txn.polarity > 0 ? "high" : "low",
+                            got ? "passed" : "swallowed"), UVM_HIGH)
+      return;
+    end
+
+    if (txn.kind == OP_WIGGLE) begin
+      int  i;
+      real e;
+      i = nearest_wiggle(txn.level);
+      e = txn.response - wig_dc(i);
+      wig_checks++;
+      sample_cov(OP_WIGGLE);
+      if ((e < 0.0 ? -e : e) > (worst_wig < 0.0 ? -worst_wig : worst_wig)) worst_wig = e;
+      if ((e < 0.0 ? -e : e) > TOL_ABS || txn.mid_cross != 0) begin
+        wig_failures++;
+        `uvm_error("WIGGLE_CHECK",
+                   $sformatf("FAIL level %0.6f V: settled ngspice %0.6f V, model %0.6f V (tol %0.6f V); output V_MID crossings %0d (expected 0)",
+                             txn.level, wig_dc(i), txn.response, TOL_ABS, txn.mid_cross))
+      end else
+        `uvm_info("WIGGLE_CHECK",
+                  $sformatf("PASS level %0.6f V: settled err %0.6f V, no output crossing",
+                            txn.level, e), UVM_HIGH)
+      return;
+    end
 
     if (txn.kind == OP_DUTY) begin
       idx      = nearest_duty(txn.freq, txn.in_duty);
@@ -220,6 +488,20 @@ class inv1_ms_scoreboard extends uvm_scoreboard;
     if (err < 0.0) err = -err;
 
     checks++;
+    sample_cov(OP_DC, (txn.level < VIL) ? 0 : ((txn.level > VIH) ? 2 : 1));
+    if (!gold_in_range(idx)) begin
+      seen_oor_input = 1'b1;
+      sample_range(0);
+      range_checks++;
+      if (!txn.domain_warned) begin
+        range_failures++;
+        `uvm_error("RANGE_CHECK", $sformatf("FAIL in = %0.6f V: outside the input range and the model gave no warning", txn.level))
+      end
+    end else if (txn.domain_warned && !seen_oor_input) begin
+      range_checks++;
+      range_failures++;
+      `uvm_error("RANGE_CHECK", $sformatf("FAIL in = %0.6f V: inside the input range and the model warned that it is outside", txn.level))
+    end
     if (err > worst_err) begin
       worst_err = err;
       worst_at  = txn.level;
@@ -265,6 +547,101 @@ class inv1_ms_scoreboard extends uvm_scoreboard;
     if (AC_N > 0 && ac_checks == 0)
       `uvm_error("SB_SUMMARY",
                  "an AC golden was generated but no AC point was ever checked")
+
+    `uvm_info("SB_SUMMARY",
+              $sformatf("edge checks=%0d failed=%0d | worst delay err rise %0.2f ps at %s, fall %0.2f ps at %s (tol %0.2f ps); worst 25-75%% err rise %0.2f ps at %s, fall %0.2f ps at %s (tol %0.2f ps)",
+                        edge_checks, edge_failures, PS_PER_S * worst_pd_rise, worst_pd_rise_at,
+                        PS_PER_S * worst_pd_fall, worst_pd_fall_at, PS_PER_S * TOL_PD_S,
+                        PS_PER_S * worst_tt_rise, worst_tt_rise_at, PS_PER_S * worst_tt_fall,
+                        worst_tt_fall_at, PS_PER_S * TOL_TT_S), UVM_LOW)
+    `uvm_info("SB_SUMMARY",
+              $sformatf("clamp checks=%0d failed=%0d | outside the slew table, ngspice differs from the held delay by up to %0.2f ps (reported, not judged)",
+                        clamp_checks, clamp_failures, PS_PER_S * worst_oot_pd), UVM_LOW)
+    `uvm_info("SB_SUMMARY",
+              $sformatf("pulse checks=%0d failed=%0d | wiggle checks=%0d failed=%0d, worst settled err %0.6f V (tol %0.6f V) | range checks=%0d failed=%0d",
+                        pulse_checks, pulse_failures, wig_checks, wig_failures,
+                        worst_wig, TOL_ABS, range_checks, range_failures), UVM_LOW)
+    if (EDGE_N > 0 && edge_checks == 0)
+      `uvm_error("SB_SUMMARY", "an edge golden was generated but no edge point was ever checked")
+    report_coverage();
+  endfunction
+
+  // Each bin, hit or not. An expected bin left empty is an error: a run
+  // that silently skipped a scenario does not pass.
+  function void report_coverage();
+    int holes = 0;
+    `uvm_info("COV_SUMMARY", $sformatf("edge_cov %0.2f%% (simulator's figure)", edge_cov.get_inst_coverage()), UVM_LOW)
+    cov_bin("dc.below_vil", hit_dc[0], 1, holes);
+    cov_bin("dc.transition", hit_dc[1], 1, holes);
+    cov_bin("dc.above_vih", hit_dc[2], 1, holes);
+    cov_bin($sformatf("edge.rise.slew0.load0"), hit_edge[0][0][0], 1, holes);
+    cov_bin($sformatf("edge.rise.slew0.load1"), hit_edge[0][0][1], 1, holes);
+    cov_bin($sformatf("edge.rise.slew0.load2"), hit_edge[0][0][2], 1, holes);
+    cov_bin($sformatf("edge.rise.slew0.load3"), hit_edge[0][0][3], 1, holes);
+    cov_bin($sformatf("edge.rise.slew1.load0"), hit_edge[0][1][0], 1, holes);
+    cov_bin($sformatf("edge.rise.slew1.load1"), hit_edge[0][1][1], 1, holes);
+    cov_bin($sformatf("edge.rise.slew1.load2"), hit_edge[0][1][2], 1, holes);
+    cov_bin($sformatf("edge.rise.slew1.load3"), hit_edge[0][1][3], 1, holes);
+    cov_bin($sformatf("edge.rise.slew2.load0"), hit_edge[0][2][0], 1, holes);
+    cov_bin($sformatf("edge.rise.slew2.load1"), hit_edge[0][2][1], 1, holes);
+    cov_bin($sformatf("edge.rise.slew2.load2"), hit_edge[0][2][2], 1, holes);
+    cov_bin($sformatf("edge.rise.slew2.load3"), hit_edge[0][2][3], 1, holes);
+    cov_bin($sformatf("edge.rise.slew3.load0"), hit_edge[0][3][0], 1, holes);
+    cov_bin($sformatf("edge.rise.slew3.load1"), hit_edge[0][3][1], 1, holes);
+    cov_bin($sformatf("edge.rise.slew3.load2"), hit_edge[0][3][2], 1, holes);
+    cov_bin($sformatf("edge.rise.slew3.load3"), hit_edge[0][3][3], 1, holes);
+    cov_bin($sformatf("edge.rise.slew4.load0"), hit_edge[0][4][0], 1, holes);
+    cov_bin($sformatf("edge.rise.slew4.load1"), hit_edge[0][4][1], 1, holes);
+    cov_bin($sformatf("edge.rise.slew4.load2"), hit_edge[0][4][2], 1, holes);
+    cov_bin($sformatf("edge.rise.slew4.load3"), hit_edge[0][4][3], 1, holes);
+    cov_bin($sformatf("edge.rise.slew5.load0"), hit_edge[0][5][0], 1, holes);
+    cov_bin($sformatf("edge.rise.slew5.load1"), hit_edge[0][5][1], 1, holes);
+    cov_bin($sformatf("edge.rise.slew5.load2"), hit_edge[0][5][2], 1, holes);
+    cov_bin($sformatf("edge.rise.slew5.load3"), hit_edge[0][5][3], 1, holes);
+    cov_bin($sformatf("edge.fall.slew0.load0"), hit_edge[1][0][0], 1, holes);
+    cov_bin($sformatf("edge.fall.slew0.load1"), hit_edge[1][0][1], 1, holes);
+    cov_bin($sformatf("edge.fall.slew0.load2"), hit_edge[1][0][2], 1, holes);
+    cov_bin($sformatf("edge.fall.slew0.load3"), hit_edge[1][0][3], 1, holes);
+    cov_bin($sformatf("edge.fall.slew1.load0"), hit_edge[1][1][0], 1, holes);
+    cov_bin($sformatf("edge.fall.slew1.load1"), hit_edge[1][1][1], 1, holes);
+    cov_bin($sformatf("edge.fall.slew1.load2"), hit_edge[1][1][2], 1, holes);
+    cov_bin($sformatf("edge.fall.slew1.load3"), hit_edge[1][1][3], 1, holes);
+    cov_bin($sformatf("edge.fall.slew2.load0"), hit_edge[1][2][0], 1, holes);
+    cov_bin($sformatf("edge.fall.slew2.load1"), hit_edge[1][2][1], 1, holes);
+    cov_bin($sformatf("edge.fall.slew2.load2"), hit_edge[1][2][2], 1, holes);
+    cov_bin($sformatf("edge.fall.slew2.load3"), hit_edge[1][2][3], 1, holes);
+    cov_bin($sformatf("edge.fall.slew3.load0"), hit_edge[1][3][0], 1, holes);
+    cov_bin($sformatf("edge.fall.slew3.load1"), hit_edge[1][3][1], 1, holes);
+    cov_bin($sformatf("edge.fall.slew3.load2"), hit_edge[1][3][2], 1, holes);
+    cov_bin($sformatf("edge.fall.slew3.load3"), hit_edge[1][3][3], 1, holes);
+    cov_bin($sformatf("edge.fall.slew4.load0"), hit_edge[1][4][0], 1, holes);
+    cov_bin($sformatf("edge.fall.slew4.load1"), hit_edge[1][4][1], 1, holes);
+    cov_bin($sformatf("edge.fall.slew4.load2"), hit_edge[1][4][2], 1, holes);
+    cov_bin($sformatf("edge.fall.slew4.load3"), hit_edge[1][4][3], 1, holes);
+    cov_bin($sformatf("edge.fall.slew5.load0"), hit_edge[1][5][0], 1, holes);
+    cov_bin($sformatf("edge.fall.slew5.load1"), hit_edge[1][5][1], 1, holes);
+    cov_bin($sformatf("edge.fall.slew5.load2"), hit_edge[1][5][2], 1, holes);
+    cov_bin($sformatf("edge.fall.slew5.load3"), hit_edge[1][5][3], 1, holes);
+    cov_bin("pulse.swallowed", hit_pulse[0], 1, holes);
+    cov_bin("pulse.passed", hit_pulse[1], 1, holes);
+    cov_bin("wiggle.seen", hit_wiggle, 1, holes);
+    cov_bin("range.input_out_of_range", hit_range[0], 1, holes);
+    cov_bin("range.slew_out_of_table", hit_range[1], 1, holes);
+    if (holes > 0)
+      `uvm_error("COV_SUMMARY", $sformatf("%0d expected coverage bin(s) never hit", holes))
+    else
+      `uvm_info("COV_SUMMARY", "every expected bin hit", UVM_LOW)
+  endfunction
+
+  function void cov_bin(input string name, input int hits, input bit expected,
+                        inout int holes);
+    if (!expected)
+      `uvm_info("COV_SUMMARY", $sformatf("%-28s not generated", name), UVM_LOW)
+    else if (hits == 0) begin
+      holes++;
+      `uvm_info("COV_SUMMARY", $sformatf("%-28s HOLE", name), UVM_LOW)
+    end else
+      `uvm_info("COV_SUMMARY", $sformatf("%-28s hit %0d", name, hits), UVM_LOW)
   endfunction
 
 endclass : inv1_ms_scoreboard
