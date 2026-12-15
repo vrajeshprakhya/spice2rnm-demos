@@ -396,5 +396,5 @@ rules 5-8: the model in circuits, in xezim
     F4 caught
   RULES 5-8: PASS  (5A PASS, 6A PASS, 5B PASS, 7 PASS, 6B PASS, 8F1 PASS, 8F2 PASS, 8F3 PASS, 8F4 PASS)
 
-84 s
+85 s
 PASS: rules 1-4 and 5-8

@@ -1,27 +1,27 @@
 {
   "meta": {
     "schema_version": 1,
-    "timestamp_utc": "2026-12-14T17:14:10.869122+00:00",
+    "timestamp_utc": "2026-12-15T17:01:03.453441+00:00",
     "python": "3.14.3",
     "numpy": "2.5.5",
     "platform": "macOS-15.6-arm64-arm-64bit-Mach-O",
     "argv": [
-      "~/s2r_324008b/spice2rnm/__main__.py",
-      "~/demos-refresh-324008b/netlists/dcc.cir",
+      "~/s2r_8ef054e/spice2rnm/__main__.py",
+      "~/demos_refresh/netlists/dcc.cir",
       "--out-dir",
       "~/s2r_runs/dcc2",
       "--ngspice-bin",
       "~/ngspice-install/bin/ngspice",
       "--spec",
-      "~/demos-refresh-324008b/specs/dcc_spec.md",
+      "~/demos_refresh/specs/dcc_spec.md",
       "--emit-uvm-ms",
       "--emit-assertions"
     ],
-    "cwd": "~/s2r_324008b",
+    "cwd": "~/s2r_8ef054e",
     "license": "",
-    "netlist": "~/demos-refresh-324008b/netlists/dcc.cir",
+    "netlist": "~/demos_refresh/netlists/dcc.cir",
     "ngspice_bin": "~/ngspice-install/bin/ngspice",
-    "xezim_bin": "~/xezim/target/release/xezim"
+    "xezim_bin": "~/xezim_fix/target/release/xezim"
   },
   "result_type": "PipelineResult",
   "result": {
@@ -75,14 +75,14 @@
     "cost": {
       "pipeline": {
         "what": "the whole pipeline for this block",
-        "wall_s": 2.9075,
-        "cpu_s": 1.0689,
+        "wall_s": 2.9378,
+        "cpu_s": 1.0808,
         "scale": {}
       },
       "ac_sweep": {
         "what": "the .ac characterization sweep alone",
-        "wall_s": 0.0066,
-        "cpu_s": 0.0041,
+        "wall_s": 0.0068,
+        "cpu_s": 0.0043,
         "scale": {}
       }
     },
@@ -289,10 +289,13 @@
     "model_form": "scheduled_lag",
     "edge_output_s": null,
     "edge_load_f": null,
+    "edge_char": null,
+    "timing_clock_hz": null,
     "model_ports": null,
     "band_hz": 119488212.82557976,
     "uvm_ms_environment": null,
     "uvm_ms_files": [],
+    "uvm_plan": null,
     "dc_bias": 0.9,
     "sv_path": "~/s2r_runs/dcc2/dcc_rnm.sv",
     "sv_text": {
@@ -361,8 +364,8 @@
       "cost": {
         "spice": {
           "what": "ngspice transient, the reference",
-          "wall_s": 0.2311,
-          "cpu_s": 0.2233,
+          "wall_s": 0.2381,
+          "cpu_s": 0.2298,
           "scale": {
             "span_s": 5.077193985480533e-07,
             "points": 5760,
@@ -371,8 +374,8 @@
         },
         "model": {
           "what": "xezim, the generated model",
-          "wall_s": 0.2456,
-          "cpu_s": 0.243,
+          "wall_s": 0.2504,
+          "cpu_s": 0.2439,
           "scale": {
             "span_s": 5.077193985480533e-07,
             "elaborates": 1
@@ -411,7 +414,7 @@
       "spec conflict: the spec says this block operates up to 4e+08 Hz, but the fitted model is only valid below 1.195e+08 Hz -- 3.3x lower. The duty check is held at the band: a model checked above the range it was fitted over fails for reasons that are nothing to do with the model. Either the spec's range is outside what this characterization covers, or the characterization needs to be run wider.",
       "spec assertions: the document states no operating limit narrower than the characterized range; nothing to add beyond the measured checks",
       "accepted kind, metric, clock_max_hz, clock_min_hz, input_duty_min, input_duty_max, duty_tolerance_pp, swing_lo, swing_hi",
-      "read as: Document titles it \"DCC \u2014 Duty Cycle Corrector\"; \"Clock frequency 50 ... 400 MHz\"; \"Input duty cycle 35 ... 65 %\"; \"output duty cycle shall track the input duty cycle to within 1 percentage point\"; \"Input and output swing rail to rail, 0 V to VDD\" with VDD typ 1.80 V; \"What matters is where the edges land, not the waveform shape\" and \"Do not verify against a small-signal frequency response\" imply timing metric and the phase (edge-placement) environment."
+      "read as: Document titles the block \"DCC \u2014 Duty Cycle Corrector\"; \"Clock frequency | 50 | 200 | 400 | MHz\" gives min/max; \"Input duty cycle | 35 | 50 | 65 | %\"; \"Input and output swing rail to rail, 0 V to VDD\" with typical VDD 1.80 V; \"the output duty cycle shall track the input duty cycle to within 1 percentage point\"; \"What matters is where the edges land, not the waveform shape\" and \"Do not verify against a small-signal frequency response\" imply timing metric and the phase/duty environment."
     ]
   },
   "uvm_ms": {
@@ -420,12 +423,8 @@
       "spec conflict: the spec says this block operates up to 4e+08 Hz, but the fitted model is only valid below 1.195e+08 Hz -- 3.3x lower. The duty check is held at the band: a model checked above the range it was fitted over fails for reasons that are nothing to do with the model. Either the spec's range is outside what this characterization covers, or the characterization needs to be run wider.",
       "spec assertions: the document states no operating limit narrower than the characterized range; nothing to add beyond the measured checks",
       "spec: accepted kind, metric, clock_max_hz, clock_min_hz, input_duty_min, input_duty_max, duty_tolerance_pp, swing_lo, swing_hi",
-      "read as: Document titles it \"DCC \u2014 Duty Cycle Corrector\"; \"Clock frequency 50 ... 400 MHz\"; \"Input duty cycle 35 ... 65 %\"; \"output duty cycle shall track the input duty cycle to within 1 percentage point\"; \"Input and output swing rail to rail, 0 V to VDD\" with VDD typ 1.80 V; \"What matters is where the edges land, not the waveform shape\" and \"Do not verify against a small-signal frequency response\" imply timing metric and the phase (edge-placement) environment.",
-      "duty goldens: clocked at 5e+07, 1.195e+08 Hz, from the spec's stated operating range rather than from the fitted poles",
-      "duty goldens: the circuit carries a -104.2 ps rise/fall skew, measured as the output duty moving with clock rate at a fixed input duty. That is 1.246 pp at 1.195e+08 Hz and scales in proportion to the clock. The generated model forms are symmetric -- a symmetric static curve driving a symmetric lag returns exactly 50.000% for a 50% input -- so this skew is a floor on the duty error that no amount of fitting removes.",
-      "duty goldens: 6 point(s) measured in ngspice, 5e+07..1.195e+08 Hz, input duty 35%..65%, output duty 33.86%..64.59%",
-      "ac check: omitted: this model's small-signal gain at the bias is the static curve's local slope rather than H(0), so an ngspice .ac sweep is not a valid golden for it. The DC operating points are, and the large-signal behaviour is what the transient equivalence check covers.",
-      "duty check: 6 point(s), 5e+07..1.195e+08 Hz, input duty 35%..65%; golden output duty spans 30.725 pp, tolerance 1.000 pp"
+      "read as: Document titles the block \"DCC \u2014 Duty Cycle Corrector\"; \"Clock frequency | 50 | 200 | 400 | MHz\" gives min/max; \"Input duty cycle | 35 | 50 | 65 | %\"; \"Input and output swing rail to rail, 0 V to VDD\" with typical VDD 1.80 V; \"the output duty cycle shall track the input duty cycle to within 1 percentage point\"; \"What matters is where the edges land, not the waveform shape\" and \"Do not verify against a small-signal frequency response\" imply timing metric and the phase/duty environment.",
+      "goldens: 20 ngspice runs"
     ],
     "files": [
       "~/s2r_runs/dcc2/dcc_bridge.sv",
@@ -436,11 +435,91 @@
       "~/s2r_runs/dcc2/dcc_ms_tb.svh",
       "~/s2r_runs/dcc2/dcc_ms_test.svh",
       "~/s2r_runs/dcc2/dcc_ms_types_pkg.sv",
+      "~/s2r_runs/dcc2/dcc_points_pkg.sv",
       "~/s2r_runs/dcc2/dcc_proxy_pkg.sv",
+      "~/s2r_runs/dcc2/model_card.json",
       "~/s2r_runs/dcc2/run_dcc_ms.sh",
-      "~/s2r_runs/dcc2/top_dcc_ms.sv"
+      "~/s2r_runs/dcc2/top_dcc_ms.sv",
+      "~/s2r_runs/dcc2/uvm_plan.json"
     ],
     "model_form": "scheduled_lag",
-    "ac_omitted": true
+    "plan": {
+      "module": "dcc_rnm",
+      "ports": [
+        {
+          "name": "in_val",
+          "role": "drive",
+          "kind": "voltage"
+        },
+        {
+          "name": "out_val",
+          "role": "sense",
+          "kind": "voltage"
+        }
+      ],
+      "checks": [
+        {
+          "id": "dc",
+          "stimulus": "level",
+          "generator": "level_sweep",
+          "drive": "in_val",
+          "sense": "out_val",
+          "observe": [
+            "settled"
+          ],
+          "tolerance": [
+            {
+              "frac": 0.002,
+              "floor": 0.0001,
+              "fit": "settled_fit_rms",
+              "mult": 3.0,
+              "cap": 0.05,
+              "bound": "table_interp"
+            }
+          ],
+          "params": {},
+          "regions": [
+            "gain_region"
+          ]
+        },
+        {
+          "id": "duty",
+          "stimulus": "clock",
+          "generator": "clock_duty",
+          "drive": "in_val",
+          "sense": "out_val",
+          "observe": [
+            "duty"
+          ],
+          "tolerance": [
+            {
+              "abs": 0.01,
+              "cap": 0.1,
+              "min_span": 0.01
+            }
+          ],
+          "params": {
+            "duties": [
+              0.35,
+              0.5,
+              0.65
+            ],
+            "freqs_hz": [
+              50000000.0,
+              119488212.82557976
+            ]
+          },
+          "regions": [
+            "freq",
+            "duty"
+          ]
+        }
+      ],
+      "instance_param": null,
+      "overrides": {},
+      "source": "default",
+      "notes": [],
+      "schema": 2
+    }
   }
 }
