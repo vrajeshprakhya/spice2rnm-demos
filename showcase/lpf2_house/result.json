@@ -1,15 +1,15 @@
 {
   "meta": {
     "schema_version": 1,
-    "timestamp_utc": "2026-12-14T17:21:19.672346+00:00",
+    "timestamp_utc": "2026-12-15T17:02:11.547572+00:00",
     "python": "3.14.3",
     "numpy": "2.5.5",
     "platform": "macOS-15.6-arm64-arm-64bit-Mach-O",
     "argv": [
-      "~/s2r_324008b/spice2rnm/__main__.py",
+      "~/s2r_8ef054e/spice2rnm/__main__.py",
       "work/rc_lpf2.cir",
       "--out-dir",
-      "~/demos-refresh-324008b/showcase/lpf2_house",
+      "~/demos_refresh/showcase/lpf2_house",
       "--input-node",
       "vin",
       "--output-node",
@@ -19,15 +19,15 @@
       "--emit-uvm-ms",
       "--emit-assertions",
       "--style-from",
-      "~/demos-refresh-324008b/showcase/house_lib",
+      "~/demos_refresh/showcase/house_lib",
       "--model-ports",
       "house"
     ],
-    "cwd": "~/s2r_324008b",
+    "cwd": "~/s2r_8ef054e",
     "license": "",
     "netlist": "work/rc_lpf2.cir",
     "ngspice_bin": "~/ngspice-install/bin/ngspice",
-    "xezim_bin": "~/xezim/target/release/xezim"
+    "xezim_bin": "~/xezim_fix/target/release/xezim"
   },
   "result_type": "PipelineResult",
   "result": {
@@ -75,20 +75,20 @@
       },
       "netlist_used": {
         "__omitted__": "bulk field; written to its own file",
-        "chars": 940
+        "chars": 924
       }
     },
     "cost": {
       "pipeline": {
         "what": "the whole pipeline for this block",
-        "wall_s": 7.4122,
-        "cpu_s": 3.7938,
+        "wall_s": 7.3994,
+        "cpu_s": 3.8152,
         "scale": {}
       },
       "ac_sweep": {
         "what": "the .ac characterization sweep alone",
-        "wall_s": 0.035,
-        "cpu_s": 0.0117,
+        "wall_s": 0.0319,
+        "cpu_s": 0.0116,
         "scale": {}
       }
     },
@@ -140,7 +140,7 @@
       },
       "netlist_used": {
         "__omitted__": "bulk field; written to its own file",
-        "chars": 829
+        "chars": 821
       }
     },
     "dc_fit": {
@@ -161,12 +161,15 @@
     "model_form": "additive",
     "edge_output_s": null,
     "edge_load_f": null,
+    "edge_char": null,
+    "timing_clock_hz": null,
     "model_ports": null,
     "band_hz": null,
     "uvm_ms_environment": null,
     "uvm_ms_files": [],
+    "uvm_plan": null,
     "dc_bias": 0.9,
-    "sv_path": "~/demos-refresh-324008b/showcase/lpf2_house/rc_lpf2_rnm.sv",
+    "sv_path": "~/demos_refresh/showcase/lpf2_house/rc_lpf2_rnm.sv",
     "sv_text": {
       "__omitted__": "bulk field; written to its own file",
       "chars": 6785
@@ -233,8 +236,8 @@
       "cost": {
         "spice": {
           "what": "ngspice transient, the reference",
-          "wall_s": 3.3103,
-          "cpu_s": 3.2656,
+          "wall_s": 3.3244,
+          "cpu_s": 3.2842,
           "scale": {
             "span_s": 7.846455721513268e-06,
             "points": 39479,
@@ -243,8 +246,8 @@
         },
         "model": {
           "what": "xezim, the generated model",
-          "wall_s": 0.3824,
-          "cpu_s": 0.3784,
+          "wall_s": 0.3836,
+          "cpu_s": 0.3802,
           "scale": {
             "span_s": 7.846455721513268e-06,
             "elaborates": 1
@@ -257,7 +260,7 @@
       "n_compared": 276350,
       "stim_min": -0.017988476486080717,
       "stim_max": 1.8146546792023766,
-      "compare_csv_path": "~/demos-refresh-324008b/showcase/lpf2_house/equivalence/waveform_compare.csv",
+      "compare_csv_path": "~/demos_refresh/showcase/lpf2_house/equivalence/waveform_compare.csv",
       "vcd_path": null,
       "warnings": [
         "replaced value spec of input source 'VIN' with PWL stimulus"
@@ -271,29 +274,104 @@
   },
   "style": {
     "notes": [
-      "adopting nettype ng_anet (resolver ng_sum) from package ng_ams_pkg [~/demos-refresh-324008b/showcase/house_lib/ng_ams_pkg.sv:19]. The generated environment's analog nets use it and its types package is not emitted. Single-driver nets, so any sane resolver behaves identically there.",
-      "the library's timescale is 1ns/1ps [~/demos-refresh-324008b/showcase/house_lib/ng_ams_pkg.sv:1]. Generated files keep 1fs/1fs: their delays are computed real femtosecond values, and timescale is per compilation unit, so the two interoperate unchanged.",
+      "adopting nettype ng_anet (resolver ng_sum) from package ng_ams_pkg [~/demos_refresh/showcase/house_lib/ng_ams_pkg.sv:19]. The generated environment's analog nets use it and its types package is not emitted. Single-driver nets, so any sane resolver behaves identically there.",
+      "the library's timescale is 1ns/1ps [~/demos_refresh/showcase/house_lib/ng_ams_pkg.sv:1]. Generated files keep 1fs/1fs: their delays are computed real femtosecond values, and timescale is per compilation unit, so the two interoperate unchanged.",
       "advisor reads the port discipline as real, but the module count says udn ({'real': 0, 'wreal': 0, 'udn': 2}) and the count wins; recorded, not adopted"
     ]
   },
   "uvm_ms": {
     "notes": [
-      "ac check: 10 points, 1.995e+05 Hz to 5.012e+07 Hz (model step 3.04e-10 s caps it at 5.146e+07 Hz)",
+      "goldens: 0 ngspice runs",
+      "the environment checks the deliverable rc_lpf2_rnm_ng_anet, which wraps rc_lpf2_rnm",
       "house style: environment nets use ng_anet from ng_ams_pkg; rc_lpf2_ms_types_pkg.sv not emitted; the run script compiles ../house_lib/ng_ams_pkg.sv (override with HOUSE_NET_SRC)"
     ],
     "files": [
-      "~/demos-refresh-324008b/showcase/lpf2_house/rc_lpf2_bridge.sv",
-      "~/demos-refresh-324008b/showcase/lpf2_house/rc_lpf2_bridge_core.sv",
-      "~/demos-refresh-324008b/showcase/lpf2_house/rc_lpf2_dms.sv",
-      "~/demos-refresh-324008b/showcase/lpf2_house/rc_lpf2_ms_pkg.sv",
-      "~/demos-refresh-324008b/showcase/lpf2_house/rc_lpf2_ms_scoreboard.svh",
-      "~/demos-refresh-324008b/showcase/lpf2_house/rc_lpf2_ms_tb.svh",
-      "~/demos-refresh-324008b/showcase/lpf2_house/rc_lpf2_ms_test.svh",
-      "~/demos-refresh-324008b/showcase/lpf2_house/rc_lpf2_proxy_pkg.sv",
-      "~/demos-refresh-324008b/showcase/lpf2_house/run_rc_lpf2_ms.sh",
-      "~/demos-refresh-324008b/showcase/lpf2_house/top_rc_lpf2_ms.sv"
+      "~/demos_refresh/showcase/lpf2_house/model_card.json",
+      "~/demos_refresh/showcase/lpf2_house/rc_lpf2_bridge.sv",
+      "~/demos_refresh/showcase/lpf2_house/rc_lpf2_bridge_core.sv",
+      "~/demos_refresh/showcase/lpf2_house/rc_lpf2_dms.sv",
+      "~/demos_refresh/showcase/lpf2_house/rc_lpf2_ms_pkg.sv",
+      "~/demos_refresh/showcase/lpf2_house/rc_lpf2_ms_scoreboard.svh",
+      "~/demos_refresh/showcase/lpf2_house/rc_lpf2_ms_tb.svh",
+      "~/demos_refresh/showcase/lpf2_house/rc_lpf2_ms_test.svh",
+      "~/demos_refresh/showcase/lpf2_house/rc_lpf2_points_pkg.sv",
+      "~/demos_refresh/showcase/lpf2_house/rc_lpf2_proxy_pkg.sv",
+      "~/demos_refresh/showcase/lpf2_house/run_rc_lpf2_ms.sh",
+      "~/demos_refresh/showcase/lpf2_house/top_rc_lpf2_ms.sv",
+      "~/demos_refresh/showcase/lpf2_house/uvm_plan.json"
     ],
     "model_form": "additive",
-    "ac_omitted": false
+    "plan": {
+      "module": "rc_lpf2_rnm",
+      "ports": [
+        {
+          "name": "in_val",
+          "role": "drive",
+          "kind": "voltage"
+        },
+        {
+          "name": "out_val",
+          "role": "sense",
+          "kind": "voltage"
+        }
+      ],
+      "checks": [
+        {
+          "id": "dc",
+          "stimulus": "level",
+          "generator": "level_sweep",
+          "drive": "in_val",
+          "sense": "out_val",
+          "observe": [
+            "settled"
+          ],
+          "tolerance": [
+            {
+              "frac": 0.002,
+              "floor": 0.0001,
+              "fit": "settled_fit_rms",
+              "mult": 3.0,
+              "cap": 0.05,
+              "bound": "table_interp"
+            }
+          ],
+          "params": {},
+          "regions": [
+            "gain_region"
+          ]
+        },
+        {
+          "id": "ac",
+          "stimulus": "sine",
+          "generator": "sine_ac",
+          "drive": "in_val",
+          "sense": "out_val",
+          "observe": [
+            "dft_db",
+            "dft_deg"
+          ],
+          "tolerance": [
+            {
+              "abs": 0.25,
+              "fit": "ac_rms_db",
+              "mult": 4.0,
+              "fit_max": 3.0
+            },
+            {
+              "abs": 4.0
+            }
+          ],
+          "params": {},
+          "regions": [
+            "band"
+          ]
+        }
+      ],
+      "instance_param": null,
+      "overrides": {},
+      "source": "default",
+      "notes": [],
+      "schema": 2
+    }
   }
 }

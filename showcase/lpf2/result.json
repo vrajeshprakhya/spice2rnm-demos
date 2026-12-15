@@ -1,13 +1,13 @@
 {
   "meta": {
     "schema_version": 1,
-    "timestamp_utc": "2026-12-14T17:13:59.598692+00:00",
+    "timestamp_utc": "2026-12-15T17:00:49.729870+00:00",
     "python": "3.14.3",
     "numpy": "2.5.5",
     "platform": "macOS-15.6-arm64-arm-64bit-Mach-O",
     "argv": [
-      "~/s2r_324008b/spice2rnm/__main__.py",
-      "~/demos-refresh-324008b/netlists/rc_lpf2.cir",
+      "~/s2r_8ef054e/spice2rnm/__main__.py",
+      "~/demos_refresh/netlists/rc_lpf2.cir",
       "--out-dir",
       "~/s2r_runs/lpf2",
       "--ngspice-bin",
@@ -15,11 +15,11 @@
       "--emit-uvm-ms",
       "--emit-assertions"
     ],
-    "cwd": "~/s2r_324008b",
+    "cwd": "~/s2r_8ef054e",
     "license": "",
-    "netlist": "~/demos-refresh-324008b/netlists/rc_lpf2.cir",
+    "netlist": "~/demos_refresh/netlists/rc_lpf2.cir",
     "ngspice_bin": "~/ngspice-install/bin/ngspice",
-    "xezim_bin": "~/xezim/target/release/xezim"
+    "xezim_bin": "~/xezim_fix/target/release/xezim"
   },
   "result_type": "PipelineResult",
   "result": {
@@ -73,14 +73,14 @@
     "cost": {
       "pipeline": {
         "what": "the whole pipeline for this block",
-        "wall_s": 7.3889,
-        "cpu_s": 3.8146,
+        "wall_s": 7.378,
+        "cpu_s": 3.8195,
         "scale": {}
       },
       "ac_sweep": {
         "what": "the .ac characterization sweep alone",
-        "wall_s": 0.0067,
-        "cpu_s": 0.004,
+        "wall_s": 0.0098,
+        "cpu_s": 0.0046,
         "scale": {}
       }
     },
@@ -153,10 +153,13 @@
     "model_form": "additive",
     "edge_output_s": null,
     "edge_load_f": null,
+    "edge_char": null,
+    "timing_clock_hz": null,
     "model_ports": null,
     "band_hz": null,
     "uvm_ms_environment": null,
     "uvm_ms_files": [],
+    "uvm_plan": null,
     "dc_bias": 0.9,
     "sv_path": "~/s2r_runs/lpf2/rc_lpf2_rnm.sv",
     "sv_text": {
@@ -225,8 +228,8 @@
       "cost": {
         "spice": {
           "what": "ngspice transient, the reference",
-          "wall_s": 3.3322,
-          "cpu_s": 3.2894,
+          "wall_s": 3.3255,
+          "cpu_s": 3.2842,
           "scale": {
             "span_s": 7.846455721513268e-06,
             "points": 39479,
@@ -235,8 +238,8 @@
         },
         "model": {
           "what": "xezim, the generated model",
-          "wall_s": 0.3867,
-          "cpu_s": 0.384,
+          "wall_s": 0.3949,
+          "cpu_s": 0.3919,
           "scale": {
             "span_s": 7.846455721513268e-06,
             "elaborates": 1
@@ -265,9 +268,10 @@
   },
   "uvm_ms": {
     "notes": [
-      "ac check: 10 points, 1.995e+05 Hz to 5.012e+07 Hz (model step 3.04e-10 s caps it at 5.146e+07 Hz)"
+      "goldens: 0 ngspice runs"
     ],
     "files": [
+      "~/s2r_runs/lpf2/model_card.json",
       "~/s2r_runs/lpf2/rc_lpf2_bridge.sv",
       "~/s2r_runs/lpf2/rc_lpf2_bridge_core.sv",
       "~/s2r_runs/lpf2/rc_lpf2_dms.sv",
@@ -276,11 +280,84 @@
       "~/s2r_runs/lpf2/rc_lpf2_ms_tb.svh",
       "~/s2r_runs/lpf2/rc_lpf2_ms_test.svh",
       "~/s2r_runs/lpf2/rc_lpf2_ms_types_pkg.sv",
+      "~/s2r_runs/lpf2/rc_lpf2_points_pkg.sv",
       "~/s2r_runs/lpf2/rc_lpf2_proxy_pkg.sv",
       "~/s2r_runs/lpf2/run_rc_lpf2_ms.sh",
-      "~/s2r_runs/lpf2/top_rc_lpf2_ms.sv"
+      "~/s2r_runs/lpf2/top_rc_lpf2_ms.sv",
+      "~/s2r_runs/lpf2/uvm_plan.json"
     ],
     "model_form": "additive",
-    "ac_omitted": false
+    "plan": {
+      "module": "rc_lpf2_rnm",
+      "ports": [
+        {
+          "name": "in_val",
+          "role": "drive",
+          "kind": "voltage"
+        },
+        {
+          "name": "out_val",
+          "role": "sense",
+          "kind": "voltage"
+        }
+      ],
+      "checks": [
+        {
+          "id": "dc",
+          "stimulus": "level",
+          "generator": "level_sweep",
+          "drive": "in_val",
+          "sense": "out_val",
+          "observe": [
+            "settled"
+          ],
+          "tolerance": [
+            {
+              "frac": 0.002,
+              "floor": 0.0001,
+              "fit": "settled_fit_rms",
+              "mult": 3.0,
+              "cap": 0.05,
+              "bound": "table_interp"
+            }
+          ],
+          "params": {},
+          "regions": [
+            "gain_region"
+          ]
+        },
+        {
+          "id": "ac",
+          "stimulus": "sine",
+          "generator": "sine_ac",
+          "drive": "in_val",
+          "sense": "out_val",
+          "observe": [
+            "dft_db",
+            "dft_deg"
+          ],
+          "tolerance": [
+            {
+              "abs": 0.25,
+              "fit": "ac_rms_db",
+              "mult": 4.0,
+              "fit_max": 3.0
+            },
+            {
+              "abs": 4.0
+            }
+          ],
+          "params": {},
+          "regions": [
+            "band"
+          ]
+        }
+      ],
+      "instance_param": null,
+      "overrides": {},
+      "source": "default",
+      "notes": [],
+      "schema": 2
+    }
   }
 }

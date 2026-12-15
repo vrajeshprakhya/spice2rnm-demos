@@ -1,11 +1,11 @@
-# command : ~/xezim/target/release/xezim ~/s2r_runs/dcc2/dcc_rnm.sv ~/s2r_runs/dcc2/equivalence/tb_equiv.sv
-# started : 2026-12-14T17:14:10.821871+00:00
-# finished: 2026-12-14T17:14:10.821880+00:00
+# command : ~/xezim_fix/target/release/xezim ~/s2r_runs/dcc2/dcc_rnm.sv ~/s2r_runs/dcc2/equivalence/tb_equiv.sv
+# started : 2026-12-15T17:01:03.402661+00:00
+# finished: 2026-12-15T17:01:03.402670+00:00
 # exit    : 0
 
 --- stdout ---
 === xezim 0.11.6 ===
-git d9d09b14 (2026-11-15T18:08:51-08:00)
+git d9d09b14-dirty (2026-11-15T18:08:51-08:00)
 Simulation finished at time 507719199 ($finish called)
 
 --- stderr ---

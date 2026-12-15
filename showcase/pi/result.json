@@ -1,13 +1,13 @@
 {
   "meta": {
     "schema_version": 1,
-    "timestamp_utc": "2026-12-14T17:14:30.078104+00:00",
+    "timestamp_utc": "2026-12-15T16:27:24.128595+00:00",
     "python": "3.14.3",
     "numpy": "2.5.5",
     "platform": "macOS-15.6-arm64-arm-64bit-Mach-O",
     "argv": [
-      "~/s2r_324008b/spice2rnm/__main__.py",
-      "~/demos-refresh-324008b/netlists/pi_therm.cir",
+      "~/s2r_79135de/spice2rnm/__main__.py",
+      "~/demos_refresh/netlists/pi_therm.cir",
       "--out-dir",
       "~/s2r_runs/demo3_pi",
       "--output-node",
@@ -23,14 +23,14 @@
       "~/uvm_ms_demo/ms",
       "--emit-assertions"
     ],
-    "cwd": "~/s2r_324008b",
+    "cwd": "~/s2r_79135de",
     "license": ""
   },
   "result_type": "CodePhasePipelineResult",
   "result": {
     "success": true,
     "stage": "code_phase",
-    "netlist": "~/demos-refresh-324008b/netlists/pi_therm.cir",
+    "netlist": "~/demos_refresh/netlists/pi_therm.cir",
     "output_node": "vout",
     "period": 2e-09,
     "n_codes": 9,
@@ -90,6 +90,44 @@
         8.929840949662725e-25
       ]
     ],
+    "out_levels": {
+      "0": [
+        0.81383574,
+        1.820143
+      ],
+      "1": [
+        0.830306685,
+        1.78547649
+      ],
+      "2": [
+        0.846582091,
+        1.78198163
+      ],
+      "3": [
+        0.862641712,
+        1.78185502
+      ],
+      "4": [
+        0.87845025,
+        1.78326161
+      ],
+      "5": [
+        0.892086165,
+        1.7855866
+      ],
+      "6": [
+        0.900585963,
+        1.78914884
+      ],
+      "7": [
+        0.892762054,
+        1.793423
+      ],
+      "8": [
+        0.833651795,
+        1.79821461
+      ]
+    },
     "traversal_s": -5.001015174929373e-10,
     "lsb_s": -6.251268968661716e-11,
     "monotonic": true,
@@ -98,16 +136,66 @@
     "uvm_ms_files": [
       "~/s2r_runs/demo3_pi/pi_therm_ms_types_pkg.sv",
       "~/s2r_runs/demo3_pi/pi_therm_proxy_pkg.sv",
-      "~/s2r_runs/demo3_pi/pi_therm_dms.sv",
+      "~/s2r_runs/demo3_pi/pi_therm_points_pkg.sv",
       "~/s2r_runs/demo3_pi/pi_therm_bridge_core.sv",
       "~/s2r_runs/demo3_pi/pi_therm_bridge.sv",
+      "~/s2r_runs/demo3_pi/pi_therm_dms.sv",
       "~/s2r_runs/demo3_pi/pi_therm_ms_pkg.sv",
       "~/s2r_runs/demo3_pi/pi_therm_ms_scoreboard.svh",
       "~/s2r_runs/demo3_pi/pi_therm_ms_tb.svh",
       "~/s2r_runs/demo3_pi/pi_therm_ms_test.svh",
       "~/s2r_runs/demo3_pi/top_pi_therm_ms.sv",
-      "~/s2r_runs/demo3_pi/run_pi_therm_ms.sh"
+      "~/s2r_runs/demo3_pi/uvm_plan.json",
+      "~/s2r_runs/demo3_pi/run_pi_therm_ms.sh",
+      "~/s2r_runs/demo3_pi/model_card.json"
     ],
+    "uvm_plan": {
+      "module": "pi_therm_rnm",
+      "ports": [
+        {
+          "name": "code",
+          "role": "drive",
+          "kind": "code"
+        },
+        {
+          "name": "in_val",
+          "role": "drive",
+          "kind": "voltage"
+        },
+        {
+          "name": "out_val",
+          "role": "sense",
+          "kind": "voltage"
+        }
+      ],
+      "checks": [
+        {
+          "id": "phase",
+          "stimulus": "clock",
+          "generator": "clock_phase",
+          "drive": "in_val",
+          "sense": "out_val",
+          "observe": [
+            "phase"
+          ],
+          "tolerance": [
+            {
+              "fit": "phase_s",
+              "mult": 1.5
+            }
+          ],
+          "params": {},
+          "regions": [
+            "code"
+          ]
+        }
+      ],
+      "instance_param": null,
+      "overrides": {},
+      "source": "default",
+      "notes": [],
+      "schema": 2
+    },
     "equivalence": {
       "checked": true,
       "success": true,
@@ -126,8 +214,8 @@
     "warnings": [
       "measured 9 of 9 settings: traversal -500.1 ps, LSB -62.51 ps, monotonic",
       "phase equivalence PASS: worst 1.832 ps at code 2, against 6.251 ps (a tenth of the 62.51 ps LSB, floored at the model's 1.236 ps step). Judged on delay RELATIVE to code 8, because the emitted model carries the traversal and not the absolute latency.",
-      "uvm-ms: phase check: 9 codes, tolerance 6.251 ps (0.1 of a 62.513 ps LSB); goldens are ngspice edge measurements",
-      "uvm-ms: no DC or AC section: this block's function is edge placement, and neither an operating-point sweep nor a small-signal linearisation describes it"
+      "uvm-ms: no DC probe: the card declares no DC transfer (a constant drive does not settle)",
+      "uvm-ms: goldens: 9 ngspice runs"
     ],
     "errors": []
   }

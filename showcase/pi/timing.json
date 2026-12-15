@@ -1,42 +1,42 @@
 {
   "case": "pi",
-  "measured_utc": "2026-11-29T19:41Z",
-  "cpu": "11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz",
-  "hardware_threads": 8,
+  "measured_utc": "2026-12-15T16:36Z",
+  "cpu": "Apple M4 Max",
+  "hardware_threads": 16,
   "ngspice_threads": 1,
   "ngspice": "ngspice-46",
   "run_dir": "~/s2r_runs/demo3_pi",
-  "run_finished_utc": "2026-11-23T23:33Z",
+  "run_finished_utc": "2026-12-15T16:27Z",
   "races": [
     {
       "label": "phase interpolator, all 9 codes",
       "spice_runs": 9,
-      "spice_seconds": 33.912568450090475,
-      "model_seconds": 0.09474640199914575,
+      "spice_seconds": 5.443634332856163,
+      "model_seconds": 0.0204366659745574,
       "spice_samples": [
-        39.582840335031506,
-        33.912568450090475,
-        32.3451517780195
+        5.43172091699671,
+        5.443634332856163,
+        5.453357750899158
       ],
       "model_samples": [
-        0.10029596497770399,
-        0.09474640199914575,
-        0.08595411101123318
+        0.0204366659745574,
+        0.020630415994673967,
+        0.020167833077721298
       ],
       "spice_cores": [
-        0.9998280104113515,
-        0.999836250865317,
-        0.9998193544968704
+        0.9978056683485946,
+        0.9977214833977347,
+        0.9976224580180018
       ],
       "model_cores": [
-        0.9539267110223654,
-        0.9629811589132691,
-        0.9634443195994948
+        0.9001468254607397,
+        0.8971219971898484,
+        0.9024271437522517
       ],
       "spice_simulated_s": 2.16e-07,
       "model_simulated_s": 5.6236654000000005e-08,
-      "xezim_build": "531e42af-dirty",
-      "speedup": 357.9298816053853,
+      "xezim_build": "d9d09b14-dirty",
+      "speedup": 266.36606673677636,
       "verdict": "faster",
       "problems": []
     }
