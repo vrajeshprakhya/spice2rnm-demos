@@ -194,6 +194,7 @@ say "  python3 -m spice2rnm \\"
 say "      $NETLIST \\"
 say "      $PLL/pfd.sv $PLL/divn.sv \\"
 say "      --hierarchical --emit-assertions \\"
+say "      --llm-block-function \\"
 say "      --spec $SPEC --derive-pll-loop \\"
 say "      --emit-uvm-ms --uvm-ms-lib $UVM_MS_LIB \\"
 say "      --out-dir $OUT"
@@ -321,6 +322,7 @@ else
     "$NETLIST" \
     "$PLL/pfd.sv" "$PLL/divn.sv" \
     --hierarchical --emit-assertions \
+    --llm-block-function \
     --spec "$SPEC" --derive-pll-loop \
     --emit-uvm-ms --uvm-ms-lib "$UVM_MS_LIB" \
     --out-dir "$OUT" \
