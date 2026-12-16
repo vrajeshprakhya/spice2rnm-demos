@@ -96,6 +96,7 @@ say "model from the measurement, emit an environment that checks it."
 echo
 say "  python3 -m spice2rnm netlists/pi_therm.cir --output-node vout \\"
 say "      --code-map thermometer:8 --code-period 2e-9 \\"
+say "      --llm-block-function \\"
 say "      --emit-uvm-ms --uvm-ms-lib $UVM_MS_LIB"
 echo
 T0=$(date +%s)
@@ -103,7 +104,7 @@ T0=$(date +%s)
     --out-dir "$OUT" --output-node vout \
     --code-map thermometer:8 --code-period 2e-9 \
     --ngspice-bin "$NGSPICE" --emit-uvm-ms --uvm-ms-lib "$UVM_MS_LIB" \
-    --emit-assertions 2>&1 ) \
+    --emit-assertions --llm-block-function 2>&1 ) \
   | grep -viE '^\s*$' | sed 's/^/    /'
 rc=${PIPESTATUS[0]}
 if [ "$rc" -ne 0 ]; then
