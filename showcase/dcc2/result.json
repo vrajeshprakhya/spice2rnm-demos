@@ -1,12 +1,12 @@
 {
   "meta": {
     "schema_version": 1,
-    "timestamp_utc": "2026-12-20T19:47:57.831245+00:00",
+    "timestamp_utc": "2026-12-20T23:16:08.669762+00:00",
     "python": "3.14.3",
     "numpy": "2.5.5",
     "platform": "macOS-15.6-arm64-arm-64bit-Mach-O",
     "argv": [
-      "~/s2r_3614adf/spice2rnm/__main__.py",
+      "~/s2r_a16837f/spice2rnm/__main__.py",
       "~/demos_refresh/netlists/dcc.cir",
       "--out-dir",
       "~/s2r_runs/dcc2",
@@ -17,7 +17,7 @@
       "--emit-uvm-ms",
       "--emit-assertions"
     ],
-    "cwd": "~/s2r_3614adf",
+    "cwd": "~/s2r_a16837f",
     "license": "",
     "netlist": "~/demos_refresh/netlists/dcc.cir",
     "ngspice_bin": "~/ngspice-install/bin/ngspice",
@@ -75,14 +75,14 @@
     "cost": {
       "pipeline": {
         "what": "the whole pipeline for this block",
-        "wall_s": 3.1912,
-        "cpu_s": 1.0571,
+        "wall_s": 2.7422,
+        "cpu_s": 0.9023,
         "scale": {}
       },
       "ac_sweep": {
         "what": "the .ac characterization sweep alone",
-        "wall_s": 0.0113,
-        "cpu_s": 0.0057,
+        "wall_s": 0.0097,
+        "cpu_s": 0.0046,
         "scale": {}
       }
     },
@@ -364,8 +364,8 @@
       "cost": {
         "spice": {
           "what": "ngspice transient, the reference",
-          "wall_s": 0.2544,
-          "cpu_s": 0.245,
+          "wall_s": 0.2233,
+          "cpu_s": 0.2156,
           "scale": {
             "span_s": 5.077193985480533e-07,
             "points": 5760,
@@ -374,8 +374,8 @@
         },
         "model": {
           "what": "xezim, the generated model",
-          "wall_s": 0.1019,
-          "cpu_s": 0.0981,
+          "wall_s": 0.0841,
+          "cpu_s": 0.0812,
           "scale": {
             "span_s": 5.077193985480533e-07,
             "elaborates": 1
@@ -414,7 +414,7 @@
       "spec conflict: the spec says this block operates up to 4e+08 Hz, but the fitted model is only valid below 1.195e+08 Hz -- 3.3x lower. The duty check is held at the band: a model checked above the range it was fitted over fails for reasons that are nothing to do with the model. Either the spec's range is outside what this characterization covers, or the characterization needs to be run wider.",
       "spec assertions: the document states no operating limit narrower than the characterized range; nothing to add beyond the measured checks",
       "accepted kind, metric, clock_max_hz, clock_min_hz, input_duty_min, input_duty_max, duty_tolerance_pp, swing_lo, swing_hi",
-      "read as: Document titles the block \"DCC \u2014 Duty Cycle Corrector\"; \"Clock frequency | 50 | 200 | 400 | MHz\" gives min/max; \"Input duty cycle | 35 | 50 | 65 | %\"; \"track the input duty cycle to within 1 percentage point\"; \"Input and output swing rail to rail, 0 V to VDD\" with VDD typ 1.80 V; \"What matters is where the edges land, not the waveform shape\" and \"Do not verify against a small-signal frequency response\" imply timing metric and a phase/edge-based environment."
+      "read as: Document titles the block \"DCC \u2014 Duty Cycle Corrector\"; \"Clock frequency | 50 | 200 | 400 | MHz\" gives min/max; \"Input duty cycle | 35 | 50 | 65 | %\"; \"Input and output swing rail to rail, 0 V to VDD\" with typical VDD 1.80 V; \"output duty cycle shall track the input duty cycle to within 1 percentage point\"; \"What matters is where the edges land, not the waveform shape\" and \"No AC specification\" imply timing metric and a phase/edge-based environment."
     ]
   },
   "uvm_ms": {
@@ -423,7 +423,7 @@
       "spec conflict: the spec says this block operates up to 4e+08 Hz, but the fitted model is only valid below 1.195e+08 Hz -- 3.3x lower. The duty check is held at the band: a model checked above the range it was fitted over fails for reasons that are nothing to do with the model. Either the spec's range is outside what this characterization covers, or the characterization needs to be run wider.",
       "spec assertions: the document states no operating limit narrower than the characterized range; nothing to add beyond the measured checks",
       "spec: accepted kind, metric, clock_max_hz, clock_min_hz, input_duty_min, input_duty_max, duty_tolerance_pp, swing_lo, swing_hi",
-      "read as: Document titles the block \"DCC \u2014 Duty Cycle Corrector\"; \"Clock frequency | 50 | 200 | 400 | MHz\" gives min/max; \"Input duty cycle | 35 | 50 | 65 | %\"; \"track the input duty cycle to within 1 percentage point\"; \"Input and output swing rail to rail, 0 V to VDD\" with VDD typ 1.80 V; \"What matters is where the edges land, not the waveform shape\" and \"Do not verify against a small-signal frequency response\" imply timing metric and a phase/edge-based environment.",
+      "read as: Document titles the block \"DCC \u2014 Duty Cycle Corrector\"; \"Clock frequency | 50 | 200 | 400 | MHz\" gives min/max; \"Input duty cycle | 35 | 50 | 65 | %\"; \"Input and output swing rail to rail, 0 V to VDD\" with typical VDD 1.80 V; \"output duty cycle shall track the input duty cycle to within 1 percentage point\"; \"What matters is where the edges land, not the waveform shape\" and \"No AC specification\" imply timing metric and a phase/edge-based environment.",
       "goldens: 20 ngspice runs"
     ],
     "files": [
