@@ -7,7 +7,8 @@
 module rc_lpf2_bridge import rc_lpf2_ms_types_pkg::*; (
   inout interconnect lsel,     // DUT instance sensed
   inout interconnect d0,
-  inout interconnect s0
+  inout interconnect s0,
+  inout interconnect s1
 );
 
   import uvm_pkg::*;
@@ -49,7 +50,8 @@ module rc_lpf2_bridge import rc_lpf2_ms_types_pkg::*; (
   rc_lpf2_bridge_core core (
     .lsel (lsel),
     .d0 (d0),
-    .s0 (s0)
+    .s0 (s0),
+    .s1 (s1)
   );
 
   always begin

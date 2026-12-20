@@ -7,14 +7,19 @@
 module ro_vco_dms (
   input  interconnect lsel,   // DUT instance whose outputs drive the sense nets
   input  interconnect d0,   // cont_v
-  output interconnect s0   // aout_v
+  output interconnect s0,   // aout_v
+  output interconnect s1   // aout_v of the context instance (step_sens reference)
 );
 
   // declared by the model, not driven by this plan
   wreal dd_v;
-  assign dd_v = 3.2906096;   // held constant
-  wreal s0_0;
+  assign dd_v = 3.30109974;   // held constant
+  wreal s0_0, s0_1;
   ro_vco u_rnm_0 (.cont_v(d0), .aout_v(s0_0), .dd_v(dd_v));   // context instance
-  assign s0 = s0_0;
+  ro_vco #(.SUB(160)) u_rnm_1 (.cont_v(d0), .aout_v(s0_1), .dd_v(dd_v));   // step-sensitivity companion (other publish step)
+  assign s0 = (lsel < 0.5) ? s0_0 : s0_1;
+  // The context instance, read beside the step-sensitivity companion
+  // in the same run (it sees the same drives from t = 0).
+  assign s1 = s0_0;
 
 endmodule : ro_vco_dms

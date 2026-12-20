@@ -48,7 +48,7 @@ module cpump (
   logic [1:0] ctl;
   assign ctl = {pupb, pdn};
   // always_comb assigns a variable and these ports are nets, so
-  // the value is computed into one and the port driven from it.
+  // each value is computed into a variable and assigned onto the port.
   real dra_i__d, dra_g__d;
   assign dra_i = dra_i__d;
   assign dra_g = dra_g__d;
@@ -110,20 +110,39 @@ module cpump (
     VT[3][11] = 3.300000; IT[3][11] = -5.077638980e-03;
   end
 
+  // Segment k with VT[s][k] <= v < VT[s][k+1], by bisection, for v in
+  // [VT[s][0], VT[s][NPT-1]). No `return` inside the loop: xezim makes a
+  // return from inside a loop very costly (a linear scan written that way
+  // measured ~160 us a call, against ~6 us for bisection).
+  function automatic int seg_of(input int s, input real v);
+    int lo, hi, mid;
+    lo = 0;
+    hi = NPT - 1;
+    while (hi - lo > 1) begin
+      mid = (lo + hi) / 2;
+      if (v >= VT[s][mid]) lo = mid;
+      else hi = mid;
+    end
+    return lo;
+  endfunction
+
+  // ON A BREAKPOINT the current is the table's value there; where the
+  // table repeats a voltage (a vertical step), the FIRST of the repeats,
+  // as the original first-match scan gave.
   function automatic real iv_of(input int s, input real v);
     int  k;
     real t;
     if (s < 0 || s >= NST) return 0.0;
     if (v <= VT[s][0])     return IT[s][0];
     if (v >= VT[s][NPT-1]) return IT[s][NPT-1];
-    for (k = 0; k < NPT-1; k++) begin
-      if (v >= VT[s][k] && v <= VT[s][k+1]) begin
-        if (VT[s][k+1] == VT[s][k]) return IT[s][k];
-        t = (v - VT[s][k]) / (VT[s][k+1] - VT[s][k]);
-        return IT[s][k] + t * (IT[s][k+1] - IT[s][k]);
-      end
+    k = seg_of(s, v);
+    if (v == VT[s][k]) begin
+      while (k > 0 && VT[s][k-1] == v) k = k - 1;
+      return IT[s][k];
     end
-    return IT[s][NPT-1];
+    if (VT[s][k+1] == VT[s][k]) return IT[s][k];
+    t = (v - VT[s][k]) / (VT[s][k+1] - VT[s][k]);
+    return IT[s][k] + t * (IT[s][k+1] - IT[s][k]);
   endfunction
 
   // The SLOPE of the same characteristic, as a positive conductance.
@@ -147,15 +166,28 @@ module cpump (
   function automatic real gv_of(input int s, input real v);
     int k;
     if (s < 0 || s >= NST)   return 0.0;
-    if (v <= VT[s][0])       return 0.0;
+    if (v < VT[s][0])        return 0.0;
     if (v >= VT[s][NPT-1])   return 0.0;
-    for (k = 0; k < NPT-1; k++) begin
-      if (v >= VT[s][k] && v <= VT[s][k+1]) begin
-        if (VT[s][k+1] == VT[s][k]) return 0.0;
-        return -(IT[s][k+1] - IT[s][k]) / (VT[s][k+1] - VT[s][k]);
-      end
-    end
-    return 0.0;
+    k = seg_of(s, v);
+    if (VT[s][k+1] == VT[s][k]) return 0.0;
+    return -(IT[s][k+1] - IT[s][k]) / (VT[s][k+1] - VT[s][k]);
+  endfunction
+
+  // Active piecewise-linear segment voltage bounds [v_lo, v_hi] for (s, v).
+  function automatic real vlo_of(input int s, input real v);
+    int k;
+    if (s < 0 || s >= NST) return -1.0e30;
+    if (v < VT[s][0])      return -1.0e30;
+    if (v >= VT[s][NPT-1]) return VT[s][NPT-1];
+    return VT[s][seg_of(s, v)];
+  endfunction
+
+  function automatic real vhi_of(input int s, input real v);
+    int k;
+    if (s < 0 || s >= NST) return 1.0e30;
+    if (v < VT[s][0])      return VT[s][0];
+    if (v >= VT[s][NPT-1]) return 1.0e30;
+    return VT[s][seg_of(s, v) + 1];
   endfunction
 
   always_comb dra_i__d = iv_of(int'(ctl), dra_v);

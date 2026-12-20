@@ -11,9 +11,9 @@
 //======================================================================
 package rc_lpf2_points_pkg;
 
-  localparam int N_POINT  = 53;
-  localparam int N_CHECK  = 2;
-  localparam int N_CELL   = 7;
+  localparam int N_POINT  = 59;
+  localparam int N_CHECK  = 4;
+  localparam int N_CELL   = 13;
   localparam int N_FLAG   = 1;
   localparam int MAX_RES  = 4;
   localparam int MAX_FLAG = 4;
@@ -30,10 +30,14 @@ package rc_lpf2_points_pkg;
   // Tolerances, per (check, result). The rule each comes from:
   //   dc: max of: 0.2% of the 1.795 golden span; floor 0.0001; outside the level table the golden is ngspice at the level clamped to the table end, ngspice at the level itself is reported
   //   ac: gain: max of: 0.25; 4 x the model's ac_rms_db; phase: max of: 4; drive 0.0036 about 0.9, the golden is ngspice .ac at that bias times the drive staircase's own fundamental
+  //   off_grid: max of: 0.2% of the 1.078e-09 golden span; floor 0.0001; edges shifted by 0%, 30%, 70% of 303.7 ps
+  //   step_sens: 10x publish-interval invariance (TSTEP = 3.03663e+06 vs 303663, both sampled in the same run): |out(alt) - out(nom)| <= 9e-05 V
   function automatic string chk_name(input int c);
     case (c)
       0: return "dc";
       1: return "ac";
+      2: return "off_grid";
+      3: return "step_sens";
       default: return "";
     endcase
   endfunction
@@ -41,6 +45,8 @@ package rc_lpf2_points_pkg;
     case (c)
       0: return "max of: 0.2% of the 1.795 golden span; floor 0.0001; outside the level table the golden is ngspice at the level clamped to the table end, ngspice at the level itself is reported";
       1: return "gain: max of: 0.25; 4 x the model's ac_rms_db; phase: max of: 4; drive 0.0036 about 0.9, the golden is ngspice .ac at that bias times the drive staircase's own fundamental";
+      2: return "max of: 0.2% of the 1.078e-09 golden span; floor 0.0001; edges shifted by 0%, 30%, 70% of 303.7 ps";
+      3: return "10x publish-interval invariance (TSTEP = 3.03663e+06 vs 303663, both sampled in the same run): |out(alt) - out(nom)| <= 9e-05 V";
       default: return "";
     endcase
   endfunction
@@ -48,6 +54,8 @@ package rc_lpf2_points_pkg;
     case (c)
       0: return 1;
       1: return 2;
+      2: return 1;
+      3: return 1;
       default: return 0;
     endcase
   endfunction
@@ -56,6 +64,8 @@ package rc_lpf2_points_pkg;
       0: return 0.003591;
       4: return 0.25;
       5: return 4.0;
+      8: return 0.009;
+      12: return 9e-05;
       default: return 0.0;
     endcase
   endfunction
@@ -64,6 +74,8 @@ package rc_lpf2_points_pkg;
       0: return 0;
       4: return 0;
       5: return 0;
+      8: return 0;
+      12: return 0;
       default: return 0;
     endcase
   endfunction
@@ -72,6 +84,8 @@ package rc_lpf2_points_pkg;
       0: return 1.0;
       4: return 1.0;
       5: return 1.0;
+      8: return 1.0;
+      12: return 1.0;
       default: return 1.0;
     endcase
   endfunction
@@ -80,6 +94,8 @@ package rc_lpf2_points_pkg;
       0: return "V";
       4: return "dB";
       5: return "deg";
+      8: return "V";
+      12: return "V";
       default: return "";
     endcase
   endfunction
@@ -88,6 +104,8 @@ package rc_lpf2_points_pkg;
       0: return "output";
       4: return "gain";
       5: return "phase";
+      8: return "sample";
+      12: return "sample";
       default: return "";
     endcase
   endfunction
@@ -155,6 +173,12 @@ package rc_lpf2_points_pkg;
       50: return 1;
       51: return 1;
       52: return 1;
+      53: return 2;
+      54: return 2;
+      55: return 2;
+      56: return 3;
+      57: return 3;
+      58: return 3;
       default: return -1;
     endcase
   endfunction
@@ -216,6 +240,12 @@ package rc_lpf2_points_pkg;
       50: return 114;
       51: return 118;
       52: return 122;
+      53: return 126;
+      54: return 133;
+      55: return 140;
+      56: return 147;
+      57: return 154;
+      58: return 161;
       default: return 0;
     endcase
   endfunction
@@ -274,6 +304,12 @@ package rc_lpf2_points_pkg;
       50: return 4;
       51: return 4;
       52: return 4;
+      53: return 7;
+      54: return 7;
+      55: return 7;
+      56: return 7;
+      57: return 7;
+      58: return 7;
       default: return 0;
     endcase
   endfunction
@@ -410,6 +446,48 @@ package rc_lpf2_points_pkg;
       123: return 3;
       124: return 4;
       125: return 4;
+      126: return 1;
+      127: return 0;
+      128: return 0;
+      129: return 2;
+      130: return 0;
+      131: return 2;
+      132: return 3;
+      133: return 1;
+      134: return 0;
+      135: return 0;
+      136: return 2;
+      137: return 0;
+      138: return 2;
+      139: return 3;
+      140: return 1;
+      141: return 0;
+      142: return 0;
+      143: return 2;
+      144: return 0;
+      145: return 2;
+      146: return 3;
+      147: return 1;
+      148: return 0;
+      149: return 0;
+      150: return 2;
+      151: return 0;
+      152: return 2;
+      153: return 3;
+      154: return 1;
+      155: return 0;
+      156: return 0;
+      157: return 2;
+      158: return 0;
+      159: return 2;
+      160: return 3;
+      161: return 1;
+      162: return 0;
+      163: return 0;
+      164: return 2;
+      165: return 0;
+      166: return 2;
+      167: return 3;
       default: return 0;
     endcase
   endfunction
@@ -488,6 +566,24 @@ package rc_lpf2_points_pkg;
       122: return 0.9;
       124: return 0.0036;
       125: return 0.0036;
+      126: return 0.9;
+      129: return 1.8;
+      131: return 0.9;
+      133: return 0.9;
+      136: return 1.8;
+      138: return 0.9;
+      140: return 0.9;
+      143: return 1.8;
+      145: return 0.9;
+      147: return 0.9;
+      150: return 1.8;
+      152: return 0.9;
+      154: return 0.9;
+      157: return 1.8;
+      159: return 0.9;
+      161: return 0.9;
+      164: return 1.8;
+      166: return 0.9;
       default: return 0.0;
     endcase
   endfunction
@@ -513,6 +609,36 @@ package rc_lpf2_points_pkg;
       121: return 3.7583740426e-08;
       124: return 2.11348903966e-08;
       125: return 2.11348903966e-08;
+      127: return 5.82774366454e-07;
+      128: return 6.07325958187e-10;
+      129: return 3.03662979093e-10;
+      130: return 6.24401106915e-08;
+      131: return 3.03662979093e-10;
+      134: return 5.82774366454e-07;
+      135: return 6.98424851915e-10;
+      136: return 3.03662979093e-10;
+      137: return 6.24401106915e-08;
+      138: return 3.03662979093e-10;
+      141: return 5.82774366454e-07;
+      142: return 8.19890043552e-10;
+      143: return 3.03662979093e-10;
+      144: return 6.24401106915e-08;
+      145: return 3.03662979093e-10;
+      148: return 5.82774366454e-07;
+      149: return 6.07325958187e-10;
+      150: return 3.03662979093e-10;
+      151: return 6.24401106915e-08;
+      152: return 3.03662979093e-10;
+      155: return 5.82774366454e-07;
+      156: return 6.98424851915e-10;
+      157: return 3.03662979093e-10;
+      158: return 6.24401106915e-08;
+      159: return 3.03662979093e-10;
+      162: return 5.82774366454e-07;
+      163: return 8.19890043552e-10;
+      164: return 3.03662979093e-10;
+      165: return 6.24401106915e-08;
+      166: return 3.03662979093e-10;
       default: return 0.0;
     endcase
   endfunction
@@ -538,6 +664,18 @@ package rc_lpf2_points_pkg;
       121: return 8;
       124: return 10;
       125: return 8;
+      129: return 64;
+      131: return 64;
+      136: return 64;
+      138: return 64;
+      143: return 64;
+      145: return 64;
+      150: return 64;
+      152: return 64;
+      157: return 64;
+      159: return 64;
+      164: return 64;
+      166: return 64;
       default: return 1;
     endcase
   endfunction
@@ -615,11 +753,23 @@ package rc_lpf2_points_pkg;
       205: return 8;
       208: return 7;
       209: return 8;
+      212: return 6;
+      216: return 6;
+      220: return 6;
+      224: return 6;
+      225: return 6;
+      228: return 6;
+      229: return 6;
+      232: return 6;
+      233: return 6;
       default: return 0;
     endcase
   endfunction
   function automatic int mk_port(input int j);
     case (j)
+      225: return 1;
+      229: return 1;
+      233: return 1;
       default: return 0;
     endcase
   endfunction
@@ -645,6 +795,15 @@ package rc_lpf2_points_pkg;
       205: return 3;
       208: return 3;
       209: return 3;
+      212: return 4;
+      216: return 4;
+      220: return 4;
+      224: return 4;
+      225: return 4;
+      228: return 4;
+      229: return 4;
+      232: return 4;
+      233: return 4;
       default: return 0;
     endcase
   endfunction
@@ -715,6 +874,15 @@ package rc_lpf2_points_pkg;
       205: return 3.7583740426e-08;
       208: return 2.11348903966e-08;
       209: return 2.11348903966e-08;
+      212: return 6.24496021596e-08;
+      216: return 6.24496021596e-08;
+      220: return 6.24496021596e-08;
+      224: return 6.24496021596e-08;
+      225: return 6.24496021596e-08;
+      228: return 6.24496021596e-08;
+      229: return 6.24496021596e-08;
+      232: return 6.24496021596e-08;
+      233: return 6.24496021596e-08;
       default: return 0.0;
     endcase
   endfunction
@@ -803,6 +971,12 @@ package rc_lpf2_points_pkg;
       50: return 0;
       51: return 0;
       52: return 0;
+      53: return 0;
+      54: return 0;
+      55: return 0;
+      56: return 1;
+      57: return 1;
+      58: return 1;
       default: return 0;
     endcase
   endfunction
@@ -872,6 +1046,12 @@ package rc_lpf2_points_pkg;
       205: return -130.070704785;
       208: return -28.1767875505;
       209: return -149.212432361;
+      212: return 1.56579324654;
+      216: return 1.56579324594;
+      220: return 1.56579324702;
+      224: return 0.0;
+      228: return 0.0;
+      232: return 0.0;
       default: return 0.0;
     endcase
   endfunction
@@ -899,10 +1079,20 @@ package rc_lpf2_points_pkg;
       default: return 0;
     endcase
   endfunction
+  // bit k set: this point's stimulus does not control what flag k
+  // measures, so flag k is not judged on it
+  function automatic int pt_blind(input int i);
+    case (i)
+      default: return 0;
+    endcase
+  endfunction
   // A point's own tolerance per result, where it differs from its
   // check's; negative = the check's
   function automatic real pt_tol(input int j);
     case (j)
+      224: return 9e-05;
+      228: return 9e-05;
+      232: return 9e-05;
       default: return -1.0;
     endcase
   endfunction
@@ -961,6 +1151,12 @@ package rc_lpf2_points_pkg;
       50: return 1;
       51: return 1;
       52: return 1;
+      53: return 1;
+      54: return 1;
+      55: return 1;
+      56: return 1;
+      57: return 1;
+      58: return 1;
       default: return 0;
     endcase
   endfunction
@@ -1008,9 +1204,9 @@ package rc_lpf2_points_pkg;
       156: return 1;
       160: return 1;
       164: return 0;
-      165: return 6;
+      165: return 12;
       168: return 2;
-      169: return 6;
+      169: return 12;
       172: return 3;
       176: return 3;
       180: return 3;
@@ -1021,6 +1217,12 @@ package rc_lpf2_points_pkg;
       200: return 4;
       204: return 5;
       208: return 5;
+      212: return 6;
+      216: return 7;
+      220: return 8;
+      224: return 9;
+      228: return 10;
+      232: return 11;
       default: return -1;
     endcase
   endfunction
@@ -1079,7 +1281,32 @@ package rc_lpf2_points_pkg;
       50: return "f = 1.49624e+07 Hz";
       51: return "f = 2.66073e+07 Hz";
       52: return "f = 4.73151e+07 Hz";
+      53: return "off-grid off_0pct (+0 ps)";
+      54: return "off-grid off_30pct (+91.1 ps)";
+      55: return "off-grid off_70pct (+213 ps)";
+      56: return "step_sens off_0pct (TSTEP=3.03663e+06 vs 303663)";
+      57: return "step_sens off_30pct (TSTEP=3.03663e+06 vs 303663)";
+      58: return "step_sens off_70pct (TSTEP=3.03663e+06 vs 303663)";
       default: return "?";
+    endcase
+  endfunction
+  // Paired nominal point index for 10x step-sensitivity checks; -1 = normal
+  function automatic int pt_pair(input int i);
+    case (i)
+      56: return 53;
+      57: return 54;
+      58: return 55;
+      default: return -1;
+    endcase
+  endfunction
+  // 1: results chk_res_n.. are the same measurements on the context
+  // instance in the same run, the reference this point is judged against
+  function automatic bit pt_same(input int i);
+    case (i)
+      56: return 1;
+      57: return 1;
+      58: return 1;
+      default: return 0;
     endcase
   endfunction
 
@@ -1092,7 +1319,13 @@ package rc_lpf2_points_pkg;
       3: return "ac.below_corners";
       4: return "ac.between_corners";
       5: return "ac.above_corners";
-      6: return "range.input_out_of_range";
+      6: return "off_grid.off_0pct";
+      7: return "off_grid.off_30pct";
+      8: return "off_grid.off_70pct";
+      9: return "step_sens.off_0pct";
+      10: return "step_sens.off_30pct";
+      11: return "step_sens.off_70pct";
+      12: return "range.input_out_of_range";
       default: return "";
     endcase
   endfunction
@@ -1106,6 +1339,12 @@ package rc_lpf2_points_pkg;
       4: return 1;
       5: return 1;
       6: return 1;
+      7: return 1;
+      8: return 1;
+      9: return 1;
+      10: return 1;
+      11: return 1;
+      12: return 1;
       default: return 0;
     endcase
   endfunction
@@ -1117,7 +1356,13 @@ package rc_lpf2_points_pkg;
       3: return 1;
       4: return 1;
       5: return 1;
-      6: return -1;
+      6: return 2;
+      7: return 2;
+      8: return 2;
+      9: return 3;
+      10: return 3;
+      11: return 3;
+      12: return -1;
       default: return -1;
     endcase
   endfunction
@@ -1130,6 +1375,12 @@ package rc_lpf2_points_pkg;
       16: return 1;
       20: return 2;
       24: return 0;
+      28: return 1;
+      32: return 2;
+      36: return 0;
+      40: return 1;
+      44: return 2;
+      48: return 0;
       default: return 0;
     endcase
   endfunction

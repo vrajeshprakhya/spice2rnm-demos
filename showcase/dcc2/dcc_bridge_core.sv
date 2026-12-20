@@ -22,7 +22,8 @@ module dcc_bridge_core import dcc_ms_types_pkg::*; import dcc_points_pkg::*; #(
 ) (
   output dcc_wire lsel,   // DUT instance sensed
   output dcc_wire d0,   // in_val
-  input  dcc_wire s0   // out_val
+  input  dcc_wire s0,   // out_val
+  input  dcc_wire s1   // out_val of the context instance (step_sens reference)
 );
 
   localparam real FS_PER_S    = 1.0e15;
@@ -58,6 +59,7 @@ module dcc_bridge_core import dcc_ms_types_pkg::*; import dcc_points_pkg::*; #(
   function automatic real sense(input int k);
     case (k)
       0: return s0;
+      1: return s1;
       default: return 0.0;
     endcase
   endfunction
@@ -100,14 +102,17 @@ module dcc_bridge_core import dcc_ms_types_pkg::*; import dcc_points_pkg::*; #(
   task automatic settle_response();
     real delta;
     int  n, quiet;
-    real prev0;
+    real prev0, prev1;
     prev0 = s0;
+    prev1 = s1;
     quiet = 0;
     for (n = 0; n < SETTLE_MAX_STEPS; n++) begin
       #(SETTLE_STEP_FS);
       delta = 0.0;
       if (((s0 - prev0) < 0.0 ? -(s0 - prev0) : (s0 - prev0)) > delta) delta = ((s0 - prev0) < 0.0 ? -(s0 - prev0) : (s0 - prev0));
       prev0 = s0;
+      if (((s1 - prev1) < 0.0 ? -(s1 - prev1) : (s1 - prev1)) > delta) delta = ((s1 - prev1) < 0.0 ? -(s1 - prev1) : (s1 - prev1));
+      prev1 = s1;
       if (delta < SETTLE_EPS) begin
         quiet = quiet + 1;
         if (quiet >= 2) return;
@@ -176,6 +181,7 @@ module dcc_bridge_core import dcc_ms_types_pkg::*; import dcc_points_pkg::*; #(
     m0_di = 0.0; m0_dq = 0.0; m0_tl = m0_tarm;
     // frequency: a rise counts only after the port was below lvl2
     if (m0_kind == 9) m0_hf = (m0_prev < m0_lvl2);
+    if (m0_kind == 6) m0_t1 = m0_tarm;
     m0_on = 1'b1;
   endfunction
 
@@ -195,28 +201,43 @@ module dcc_bridge_core import dcc_ms_types_pkg::*; import dcc_points_pkg::*; #(
   endfunction
 
   function automatic void upd_0();
-    real v, t;
+    real v, t, t_c;
     if (!m0_on) return;
     v = sense(m0_port);
     t = $realtime;
     case (m0_kind)
       2, 3: begin
-        if (m0_t1 < 0.0 && crossed(m0_prev, v, m0_lvl, m0_dir)) m0_t1 = t;
-        if (m0_kind == 3 && m0_t2 < 0.0 && crossed(m0_prev, v, m0_lvl2, m0_dir)) m0_t2 = t;
+        if (m0_t1 < 0.0 && crossed(m0_prev, v, m0_lvl, m0_dir))
+          m0_t1 = (v != m0_prev && t > m0_tl) ? (m0_tl + (t - m0_tl) * (m0_lvl - m0_prev) / (v - m0_prev)) : t;
+        if (m0_kind == 3 && m0_t2 < 0.0 && crossed(m0_prev, v, m0_lvl2, m0_dir))
+          m0_t2 = (v != m0_prev && t > m0_tl) ? (m0_tl + (t - m0_tl) * (m0_lvl2 - m0_prev) / (v - m0_prev)) : t;
+        if (v != m0_prev) m0_tl = t;
       end
       4: if ((m0_prev < m0_lvl) != (v < m0_lvl)) m0_cnt = m0_cnt + 1;
       5: begin
         if (m0_prev < m0_lvl && v >= m0_lvl) begin
-          if (m0_hr && m0_hf && t > m0_rise) begin
-            m0_dsum = m0_dsum + (m0_fall - m0_rise) / (t - m0_rise);
+          t_c = (v != m0_prev && t > m0_tl) ? (m0_tl + (t - m0_tl) * (m0_lvl - m0_prev) / (v - m0_prev)) : t;
+          if (m0_hr && m0_hf && t_c > m0_rise) begin
+            m0_dsum = m0_dsum + (m0_fall - m0_rise) / (t_c - m0_rise);
             m0_dn = m0_dn + 1;
           end
-          m0_rise = t; m0_hr = 1'b1; m0_hf = 1'b0;
+          m0_rise = t_c; m0_hr = 1'b1; m0_hf = 1'b0;
         end else if (m0_prev >= m0_lvl && v < m0_lvl && m0_hr && !m0_hf) begin
-          m0_fall = t; m0_hf = 1'b1;
+          m0_fall = (v != m0_prev && t > m0_tl) ? (m0_tl + (t - m0_tl) * (m0_lvl - m0_prev) / (v - m0_prev)) : t;
+          m0_hf = 1'b1;
+        end
+        if (v != m0_prev) m0_tl = t;
+      end
+      6: begin
+        if ((t - m0_tarm) <= m0_ref * FS_PER_S) begin
+          m0_val = v;
+          m0_t1  = t;
+          m0_t2  = -1.0;
+        end else if (m0_t2 < 0.0 && t > m0_t1) begin
+          m0_val = m0_val + (v - m0_val) * (m0_tarm + m0_ref * FS_PER_S - m0_t1) / (t - m0_t1);
+          m0_t2  = t;
         end
       end
-      6: if ((t - m0_tarm) <= m0_ref * FS_PER_S) m0_val = v;
       7, 8: dft_acc_0(t);
       9: begin
         if (v < m0_lvl2) m0_hf = 1'b1;
@@ -285,6 +306,7 @@ module dcc_bridge_core import dcc_ms_types_pkg::*; import dcc_points_pkg::*; #(
     m1_di = 0.0; m1_dq = 0.0; m1_tl = m1_tarm;
     // frequency: a rise counts only after the port was below lvl2
     if (m1_kind == 9) m1_hf = (m1_prev < m1_lvl2);
+    if (m1_kind == 6) m1_t1 = m1_tarm;
     m1_on = 1'b1;
   endfunction
 
@@ -304,28 +326,43 @@ module dcc_bridge_core import dcc_ms_types_pkg::*; import dcc_points_pkg::*; #(
   endfunction
 
   function automatic void upd_1();
-    real v, t;
+    real v, t, t_c;
     if (!m1_on) return;
     v = sense(m1_port);
     t = $realtime;
     case (m1_kind)
       2, 3: begin
-        if (m1_t1 < 0.0 && crossed(m1_prev, v, m1_lvl, m1_dir)) m1_t1 = t;
-        if (m1_kind == 3 && m1_t2 < 0.0 && crossed(m1_prev, v, m1_lvl2, m1_dir)) m1_t2 = t;
+        if (m1_t1 < 0.0 && crossed(m1_prev, v, m1_lvl, m1_dir))
+          m1_t1 = (v != m1_prev && t > m1_tl) ? (m1_tl + (t - m1_tl) * (m1_lvl - m1_prev) / (v - m1_prev)) : t;
+        if (m1_kind == 3 && m1_t2 < 0.0 && crossed(m1_prev, v, m1_lvl2, m1_dir))
+          m1_t2 = (v != m1_prev && t > m1_tl) ? (m1_tl + (t - m1_tl) * (m1_lvl2 - m1_prev) / (v - m1_prev)) : t;
+        if (v != m1_prev) m1_tl = t;
       end
       4: if ((m1_prev < m1_lvl) != (v < m1_lvl)) m1_cnt = m1_cnt + 1;
       5: begin
         if (m1_prev < m1_lvl && v >= m1_lvl) begin
-          if (m1_hr && m1_hf && t > m1_rise) begin
-            m1_dsum = m1_dsum + (m1_fall - m1_rise) / (t - m1_rise);
+          t_c = (v != m1_prev && t > m1_tl) ? (m1_tl + (t - m1_tl) * (m1_lvl - m1_prev) / (v - m1_prev)) : t;
+          if (m1_hr && m1_hf && t_c > m1_rise) begin
+            m1_dsum = m1_dsum + (m1_fall - m1_rise) / (t_c - m1_rise);
             m1_dn = m1_dn + 1;
           end
-          m1_rise = t; m1_hr = 1'b1; m1_hf = 1'b0;
+          m1_rise = t_c; m1_hr = 1'b1; m1_hf = 1'b0;
         end else if (m1_prev >= m1_lvl && v < m1_lvl && m1_hr && !m1_hf) begin
-          m1_fall = t; m1_hf = 1'b1;
+          m1_fall = (v != m1_prev && t > m1_tl) ? (m1_tl + (t - m1_tl) * (m1_lvl - m1_prev) / (v - m1_prev)) : t;
+          m1_hf = 1'b1;
+        end
+        if (v != m1_prev) m1_tl = t;
+      end
+      6: begin
+        if ((t - m1_tarm) <= m1_ref * FS_PER_S) begin
+          m1_val = v;
+          m1_t1  = t;
+          m1_t2  = -1.0;
+        end else if (m1_t2 < 0.0 && t > m1_t1) begin
+          m1_val = m1_val + (v - m1_val) * (m1_tarm + m1_ref * FS_PER_S - m1_t1) / (t - m1_t1);
+          m1_t2  = t;
         end
       end
-      6: if ((t - m1_tarm) <= m1_ref * FS_PER_S) m1_val = v;
       7, 8: dft_acc_1(t);
       9: begin
         if (v < m1_lvl2) m1_hf = 1'b1;
@@ -394,6 +431,7 @@ module dcc_bridge_core import dcc_ms_types_pkg::*; import dcc_points_pkg::*; #(
     m2_di = 0.0; m2_dq = 0.0; m2_tl = m2_tarm;
     // frequency: a rise counts only after the port was below lvl2
     if (m2_kind == 9) m2_hf = (m2_prev < m2_lvl2);
+    if (m2_kind == 6) m2_t1 = m2_tarm;
     m2_on = 1'b1;
   endfunction
 
@@ -413,28 +451,43 @@ module dcc_bridge_core import dcc_ms_types_pkg::*; import dcc_points_pkg::*; #(
   endfunction
 
   function automatic void upd_2();
-    real v, t;
+    real v, t, t_c;
     if (!m2_on) return;
     v = sense(m2_port);
     t = $realtime;
     case (m2_kind)
       2, 3: begin
-        if (m2_t1 < 0.0 && crossed(m2_prev, v, m2_lvl, m2_dir)) m2_t1 = t;
-        if (m2_kind == 3 && m2_t2 < 0.0 && crossed(m2_prev, v, m2_lvl2, m2_dir)) m2_t2 = t;
+        if (m2_t1 < 0.0 && crossed(m2_prev, v, m2_lvl, m2_dir))
+          m2_t1 = (v != m2_prev && t > m2_tl) ? (m2_tl + (t - m2_tl) * (m2_lvl - m2_prev) / (v - m2_prev)) : t;
+        if (m2_kind == 3 && m2_t2 < 0.0 && crossed(m2_prev, v, m2_lvl2, m2_dir))
+          m2_t2 = (v != m2_prev && t > m2_tl) ? (m2_tl + (t - m2_tl) * (m2_lvl2 - m2_prev) / (v - m2_prev)) : t;
+        if (v != m2_prev) m2_tl = t;
       end
       4: if ((m2_prev < m2_lvl) != (v < m2_lvl)) m2_cnt = m2_cnt + 1;
       5: begin
         if (m2_prev < m2_lvl && v >= m2_lvl) begin
-          if (m2_hr && m2_hf && t > m2_rise) begin
-            m2_dsum = m2_dsum + (m2_fall - m2_rise) / (t - m2_rise);
+          t_c = (v != m2_prev && t > m2_tl) ? (m2_tl + (t - m2_tl) * (m2_lvl - m2_prev) / (v - m2_prev)) : t;
+          if (m2_hr && m2_hf && t_c > m2_rise) begin
+            m2_dsum = m2_dsum + (m2_fall - m2_rise) / (t_c - m2_rise);
             m2_dn = m2_dn + 1;
           end
-          m2_rise = t; m2_hr = 1'b1; m2_hf = 1'b0;
+          m2_rise = t_c; m2_hr = 1'b1; m2_hf = 1'b0;
         end else if (m2_prev >= m2_lvl && v < m2_lvl && m2_hr && !m2_hf) begin
-          m2_fall = t; m2_hf = 1'b1;
+          m2_fall = (v != m2_prev && t > m2_tl) ? (m2_tl + (t - m2_tl) * (m2_lvl - m2_prev) / (v - m2_prev)) : t;
+          m2_hf = 1'b1;
+        end
+        if (v != m2_prev) m2_tl = t;
+      end
+      6: begin
+        if ((t - m2_tarm) <= m2_ref * FS_PER_S) begin
+          m2_val = v;
+          m2_t1  = t;
+          m2_t2  = -1.0;
+        end else if (m2_t2 < 0.0 && t > m2_t1) begin
+          m2_val = m2_val + (v - m2_val) * (m2_tarm + m2_ref * FS_PER_S - m2_t1) / (t - m2_t1);
+          m2_t2  = t;
         end
       end
-      6: if ((t - m2_tarm) <= m2_ref * FS_PER_S) m2_val = v;
       7, 8: dft_acc_2(t);
       9: begin
         if (v < m2_lvl2) m2_hf = 1'b1;
@@ -503,6 +556,7 @@ module dcc_bridge_core import dcc_ms_types_pkg::*; import dcc_points_pkg::*; #(
     m3_di = 0.0; m3_dq = 0.0; m3_tl = m3_tarm;
     // frequency: a rise counts only after the port was below lvl2
     if (m3_kind == 9) m3_hf = (m3_prev < m3_lvl2);
+    if (m3_kind == 6) m3_t1 = m3_tarm;
     m3_on = 1'b1;
   endfunction
 
@@ -522,28 +576,43 @@ module dcc_bridge_core import dcc_ms_types_pkg::*; import dcc_points_pkg::*; #(
   endfunction
 
   function automatic void upd_3();
-    real v, t;
+    real v, t, t_c;
     if (!m3_on) return;
     v = sense(m3_port);
     t = $realtime;
     case (m3_kind)
       2, 3: begin
-        if (m3_t1 < 0.0 && crossed(m3_prev, v, m3_lvl, m3_dir)) m3_t1 = t;
-        if (m3_kind == 3 && m3_t2 < 0.0 && crossed(m3_prev, v, m3_lvl2, m3_dir)) m3_t2 = t;
+        if (m3_t1 < 0.0 && crossed(m3_prev, v, m3_lvl, m3_dir))
+          m3_t1 = (v != m3_prev && t > m3_tl) ? (m3_tl + (t - m3_tl) * (m3_lvl - m3_prev) / (v - m3_prev)) : t;
+        if (m3_kind == 3 && m3_t2 < 0.0 && crossed(m3_prev, v, m3_lvl2, m3_dir))
+          m3_t2 = (v != m3_prev && t > m3_tl) ? (m3_tl + (t - m3_tl) * (m3_lvl2 - m3_prev) / (v - m3_prev)) : t;
+        if (v != m3_prev) m3_tl = t;
       end
       4: if ((m3_prev < m3_lvl) != (v < m3_lvl)) m3_cnt = m3_cnt + 1;
       5: begin
         if (m3_prev < m3_lvl && v >= m3_lvl) begin
-          if (m3_hr && m3_hf && t > m3_rise) begin
-            m3_dsum = m3_dsum + (m3_fall - m3_rise) / (t - m3_rise);
+          t_c = (v != m3_prev && t > m3_tl) ? (m3_tl + (t - m3_tl) * (m3_lvl - m3_prev) / (v - m3_prev)) : t;
+          if (m3_hr && m3_hf && t_c > m3_rise) begin
+            m3_dsum = m3_dsum + (m3_fall - m3_rise) / (t_c - m3_rise);
             m3_dn = m3_dn + 1;
           end
-          m3_rise = t; m3_hr = 1'b1; m3_hf = 1'b0;
+          m3_rise = t_c; m3_hr = 1'b1; m3_hf = 1'b0;
         end else if (m3_prev >= m3_lvl && v < m3_lvl && m3_hr && !m3_hf) begin
-          m3_fall = t; m3_hf = 1'b1;
+          m3_fall = (v != m3_prev && t > m3_tl) ? (m3_tl + (t - m3_tl) * (m3_lvl - m3_prev) / (v - m3_prev)) : t;
+          m3_hf = 1'b1;
+        end
+        if (v != m3_prev) m3_tl = t;
+      end
+      6: begin
+        if ((t - m3_tarm) <= m3_ref * FS_PER_S) begin
+          m3_val = v;
+          m3_t1  = t;
+          m3_t2  = -1.0;
+        end else if (m3_t2 < 0.0 && t > m3_t1) begin
+          m3_val = m3_val + (v - m3_val) * (m3_tarm + m3_ref * FS_PER_S - m3_t1) / (t - m3_t1);
+          m3_t2  = t;
         end
       end
-      6: if ((t - m3_tarm) <= m3_ref * FS_PER_S) m3_val = v;
       7, 8: dft_acc_3(t);
       9: begin
         if (v < m3_lvl2) m3_hf = 1'b1;
@@ -590,7 +659,7 @@ module dcc_bridge_core import dcc_ms_types_pkg::*; import dcc_points_pkg::*; #(
     endcase
   endfunction
 
-  always @(s0) begin
+  always @(s0 or s1) begin
     upd_0();
     upd_1();
     upd_2();

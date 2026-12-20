@@ -23,9 +23,10 @@ module top;
   rc_lpf2_wire lsel_net;   // DUT instance sensed
   rc_lpf2_wire d0_net;   // drives in_val
   rc_lpf2_wire s0_net;   // senses out_val
+  rc_lpf2_wire s1_net;   // senses out_val of the context instance
 
-  rc_lpf2_bridge u_bridge (.lsel(lsel_net), .d0(d0_net), .s0(s0_net));
-  rc_lpf2_dms    u_dut    (.lsel(lsel_net), .d0(d0_net), .s0(s0_net));
+  rc_lpf2_bridge u_bridge (.lsel(lsel_net), .d0(d0_net), .s0(s0_net), .s1(s1_net));
+  rc_lpf2_dms    u_dut    (.lsel(lsel_net), .d0(d0_net), .s0(s0_net), .s1(s1_net));
 
   initial begin
     `uvm_ms_info("TOP_MS", "UVM-MS testbench for rc_lpf2_rnm from plan default", UVM_LOW)

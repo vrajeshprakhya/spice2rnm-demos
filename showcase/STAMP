@@ -1,7 +1,7 @@
-Last curated: 2026-12-15T17:02:11Z  (lpf2_house)
-Whole showcase: 2026-12-15T16:37:35Z  (last full refresh)
-spice2rnm:  79135de and 8ef054e, per case (see Cases below)
-demos:      dba202f
+Last curated: 2026-12-20T04:43:17Z  (every case)
+Whole showcase: 2026-12-20T04:43:17Z  (last full refresh)
+spice2rnm:  abd8e18
+demos:      8e41831
 xezim:      d9d09b14
 xezim-core: unknown
 
@@ -14,15 +14,11 @@ xezim note: the binary was d9d09b14 PLUS an uncommitted fix, not d9d09b14 as
   c09ffb31, for a PR to aionhw/xezim. Without it, pll_cosim's system UVM-MS
   environment compares nothing (system checks=5 failed=5).
 Timing note: each timing.txt / timing.json says which machine and when.
-  All races are now Mac (Apple M4 Max) figures from 2026-12-15: pi,
-  pll_cosim and bus12_sparams' race.log from the 79135de full refresh
-  (16:26-16:41Z); lpf2 and dcc2 from the 8ef054e rerun (17:01Z).
-  pll_nocosim keeps its 2026-12-14 race (held, below). lpf2_house is not
-  raced; it points to lpf2's. LIGHTLY LOADED, not idle: macOS background
-  indexing (mds_stores, mediaanalysisd) held the 1-minute load average at
-  3.3-6.0 of 16 hardware threads (sampled every 30 s); the bench VM sharing
-  this Mac was idle. The demo wall times in the run summary below are the
-  M4's.
+  All races are Mac (Apple M4 Max) figures from the 2026-12-20 abd8e18 full
+  refresh (04:20-04:43Z), pll_nocosim's included. lpf2_house is not raced;
+  it points to lpf2's. Machine load was NOT sampled this time; demo 7 took
+  288 s here against 167 s in a dry run an hour earlier, so treat its wall
+  time as loaded. The demo wall times in the run summary below are the M4's.
 
 LLM note: this refresh ran with spice2rnm's model options REACHABLE (the
   Claude API); earlier stamps before 2026-12-10 had no model. It changes what
@@ -37,6 +33,28 @@ LLM note: this refresh ran with spice2rnm's model options REACHABLE (the
   run at the spec's frequencies with its tolerance. pll_nocosim's inverters
   are not scored on timing (no co-simulation in that demo), so they stay in
   the Wiener form, scored on rms voltage. Every verdict passes.
+Refresh note (2026-12-20, abd8e18): full refresh of every case, pll_nocosim
+  included (no longer held). Mac (Apple M4 Max), ngspice-46, xezim d9d09b14 +
+  struct fix, Claude API reachable, vcd2fst from GTKWave; demos 8e41831
+  (#49: the harness reads TSTEP and (P_)WP_k, so demo 1's PRBS step and its
+  waveform bundle run again).
+  - pll_nocosim: regenerated from a demo 4b run at abd8e18. The Wiener-form
+    inverters' duty checks that held it at 324008b are now reported, not
+    judged (inv1 8 checks, worst -0.95 pp at 1.063 GHz; inv2 8 checks, worst
+    0.85 pp at 710 MHz). Every judged check passes, UVM_ERROR 0 in all six
+    environments; the RTL loop locks at 10.001584 MHz (+0.0018%). Its
+    env/ro_vco moves to the plan-driven layout (bridge, bridge_core,
+    points_pkg, proxy_pkg, ms_tb in place of ro_vco_ms_env.svh and
+    ro_vco_ms_proxy_pkg.sv), and inv1/inv2 gain *_points_pkg.sv.
+  - pll_cosim: system UVM-MS environment 7 checks, 0 failed, 1 inconclusive
+    (5 at 79135de); vout worst 0.41 mV against the transistors (4.9 mV at
+    79135de).
+  - dcc2: step_sens 3 checks, 0 failed (worst -0.0001 pp) after spice2rnm
+    #137 sized its crossing checks from the fastest edge.
+  - uvm_ms_runs/ was not regenerated (run_uvm_ms.sh is separate); its logs
+    still date from 2026-12-10.
+  - The run summary's demo 2 AC/duty and demo 3 phase lines still read NOT
+    FOUND: run_all.sh's patterns predate the engine's report format.
 Refresh note (2026-12-15, 79135de + 8ef054e): the first showcase with
   plan-driven UVM-MS engine environments (spice2rnm #113-#119: a
   *_points_pkg.sv and model_card.json per case). Mac, ngspice-46, xezim
@@ -78,32 +96,32 @@ Refresh note (2026-12-14, 324008b): regenerated on the Mac (Apple M4 Max,
   demo 4a line is the first run's.
 
 Cases: when each was curated, at which revisions, from which run
-  lpf2           2026-12-15T17:01:40Z  spice2rnm 8ef054e  demos dba202f  xezim d9d09b14  xezim-core unknown  run lpf2 finished 2026-12-15T17:00Z
-  dcc2           2026-12-15T17:01:42Z  spice2rnm 8ef054e  demos dba202f  xezim d9d09b14  xezim-core unknown  run dcc2 finished 2026-12-15T17:01Z
-  pi             2026-12-15T16:37:35Z  spice2rnm 79135de  demos dba202f  xezim d9d09b14  xezim-core unknown  run demo3_pi finished 2026-12-15T16:27Z
-  pll_cosim      2026-12-15T16:37:35Z  spice2rnm 79135de  demos dba202f  xezim d9d09b14  xezim-core unknown  run demo4_pll finished 2026-12-15T16:32Z
-  pll_nocosim    2026-12-14T17:23:53Z  spice2rnm 324008b  demos 0447c5a  xezim d9d09b14  xezim-core unknown  run demo4b_pll finished 2026-12-14T17:11Z  HELD, see the 79135de note
-  lpf2_house     2026-12-15T17:02:11Z  spice2rnm 8ef054e  demos dba202f  xezim d9d09b14  xezim-core unknown  run lpf2 finished 2026-12-15T17:00Z
-  bus12_sparams  2026-12-15T16:37:35Z  spice2rnm 79135de  demos dba202f  xezim d9d09b14  xezim-core unknown  run bus12_sparams finished 2026-12-15T16:33Z
+  lpf2           2026-12-20T04:43:17Z  spice2rnm abd8e18  demos 8e41831  xezim d9d09b14  xezim-core unknown  run lpf2 finished 2026-12-20T04:30Z
+  dcc2           2026-12-20T04:43:17Z  spice2rnm abd8e18  demos 8e41831  xezim d9d09b14  xezim-core unknown  run dcc2 finished 2026-12-20T04:30Z
+  pi             2026-12-20T04:43:17Z  spice2rnm abd8e18  demos 8e41831  xezim d9d09b14  xezim-core unknown  run demo3_pi finished 2026-12-20T04:31Z
+  pll_cosim      2026-12-20T04:43:17Z  spice2rnm abd8e18  demos 8e41831  xezim d9d09b14  xezim-core unknown  run demo4_pll finished 2026-12-20T04:35Z
+  pll_nocosim    2026-12-20T04:43:17Z  spice2rnm abd8e18  demos 8e41831  xezim d9d09b14  xezim-core unknown  run demo4b_pll finished 2026-12-20T04:20Z
+  lpf2_house     2026-12-20T04:43:17Z  spice2rnm abd8e18  demos 8e41831  xezim d9d09b14  xezim-core unknown  run lpf2 finished 2026-12-20T04:30Z
+  bus12_sparams  2026-12-20T04:43:17Z  spice2rnm abd8e18  demos 8e41831  xezim d9d09b14  xezim-core unknown  run bus12_sparams finished 2026-12-20T04:37Z
 
-Run summary (from the last full refresh, 2026-12-15T16:37:35Z):
-    demo_1_lpf.sh      11 s   exit 0
-    demo_2_dcc.sh      17 s   exit 0
-    demo_3_pi.sh       13 s   exit 0
-    demo_4a_pll_cosim.sh  302 s   exit 0
-    demo_7_sparams_bus12.sh  144 s   exit 0
-    TOTAL             487 s
+Run summary:
+    demo_1_lpf.sh      20 s   exit 0
+    demo_2_dcc.sh      22 s   exit 0
+    demo_3_pi.sh       15 s   exit 0
+    demo_4a_pll_cosim.sh  278 s   exit 0
+    demo_7_sparams_bus12.sh  288 s   exit 0
+    TOTAL             623 s
   
     demo 1  LPF
-      chirp          rms_error_norm=0.0007249666017661338
-      PRBS           rms 0.0077 normalized
-      DC             NOT FOUND -- the pattern no longer matches this log
-      AC             NOT FOUND -- the pattern no longer matches this log
+      chirp          rms_error_norm=0.0007276060438188863
+      PRBS           rms 0.0057 normalized
+      DC             dc checks=53 failed=0
+      AC             ac checks=14 failed=0
   
     demo 2  DCC
-      transient      rms_error_norm=0.07444476903556413
+      transient      rms_error_norm=0.07577512552002387
       duty null      50% duty null at vctrl = 1.1477 V
-      DC             NOT FOUND -- the pattern no longer matches this log
+      DC             dc checks=54 failed=0
       AC             NOT FOUND -- the pattern no longer matches this log
       duty           NOT FOUND -- the pattern no longer matches this log
   
@@ -117,20 +135,20 @@ Run summary (from the last full refresh, 2026-12-15T16:37:35Z):
       equivalence    equivalence  : 5 pass, 0 fail
       floor          floor        : PASS
       system         system       : PASS -- 4 boundary signal(s), 0 failed
-      vout           vout worst |diff| 0.004907 V
+      vout           vout worst |diff| 0.0004102 V
       lock           locked within 0.00% of 400.00 MHz
-      UVM-MS env     UVM-MS env   : system checks=5 failed=0 inconclusive=1
+      UVM-MS env     UVM-MS env   : system checks=7 failed=0 inconclusive=1
   
     demo 7  12-port bus
-      rule 1         rule 1 worst term: S54 held-out: rms 0.00306
-      rule 3         largest singular value 0.99999429 on 220001 points
+      rule 1         rule 1 worst term: S43 all: rms 0.00263
+      rule 3         largest singular value 0.99999761 on 220001 points
       rules 1-4      RULES 1-4: PASS
       rules 5-8      RULES 5-8: PASS
-      circuit B      circuit B worst 7.65 mV
-      quiet          quiet-line worst 8.7%
-      race           model 2.31 s, SPICE 6.34 s: SPICE/model 2.75x -> model faster (S PASS)
+      circuit B      circuit B worst 6.64 mV
+      quiet          quiet-line worst 3.9%
+      race           model 2.40 s, SPICE 6.28 s: SPICE/model 2.62x -> model faster (S PASS)
   
     problems
       none
   
-    logs: /var/folders/6p/vfh3sc6d6fd7d537s8s7jbxw0000gn/T//spice2rnm_demos
+    logs: ~/tmp/spice2rnm_demos

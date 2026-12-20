@@ -1,12 +1,12 @@
 {
   "meta": {
     "schema_version": 1,
-    "timestamp_utc": "2026-12-15T17:00:49.729870+00:00",
+    "timestamp_utc": "2026-12-20T04:30:31.482591+00:00",
     "python": "3.14.3",
     "numpy": "2.5.5",
     "platform": "macOS-15.6-arm64-arm-64bit-Mach-O",
     "argv": [
-      "~/s2r_8ef054e/spice2rnm/__main__.py",
+      "~/s2r_abd8e18/spice2rnm/__main__.py",
       "~/demos_refresh/netlists/rc_lpf2.cir",
       "--out-dir",
       "~/s2r_runs/lpf2",
@@ -15,11 +15,11 @@
       "--emit-uvm-ms",
       "--emit-assertions"
     ],
-    "cwd": "~/s2r_8ef054e",
+    "cwd": "~/s2r_abd8e18",
     "license": "",
     "netlist": "~/demos_refresh/netlists/rc_lpf2.cir",
     "ngspice_bin": "~/ngspice-install/bin/ngspice",
-    "xezim_bin": "~/xezim_fix/target/release/xezim"
+    "xezim_bin": "~/xezim/target/release/xezim"
   },
   "result_type": "PipelineResult",
   "result": {
@@ -67,20 +67,20 @@
       },
       "netlist_used": {
         "__omitted__": "bulk field; written to its own file",
-        "chars": 884
+        "chars": 934
       }
     },
     "cost": {
       "pipeline": {
         "what": "the whole pipeline for this block",
-        "wall_s": 7.378,
-        "cpu_s": 3.8195,
+        "wall_s": 7.5393,
+        "cpu_s": 3.9391,
         "scale": {}
       },
       "ac_sweep": {
         "what": "the .ac characterization sweep alone",
-        "wall_s": 0.0098,
-        "cpu_s": 0.0046,
+        "wall_s": 0.0097,
+        "cpu_s": 0.0045,
         "scale": {}
       }
     },
@@ -132,7 +132,7 @@
       },
       "netlist_used": {
         "__omitted__": "bulk field; written to its own file",
-        "chars": 801
+        "chars": 826
       }
     },
     "dc_fit": {
@@ -164,15 +164,15 @@
     "sv_path": "~/s2r_runs/lpf2/rc_lpf2_rnm.sv",
     "sv_text": {
       "__omitted__": "bulk field; written to its own file",
-      "chars": 6939
+      "chars": 10849
     },
     "equivalence": {
       "success": true,
       "checked": true,
-      "rms_error_norm": 0.0007249666017661338,
-      "max_error_norm": 0.005609264797393875,
+      "rms_error_norm": 0.0007276060438188863,
+      "max_error_norm": 0.005610341561049927,
       "threshold": 0.15,
-      "small_signal_error": 0.0029215468946587105,
+      "small_signal_error": 0.0029215408262936787,
       "small_signal_limit": 0.1,
       "small_signal_note": null,
       "timing": null,
@@ -219,17 +219,17 @@
           39479
         ],
         "n_nonfinite": 0,
-        "min": 0.0,
-        "max": 1.79912703,
+        "min": -1.72013848e-10,
+        "max": 1.79912694,
         "first": 0.0,
-        "last": 0.00622990682
+        "last": 0.00622985444
       },
       "metric": "rms_voltage",
       "cost": {
         "spice": {
           "what": "ngspice transient, the reference",
-          "wall_s": 3.3255,
-          "cpu_s": 3.2842,
+          "wall_s": 3.307,
+          "cpu_s": 3.2659,
           "scale": {
             "span_s": 7.846455721513268e-06,
             "points": 39479,
@@ -238,8 +238,8 @@
         },
         "model": {
           "what": "xezim, the generated model",
-          "wall_s": 0.3949,
-          "cpu_s": 0.3919,
+          "wall_s": 0.5291,
+          "cpu_s": 0.5242,
           "scale": {
             "span_s": 7.846455721513268e-06,
             "elaborates": 1
@@ -268,7 +268,7 @@
   },
   "uvm_ms": {
     "notes": [
-      "goldens: 0 ngspice runs"
+      "goldens: 3 ngspice runs"
     ],
     "files": [
       "~/s2r_runs/lpf2/model_card.json",
@@ -351,6 +351,30 @@
           "regions": [
             "band"
           ]
+        },
+        {
+          "id": "off_grid",
+          "stimulus": "step",
+          "generator": "step_off_grid",
+          "drive": "in_val",
+          "sense": "out_val",
+          "observe": [
+            "sample"
+          ],
+          "tolerance": [
+            {
+              "frac": 0.002,
+              "floor": 0.0001,
+              "fit": "settled_fit_rms",
+              "mult": 3.0,
+              "cap": 0.05,
+              "bound": "table_interp"
+            }
+          ],
+          "params": {},
+          "regions": [
+            "offset"
+          ]
         }
       ],
       "instance_param": null,
@@ -359,5 +383,39 @@
       "notes": [],
       "schema": 2
     }
+  },
+  "nets": {
+    "notes": [
+      "port vin (in, node vin): two-way -- G=1 mS; against 1000 ohm 50%, against the deck's own counterpart 0%. draws 1 mS from a 1000 ohm source",
+      "port vout (out, node vout): two-way -- G=1 mS; against 1000 ohm 50%, against the deck's own counterpart 0%. a 1000 ohm load moves it"
+    ],
+    "threshold": 0.01,
+    "r_ref_ohm": 1000.0,
+    "classes": [
+      {
+        "port": "vin",
+        "node": "vin",
+        "direction": "in",
+        "kind": "two_way",
+        "g_s": 0.001,
+        "g_dc_s": 5.009014e-17,
+        "frac_ref": 0.5,
+        "frac_deck": 0.0,
+        "r_ref_ohm": 1000.0,
+        "reason": "draws 1 mS from a 1000 ohm source"
+      },
+      {
+        "port": "vout",
+        "node": "vout",
+        "direction": "out",
+        "kind": "two_way",
+        "g_s": 0.001,
+        "g_dc_s": 2.602085e-18,
+        "frac_ref": 0.5,
+        "frac_deck": 0.0,
+        "r_ref_ohm": 1000.0,
+        "reason": "a 1000 ohm load moves it"
+      }
+    ]
   }
 }

@@ -23,9 +23,10 @@ module top;
   ro_vco_wire lsel_net;   // DUT instance sensed
   ro_vco_wire d0_net;   // drives cont_v
   ro_vco_wire s0_net;   // senses aout_v
+  ro_vco_wire s1_net;   // senses aout_v of the context instance
 
-  ro_vco_bridge u_bridge (.lsel(lsel_net), .d0(d0_net), .s0(s0_net));
-  ro_vco_dms    u_dut    (.lsel(lsel_net), .d0(d0_net), .s0(s0_net));
+  ro_vco_bridge u_bridge (.lsel(lsel_net), .d0(d0_net), .s0(s0_net), .s1(s1_net));
+  ro_vco_dms    u_dut    (.lsel(lsel_net), .d0(d0_net), .s0(s0_net), .s1(s1_net));
 
   initial begin
     `uvm_ms_info("TOP_MS", "UVM-MS testbench for ro_vco from plan default", UVM_LOW)

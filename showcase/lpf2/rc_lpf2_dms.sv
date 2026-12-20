@@ -7,11 +7,16 @@
 module rc_lpf2_dms (
   input  interconnect lsel,   // DUT instance whose outputs drive the sense nets
   input  interconnect d0,   // in_val
-  output interconnect s0   // out_val
+  output interconnect s0,   // out_val
+  output interconnect s1   // out_val of the context instance (step_sens reference)
 );
 
-  wreal s0_0;
+  wreal s0_0, s0_1;
   rc_lpf2_rnm u_rnm_0 (.in_val(d0), .out_val(s0_0));   // context instance
-  assign s0 = s0_0;
+  rc_lpf2_rnm #(.TSTEP(3036630.0)) u_rnm_1 (.in_val(d0), .out_val(s0_1));   // step-sensitivity companion (other publish step)
+  assign s0 = (lsel < 0.5) ? s0_0 : s0_1;
+  // The context instance, read beside the step-sensitivity companion
+  // in the same run (it sees the same drives from t = 0).
+  assign s1 = s0_0;
 
 endmodule : rc_lpf2_dms

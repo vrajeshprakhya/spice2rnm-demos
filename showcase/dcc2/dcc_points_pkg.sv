@@ -11,9 +11,9 @@
 //======================================================================
 package dcc_points_pkg;
 
-  localparam int N_POINT  = 63;
-  localparam int N_CHECK  = 2;
-  localparam int N_CELL   = 24;
+  localparam int N_POINT  = 69;
+  localparam int N_CHECK  = 4;
+  localparam int N_CELL   = 30;
   localparam int N_FLAG   = 1;
   localparam int MAX_RES  = 4;
   localparam int MAX_FLAG = 4;
@@ -30,10 +30,14 @@ package dcc_points_pkg;
   // Tolerances, per (check, result). The rule each comes from:
   //   dc: max of: 0.2% of the 1.8 golden span; floor 0.0001; 3 x the model's settled_fit_rms, at most 5% of span; inside the high-gain band 0.8888..0.9041, the fit's worst residual on its data (0.0117); outside the level table the golden is ngspice at the level clamped to the table end, ngspice at the level itself is reported
   //   duty: max of: 0.01, at most 10% of span; sliced at ngspice's own output midpoint
+  //   off_grid: max of: 0.01; clock start shifted by 0%, 30%, 70% of 3.511 ps, each judged against the model's own duty at 0% (ngspice reported, not judged)
+  //   step_sens: 10x publish-interval invariance (TSTEP = 351.077 vs 3510.77, both sampled in the same run): |out(alt) - out(nom)| <= 0.0005 frac
   function automatic string chk_name(input int c);
     case (c)
       0: return "dc";
       1: return "duty";
+      2: return "off_grid";
+      3: return "step_sens";
       default: return "";
     endcase
   endfunction
@@ -41,6 +45,8 @@ package dcc_points_pkg;
     case (c)
       0: return "max of: 0.2% of the 1.8 golden span; floor 0.0001; 3 x the model's settled_fit_rms, at most 5% of span; inside the high-gain band 0.8888..0.9041, the fit's worst residual on its data (0.0117); outside the level table the golden is ngspice at the level clamped to the table end, ngspice at the level itself is reported";
       1: return "max of: 0.01, at most 10% of span; sliced at ngspice's own output midpoint";
+      2: return "max of: 0.01; clock start shifted by 0%, 30%, 70% of 3.511 ps, each judged against the model's own duty at 0% (ngspice reported, not judged)";
+      3: return "10x publish-interval invariance (TSTEP = 351.077 vs 3510.77, both sampled in the same run): |out(alt) - out(nom)| <= 0.0005 frac";
       default: return "";
     endcase
   endfunction
@@ -48,6 +54,8 @@ package dcc_points_pkg;
     case (c)
       0: return 1;
       1: return 1;
+      2: return 1;
+      3: return 1;
       default: return 0;
     endcase
   endfunction
@@ -55,6 +63,8 @@ package dcc_points_pkg;
     case (j)
       0: return 0.0036;
       4: return 0.01;
+      8: return 0.01;
+      12: return 0.0005;
       default: return 0.0;
     endcase
   endfunction
@@ -62,6 +72,8 @@ package dcc_points_pkg;
     case (j)
       0: return 0;
       4: return 0;
+      8: return 0;
+      12: return 0;
       default: return 0;
     endcase
   endfunction
@@ -69,6 +81,8 @@ package dcc_points_pkg;
     case (j)
       0: return 1.0;
       4: return 100.0;
+      8: return 100.0;
+      12: return 100.0;
       default: return 1.0;
     endcase
   endfunction
@@ -76,6 +90,8 @@ package dcc_points_pkg;
     case (j)
       0: return "V";
       4: return "pp";
+      8: return "pp";
+      12: return "pp";
       default: return "";
     endcase
   endfunction
@@ -83,6 +99,8 @@ package dcc_points_pkg;
     case (j)
       0: return "output";
       4: return "duty";
+      8: return "duty";
+      12: return "duty";
       default: return "";
     endcase
   endfunction
@@ -91,6 +109,8 @@ package dcc_points_pkg;
   function automatic bit chk_pos(input int j);
     case (j)
       4: return 1;
+      8: return 1;
+      12: return 1;
       default: return 1'b0;
     endcase
   endfunction
@@ -161,6 +181,12 @@ package dcc_points_pkg;
       60: return 1;
       61: return 1;
       62: return 1;
+      63: return 2;
+      64: return 2;
+      65: return 2;
+      66: return 3;
+      67: return 3;
+      68: return 3;
       default: return -1;
     endcase
   endfunction
@@ -232,6 +258,12 @@ package dcc_points_pkg;
       60: return 528;
       61: return 554;
       62: return 580;
+      63: return 606;
+      64: return 633;
+      65: return 660;
+      66: return 687;
+      67: return 714;
+      68: return 741;
       default: return 0;
     endcase
   endfunction
@@ -300,6 +332,12 @@ package dcc_points_pkg;
       60: return 26;
       61: return 26;
       62: return 26;
+      63: return 27;
+      64: return 27;
+      65: return 27;
+      66: return 27;
+      67: return 27;
+      68: return 27;
       default: return 0;
     endcase
   endfunction
@@ -916,6 +954,168 @@ package dcc_points_pkg;
       603: return 0;
       604: return 2;
       605: return 0;
+      606: return 1;
+      607: return 3;
+      608: return 0;
+      609: return 2;
+      610: return 0;
+      611: return 2;
+      612: return 0;
+      613: return 2;
+      614: return 0;
+      615: return 2;
+      616: return 0;
+      617: return 2;
+      618: return 0;
+      619: return 2;
+      620: return 0;
+      621: return 2;
+      622: return 0;
+      623: return 2;
+      624: return 0;
+      625: return 2;
+      626: return 0;
+      627: return 2;
+      628: return 0;
+      629: return 2;
+      630: return 0;
+      631: return 2;
+      632: return 0;
+      633: return 1;
+      634: return 3;
+      635: return 0;
+      636: return 2;
+      637: return 0;
+      638: return 2;
+      639: return 0;
+      640: return 2;
+      641: return 0;
+      642: return 2;
+      643: return 0;
+      644: return 2;
+      645: return 0;
+      646: return 2;
+      647: return 0;
+      648: return 2;
+      649: return 0;
+      650: return 2;
+      651: return 0;
+      652: return 2;
+      653: return 0;
+      654: return 2;
+      655: return 0;
+      656: return 2;
+      657: return 0;
+      658: return 2;
+      659: return 0;
+      660: return 1;
+      661: return 3;
+      662: return 0;
+      663: return 2;
+      664: return 0;
+      665: return 2;
+      666: return 0;
+      667: return 2;
+      668: return 0;
+      669: return 2;
+      670: return 0;
+      671: return 2;
+      672: return 0;
+      673: return 2;
+      674: return 0;
+      675: return 2;
+      676: return 0;
+      677: return 2;
+      678: return 0;
+      679: return 2;
+      680: return 0;
+      681: return 2;
+      682: return 0;
+      683: return 2;
+      684: return 0;
+      685: return 2;
+      686: return 0;
+      687: return 1;
+      688: return 3;
+      689: return 0;
+      690: return 2;
+      691: return 0;
+      692: return 2;
+      693: return 0;
+      694: return 2;
+      695: return 0;
+      696: return 2;
+      697: return 0;
+      698: return 2;
+      699: return 0;
+      700: return 2;
+      701: return 0;
+      702: return 2;
+      703: return 0;
+      704: return 2;
+      705: return 0;
+      706: return 2;
+      707: return 0;
+      708: return 2;
+      709: return 0;
+      710: return 2;
+      711: return 0;
+      712: return 2;
+      713: return 0;
+      714: return 1;
+      715: return 3;
+      716: return 0;
+      717: return 2;
+      718: return 0;
+      719: return 2;
+      720: return 0;
+      721: return 2;
+      722: return 0;
+      723: return 2;
+      724: return 0;
+      725: return 2;
+      726: return 0;
+      727: return 2;
+      728: return 0;
+      729: return 2;
+      730: return 0;
+      731: return 2;
+      732: return 0;
+      733: return 2;
+      734: return 0;
+      735: return 2;
+      736: return 0;
+      737: return 2;
+      738: return 0;
+      739: return 2;
+      740: return 0;
+      741: return 1;
+      742: return 3;
+      743: return 0;
+      744: return 2;
+      745: return 0;
+      746: return 2;
+      747: return 0;
+      748: return 2;
+      749: return 0;
+      750: return 2;
+      751: return 0;
+      752: return 2;
+      753: return 0;
+      754: return 2;
+      755: return 0;
+      756: return 2;
+      757: return 0;
+      758: return 2;
+      759: return 0;
+      760: return 2;
+      761: return 0;
+      762: return 2;
+      763: return 0;
+      764: return 2;
+      765: return 0;
+      766: return 2;
+      767: return 0;
       default: return 0;
     endcase
   endfunction
@@ -1084,6 +1284,42 @@ package dcc_points_pkg;
       594: return 1.8;
       598: return 1.8;
       602: return 1.8;
+      609: return 1.8;
+      613: return 1.8;
+      617: return 1.8;
+      621: return 1.8;
+      625: return 1.8;
+      629: return 1.8;
+      636: return 1.8;
+      640: return 1.8;
+      644: return 1.8;
+      648: return 1.8;
+      652: return 1.8;
+      656: return 1.8;
+      663: return 1.8;
+      667: return 1.8;
+      671: return 1.8;
+      675: return 1.8;
+      679: return 1.8;
+      683: return 1.8;
+      690: return 1.8;
+      694: return 1.8;
+      698: return 1.8;
+      702: return 1.8;
+      706: return 1.8;
+      710: return 1.8;
+      717: return 1.8;
+      721: return 1.8;
+      725: return 1.8;
+      729: return 1.8;
+      733: return 1.8;
+      737: return 1.8;
+      744: return 1.8;
+      748: return 1.8;
+      752: return 1.8;
+      756: return 1.8;
+      760: return 1.8;
+      764: return 1.8;
       default: return 0.0;
     endcase
   endfunction
@@ -1569,6 +1805,156 @@ package dcc_points_pkg;
       603: return 4.6029644849e-09;
       604: return 8.36902633618e-10;
       605: return 2.09225658404e-09;
+      608: return 7.02154e-12;
+      609: return 3.38479599032e-09;
+      610: return 1.35391839613e-08;
+      611: return 3.38479599032e-09;
+      612: return 1.35391839613e-08;
+      613: return 3.38479599032e-09;
+      614: return 1.35391839613e-08;
+      615: return 3.38479599032e-09;
+      616: return 1.35391839613e-08;
+      617: return 3.38479599032e-09;
+      618: return 1.35391839613e-08;
+      619: return 3.38479599032e-09;
+      620: return 1.35391839613e-08;
+      621: return 3.38479599032e-09;
+      622: return 1.35391839613e-08;
+      623: return 3.38479599032e-09;
+      624: return 1.35391839613e-08;
+      625: return 3.38479599032e-09;
+      626: return 1.35391839613e-08;
+      627: return 3.38479599032e-09;
+      628: return 1.35391839613e-08;
+      629: return 3.38479599032e-09;
+      630: return 1.35391839613e-08;
+      631: return 3.38479599032e-09;
+      632: return 1.35391839613e-08;
+      635: return 8.074771e-12;
+      636: return 3.38479599032e-09;
+      637: return 1.35391839613e-08;
+      638: return 3.38479599032e-09;
+      639: return 1.35391839613e-08;
+      640: return 3.38479599032e-09;
+      641: return 1.35391839613e-08;
+      642: return 3.38479599032e-09;
+      643: return 1.35391839613e-08;
+      644: return 3.38479599032e-09;
+      645: return 1.35391839613e-08;
+      646: return 3.38479599032e-09;
+      647: return 1.35391839613e-08;
+      648: return 3.38479599032e-09;
+      649: return 1.35391839613e-08;
+      650: return 3.38479599032e-09;
+      651: return 1.35391839613e-08;
+      652: return 3.38479599032e-09;
+      653: return 1.35391839613e-08;
+      654: return 3.38479599032e-09;
+      655: return 1.35391839613e-08;
+      656: return 3.38479599032e-09;
+      657: return 1.35391839613e-08;
+      658: return 3.38479599032e-09;
+      659: return 1.35391839613e-08;
+      662: return 9.479079e-12;
+      663: return 3.38479599032e-09;
+      664: return 1.35391839613e-08;
+      665: return 3.38479599032e-09;
+      666: return 1.35391839613e-08;
+      667: return 3.38479599032e-09;
+      668: return 1.35391839613e-08;
+      669: return 3.38479599032e-09;
+      670: return 1.35391839613e-08;
+      671: return 3.38479599032e-09;
+      672: return 1.35391839613e-08;
+      673: return 3.38479599032e-09;
+      674: return 1.35391839613e-08;
+      675: return 3.38479599032e-09;
+      676: return 1.35391839613e-08;
+      677: return 3.38479599032e-09;
+      678: return 1.35391839613e-08;
+      679: return 3.38479599032e-09;
+      680: return 1.35391839613e-08;
+      681: return 3.38479599032e-09;
+      682: return 1.35391839613e-08;
+      683: return 3.38479599032e-09;
+      684: return 1.35391839613e-08;
+      685: return 3.38479599032e-09;
+      686: return 1.35391839613e-08;
+      689: return 7.02154e-12;
+      690: return 3.38479599032e-09;
+      691: return 1.35391839613e-08;
+      692: return 3.38479599032e-09;
+      693: return 1.35391839613e-08;
+      694: return 3.38479599032e-09;
+      695: return 1.35391839613e-08;
+      696: return 3.38479599032e-09;
+      697: return 1.35391839613e-08;
+      698: return 3.38479599032e-09;
+      699: return 1.35391839613e-08;
+      700: return 3.38479599032e-09;
+      701: return 1.35391839613e-08;
+      702: return 3.38479599032e-09;
+      703: return 1.35391839613e-08;
+      704: return 3.38479599032e-09;
+      705: return 1.35391839613e-08;
+      706: return 3.38479599032e-09;
+      707: return 1.35391839613e-08;
+      708: return 3.38479599032e-09;
+      709: return 1.35391839613e-08;
+      710: return 3.38479599032e-09;
+      711: return 1.35391839613e-08;
+      712: return 3.38479599032e-09;
+      713: return 1.35391839613e-08;
+      716: return 8.074771e-12;
+      717: return 3.38479599032e-09;
+      718: return 1.35391839613e-08;
+      719: return 3.38479599032e-09;
+      720: return 1.35391839613e-08;
+      721: return 3.38479599032e-09;
+      722: return 1.35391839613e-08;
+      723: return 3.38479599032e-09;
+      724: return 1.35391839613e-08;
+      725: return 3.38479599032e-09;
+      726: return 1.35391839613e-08;
+      727: return 3.38479599032e-09;
+      728: return 1.35391839613e-08;
+      729: return 3.38479599032e-09;
+      730: return 1.35391839613e-08;
+      731: return 3.38479599032e-09;
+      732: return 1.35391839613e-08;
+      733: return 3.38479599032e-09;
+      734: return 1.35391839613e-08;
+      735: return 3.38479599032e-09;
+      736: return 1.35391839613e-08;
+      737: return 3.38479599032e-09;
+      738: return 1.35391839613e-08;
+      739: return 3.38479599032e-09;
+      740: return 1.35391839613e-08;
+      743: return 9.479079e-12;
+      744: return 3.38479599032e-09;
+      745: return 1.35391839613e-08;
+      746: return 3.38479599032e-09;
+      747: return 1.35391839613e-08;
+      748: return 3.38479599032e-09;
+      749: return 1.35391839613e-08;
+      750: return 3.38479599032e-09;
+      751: return 1.35391839613e-08;
+      752: return 3.38479599032e-09;
+      753: return 1.35391839613e-08;
+      754: return 3.38479599032e-09;
+      755: return 1.35391839613e-08;
+      756: return 3.38479599032e-09;
+      757: return 1.35391839613e-08;
+      758: return 3.38479599032e-09;
+      759: return 1.35391839613e-08;
+      760: return 3.38479599032e-09;
+      761: return 1.35391839613e-08;
+      762: return 3.38479599032e-09;
+      763: return 1.35391839613e-08;
+      764: return 3.38479599032e-09;
+      765: return 1.35391839613e-08;
+      766: return 3.38479599032e-09;
+      767: return 1.35391839613e-08;
       default: return 0.0;
     endcase
   endfunction
@@ -1814,6 +2200,78 @@ package dcc_points_pkg;
       600: return 64;
       602: return 64;
       604: return 64;
+      609: return 64;
+      611: return 64;
+      613: return 64;
+      615: return 64;
+      617: return 64;
+      619: return 64;
+      621: return 64;
+      623: return 64;
+      625: return 64;
+      627: return 64;
+      629: return 64;
+      631: return 64;
+      636: return 64;
+      638: return 64;
+      640: return 64;
+      642: return 64;
+      644: return 64;
+      646: return 64;
+      648: return 64;
+      650: return 64;
+      652: return 64;
+      654: return 64;
+      656: return 64;
+      658: return 64;
+      663: return 64;
+      665: return 64;
+      667: return 64;
+      669: return 64;
+      671: return 64;
+      673: return 64;
+      675: return 64;
+      677: return 64;
+      679: return 64;
+      681: return 64;
+      683: return 64;
+      685: return 64;
+      690: return 64;
+      692: return 64;
+      694: return 64;
+      696: return 64;
+      698: return 64;
+      700: return 64;
+      702: return 64;
+      704: return 64;
+      706: return 64;
+      708: return 64;
+      710: return 64;
+      712: return 64;
+      717: return 64;
+      719: return 64;
+      721: return 64;
+      723: return 64;
+      725: return 64;
+      727: return 64;
+      729: return 64;
+      731: return 64;
+      733: return 64;
+      735: return 64;
+      737: return 64;
+      739: return 64;
+      744: return 64;
+      746: return 64;
+      748: return 64;
+      750: return 64;
+      752: return 64;
+      754: return 64;
+      756: return 64;
+      758: return 64;
+      760: return 64;
+      762: return 64;
+      764: return 64;
+      766: return 64;
       default: return 1;
     endcase
   endfunction
@@ -1891,11 +2349,23 @@ package dcc_points_pkg;
       240: return 5;
       244: return 5;
       248: return 5;
+      252: return 5;
+      256: return 5;
+      260: return 5;
+      264: return 5;
+      265: return 5;
+      268: return 5;
+      269: return 5;
+      272: return 5;
+      273: return 5;
       default: return 0;
     endcase
   endfunction
   function automatic int mk_port(input int j);
     case (j)
+      265: return 1;
+      269: return 1;
+      273: return 1;
       default: return 0;
     endcase
   endfunction
@@ -1921,6 +2391,15 @@ package dcc_points_pkg;
       240: return 10;
       244: return 10;
       248: return 10;
+      252: return 11;
+      256: return 11;
+      260: return 11;
+      264: return 11;
+      265: return 11;
+      268: return 11;
+      269: return 11;
+      272: return 11;
+      273: return 11;
       default: return 0;
     endcase
   endfunction
@@ -1946,6 +2425,15 @@ package dcc_points_pkg;
       240: return 0.90779221625;
       244: return 0.90781827125;
       248: return 0.90778147125;
+      252: return 0.90166212935;
+      256: return 0.90166212935;
+      260: return 0.90166212935;
+      264: return 0.90166212935;
+      265: return 0.90166212935;
+      268: return 0.90166212935;
+      269: return 0.90166212935;
+      272: return 0.90166212935;
+      273: return 0.90166212935;
       default: return 0.0;
     endcase
   endfunction
@@ -2039,6 +2527,12 @@ package dcc_points_pkg;
       60: return 0;
       61: return 0;
       62: return 0;
+      63: return 0;
+      64: return 0;
+      65: return 0;
+      66: return 1;
+      67: return 1;
+      68: return 1;
       default: return 0;
     endcase
   endfunction
@@ -2108,6 +2602,12 @@ package dcc_points_pkg;
       240: return 0.38865094495;
       244: return 0.638671231094;
       248: return 0.338642662664;
+      252: return 0.497517613369;
+      256: return 0.497517613369;
+      260: return 0.497517613369;
+      264: return 0.0;
+      268: return 0.0;
+      272: return 0.0;
       default: return 0.0;
     endcase
   endfunction
@@ -2117,6 +2617,9 @@ package dcc_points_pkg;
     case (i)
       41: return 1;
       42: return 1;
+      63: return 1;
+      64: return 1;
+      65: return 1;
       default: return 0;
     endcase
   endfunction
@@ -2124,6 +2627,9 @@ package dcc_points_pkg;
     case (j)
       164: return 1.8;
       168: return 2.23456785e-10;
+      252: return 0.497517613369;
+      256: return 0.497517613369;
+      260: return 0.497517613369;
       default: return 0.0;
     endcase
   endfunction
@@ -2135,11 +2641,21 @@ package dcc_points_pkg;
       default: return 0;
     endcase
   endfunction
+  // bit k set: this point's stimulus does not control what flag k
+  // measures, so flag k is not judged on it
+  function automatic int pt_blind(input int i);
+    case (i)
+      default: return 0;
+    endcase
+  endfunction
   // A point's own tolerance per result, where it differs from its
   // check's; negative = the check's
   function automatic real pt_tol(input int j);
     case (j)
       80: return 0.0117021836148;
+      264: return 0.0005;
+      268: return 0.0005;
+      272: return 0.0005;
       default: return -1.0;
     endcase
   endfunction
@@ -2208,6 +2724,12 @@ package dcc_points_pkg;
       60: return 1;
       61: return 1;
       62: return 1;
+      63: return 1;
+      64: return 1;
+      65: return 1;
+      66: return 1;
+      67: return 1;
+      68: return 1;
       default: return 0;
     endcase
   endfunction
@@ -2255,9 +2777,9 @@ package dcc_points_pkg;
       156: return 2;
       160: return 2;
       164: return 0;
-      165: return 23;
+      165: return 29;
       168: return 2;
-      169: return 23;
+      169: return 29;
       172: return 3;
       176: return 4;
       180: return 5;
@@ -2278,6 +2800,12 @@ package dcc_points_pkg;
       240: return 20;
       244: return 21;
       248: return 22;
+      252: return 23;
+      256: return 24;
+      260: return 25;
+      264: return 26;
+      268: return 27;
+      272: return 28;
       default: return -1;
     endcase
   endfunction
@@ -2346,7 +2874,35 @@ package dcc_points_pkg;
       60: return "f = 1.19488e+08 Hz, in 60%";
       61: return "f = 1.19488e+08 Hz, in 35%";
       62: return "f = 1.19488e+08 Hz, in 65%";
+      63: return "off-grid off_0pct (+0 ps) at f = 2.95439e+07 Hz (reference)";
+      64: return "off-grid off_30pct (+1.05 ps) at f = 2.95439e+07 Hz, vs the model at 0%";
+      65: return "off-grid off_70pct (+2.46 ps) at f = 2.95439e+07 Hz, vs the model at 0%";
+      66: return "step_sens off_0pct (TSTEP=351.077 vs 3510.77)";
+      67: return "step_sens off_30pct (TSTEP=351.077 vs 3510.77)";
+      68: return "step_sens off_70pct (TSTEP=351.077 vs 3510.77)";
       default: return "?";
+    endcase
+  endfunction
+  // Paired nominal point index for 10x step-sensitivity checks; -1 = normal
+  function automatic int pt_pair(input int i);
+    case (i)
+      63: return 63;
+      64: return 63;
+      65: return 63;
+      66: return 63;
+      67: return 64;
+      68: return 65;
+      default: return -1;
+    endcase
+  endfunction
+  // 1: results chk_res_n.. are the same measurements on the context
+  // instance in the same run, the reference this point is judged against
+  function automatic bit pt_same(input int i);
+    case (i)
+      66: return 1;
+      67: return 1;
+      68: return 1;
+      default: return 0;
     endcase
   endfunction
 
@@ -2376,7 +2932,13 @@ package dcc_points_pkg;
       20: return "duty.f3.d60";
       21: return "duty.f3.d35";
       22: return "duty.f3.d65";
-      23: return "range.input_out_of_range";
+      23: return "off_grid.off_0pct";
+      24: return "off_grid.off_30pct";
+      25: return "off_grid.off_70pct";
+      26: return "step_sens.off_0pct";
+      27: return "step_sens.off_30pct";
+      28: return "step_sens.off_70pct";
+      29: return "range.input_out_of_range";
       default: return "";
     endcase
   endfunction
@@ -2407,6 +2969,12 @@ package dcc_points_pkg;
       21: return 1;
       22: return 1;
       23: return 1;
+      24: return 1;
+      25: return 1;
+      26: return 1;
+      27: return 1;
+      28: return 1;
+      29: return 1;
       default: return 0;
     endcase
   endfunction
@@ -2435,7 +3003,13 @@ package dcc_points_pkg;
       20: return 1;
       21: return 1;
       22: return 1;
-      23: return -1;
+      23: return 2;
+      24: return 2;
+      25: return 2;
+      26: return 3;
+      27: return 3;
+      28: return 3;
+      29: return -1;
       default: return -1;
     endcase
   endfunction
@@ -2485,6 +3059,12 @@ package dcc_points_pkg;
       88: return 3;
       89: return 4;
       92: return 0;
+      96: return 1;
+      100: return 2;
+      104: return 0;
+      108: return 1;
+      112: return 2;
+      116: return 0;
       default: return 0;
     endcase
   endfunction
