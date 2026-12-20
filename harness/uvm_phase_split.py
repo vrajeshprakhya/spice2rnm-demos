@@ -29,6 +29,7 @@ import sys
 from pathlib import Path
 
 from uvm_wave import RUNS, lockin, read_log, read_tables, read_vcd, wrap180
+from model_consts import tstep_seconds
 
 HERE = Path(__file__).resolve().parent
 
@@ -94,8 +95,7 @@ def main():
     checks, _, _ = read_log(run / "uvm.log")
     tb = read_tables(env / "rc_lpf2_ms_pkg.sv", env / "rc_lpf2_bridge_core.sv")
     out = read_vcd(run / "uvm_wave.vcd")["aout_net"]
-    tstep = float(re.search(r"localparam real DT_SECONDS\s*=\s*([0-9.eE+-]+)",
-                            (env / "rc_lpf2_rnm.sv").read_text()).group(1))
+    tstep = tstep_seconds((env / "rc_lpf2_rnm.sv").read_text())
     print("R1=%g C1=%g R2=%g C2=%g; model time step %.4g ns; bridge reads at "
           "the %s of each step" % (R1, C1, R2, C2, tstep * 1e9,
                                    "MIDDLE" if tb["midstep"] else "END"))

@@ -23,6 +23,7 @@ Measured with that model: 0.53% to 0.96% rms from 5 to 320 Mb/s.
 import subprocess, math, re
 import os
 from pathlib import Path
+from model_consts import first_pole_hz, tstep_seconds
 
 HOME = Path.home()
 NGSPICE = Path(os.environ.get("NGSPICE") or HOME / "ngspice-install/bin/ngspice")
@@ -37,8 +38,8 @@ V_LO, V_HI = 0.1, 1.7
 RATES = [5e6, 10e6, 20e6, 40e6, 80e6, 160e6, 320e6]
 
 src = RNM.read_text()
-DT = float(re.search(r"localparam real DT_SECONDS\s*=\s*([0-9.eE+-]+)", src).group(1))
-POLE0 = float(re.search(r"poles \(Hz\): \[([0-9.eE+-]+)", src).group(1))
+DT = tstep_seconds(src)
+POLE0 = first_pole_hz(src)
 TAU = 1.0 / (2 * math.pi * POLE0)
 SETTLE = 10 * TAU
 print(f"tau = {TAU*1e9:.1f} ns   comparison opens at 10*tau = {SETTLE*1e9:.0f} ns")

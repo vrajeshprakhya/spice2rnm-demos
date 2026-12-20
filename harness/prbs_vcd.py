@@ -16,6 +16,7 @@ the chirp figure rather than being a third incompatible measurement.
 import subprocess, math, re
 import os
 from pathlib import Path
+from model_consts import first_pole_hz, tstep_seconds
 
 HOME = Path.home()
 NGSPICE = Path(os.environ.get("NGSPICE") or HOME / "ngspice-install/bin/ngspice")
@@ -33,8 +34,8 @@ TRISE = min(2e-9, UI / 10.0)
 T_END = N_BITS * UI
 
 src = RNM.read_text()
-DT = float(re.search(r"localparam real DT_SECONDS\s*=\s*([0-9.eE+-]+)", src).group(1))
-POLE0 = float(re.search(r"poles \(Hz\): \[([0-9.eE+-]+)", src).group(1))
+DT = tstep_seconds(src)
+POLE0 = first_pole_hz(src)
 TAU = 1 / (2 * math.pi * POLE0)
 print(f"{RATE/1e6:.0f} Mb/s, UI={UI*1e9:.2f} ns, {N_BITS} bits -> {T_END*1e9:.0f} ns")
 print(f"filter tau = {TAU*1e9:.1f} ns  ({TAU/UI:.1f} UI) -- so ISI should be plainly visible")
