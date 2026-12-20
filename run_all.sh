@@ -90,11 +90,13 @@ if ran_this demo_2_dcc.sh && [ -f "$L" ]; then
   field "$L" transient 'rms_error_norm=[0-9.]+|transient +: +[0-9.]+ vs [0-9.]+ threshold +[A-Z]+'
   field "$L" 'duty null' '50% duty null at vctrl = [0-9.]+ V'
   field "$L" 'DC'      'dc checks=[0-9]+ failed=[0-9]+'
-  field "$L" 'AC'      'ac checks=0 \(no AC golden'
-  # The section that REPLACES AC for this model. Reported explicitly: a
-  # demo whose only frequency-domain line reads "checks=0" looks like
-  # something was skipped rather than like something was substituted.
-  field "$L" 'duty'    'duty checks=[0-9]+ failed=[0-9]+ \| worst [0-9.]+ pp'
+  # No AC check: the duty section REPLACES it for this model, and the
+  # scoreboard no longer prints an "ac checks=0" line to say so. Duty is
+  # reported explicitly, with the step-size and off-grid checks beside it.
+  # Older logs: "| worst 0.12 pp"; current: "| worst duty err -0.0123 pp".
+  field "$L" 'duty'    'duty checks=[0-9]+ failed=[0-9]+ \| worst (duty err )?-?[0-9.]+ pp'
+  field "$L" 'step_sens' 'step_sens checks=[0-9]+ failed=[0-9]+'
+  field "$L" 'off_grid'  'off_grid checks=[0-9]+ failed=[0-9]+'
 fi
 
 L="$LOGDIR/demo_3_pi.out"
@@ -103,7 +105,7 @@ if ran_this demo_3_pi.sh && [ -f "$L" ]; then
   echo '  demo 3  PI'
   field "$L" settings  'measured [0-9]+ of [0-9]+ settings'
   field "$L" traversal 'traversal [-0-9.]+ ps, LSB [-0-9.]+ ps, [a-z]+'
-  field "$L" phase     'phase checks=[0-9]+ failed=[0-9]+ \| worst [0-9.]+ ps|[0-9]+ phase checks, [0-9]+ failed, worst [0-9.]+ ps'
+  field "$L" phase     'phase checks=[0-9]+ failed=[0-9]+ \| worst (phase err )?-?[0-9.]+ ps|[0-9]+ phase checks, [0-9]+ failed, worst -?[0-9.]+ ps'
   field "$L" DNL       'DNL worst *: [-+0-9.]+ ps *\([-+0-9.]+ LSB\)'
 fi
 
