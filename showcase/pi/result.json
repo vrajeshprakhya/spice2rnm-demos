@@ -1,12 +1,12 @@
 {
   "meta": {
     "schema_version": 1,
-    "timestamp_utc": "2026-12-20T04:31:16.963182+00:00",
+    "timestamp_utc": "2026-12-20T19:48:30.291718+00:00",
     "python": "3.14.3",
     "numpy": "2.5.5",
     "platform": "macOS-15.6-arm64-arm-64bit-Mach-O",
     "argv": [
-      "~/s2r_abd8e18/spice2rnm/__main__.py",
+      "~/s2r_3614adf/spice2rnm/__main__.py",
       "~/demos_refresh/netlists/pi_therm.cir",
       "--out-dir",
       "~/s2r_runs/demo3_pi",
@@ -23,7 +23,7 @@
       "~/uvm_ms_demo/ms",
       "--emit-assertions"
     ],
-    "cwd": "~/s2r_abd8e18",
+    "cwd": "~/s2r_3614adf",
     "license": ""
   },
   "result_type": "CodePhasePipelineResult",
