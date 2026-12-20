@@ -263,18 +263,23 @@ def prepare(pair, rundir, tmp):
         log = (eq / "xezim.log").read_text()
         m = re.search(r"^# command\s*:\s*(.+)$", log, re.M)
         files = m.group(1).split()[1:]
-        model = Path(files[0])
         tb = eq / "tb_equiv.sv"
+        # Every source the check compiled ahead of its testbench, in its
+        # order: under --nets udn that is s2r_nets_pkg.sv first and then
+        # the model, so taking only the first file raced the package alone.
+        srcs = [Path(f) for f in files
+                if f.endswith(".sv") and Path(f).name != tb.name]
         for f in eq.glob("*.hex"):
             shutil.copy(f, tmp / f.name)
-        shutil.copy(model, tmp / model.name)
+        for f in srcs:
+            shutil.copy(f, tmp / f.name)
         copy_rewritten(tb, tmp / tb.name)
         sp = tmp / "spice"
         sp.mkdir()
         deck = eq / "spice_tran" / "transient.cir"
         copy_rewritten(deck, sp / deck.name)
         return ([(sp, deck.name, spice_stop_s(deck.read_text()))],
-                (tmp, [model.name, tb.name], tb.read_text()))
+                (tmp, [f.name for f in srcs] + [tb.name], tb.read_text()))
     if kind == "rc":
         blk = rundir / pair["dir"]
         eq = blk / "equivalence"

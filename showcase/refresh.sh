@@ -229,6 +229,12 @@ place_block_models() {  # dest-case-dir, block...
       cp "$dst/${blk}_rnm.sv" "$dst/env/$blk/"
     fi
   done
+  # --nets udn: every environment also compiles the nets package, named
+  # ../../s2r_nets_pkg.sv from env/<blk>/uvm_ms/ and ../s2r_nets_pkg.sv
+  # from ro_vco's env/ro_vco/ -- both env/s2r_nets_pkg.sv here.
+  if [ -f "$dst/s2r_nets_pkg.sv" ] && [ -d "$dst/env" ]; then
+    cp "$dst/s2r_nets_pkg.sv" "$dst/env/"
+  fi
   return 0
 }
 
@@ -312,7 +318,7 @@ curate_pll() {  # src-dir, dest-name
       echo "curation for $2 has no model for block $want, which" \
            "netlist_top.sv instantiates"; exit 1; }
   done
-  place_block_models "$dst" inv1 inv2 ro_vco
+  place_block_models "$dst" inv1 inv2 ro_vco cpump lpfilt
   # The oscillator's, named rather than counted, in whichever of the two
   # places the run wrote it. A count cannot tell an environment from the
   # model file that would be all that landed there.
@@ -397,7 +403,7 @@ curate_nocosim() {  # src-dir, dest-name
       cp "$f" "$dst/env/$envdir/"; n=$((n + 1))
     done
   done
-  place_block_models "$dst" inv1 inv2 ro_vco
+  place_block_models "$dst" inv1 inv2 ro_vco cpump lpfilt
 
   # The customer's RTL and the specification, because the loop
   # environment compiles the first and is judged against the second.
