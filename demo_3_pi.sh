@@ -177,7 +177,14 @@ say "one command  : netlist -> measured model -> running testbench"
 say "model        : code-selected delay line, 9 codes"
 PH_N=$(grep -oE 'phase checks=[0-9]+' "$MS_LOG" 2>/dev/null | tail -1 | cut -d= -f2)
 PH_F=$(grep -oE 'phase checks=[0-9]+ failed=[0-9]+' "$MS_LOG" 2>/dev/null | tail -1 | sed 's/.*failed=//')
-PH_W=$(grep -oE 'worst [0-9.]+ ps \(tol [0-9.]+ ps\)' "$MS_LOG" 2>/dev/null | tail -1)
+# The worst point and its tolerance, from the phase line only. Older logs:
+# "| worst 0.31 ps (tol 5.0 ps)"; current: "| worst phase err -0.3100 ps at
+# code = 4 (tol 5.0000)" -- signed, and the tolerance carries no unit.
+PH_LINE=$(grep -oE 'phase checks=[0-9]+ failed=[0-9]+ \| worst (phase err )?-?[0-9.]+ ps[^|]*' "$MS_LOG" 2>/dev/null | tail -1)
+PH_WV=$(printf '%s\n' "$PH_LINE" | grep -oE -e '-?[0-9.]+ ps' | head -1)
+PH_WT=$(printf '%s\n' "$PH_LINE" | grep -oE 'tol [0-9.]+' | head -1 | awk '{print $2}')
+PH_W=""
+[ -n "$PH_WV" ] && PH_W="worst $PH_WV (tol ${PH_WT:-?} ps)"
 say "UVM-MS       : ${PH_N:-?} phase checks, ${PH_F:-?} failed, ${PH_W:-worst not parsed}"
 say "               -- a tenth of an LSB"
 say ""
