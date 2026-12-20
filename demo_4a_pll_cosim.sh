@@ -13,8 +13,28 @@
 # every piece rather than failing halfway through a twelve-minute run.
 #
 #   DEMO_PAUSE=1 ./demo_4a_pll_cosim.sh    pause between acts, for presenting live
+#   ./demo_4a_pll_cosim.sh --nets udn       generate on spice2rnm's s2r_nets_pkg
+#                                           (one-way s2r_v, two-way Norton
+#                                           s2r_g/s2r_j) instead of the legacy
+#                                           per-generator net types; its own
+#                                           run directory, demo4_pll_udn
 
 set -u
+# spice2rnm's --nets, passed through. legacy (the default) runs exactly
+# as before: the option is not even passed, so the command is unchanged.
+NETS=legacy
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --nets) NETS="${2:-}"; shift 2 ;;
+    --nets=*) NETS="${1#--nets=}"; shift ;;
+    *) echo "unknown argument: $1 (only --nets legacy|udn)" >&2; exit 2 ;;
+  esac
+done
+case "$NETS" in
+  legacy) RUN_SUFFIX="" ; NETS_ARGS=() ;;
+  udn)    RUN_SUFFIX="_udn" ; NETS_ARGS=(--nets udn) ;;
+  *) echo "--nets must be legacy or udn, not '$NETS'" >&2; exit 2 ;;
+esac
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 S2R="${S2R:-$HOME/spice2rnm}"
 COSIM="${COSIM:-$HOME/ams-cosim}"
@@ -27,7 +47,7 @@ XEZIM="${XEZIM:-$HOME/xezim/target/release/xezim}"
 # does not). Without it the step simply runs to the end.
 limit() { if command -v timeout >/dev/null 2>&1; then timeout "$@"; else shift; "$@"; fi; }
 BRIDGE="${BRIDGE:-$COSIM/ams_bridge.so}"
-OUT="$HOME/s2r_runs/demo4_pll"
+OUT="$HOME/s2r_runs/demo4_pll$RUN_SUFFIX"
 # START FROM EMPTY. A previous run's files linger otherwise, and the day
 # the tool stops emitting one of them, refresh.sh publishes the stale
 # copy beside today's model -- which is exactly the drift this showcase
@@ -57,7 +77,7 @@ PLL_SRC="${PLL_SRC:-$HERE/rtl/pll}"
 # on a real chip is not quiet, and this ring is more sensitive to its
 # supply than to almost anything else: 450.6 MHz/V, comparable to its own
 # tuning port and opposite in sign.
-PLL="$HOME/s2r_runs/demo4_pll_deck"
+PLL="$HOME/s2r_runs/demo4_pll${RUN_SUFFIX}_deck"
 NETLIST="$PLL/pll_analog.cir"
 
 hr()  { printf '\n\033[1m%s\033[0m\n%s\n' "$1" "$(printf '=%.0s' {1..72})"; }
@@ -148,6 +168,7 @@ say "      $PLL/pfd.sv $PLL/divn.sv $PLL/tb_pll.sv \\"
 say "      --hierarchical --emit-assertions \\"
 say "      --llm-block-function \\"
 say "      --emit-uvm-ms --uvm-ms-lib $UVM_MS_LIB \\"
+[ "$NETS" = legacy ] || say "      --nets $NETS \\"
 say "      --out-dir $OUT"
 echo
 say "This takes about 16 minutes, most of it measuring the ring's tuning"
@@ -248,6 +269,7 @@ python3 -m spice2rnm \
   --hierarchical --emit-assertions \
   --llm-block-function \
   --emit-uvm-ms --uvm-ms-lib "$UVM_MS_LIB" \
+  ${NETS_ARGS[@]+"${NETS_ARGS[@]}"} \
   --out-dir "$OUT" \
   --ngspice-bin "$NGSPICE" --xezim-bin "$XEZIM" \
   --ngspice-lib "$NGLIB" --ams-bridge "$BRIDGE" \

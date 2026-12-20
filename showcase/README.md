@@ -35,6 +35,7 @@ merely describing what that would look like. Its own README says so.
 | [`pi/`](pi/) | phase interpolator | phase-per-code environment; no DC or AC at all |
 | [`lpf2_house/`](lpf2_house/) | the filter again | the same circuit generated against an existing model library — see below |
 | [`pll_cosim/`](pll_cosim/) | phase-locked loop | five blocks by four characterisation routes, composed and checked against the transistors in SV–SPICE co-simulation |
+| [`pll_cosim_udn/`](pll_cosim_udn/) | the same PLL, `--nets udn` | `pll_cosim` generated on spice2rnm's shared net package `s2r_nets_pkg`: one-way nets on `s2r_v`, the two-way `dra` (measured: 37% injection, 42% loading) as a Norton pair `s2r_g`/`s2r_j`; every result matches `pll_cosim` (see STAMP) at about 17% more model-side simulation time |
 | [`pll_nocosim/`](pll_nocosim/) | the same PLL | the same netlist with **no SPICE in the loop**: bands off the deck and the specification, and the loop closed around the customer's RTL in pure SystemVerilog |
 | [`bus12_sparams/`](bus12_sparams/) | 6-wire coupled bus, 12-port Touchstone | **S-parameters**: all 144 terms — reflections, throughs and crosstalk — in one SystemVerilog model on summing user-defined-nettype ports, built from the file alone with no netlist; the eight n-port rules pass, and the model is raced against SPICE on the same circuit (`race.log`) |
 

@@ -10,7 +10,7 @@
 #   ./refresh.sh --no-run     curate from the existing run directories
 #                             (only for iterating on the curation itself)
 #   ./refresh.sh --only CASE  curate ONE case (lpf2, dcc2, pi, pll_cosim,
-#                             pll_nocosim, bus12_sparams)
+#                             pll_cosim_udn, pll_nocosim, bus12_sparams)
 #                             and leave the
 #                             others alone.
 #                             Implies --no-run. STAMP is per case: this
@@ -26,7 +26,7 @@ RUNS="$HOME/s2r_runs"
 ONLY=""
 if [ "${1:-}" = "--only" ]; then
   ONLY="${2:-}"
-  [ -n "$ONLY" ] || { echo "--only needs a case name: lpf2, dcc2, pi, pll_cosim, pll_nocosim or bus12_sparams"; exit 1; }
+  [ -n "$ONLY" ] || { echo "--only needs a case name: lpf2, dcc2, pi, pll_cosim, pll_cosim_udn, pll_nocosim or bus12_sparams"; exit 1; }
   set -- --no-run
 fi
 
@@ -286,7 +286,9 @@ curate_pll() {  # src-dir, dest-name
   # this case with the oscillator's model in env/ro_vco/ and no
   # environment beside it, which is what the named guard below now
   # catches instead of counting files.
-  for envdir in inv1/uvm_ms inv2/uvm_ms ro_vco/uvm_ms ro_vco cosim/uvm_ms; do
+  # cpump and lpfilt as well: spice2rnm has generated their environments
+  # since 79135de, and a published case should carry every one it made.
+  for envdir in inv1/uvm_ms inv2/uvm_ms ro_vco/uvm_ms ro_vco cpump/uvm_ms lpfilt/uvm_ms cosim/uvm_ms; do
     [ -d "$src/$envdir" ] || continue
     for f in "$src/$envdir"/*.sv "$src/$envdir"/*.svh "$src/$envdir"/*.sh; do
       [ -f "$f" ] || continue
@@ -614,6 +616,11 @@ want lpf2 && curate lpf2      lpf2
 want dcc2 && curate dcc2      dcc2
 want pi   && curate demo3_pi  pi
 want pll_cosim && curate_pll demo4_pll pll_cosim
+# The same PLL generated with --nets udn (spice2rnm's s2r_nets_pkg: one-way
+# nets on s2r_v, the two-way dra as a Norton pair). Like pll_nocosim it is
+# curated from its own run, ./demo_4a_pll_cosim.sh --nets udn, which
+# run_all.sh does not make; without one it is SKIPPED, not stale.
+want pll_cosim_udn && curate_pll demo4_pll_udn pll_cosim_udn
 want pll_nocosim && curate_nocosim demo4b_pll pll_nocosim
 want bus12_sparams && curate_bus12 bus12_sparams bus12_sparams
 
@@ -630,6 +637,11 @@ want dcc2 && curate_equivalence "$HOME/s2r_runs/dcc2"     dcc2  equivalence
 # table, because the check moved and this line did not follow it.
 want pi && curate_equivalence "$HOME/s2r_runs/demo3_pi" pi    code_sweep equivalence
 want pll_cosim && curate_equivalence "$HOME/s2r_runs/demo4_pll" pll_cosim \
+    inv1/equivalence inv2/equivalence lpfilt/equivalence \
+    ro_vco/_vco_equiv cpump/_cp_equiv cosim/model cosim/golden \
+    ro_vco/_jitter_control ro_vco/_jitter_supply
+want pll_cosim_udn && [ -d "$HOME/s2r_runs/demo4_pll_udn" ] \
+  && curate_equivalence "$HOME/s2r_runs/demo4_pll_udn" pll_cosim_udn \
     inv1/equivalence inv2/equivalence lpfilt/equivalence \
     ro_vco/_vco_equiv cpump/_cp_equiv cosim/model cosim/golden \
     ro_vco/_jitter_control ro_vco/_jitter_supply
@@ -655,7 +667,7 @@ race() {  # case
     | grep -E "racing|x faster|x SLOWER|too close to call \(|NOT TIMED|Not raced|no run directory" \
     | sed "s/^ */  $1: /" || true
 }
-for c in lpf2 dcc2 pi pll_cosim pll_nocosim lpf2_house; do
+for c in lpf2 dcc2 pi pll_cosim pll_cosim_udn pll_nocosim lpf2_house; do
   if want "$c" && [ -d "$HERE/$c" ]; then race "$c"; fi
 done
 
@@ -666,7 +678,8 @@ done
 # rewritten to ~ first (a literal replace in text files only). The gate then
 # reads EVERY file, so a path left in a binary still stops the stamp.
 CASE_DIRS=("$HERE"/lpf2 "$HERE"/dcc2 "$HERE"/pi "$HERE"/lpf2_house \
-           "$HERE"/pll_cosim "$HERE"/pll_nocosim "$HERE"/bus12_sparams)
+           "$HERE"/pll_cosim "$HERE"/pll_cosim_udn "$HERE"/pll_nocosim \
+           "$HERE"/bus12_sparams)
 grep -rlIF "$HOME" "${CASE_DIRS[@]}" 2>/dev/null \
   | H="$HOME" python3 -c '
 import os, sys
@@ -697,7 +710,7 @@ fi
 if [ -n "${ONLY:-}" ]; then
   CURATED="$ONLY"
 else
-  CURATED="lpf2 dcc2 pi pll_cosim pll_nocosim lpf2_house bus12_sparams"
+  CURATED="lpf2 dcc2 pi pll_cosim pll_cosim_udn pll_nocosim lpf2_house bus12_sparams"
 fi
 
 XEZIM_BIN="${XEZIM:-$HOME/xezim/target/release/xezim}"
@@ -725,9 +738,10 @@ python3 - "$HERE/STAMP" "$NOW" "$REVS" "$CURATED" "$RUNS" \
 import os, re, sys, time
 path, now, revs, curated, runs, mode, summary = sys.argv[1:8]
 curated = curated.split()
-ORDER = ["lpf2", "dcc2", "pi", "pll_cosim", "pll_nocosim", "lpf2_house",
+ORDER = ["lpf2", "dcc2", "pi", "pll_cosim", "pll_cosim_udn", "pll_nocosim", "lpf2_house",
          "bus12_sparams"]
 RUN_OF = {"lpf2": "lpf2", "dcc2": "dcc2", "pi": "demo3_pi", "pll_cosim": "demo4_pll",
+          "pll_cosim_udn": "demo4_pll_udn",
           "pll_nocosim": "demo4b_pll", "lpf2_house": "lpf2",
           "bus12_sparams": "bus12_sparams"}
 

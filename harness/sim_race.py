@@ -122,6 +122,27 @@ CASES = {
                       "sweep, not a deck kept beside the model's run",
             "cpump": "charge pump: the same, its SPICE side is the "
                      "characterisation sweep"}},
+    # The same PLL generated with --nets udn: the models' nets come from
+    # s2r_nets_pkg, which has to be compiled before anything that uses it.
+    "pll_cosim_udn": {
+        "run": "demo4_pll_udn",
+        "pairs": [waveform("inverter inv1", "inv1/equivalence"),
+                  waveform("inverter inv2", "inv2/equivalence"),
+                  rc("loop filter lpfilt", "lpfilt")],
+        "system": {"label": "whole PLL, co-simulated",
+                   "dir": "cosim",
+                   "models": ["cosim/analog/s2r_nets_pkg.sv",
+                              "cosim/analog/netlist_top.sv",
+                              "cpump/cpump.sv", "lpfilt/lpfilt.sv",
+                              "ro_vco/ro_vco.sv"],
+                   "rtl": ["pfd.sv", "divn.sv"],
+                   "tb": "tb_pll.sv",
+                   "pass": "PLL-OK"},
+        "not_raced": {
+            "ro_vco": "oscillator: its SPICE side is the characterisation "
+                      "sweep, not a deck kept beside the model's run",
+            "cpump": "charge pump: the same, its SPICE side is the "
+                     "characterisation sweep"}},
     "pll_nocosim": {
         "run": "demo4b_pll",
         "pairs": [waveform("inverter inv1", "inv1/equivalence"),
