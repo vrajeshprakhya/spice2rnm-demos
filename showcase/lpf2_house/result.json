@@ -1,12 +1,12 @@
 {
   "meta": {
     "schema_version": 1,
-    "timestamp_utc": "2026-12-15T17:02:11.547572+00:00",
+    "timestamp_utc": "2026-12-20T04:40:58.706157+00:00",
     "python": "3.14.3",
     "numpy": "2.5.5",
     "platform": "macOS-15.6-arm64-arm-64bit-Mach-O",
     "argv": [
-      "~/s2r_8ef054e/spice2rnm/__main__.py",
+      "~/s2r_abd8e18/spice2rnm/__main__.py",
       "work/rc_lpf2.cir",
       "--out-dir",
       "~/demos_refresh/showcase/lpf2_house",
@@ -23,11 +23,11 @@
       "--model-ports",
       "house"
     ],
-    "cwd": "~/s2r_8ef054e",
+    "cwd": "~/s2r_abd8e18",
     "license": "",
     "netlist": "work/rc_lpf2.cir",
     "ngspice_bin": "~/ngspice-install/bin/ngspice",
-    "xezim_bin": "~/xezim_fix/target/release/xezim"
+    "xezim_bin": "~/xezim/target/release/xezim"
   },
   "result_type": "PipelineResult",
   "result": {
@@ -75,20 +75,20 @@
       },
       "netlist_used": {
         "__omitted__": "bulk field; written to its own file",
-        "chars": 924
+        "chars": 974
       }
     },
     "cost": {
       "pipeline": {
         "what": "the whole pipeline for this block",
-        "wall_s": 7.3994,
-        "cpu_s": 3.8152,
+        "wall_s": 7.542,
+        "cpu_s": 3.9556,
         "scale": {}
       },
       "ac_sweep": {
         "what": "the .ac characterization sweep alone",
-        "wall_s": 0.0319,
-        "cpu_s": 0.0116,
+        "wall_s": 0.0325,
+        "cpu_s": 0.0115,
         "scale": {}
       }
     },
@@ -140,7 +140,7 @@
       },
       "netlist_used": {
         "__omitted__": "bulk field; written to its own file",
-        "chars": 821
+        "chars": 846
       }
     },
     "dc_fit": {
@@ -172,15 +172,15 @@
     "sv_path": "~/demos_refresh/showcase/lpf2_house/rc_lpf2_rnm.sv",
     "sv_text": {
       "__omitted__": "bulk field; written to its own file",
-      "chars": 6785
+      "chars": 10851
     },
     "equivalence": {
       "success": true,
       "checked": true,
-      "rms_error_norm": 0.0007249666017661338,
-      "max_error_norm": 0.005609264797393875,
+      "rms_error_norm": 0.0007276060438188863,
+      "max_error_norm": 0.005610341561049927,
       "threshold": 0.15,
-      "small_signal_error": 0.0029215468946587105,
+      "small_signal_error": 0.0029215408262936787,
       "small_signal_limit": 0.1,
       "small_signal_note": null,
       "timing": null,
@@ -227,17 +227,17 @@
           39479
         ],
         "n_nonfinite": 0,
-        "min": 0.0,
-        "max": 1.79912703,
+        "min": -1.72013848e-10,
+        "max": 1.79912694,
         "first": 0.0,
-        "last": 0.00622990682
+        "last": 0.00622985444
       },
       "metric": "rms_voltage",
       "cost": {
         "spice": {
           "what": "ngspice transient, the reference",
-          "wall_s": 3.3244,
-          "cpu_s": 3.2842,
+          "wall_s": 3.3019,
+          "cpu_s": 3.2603,
           "scale": {
             "span_s": 7.846455721513268e-06,
             "points": 39479,
@@ -246,8 +246,8 @@
         },
         "model": {
           "what": "xezim, the generated model",
-          "wall_s": 0.3836,
-          "cpu_s": 0.3802,
+          "wall_s": 0.5688,
+          "cpu_s": 0.5382,
           "scale": {
             "span_s": 7.846455721513268e-06,
             "elaborates": 1
@@ -281,7 +281,7 @@
   },
   "uvm_ms": {
     "notes": [
-      "goldens: 0 ngspice runs",
+      "goldens: 3 ngspice runs",
       "the environment checks the deliverable rc_lpf2_rnm_ng_anet, which wraps rc_lpf2_rnm",
       "house style: environment nets use ng_anet from ng_ams_pkg; rc_lpf2_ms_types_pkg.sv not emitted; the run script compiles ../house_lib/ng_ams_pkg.sv (override with HOUSE_NET_SRC)"
     ],
@@ -365,6 +365,30 @@
           "regions": [
             "band"
           ]
+        },
+        {
+          "id": "off_grid",
+          "stimulus": "step",
+          "generator": "step_off_grid",
+          "drive": "in_val",
+          "sense": "out_val",
+          "observe": [
+            "sample"
+          ],
+          "tolerance": [
+            {
+              "frac": 0.002,
+              "floor": 0.0001,
+              "fit": "settled_fit_rms",
+              "mult": 3.0,
+              "cap": 0.05,
+              "bound": "table_interp"
+            }
+          ],
+          "params": {},
+          "regions": [
+            "offset"
+          ]
         }
       ],
       "instance_param": null,
@@ -373,5 +397,39 @@
       "notes": [],
       "schema": 2
     }
+  },
+  "nets": {
+    "notes": [
+      "port vin (in, node vin): two-way -- G=1 mS; against 1000 ohm 50%, against the deck's own counterpart 0%. draws 1 mS from a 1000 ohm source",
+      "port vout (out, node vout): two-way -- G=1 mS; against 1000 ohm 50%, against the deck's own counterpart 0%. a 1000 ohm load moves it"
+    ],
+    "threshold": 0.01,
+    "r_ref_ohm": 1000.0,
+    "classes": [
+      {
+        "port": "vin",
+        "node": "vin",
+        "direction": "in",
+        "kind": "two_way",
+        "g_s": 0.001,
+        "g_dc_s": 5.009014e-17,
+        "frac_ref": 0.5,
+        "frac_deck": 0.0,
+        "r_ref_ohm": 1000.0,
+        "reason": "draws 1 mS from a 1000 ohm source"
+      },
+      {
+        "port": "vout",
+        "node": "vout",
+        "direction": "out",
+        "kind": "two_way",
+        "g_s": 0.001,
+        "g_dc_s": 2.602085e-18,
+        "frac_ref": 0.5,
+        "frac_deck": 0.0,
+        "r_ref_ohm": 1000.0,
+        "reason": "a 1000 ohm load moves it"
+      }
+    ]
   }
 }

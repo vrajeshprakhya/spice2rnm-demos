@@ -28,25 +28,25 @@
    "delay_steps": 0,
    "pole_pairs": 18,
    "real_poles": 4,
-   "held_out_rms": 5.3239940871076954e-05
+   "held_out_rms": 5.3568977019034415e-05
   },
   "X": {
    "delay_steps": 1,
    "pole_pairs": 26,
    "real_poles": 4,
-   "held_out_rms": 0.00011215579179044414
+   "held_out_rms": 0.00014884284941761868
   },
   "T": {
    "delay_steps": 26,
    "pole_pairs": 14,
    "real_poles": 4,
-   "held_out_rms": 0.00010713493074918175
+   "held_out_rms": 0.00011070685919963704
   },
   "F": {
    "delay_steps": 26,
-   "pole_pairs": 14,
+   "pole_pairs": 18,
    "real_poles": 4,
-   "held_out_rms": 0.00019577402918371652
+   "held_out_rms": 3.345079905477723e-05
   }
  },
  "rules_1_4": {
@@ -55,13 +55,13 @@
   "rule2": true,
   "rule3": true,
   "rule4": true,
-  "worst": 0.003693227232718971,
-  "worst_at": "S54 held-out: rms 0.00306, largest 0.00369 at 0.52 GHz PASS",
+  "worst": 0.0031221732694652476,
+  "worst_at": "S43 all: rms 0.00263, largest 0.00312 at 0.53 GHz PASS",
   "unpredictable_share": 0.0,
   "unpredictable_term": "",
-  "largest_pole": 0.9996858900749128,
-  "largest_singular_value": 0.9999942878604478,
-  "stepped_vs_fitted": 1.374858486018845e-13
+  "largest_pole": 0.9996858900774958,
+  "largest_singular_value": 0.9999976108788164,
+  "stepped_vs_fitted": 3.360274086994255e-14
  },
  "rules_5_8": {
   "pass": true,

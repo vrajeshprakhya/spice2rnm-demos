@@ -14,11 +14,11 @@ module inv2_dms (
   wreal dd_v, ss_v, sub_v, well_v;
   wreal s0_0, s0_1, s0_2, s0_3, s0_4;
   // One instance per C_LOAD_F value the plan checks; lsel picks the one sensed.
-  inv2 #(.C_LOAD_F(4.99e-14)) u_rnm_0 (.in_v(d0), .out_v(s0_0), .dd_v(dd_v), .ss_v(ss_v), .sub_v(sub_v), .well_v(well_v));
-  inv2 #(.C_LOAD_F(1.497e-13)) u_rnm_1 (.in_v(d0), .out_v(s0_1), .dd_v(dd_v), .ss_v(ss_v), .sub_v(sub_v), .well_v(well_v));
-  inv2 #(.C_LOAD_F(1.996e-13)) u_rnm_2 (.in_v(d0), .out_v(s0_2), .dd_v(dd_v), .ss_v(ss_v), .sub_v(sub_v), .well_v(well_v));   // context instance
-  inv2 #(.C_LOAD_F(2.994e-13)) u_rnm_3 (.in_v(d0), .out_v(s0_3), .dd_v(dd_v), .ss_v(ss_v), .sub_v(sub_v), .well_v(well_v));
-  inv2 #(.C_LOAD_F(5.988e-13)) u_rnm_4 (.in_v(d0), .out_v(s0_4), .dd_v(dd_v), .ss_v(ss_v), .sub_v(sub_v), .well_v(well_v));
+  inv2 #(.C_LOAD_F(4.998e-14)) u_rnm_0 (.in_v(d0), .out_v(s0_0), .dd_v(dd_v), .ss_v(ss_v), .sub_v(sub_v), .well_v(well_v));
+  inv2 #(.C_LOAD_F(1.499e-13)) u_rnm_1 (.in_v(d0), .out_v(s0_1), .dd_v(dd_v), .ss_v(ss_v), .sub_v(sub_v), .well_v(well_v));
+  inv2 #(.C_LOAD_F(1.999e-13)) u_rnm_2 (.in_v(d0), .out_v(s0_2), .dd_v(dd_v), .ss_v(ss_v), .sub_v(sub_v), .well_v(well_v));   // context instance
+  inv2 #(.C_LOAD_F(2.999e-13)) u_rnm_3 (.in_v(d0), .out_v(s0_3), .dd_v(dd_v), .ss_v(ss_v), .sub_v(sub_v), .well_v(well_v));
+  inv2 #(.C_LOAD_F(5.997e-13)) u_rnm_4 (.in_v(d0), .out_v(s0_4), .dd_v(dd_v), .ss_v(ss_v), .sub_v(sub_v), .well_v(well_v));
   assign s0 = (lsel < 0.5) ? s0_0 : (lsel < 1.5) ? s0_1 : (lsel < 2.5) ? s0_2 : (lsel < 3.5) ? s0_3 : s0_4;
 
 endmodule : inv2_dms

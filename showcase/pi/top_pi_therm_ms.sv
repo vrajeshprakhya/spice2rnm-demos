@@ -24,9 +24,10 @@ module top;
   pi_therm_wire d0_net;   // drives code
   pi_therm_wire d1_net;   // drives in_val
   pi_therm_wire s0_net;   // senses out_val
+  pi_therm_wire s1_net;   // senses out_val of the context instance
 
-  pi_therm_bridge u_bridge (.lsel(lsel_net), .d0(d0_net), .d1(d1_net), .s0(s0_net));
-  pi_therm_dms    u_dut    (.lsel(lsel_net), .d0(d0_net), .d1(d1_net), .s0(s0_net));
+  pi_therm_bridge u_bridge (.lsel(lsel_net), .d0(d0_net), .d1(d1_net), .s0(s0_net), .s1(s1_net));
+  pi_therm_dms    u_dut    (.lsel(lsel_net), .d0(d0_net), .d1(d1_net), .s0(s0_net), .s1(s1_net));
 
   initial begin
     `uvm_ms_info("TOP_MS", "UVM-MS testbench for pi_therm_rnm from plan default", UVM_LOW)

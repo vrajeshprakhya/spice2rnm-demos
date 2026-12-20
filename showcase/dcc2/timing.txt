@@ -7,11 +7,10 @@ generated model. Each side gets one CPU core: ngspice is limited to
 1 thread, and the model uses one core as it is.
 
   what                        SPICE           model           simulated time          model is
-  duty-cycle corrector (dcc)  0.214 s         0.245 s         507.7 ns each           1.14x SLOWER
+  duty-cycle corrector (dcc)  0.217 s         0.0824 s        507.7 ns each           2.63x faster
 
 Notes:
-  - duty-cycle corrector (dcc): over 3 runs SPICE took 0.213 s to 0.223 s and the model 0.245 s to 0.246 s; the table shows the median of each.
-  - duty-cycle corrector (dcc): the model is the SLOWER side here, for two causes, both in the model rather than the circuit. It takes a fixed 1.76 ps step for the whole run, about 290,000 steps, where ngspice stretches its step whenever the signal is quiet. And its $tanh switching curve sits inside the step loop, which keeps xezim in its slower interpreted mode (its log shows about 150 us per step).
+  - duty-cycle corrector (dcc): over 3 runs SPICE took 0.214 s to 0.227 s and the model 0.0821 s to 0.0828 s; the table shows the median of each.
 
 How it was measured: wall clock on this machine, start to finish
 as a user would run each side (start the program, read the input,
@@ -22,8 +21,8 @@ check left in the run directory, from a scratch copy.
 
 ngspice threads: 1, set in a .spiceinit beside each deck.
 Most cores used in any run (CPU time over wall time): SPICE 0.99, model 0.99.
-Measured 2026-12-15T17:01Z on Apple M4 Max (16 hardware threads).
-Run directory ~/s2r_runs/dcc2 (finished 2026-12-15T17:01Z).
+Measured 2026-12-20T04:41Z on Apple M4 Max (16 hardware threads).
+Run directory ~/s2r_runs/dcc2 (finished 2026-12-20T04:30Z).
 Simulators: ngspice-46; xezim built as d9d09b14-dirty (its checkout is at d9d09b14).
 The model raced is the one in that run directory; STAMP says
 which spice2rnm revision made the run.

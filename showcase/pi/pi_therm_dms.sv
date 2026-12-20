@@ -8,13 +8,18 @@ module pi_therm_dms (
   input  interconnect lsel,   // DUT instance whose outputs drive the sense nets
   input  pi_therm_ms_types_pkg::pi_therm_wire d0,   // code, read as the nearest integer
   input  interconnect d1,   // in_val
-  output interconnect s0   // out_val
+  output interconnect s0,   // out_val
+  output interconnect s1   // out_val of the context instance (step_sens reference)
 );
 
   int d0_c = 8;
   always @(d0) d0_c = (d0 < 0.0) ? -$rtoi(0.5 - d0) : $rtoi(d0 + 0.5);
-  wreal s0_0;
+  wreal s0_0, s0_1;
   pi_therm_rnm u_rnm_0 (.code(d0_c), .in_val(d1), .out_val(s0_0));   // context instance
-  assign s0 = s0_0;
+  pi_therm_rnm #(.TSTEP(12363.0)) u_rnm_1 (.code(d0_c), .in_val(d1), .out_val(s0_1));   // step-sensitivity companion (other publish step)
+  assign s0 = (lsel < 0.5) ? s0_0 : s0_1;
+  // The context instance, read beside the step-sensitivity companion
+  // in the same run (it sees the same drives from t = 0).
+  assign s1 = s0_0;
 
 endmodule : pi_therm_dms

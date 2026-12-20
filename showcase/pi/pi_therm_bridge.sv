@@ -8,7 +8,8 @@ module pi_therm_bridge import pi_therm_ms_types_pkg::*; (
   inout interconnect lsel,     // DUT instance sensed
   inout interconnect d0,
   inout interconnect d1,
-  inout interconnect s0
+  inout interconnect s0,
+  inout interconnect s1
 );
 
   import uvm_pkg::*;
@@ -51,7 +52,8 @@ module pi_therm_bridge import pi_therm_ms_types_pkg::*; (
     .lsel (lsel),
     .d0 (d0),
     .d1 (d1),
-    .s0 (s0)
+    .s0 (s0),
+    .s1 (s1)
   );
 
   always begin

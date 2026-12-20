@@ -1,12 +1,12 @@
 {
   "meta": {
     "schema_version": 1,
-    "timestamp_utc": "2026-12-14T17:11:15.342056+00:00",
+    "timestamp_utc": "2026-12-20T04:20:26.230185+00:00",
     "python": "3.14.3",
     "numpy": "2.5.5",
     "platform": "macOS-15.6-arm64-arm-64bit-Mach-O",
     "argv": [
-      "~/s2r_324008b/spice2rnm/__main__.py",
+      "~/s2r_abd8e18/spice2rnm/__main__.py",
       "~/s2r_runs/demo4b_pll_deck/pll_analog.cir",
       "~/s2r_runs/demo4b_pll_deck/pfd.sv",
       "~/s2r_runs/demo4b_pll_deck/divn.sv",
@@ -25,7 +25,7 @@
       "--xezim-bin",
       "~/xezim_fix/target/release/xezim"
     ],
-    "cwd": "~/s2r_324008b",
+    "cwd": "~/s2r_abd8e18",
     "license": "",
     "netlist": "~/s2r_runs/demo4b_pll_deck/pll_analog.cir",
     "ngspice_bin": "~/ngspice-install/bin/ngspice",
@@ -106,20 +106,20 @@
             },
             "netlist_used": {
               "__omitted__": "bulk field; written to its own file",
-              "chars": 1791
+              "chars": 1841
             }
           },
           "cost": {
             "pipeline": {
               "what": "the whole pipeline for this block",
-              "wall_s": 8.7446,
-              "cpu_s": 0.3602,
+              "wall_s": 8.5329,
+              "cpu_s": 0.2863,
               "scale": {}
             },
             "ac_sweep": {
               "what": "the .ac characterization sweep alone",
-              "wall_s": 0.0071,
-              "cpu_s": 0.0043,
+              "wall_s": 0.0083,
+              "cpu_s": 0.0046,
               "scale": {}
             }
           },
@@ -174,7 +174,7 @@
             },
             "netlist_used": {
               "__omitted__": "bulk field; written to its own file",
-              "chars": 1703
+              "chars": 1728
             }
           },
           "dc_fit": {
@@ -996,6 +996,8 @@
           "model_form": "wiener",
           "edge_output_s": null,
           "edge_load_f": null,
+          "edge_char": null,
+          "timing_clock_hz": null,
           "model_ports": {
             "in": "in_v",
             "out": "out_v",
@@ -1011,27 +1013,142 @@
           "uvm_ms_files": [
             "~/s2r_runs/demo4b_pll/inv1/uvm_ms/inv1_ms_types_pkg.sv",
             "~/s2r_runs/demo4b_pll/inv1/uvm_ms/inv1_proxy_pkg.sv",
-            "~/s2r_runs/demo4b_pll/inv1/uvm_ms/inv1_dms.sv",
+            "~/s2r_runs/demo4b_pll/inv1/uvm_ms/inv1_points_pkg.sv",
             "~/s2r_runs/demo4b_pll/inv1/uvm_ms/inv1_bridge_core.sv",
             "~/s2r_runs/demo4b_pll/inv1/uvm_ms/inv1_bridge.sv",
+            "~/s2r_runs/demo4b_pll/inv1/uvm_ms/inv1_dms.sv",
             "~/s2r_runs/demo4b_pll/inv1/uvm_ms/inv1_ms_pkg.sv",
             "~/s2r_runs/demo4b_pll/inv1/uvm_ms/inv1_ms_scoreboard.svh",
             "~/s2r_runs/demo4b_pll/inv1/uvm_ms/inv1_ms_tb.svh",
             "~/s2r_runs/demo4b_pll/inv1/uvm_ms/inv1_ms_test.svh",
             "~/s2r_runs/demo4b_pll/inv1/uvm_ms/top_inv1_ms.sv",
-            "~/s2r_runs/demo4b_pll/inv1/uvm_ms/run_inv1_ms.sh"
+            "~/s2r_runs/demo4b_pll/inv1/uvm_ms/uvm_plan.json",
+            "~/s2r_runs/demo4b_pll/inv1/uvm_ms/run_inv1_ms.sh",
+            "~/s2r_runs/demo4b_pll/inv1/uvm_ms/model_card.json"
           ],
+          "uvm_plan": {
+            "module": "inv1",
+            "ports": [
+              {
+                "name": "in_v",
+                "role": "drive",
+                "kind": "voltage"
+              },
+              {
+                "name": "out_v",
+                "role": "sense",
+                "kind": "voltage"
+              },
+              {
+                "name": "dd_v",
+                "role": "tie",
+                "kind": "tie"
+              },
+              {
+                "name": "ss_v",
+                "role": "tie",
+                "kind": "tie"
+              },
+              {
+                "name": "sub_v",
+                "role": "tie",
+                "kind": "tie"
+              },
+              {
+                "name": "well_v",
+                "role": "tie",
+                "kind": "tie"
+              }
+            ],
+            "checks": [
+              {
+                "id": "dc",
+                "stimulus": "level",
+                "generator": "level_sweep",
+                "drive": "in_v",
+                "sense": "out_v",
+                "observe": [
+                  "settled"
+                ],
+                "tolerance": [
+                  {
+                    "frac": 0.002,
+                    "floor": 0.0001,
+                    "fit": "settled_fit_rms",
+                    "mult": 3.0,
+                    "cap": 0.05,
+                    "bound": "table_interp"
+                  }
+                ],
+                "params": {},
+                "regions": [
+                  "gain_region"
+                ]
+              },
+              {
+                "id": "duty",
+                "stimulus": "clock",
+                "generator": "clock_duty",
+                "drive": "in_v",
+                "sense": "out_v",
+                "observe": [
+                  "duty"
+                ],
+                "tolerance": [
+                  {
+                    "rule": "report",
+                    "note": "reported, not judged: the model claims no timing accuracy and no duty tolerance is stated"
+                  }
+                ],
+                "params": {
+                  "duties": [
+                    0.4,
+                    0.5,
+                    0.6
+                  ]
+                },
+                "regions": [
+                  "freq",
+                  "duty"
+                ]
+              },
+              {
+                "id": "off_grid",
+                "stimulus": "clock",
+                "generator": "clock_duty_off_grid",
+                "drive": "in_v",
+                "sense": "out_v",
+                "observe": [
+                  "duty"
+                ],
+                "tolerance": [
+                  {
+                    "abs": 0.005
+                  }
+                ],
+                "params": {},
+                "regions": [
+                  "offset"
+                ]
+              }
+            ],
+            "instance_param": null,
+            "overrides": {},
+            "source": "default",
+            "notes": [],
+            "schema": 2
+          },
           "dc_bias": 1.65,
           "sv_path": "~/s2r_runs/demo4b_pll/inv1/inv1.sv",
           "sv_text": {
             "__omitted__": "bulk field; written to its own file",
-            "chars": 35446
+            "chars": 37902
           },
           "equivalence": {
             "success": true,
             "checked": true,
-            "rms_error_norm": 0.020779876663207245,
-            "max_error_norm": 0.9985323399100561,
+            "rms_error_norm": 0.01615511099788958,
+            "max_error_norm": 0.9985281067553593,
             "threshold": 0.15,
             "small_signal_error": null,
             "small_signal_limit": null,
@@ -1089,8 +1206,8 @@
             "cost": {
               "spice": {
                 "what": "ngspice transient, the reference",
-                "wall_s": 0.2009,
-                "cpu_s": 0.1927,
+                "wall_s": 0.2013,
+                "cpu_s": 0.1917,
                 "scale": {
                   "span_s": 1.410703994626569e-08,
                   "points": 5760,
@@ -1099,8 +1216,8 @@
               },
               "model": {
                 "what": "xezim, the generated model",
-                "wall_s": 0.1536,
-                "cpu_s": 0.1502,
+                "wall_s": 0.0798,
+                "cpu_s": 0.0773,
                 "scale": {
                   "span_s": 1.410703994626569e-08,
                   "elaborates": 1
@@ -1199,20 +1316,20 @@
             },
             "netlist_used": {
               "__omitted__": "bulk field; written to its own file",
-              "chars": 1800
+              "chars": 1850
             }
           },
           "cost": {
             "pipeline": {
               "what": "the whole pipeline for this block",
-              "wall_s": 9.3145,
-              "cpu_s": 1.0375,
+              "wall_s": 9.2072,
+              "cpu_s": 0.95,
               "scale": {}
             },
             "ac_sweep": {
               "what": "the .ac characterization sweep alone",
-              "wall_s": 0.0062,
-              "cpu_s": 0.004,
+              "wall_s": 0.0072,
+              "cpu_s": 0.0043,
               "scale": {}
             }
           },
@@ -1265,7 +1382,7 @@
             },
             "netlist_used": {
               "__omitted__": "bulk field; written to its own file",
-              "chars": 1712
+              "chars": 1737
             }
           },
           "dc_fit": {
@@ -2220,6 +2337,8 @@
           "model_form": "scheduled_lag",
           "edge_output_s": null,
           "edge_load_f": null,
+          "edge_char": null,
+          "timing_clock_hz": null,
           "model_ports": {
             "in": "in_v",
             "out": "out_v",
@@ -2235,27 +2354,142 @@
           "uvm_ms_files": [
             "~/s2r_runs/demo4b_pll/inv2/uvm_ms/inv2_ms_types_pkg.sv",
             "~/s2r_runs/demo4b_pll/inv2/uvm_ms/inv2_proxy_pkg.sv",
-            "~/s2r_runs/demo4b_pll/inv2/uvm_ms/inv2_dms.sv",
+            "~/s2r_runs/demo4b_pll/inv2/uvm_ms/inv2_points_pkg.sv",
             "~/s2r_runs/demo4b_pll/inv2/uvm_ms/inv2_bridge_core.sv",
             "~/s2r_runs/demo4b_pll/inv2/uvm_ms/inv2_bridge.sv",
+            "~/s2r_runs/demo4b_pll/inv2/uvm_ms/inv2_dms.sv",
             "~/s2r_runs/demo4b_pll/inv2/uvm_ms/inv2_ms_pkg.sv",
             "~/s2r_runs/demo4b_pll/inv2/uvm_ms/inv2_ms_scoreboard.svh",
             "~/s2r_runs/demo4b_pll/inv2/uvm_ms/inv2_ms_tb.svh",
             "~/s2r_runs/demo4b_pll/inv2/uvm_ms/inv2_ms_test.svh",
             "~/s2r_runs/demo4b_pll/inv2/uvm_ms/top_inv2_ms.sv",
-            "~/s2r_runs/demo4b_pll/inv2/uvm_ms/run_inv2_ms.sh"
+            "~/s2r_runs/demo4b_pll/inv2/uvm_ms/uvm_plan.json",
+            "~/s2r_runs/demo4b_pll/inv2/uvm_ms/run_inv2_ms.sh",
+            "~/s2r_runs/demo4b_pll/inv2/uvm_ms/model_card.json"
           ],
+          "uvm_plan": {
+            "module": "inv2",
+            "ports": [
+              {
+                "name": "in_v",
+                "role": "drive",
+                "kind": "voltage"
+              },
+              {
+                "name": "out_v",
+                "role": "sense",
+                "kind": "voltage"
+              },
+              {
+                "name": "dd_v",
+                "role": "tie",
+                "kind": "tie"
+              },
+              {
+                "name": "ss_v",
+                "role": "tie",
+                "kind": "tie"
+              },
+              {
+                "name": "sub_v",
+                "role": "tie",
+                "kind": "tie"
+              },
+              {
+                "name": "well_v",
+                "role": "tie",
+                "kind": "tie"
+              }
+            ],
+            "checks": [
+              {
+                "id": "dc",
+                "stimulus": "level",
+                "generator": "level_sweep",
+                "drive": "in_v",
+                "sense": "out_v",
+                "observe": [
+                  "settled"
+                ],
+                "tolerance": [
+                  {
+                    "frac": 0.002,
+                    "floor": 0.0001,
+                    "fit": "settled_fit_rms",
+                    "mult": 3.0,
+                    "cap": 0.05,
+                    "bound": "table_interp"
+                  }
+                ],
+                "params": {},
+                "regions": [
+                  "gain_region"
+                ]
+              },
+              {
+                "id": "duty",
+                "stimulus": "clock",
+                "generator": "clock_duty",
+                "drive": "in_v",
+                "sense": "out_v",
+                "observe": [
+                  "duty"
+                ],
+                "tolerance": [
+                  {
+                    "rule": "report",
+                    "note": "reported, not judged: the model claims no timing accuracy and no duty tolerance is stated"
+                  }
+                ],
+                "params": {
+                  "duties": [
+                    0.4,
+                    0.5,
+                    0.6
+                  ]
+                },
+                "regions": [
+                  "freq",
+                  "duty"
+                ]
+              },
+              {
+                "id": "off_grid",
+                "stimulus": "clock",
+                "generator": "clock_duty_off_grid",
+                "drive": "in_v",
+                "sense": "out_v",
+                "observe": [
+                  "duty"
+                ],
+                "tolerance": [
+                  {
+                    "abs": 0.005
+                  }
+                ],
+                "params": {},
+                "regions": [
+                  "offset"
+                ]
+              }
+            ],
+            "instance_param": null,
+            "overrides": {},
+            "source": "default",
+            "notes": [],
+            "schema": 2
+          },
           "dc_bias": 1.65,
           "sv_path": "~/s2r_runs/demo4b_pll/inv2/inv2.sv",
           "sv_text": {
             "__omitted__": "bulk field; written to its own file",
-            "chars": 31709
+            "chars": 42944
           },
           "equivalence": {
             "success": true,
             "checked": true,
-            "rms_error_norm": 0.021677284642665405,
-            "max_error_norm": 0.17586920772178777,
+            "rms_error_norm": 0.025855296159348052,
+            "max_error_norm": 0.9990090974358179,
             "threshold": 0.15,
             "small_signal_error": null,
             "small_signal_limit": null,
@@ -2304,17 +2538,17 @@
                 5760
               ],
               "n_nonfinite": 0,
-              "min": 9.84193441e-08,
+              "min": 0.0,
               "max": 3.29999948,
-              "first": 3.29999948,
+              "first": 0.0,
               "last": 3.29999948
             },
             "metric": "rms_voltage",
             "cost": {
               "spice": {
                 "what": "ngspice transient, the reference",
-                "wall_s": 0.2031,
-                "cpu_s": 0.1949,
+                "wall_s": 0.2137,
+                "cpu_s": 0.205,
                 "scale": {
                   "span_s": 2.11209403996995e-08,
                   "points": 5760,
@@ -2323,8 +2557,8 @@
               },
               "model": {
                 "what": "xezim, the generated model",
-                "wall_s": 0.2752,
-                "cpu_s": 0.2725,
+                "wall_s": 0.1802,
+                "cpu_s": 0.1764,
                 "scale": {
                   "span_s": 2.11209403996995e-08,
                   "elaborates": 1
@@ -2628,9 +2862,9 @@
         "holdout_ps": 1774.590471627769,
         "intrinsic_jitter": {
           "n_cycles": 200,
-          "mean_period_s": 2.50522431867822e-09,
-          "rms_s": 1.2038250267107602e-11,
-          "pk_pk_s": 6.879889234021744e-11,
+          "mean_period_s": 2.505692259068183e-09,
+          "rms_s": 1.1487781965237505e-11,
+          "pk_pk_s": 5.767797149131566e-11,
           "rel_uncertainty": 0.05,
           "control_v": 1.8499999999999999,
           "sources": [
@@ -2640,7 +2874,7 @@
         "isf_jitter": {
           "usable": false,
           "measured": false,
-          "why_not": "the declared source is worth 12.04 ps rms at this oscillator, and its own measurement carries 5%. Because the two add in quadrature, an intrinsic contribution would have to exceed 3.807 ps -- 0.00152 of the period -- before it changed the total by as much as that uncertainty, and a ring does not reach 0.00152 of its period. Sixteen transients would refine a number no reader could see move"
+          "why_not": "the declared source is worth 11.49 ps rms at this oscillator, and its own measurement carries 5%. Because the two add in quadrature, an intrinsic contribution would have to exceed 3.633 ps -- 0.00145 of the period -- before it changed the total by as much as that uncertainty, and a ring does not reach 0.00145 of its period. Sixteen transients would refine a number no reader could see move"
         },
         "supply_sensitivity": {
           "source": "VBIAS2",
@@ -2694,16 +2928,16 @@
               "source": "vctrl",
               "replay_node": "cont",
               "model_port": "cont",
-              "worst_ratio": 0.9016205196356996,
+              "worst_ratio": 0.9185781817758619,
               "worst_sigma_v": 0.005,
               "tol_frac": 0.25,
               "floor_spice_s": 5.039342734735275e-14,
-              "floor_model_s": 4.958830447501812e-16,
+              "floor_model_s": 4.983974339972773e-16,
               "points": [
                 {
                   "sigma_v": 0.0,
                   "spice_rms_s": 5.039342734735275e-14,
-                  "model_rms_s": 4.958830447501812e-16,
+                  "model_rms_s": 4.983974339972773e-16,
                   "spice_cycles": 200,
                   "model_cycles": 200,
                   "ratio": null,
@@ -2712,33 +2946,33 @@
                 },
                 {
                   "sigma_v": 0.005,
-                  "spice_rms_s": 2.409675875220896e-12,
-                  "model_rms_s": 2.1726132147702733e-12,
-                  "spice_cycles": 199,
+                  "spice_rms_s": 2.6003860369771436e-12,
+                  "model_rms_s": 2.388657877761804e-12,
+                  "spice_cycles": 200,
                   "model_cycles": 200,
-                  "ratio": 0.9016205196356996,
+                  "ratio": 0.9185781817758619,
                   "judged": true,
-                  "note": "model 2.173 ps against reference 2.41 ps over 199 cycles"
+                  "note": "model 2.389 ps against reference 2.6 ps over 200 cycles"
                 },
                 {
                   "sigma_v": 0.02,
-                  "spice_rms_s": 9.911686492101285e-12,
-                  "model_rms_s": 9.264213812217096e-12,
+                  "spice_rms_s": 9.22260968986612e-12,
+                  "model_rms_s": 8.601407576645552e-12,
                   "spice_cycles": 200,
                   "model_cycles": 200,
-                  "ratio": 0.9346758313632936,
+                  "ratio": 0.9326435646622723,
                   "judged": true,
-                  "note": "model 9.264 ps against reference 9.912 ps over 200 cycles"
+                  "note": "model 8.601 ps against reference 9.223 ps over 200 cycles"
                 },
                 {
                   "sigma_v": 0.05,
-                  "spice_rms_s": 2.4774372310355858e-11,
-                  "model_rms_s": 2.30944016670292e-11,
-                  "spice_cycles": 200,
+                  "spice_rms_s": 2.2596387441531966e-11,
+                  "model_rms_s": 2.2521135321404516e-11,
+                  "spice_cycles": 199,
                   "model_cycles": 200,
-                  "ratio": 0.932189174269234,
+                  "ratio": 0.9966697278349398,
                   "judged": true,
-                  "note": "model 23.09 ps against reference 24.77 ps over 200 cycles"
+                  "note": "model 22.52 ps against reference 22.6 ps over 199 cycles"
                 }
               ],
               "replay_interval_s": 1.0003458161100527e-10,
@@ -2755,16 +2989,16 @@
               "source": "VBIAS2",
               "replay_node": "dd",
               "model_port": "vdd",
-              "worst_ratio": 0.9648523964232362,
-              "worst_sigma_v": 0.02,
+              "worst_ratio": 0.9453858252364508,
+              "worst_sigma_v": 0.005,
               "tol_frac": 0.25,
               "floor_spice_s": 5.039342734735275e-14,
-              "floor_model_s": 4.958830447501812e-16,
+              "floor_model_s": 4.983974339972773e-16,
               "points": [
                 {
                   "sigma_v": 0.0,
                   "spice_rms_s": 5.039342734735275e-14,
-                  "model_rms_s": 4.958830447501812e-16,
+                  "model_rms_s": 4.983974339972773e-16,
                   "spice_cycles": 200,
                   "model_cycles": 200,
                   "ratio": null,
@@ -2773,33 +3007,33 @@
                 },
                 {
                   "sigma_v": 0.005,
-                  "spice_rms_s": 2.7605177945527584e-12,
-                  "model_rms_s": 2.710767512522985e-12,
+                  "spice_rms_s": 2.7781873802166763e-12,
+                  "model_rms_s": 2.6264589691076358e-12,
                   "spice_cycles": 200,
                   "model_cycles": 200,
-                  "ratio": 0.9819779165604569,
+                  "ratio": 0.9453858252364508,
                   "judged": true,
-                  "note": "model 2.711 ps against reference 2.761 ps over 200 cycles"
+                  "note": "model 2.626 ps against reference 2.778 ps over 200 cycles"
                 },
                 {
                   "sigma_v": 0.02,
-                  "spice_rms_s": 1.1676659779491615e-11,
-                  "model_rms_s": 1.1266253170461302e-11,
+                  "spice_rms_s": 1.1594270183137502e-11,
+                  "model_rms_s": 1.1779039335210728e-11,
                   "spice_cycles": 200,
                   "model_cycles": 200,
-                  "ratio": 0.9648523964232362,
+                  "ratio": 1.0159362468835642,
                   "judged": true,
-                  "note": "model 11.27 ps against reference 11.68 ps over 200 cycles"
+                  "note": "model 11.78 ps against reference 11.59 ps over 200 cycles"
                 },
                 {
                   "sigma_v": 0.05,
-                  "spice_rms_s": 2.7770390559078293e-11,
-                  "model_rms_s": 2.7705494106867797e-11,
-                  "spice_cycles": 199,
+                  "spice_rms_s": 2.927881596171005e-11,
+                  "model_rms_s": 2.8637991690855074e-11,
+                  "spice_cycles": 200,
                   "model_cycles": 200,
-                  "ratio": 0.9976631062471939,
+                  "ratio": 0.9781130401006302,
                   "judged": true,
-                  "note": "model 27.71 ps against reference 27.77 ps over 199 cycles"
+                  "note": "model 28.64 ps against reference 29.28 ps over 200 cycles"
                 }
               ],
               "replay_interval_s": 1.0003458161100527e-10,
@@ -2811,7 +3045,7 @@
             }
           ],
           "source": "vctrl",
-          "worst_ratio": 0.9016205196356996,
+          "worst_ratio": 0.9185781817758619,
           "worst_sigma_v": 0.005,
           "worst_path": "control",
           "tol_frac": 0.25,
@@ -2819,7 +3053,7 @@
             {
               "sigma_v": 0.0,
               "spice_rms_s": 5.039342734735275e-14,
-              "model_rms_s": 4.958830447501812e-16,
+              "model_rms_s": 4.983974339972773e-16,
               "spice_cycles": 200,
               "model_cycles": 200,
               "ratio": null,
@@ -2828,33 +3062,33 @@
             },
             {
               "sigma_v": 0.005,
-              "spice_rms_s": 2.409675875220896e-12,
-              "model_rms_s": 2.1726132147702733e-12,
-              "spice_cycles": 199,
+              "spice_rms_s": 2.6003860369771436e-12,
+              "model_rms_s": 2.388657877761804e-12,
+              "spice_cycles": 200,
               "model_cycles": 200,
-              "ratio": 0.9016205196356996,
+              "ratio": 0.9185781817758619,
               "judged": true,
-              "note": "model 2.173 ps against reference 2.41 ps over 199 cycles"
+              "note": "model 2.389 ps against reference 2.6 ps over 200 cycles"
             },
             {
               "sigma_v": 0.02,
-              "spice_rms_s": 9.911686492101285e-12,
-              "model_rms_s": 9.264213812217096e-12,
+              "spice_rms_s": 9.22260968986612e-12,
+              "model_rms_s": 8.601407576645552e-12,
               "spice_cycles": 200,
               "model_cycles": 200,
-              "ratio": 0.9346758313632936,
+              "ratio": 0.9326435646622723,
               "judged": true,
-              "note": "model 9.264 ps against reference 9.912 ps over 200 cycles"
+              "note": "model 8.601 ps against reference 9.223 ps over 200 cycles"
             },
             {
               "sigma_v": 0.05,
-              "spice_rms_s": 2.4774372310355858e-11,
-              "model_rms_s": 2.30944016670292e-11,
-              "spice_cycles": 200,
+              "spice_rms_s": 2.2596387441531966e-11,
+              "model_rms_s": 2.2521135321404516e-11,
+              "spice_cycles": 199,
               "model_cycles": 200,
-              "ratio": 0.932189174269234,
+              "ratio": 0.9966697278349398,
               "judged": true,
-              "note": "model 23.09 ps against reference 24.77 ps over 200 cycles"
+              "note": "model 22.52 ps against reference 22.6 ps over 199 cycles"
             }
           ],
           "errors": []
@@ -2864,10 +3098,10 @@
           "checked": true,
           "metric": "frequency_at_control",
           "threshold_pct": 2.0,
-          "worst_pct_breakpoint": 3.140961105611174e-05,
-          "worst_pct_holdout": 4.986481683519709,
-          "worst_pct_holdout_band": 0.02283125998351476,
-          "worst_ps_holdout": 1774.5798525139808,
+          "worst_pct_breakpoint": 0.0005186209150554595,
+          "worst_pct_holdout": 4.986797138898446,
+          "worst_pct_holdout_band": 0.022862457642543115,
+          "worst_ps_holdout": 1774.6921161890534,
           "n_compared": 29,
           "swing_hi_v": 3.3,
           "swing_ref_v": 3.3,
@@ -2876,236 +3110,245 @@
             [
               0.49499999999999994,
               804472818.7261548,
-              804472581.2,
-              2.9525699236065133e-05,
+              804472817.4,
+              1.6484769300160885e-07,
               false
             ],
             [
               0.78375,
               735322210.8111577,
-              735321995.0,
-              2.9349204718625393e-05,
+              735322211.3,
+              6.64800046104562e-08,
               false
             ],
             [
               1.0724999999999998,
               663446017.7239035,
-              663445825.2,
-              2.9018782871977703e-05,
+              663446016.6,
+              1.6940391170635374e-07,
               false
             ],
             [
               1.3612499999999998,
               580386271.0494705,
-              580386091.2,
-              3.0987901540221904e-05,
+              580386271.4,
+              6.03958855428973e-08,
               false
             ],
             [
               1.6499999999999997,
               477403305.7091252,
-              477403160.9,
-              3.0332669976129595e-05,
+              477403305.6,
+              2.285808281809418e-08,
               false
             ],
             [
               1.75,
               438729256.8640359,
-              438729122.1,
-              3.071691142766631e-05,
+              438729256.9,
+              8.197319044617081e-09,
               false
             ],
             [
               1.8499999999999999,
               399861721.3749551,
-              399861599.9,
-              3.037925001836047e-05,
+              399861721.4,
+              6.263379746612156e-09,
               false
             ],
             [
               1.9387499999999995,
               365868944.75837195,
-              365868834.1,
-              3.0245367081593254e-05,
+              365868944.5,
+              7.061870369308086e-08,
               false
             ],
             [
               1.9499999999999997,
               361611463.5485618,
-              361611351.9,
-              3.087529228404526e-05,
+              361611463.7,
+              4.1878702430742517e-08,
               false
             ],
             [
               2.05,
               324148011.77190113,
-              324147912.3,
-              3.0687194755230104e-05,
+              324148011.6,
+              5.303167005758294e-08,
               false
             ],
             [
               2.2274999999999996,
               257011858.6847851,
-              257011778.6,
-              3.115996689573183e-05,
+              257011858.9,
+              8.373732678554347e-08,
               false
             ],
             [
               2.51625,
               136625162.97493297,
-              136625121.8,
-              3.0137161035304835e-05,
+              136625163.0,
+              1.8347297264580208e-08,
               false
             ],
             [
               2.6606249999999996,
               74162780.92912722,
-              74162757.71,
-              3.130833849321251e-05,
+              74162780.92,
+              1.2307004325688678e-08,
               false
             ],
             [
               2.7328124999999996,
               42408822.05783831,
-              42408808.76,
-              3.135631182839799e-05,
+              42409042.0,
+              0.0005186209150554595,
               false
             ],
             [
               2.8049999999999997,
               16739634.097852312,
-              16739628.84,
-              3.140961105611174e-05,
+              16739634.1,
+              1.2829954164228392e-08,
               false
             ],
             [
               0.6393749999999999,
               769944672.0612768,
-              769897290.0,
-              0.006154335375928818,
+              769897512.3,
+              0.006125459625901026,
               true
             ],
             [
               0.9281249999999999,
               700184992.2253277,
-              699383896.6,
-              0.11454304699067654,
+              699384114.3,
+              0.11451188394940608,
               true
             ],
             [
               1.2168749999999997,
               624034907.653756,
-              621915955.7,
-              0.34071355371014966,
+              621916143.3,
+              0.3406832860960135,
               true
             ],
             [
               1.5056249999999998,
               531189844.49372625,
-              528894628.2,
-              0.4339647580724503,
+              528894789.0,
+              0.43393422311187035,
               true
             ],
             [
               1.7,
               458144286.8876151,
-              458066141.5,
-              0.017059848029625815,
+              458066281.1,
+              0.017029366891554945,
               true
             ],
             [
               1.7943749999999996,
               421453265.97550976,
-              421481655.5,
-              0.006735648899485294,
+              421481787.9,
+              0.0067670597660481726,
               true
             ],
             [
               1.7999999999999998,
               419264484.73131144,
-              419295356.8,
-              0.007362845351820595,
+              419295489.5,
+              0.007394491346773883,
               true
             ],
             [
               1.9,
               380623821.7405262,
-              380710742.8,
-              0.02283125998351476,
+              380710861.6,
+              0.022862457642543115,
               true
             ],
             [
               1.9999999999999998,
               342813422.40160096,
-              342879632.6,
-              0.019310041222634067,
+              342879737.8,
+              0.019340716609431017,
               true
             ],
             [
               2.083125,
               311795456.5728237,
-              311618985.9,
-              0.056630269915698694,
+              311619082.1,
+              0.05659938140986343,
               true
             ],
             [
               2.3718749999999997,
               198927538.84545368,
-              196818450.2,
-              1.0715909221470352,
+              196818510.8,
+              1.071559802419602,
               true
             ],
             [
               2.5884374999999995,
               105100556.37363933,
-              105394155.3,
-              0.2785723036775144,
+              105394188.3,
+              0.27860352747805034,
               true
             ],
             [
               2.6967187499999996,
               58246557.9383059,
-              58285563.26,
-              0.06692106846441259,
+              58285691.52,
+              0.06714097520944666,
               true
             ],
             [
               2.7689062499999997,
               28099505.786992606,
-              29574218.79,
-              4.986481683519709,
+              29574316.98,
+              4.986797138898446,
               true
             ]
           ],
           "warnings": [
-            "held-out frequency error is 0.023% inside the declared operating band 1.6500..2.0500 V (5 point(s)), which is what this gate judges. Over the WHOLE characterized range it reaches 4.986% at 2.7689 V -- outside the band, where the curve bends hardest and the loop does not go. That is reported, not failed."
+            "held-out frequency error is 0.023% inside the declared operating band 1.6500..2.0500 V (5 point(s)), which is what this gate judges. Over the WHOLE characterized range it reaches 4.987% at 2.7689 V -- outside the band, where the curve bends hardest and the loop does not go. That is reported, not failed."
           ],
           "errors": []
         },
         "uvm_ms_files": [
           "~/s2r_runs/demo4b_pll/ro_vco/ro_vco_ms_types_pkg.sv",
-          "~/s2r_runs/demo4b_pll/ro_vco/ro_vco_ms_proxy_pkg.sv",
+          "~/s2r_runs/demo4b_pll/ro_vco/ro_vco_proxy_pkg.sv",
+          "~/s2r_runs/demo4b_pll/ro_vco/ro_vco_points_pkg.sv",
+          "~/s2r_runs/demo4b_pll/ro_vco/ro_vco_bridge_core.sv",
+          "~/s2r_runs/demo4b_pll/ro_vco/ro_vco_bridge.sv",
           "~/s2r_runs/demo4b_pll/ro_vco/ro_vco_dms.sv",
           "~/s2r_runs/demo4b_pll/ro_vco/ro_vco_ms_pkg.sv",
           "~/s2r_runs/demo4b_pll/ro_vco/ro_vco_ms_scoreboard.svh",
-          "~/s2r_runs/demo4b_pll/ro_vco/ro_vco_ms_env.svh",
+          "~/s2r_runs/demo4b_pll/ro_vco/ro_vco_ms_tb.svh",
           "~/s2r_runs/demo4b_pll/ro_vco/ro_vco_ms_test.svh",
           "~/s2r_runs/demo4b_pll/ro_vco/top_ro_vco_ms.sv",
-          "~/s2r_runs/demo4b_pll/ro_vco/run_ro_vco_ms.sh"
+          "~/s2r_runs/demo4b_pll/ro_vco/uvm_plan.json",
+          "~/s2r_runs/demo4b_pll/ro_vco/run_ro_vco_ms.sh",
+          "~/s2r_runs/demo4b_pll/ro_vco/model_card.json"
         ],
         "warnings": [
           "refinement pass 1: 1 interval(s) missed 2%; adding their measured midpoints to the table and re-scoring on fresh points",
           "refinement pass 1: the worst held-out error did not improve (3.286% -> 6.694%). Subdividing is not converging here, which is what a curve bending faster than the grid can follow looks like -- each new midpoint lands somewhere harder. More passes would not fix it; a different range or a different interpolant would.",
           "refinement pass 2: 1 interval(s) missed 2%; adding their measured midpoints to the table and re-scoring on fresh points",
           "intrinsic jitter: the top-level deck declares transient noise on dd, which this block is wired to, so it was restored onto VBIAS2 for the measurement -- extraction had rebuilt that rail as a plain DC source and the condition would otherwise not be measured at all",
-          "intrinsic jitter at 1.85 V: 12.04 ps rms over 200 cycles (68.8 ps peak-to-peak, mean period 2505 ps), from the noise this deck declares on VBIAS2. The rms carries about 5% uncertainty at this cycle count.",
+          "intrinsic jitter at 1.85 V: 11.49 ps rms over 200 cycles (57.68 ps peak-to-peak, mean period 2506 ps), from the noise this deck declares on VBIAS2. The rms carries about 5% uncertainty at this cycle count.",
           "supply sensitivity at 1.85 V control: 450.6 MHz/V from 'VBIAS2' (nominal 3.3 V, 3 points). For scale, 100 mV of droop is worth 45.06 MHz here -- a model without this input cannot show that at all.",
-          "ISF: not measured -- the declared source is worth 12.04 ps rms at this oscillator, and its own measurement carries 5%. Because the two add in quadrature, an intrinsic contribution would have to exceed 3.807 ps -- 0.00152 of the period -- before it changed the total by as much as that uncertainty, and a ring does not reach 0.00152 of its period. Sixteen transients would refine a number no reader could see move",
-          "model jitter: none emitted, and none is wanted. The 12.04 ps rms measured here comes from VBIAS2, a top-level source, and the generated composition drives that source itself -- so the disturbance reaches this model through its own input, exactly as it does in the netlist. A model emitting it as well would count it twice.",
+          "ISF: not measured -- the declared source is worth 11.49 ps rms at this oscillator, and its own measurement carries 5%. Because the two add in quadrature, an intrinsic contribution would have to exceed 3.633 ps -- 0.00145 of the period -- before it changed the total by as much as that uncertainty, and a ring does not reach 0.00145 of its period. Sixteen transients would refine a number no reader could see move",
+          "model jitter: none emitted, and none is wanted. The 11.49 ps rms measured here comes from VBIAS2, a top-level source, and the generated composition drives that source itself -- so the disturbance reaches this model through its own input, exactly as it does in the netlist. A model emitting it as well would count it twice.",
           "model timing: SUB = 16, step 32.78 ps, from a fastest half period of 524.6 ps (953.2 MHz: the table's 804.5 MHz plus 450.6 MHz/V over 0.33 V of assumed supply margin). Noise of 100 ps on dd sets it. For scale, the step used to be read from the ports at t = 0, where this deck's control voltage decides between 621.5 ps and 2.987e+04 ps depending on an ordering IEEE 1800 leaves undefined.",
-          "held-out frequency error is 0.023% inside the declared operating band 1.6500..2.0500 V (5 point(s)), which is what this gate judges. Over the WHOLE characterized range it reaches 4.986% at 2.7689 V -- outside the band, where the curve bends hardest and the loop does not go. That is reported, not failed.",
-          "jitter transfer (control): jitter transfer on 'vctrl': 3 amplitude(s) judged, worst ratio 0.90 at 0.005 V rms (tolerance +/-25%). The reference floor with nothing injected is 0.05039 ps.",
-          "jitter transfer (supply): jitter transfer on 'VBIAS2': 3 amplitude(s) judged, worst ratio 0.96 at 0.02 V rms (tolerance +/-25%). The reference floor with nothing injected is 0.05039 ps.",
+          "uvm-ms plan: no DC probe: the card declares no DC transfer (a constant drive does not settle)",
+          "uvm-ms plan: check rate: ngspice at 2.861 V not reported -- it completes fewer than 50 cycles in the window sized for the table's end",
+          "uvm-ms plan: goldens: 18 ngspice runs",
+          "uvm-ms plan: settle step raised from 1.493e-08 s to the model's longest internal delay, 1.65e-07 s",
+          "held-out frequency error is 0.023% inside the declared operating band 1.6500..2.0500 V (5 point(s)), which is what this gate judges. Over the WHOLE characterized range it reaches 4.987% at 2.7689 V -- outside the band, where the curve bends hardest and the loop does not go. That is reported, not failed.",
+          "jitter transfer (control): jitter transfer on 'vctrl': 3 amplitude(s) judged, worst ratio 0.92 at 0.005 V rms (tolerance +/-25%). The reference floor with nothing injected is 0.05039 ps.",
+          "jitter transfer (supply): jitter transfer on 'VBIAS2': 3 amplitude(s) judged, worst ratio 0.95 at 0.005 V rms (tolerance +/-25%). The reference floor with nothing injected is 0.05039 ps.",
           "jitter transfer: run because the top-level deck declares transient noise on dd, which this block is wired to, so this design is asking for noise to be simulated -- the block's own fragment shows a plain DC source there because extraction rebuilt it -- 2 path(s) exercised (control, supply)"
         ],
         "errors": []
@@ -3190,9 +3433,9 @@
           "checked": true,
           "metric": "voltage_from_injected_current",
           "threshold_pct": 2.0,
-          "worst_pct": 0.018955272910107825,
-          "worst_abs_v": 0.00025655619908154705,
-          "rms_pct": 0.007935527497276676,
+          "worst_pct": 0.09581805036570942,
+          "worst_abs_v": 0.0012968800249835502,
+          "rms_pct": 0.05245480012315733,
           "excursion_v": 1.3534819588102025,
           "i_step_a": 0.004358878570676369,
           "t_end_s": 3.555960495039636e-06,
@@ -3805,7 +4048,7 @@
       "block 'cpump' is not a transfer function: a complementary pair drives node 'dra' from INDEPENDENTLY controlled gates (pdn, pupb), which is a switched current driver rather than a gain stage -- an inverter would tie those gates together. Skipped by the hierarchical path; run the charge-pump path, which measures one I(V) table per control state",
       "block 'lpfilt' is not a transfer function: only resistors and capacitors (6), so its state space is exact and needs no fitting. Skipped by the hierarchical path; run the RC path, which extracts a state space from the topology rather than measuring it",
       "block 'lpfilt' (rc): no DC path to ground: a constant injected current ramps the output without settling. That is what a charge pump into a capacitive filter does, and it is why this is modelled as a state space rather than a DC gain",
-      "block 'lpfilt' (rc): equivalence PASS -- the emitted model tracks SPICE to 0.019% of the output's own 1.353 V excursion (rms 0.008%), under a 0.004359 A step into 'dra' over 3.556e-06 s",
+      "block 'lpfilt' (rc): equivalence PASS -- the emitted model tracks SPICE to 0.096% of the output's own 1.353 V excursion (rms 0.052%), under a 0.004359 A step into 'dra' over 3.556e-06 s",
       "block 'lpfilt': 3-state current-driven network (c1, int1, vout), current into 'dra' and voltage out of 'vout' by topology (no capacitance on 'dra') -- exact from the topology, nothing fitted -> ~/s2r_runs/demo4b_pll/lpfilt/lpfilt.sv",
       "block 'cpump': 4 control state(s) measured as I(V) onto 'dra', 0.549% held out -> ~/s2r_runs/demo4b_pll/cpump/cpump.sv",
       "block 'ro_vco': control port 'cont' is net 'vout', which a spec DECLARES as 1.7500..1.9500 V, not measured (the specification's 'Control voltage' row reads | Control voltage    | 1.75 | 1.85 | 1.95 | V    |) -- 8.7% of the 0.495..2.805 V being swept. Adding 5 measured points across 1.6500..2.0500 V (the band plus margin for acquisition); the full range is still swept, because the loop leaves the band on its way in and a table that stopped at the edge would clamp there.",
@@ -3813,14 +4056,18 @@
       "block 'ro_vco' (vco): refinement pass 1: the worst held-out error did not improve (3.286% -> 6.694%). Subdividing is not converging here, which is what a curve bending faster than the grid can follow looks like -- each new midpoint lands somewhere harder. More passes would not fix it; a different range or a different interpolant would.",
       "block 'ro_vco' (vco): refinement pass 2: 1 interval(s) missed 2%; adding their measured midpoints to the table and re-scoring on fresh points",
       "block 'ro_vco' (vco): intrinsic jitter: the top-level deck declares transient noise on dd, which this block is wired to, so it was restored onto VBIAS2 for the measurement -- extraction had rebuilt that rail as a plain DC source and the condition would otherwise not be measured at all",
-      "block 'ro_vco' (vco): intrinsic jitter at 1.85 V: 12.04 ps rms over 200 cycles (68.8 ps peak-to-peak, mean period 2505 ps), from the noise this deck declares on VBIAS2. The rms carries about 5% uncertainty at this cycle count.",
+      "block 'ro_vco' (vco): intrinsic jitter at 1.85 V: 11.49 ps rms over 200 cycles (57.68 ps peak-to-peak, mean period 2506 ps), from the noise this deck declares on VBIAS2. The rms carries about 5% uncertainty at this cycle count.",
       "block 'ro_vco' (vco): supply sensitivity at 1.85 V control: 450.6 MHz/V from 'VBIAS2' (nominal 3.3 V, 3 points). For scale, 100 mV of droop is worth 45.06 MHz here -- a model without this input cannot show that at all.",
-      "block 'ro_vco' (vco): ISF: not measured -- the declared source is worth 12.04 ps rms at this oscillator, and its own measurement carries 5%. Because the two add in quadrature, an intrinsic contribution would have to exceed 3.807 ps -- 0.00152 of the period -- before it changed the total by as much as that uncertainty, and a ring does not reach 0.00152 of its period. Sixteen transients would refine a number no reader could see move",
-      "block 'ro_vco' (vco): model jitter: none emitted, and none is wanted. The 12.04 ps rms measured here comes from VBIAS2, a top-level source, and the generated composition drives that source itself -- so the disturbance reaches this model through its own input, exactly as it does in the netlist. A model emitting it as well would count it twice.",
+      "block 'ro_vco' (vco): ISF: not measured -- the declared source is worth 11.49 ps rms at this oscillator, and its own measurement carries 5%. Because the two add in quadrature, an intrinsic contribution would have to exceed 3.633 ps -- 0.00145 of the period -- before it changed the total by as much as that uncertainty, and a ring does not reach 0.00145 of its period. Sixteen transients would refine a number no reader could see move",
+      "block 'ro_vco' (vco): model jitter: none emitted, and none is wanted. The 11.49 ps rms measured here comes from VBIAS2, a top-level source, and the generated composition drives that source itself -- so the disturbance reaches this model through its own input, exactly as it does in the netlist. A model emitting it as well would count it twice.",
       "block 'ro_vco' (vco): model timing: SUB = 16, step 32.78 ps, from a fastest half period of 524.6 ps (953.2 MHz: the table's 804.5 MHz plus 450.6 MHz/V over 0.33 V of assumed supply margin). Noise of 100 ps on dd sets it. For scale, the step used to be read from the ports at t = 0, where this deck's control voltage decides between 621.5 ps and 2.987e+04 ps depending on an ordering IEEE 1800 leaves undefined.",
-      "block 'ro_vco' (vco): held-out frequency error is 0.023% inside the declared operating band 1.6500..2.0500 V (5 point(s)), which is what this gate judges. Over the WHOLE characterized range it reaches 4.986% at 2.7689 V -- outside the band, where the curve bends hardest and the loop does not go. That is reported, not failed.",
-      "block 'ro_vco' (vco): jitter transfer (control): jitter transfer on 'vctrl': 3 amplitude(s) judged, worst ratio 0.90 at 0.005 V rms (tolerance +/-25%). The reference floor with nothing injected is 0.05039 ps.",
-      "block 'ro_vco' (vco): jitter transfer (supply): jitter transfer on 'VBIAS2': 3 amplitude(s) judged, worst ratio 0.96 at 0.02 V rms (tolerance +/-25%). The reference floor with nothing injected is 0.05039 ps.",
+      "block 'ro_vco' (vco): uvm-ms plan: no DC probe: the card declares no DC transfer (a constant drive does not settle)",
+      "block 'ro_vco' (vco): uvm-ms plan: check rate: ngspice at 2.861 V not reported -- it completes fewer than 50 cycles in the window sized for the table's end",
+      "block 'ro_vco' (vco): uvm-ms plan: goldens: 18 ngspice runs",
+      "block 'ro_vco' (vco): uvm-ms plan: settle step raised from 1.493e-08 s to the model's longest internal delay, 1.65e-07 s",
+      "block 'ro_vco' (vco): held-out frequency error is 0.023% inside the declared operating band 1.6500..2.0500 V (5 point(s)), which is what this gate judges. Over the WHOLE characterized range it reaches 4.987% at 2.7689 V -- outside the band, where the curve bends hardest and the loop does not go. That is reported, not failed.",
+      "block 'ro_vco' (vco): jitter transfer (control): jitter transfer on 'vctrl': 3 amplitude(s) judged, worst ratio 0.92 at 0.005 V rms (tolerance +/-25%). The reference floor with nothing injected is 0.05039 ps.",
+      "block 'ro_vco' (vco): jitter transfer (supply): jitter transfer on 'VBIAS2': 3 amplitude(s) judged, worst ratio 0.95 at 0.005 V rms (tolerance +/-25%). The reference floor with nothing injected is 0.05039 ps.",
       "block 'ro_vco' (vco): jitter transfer: run because the top-level deck declares transient noise on dd, which this block is wired to, so this design is asking for noise to be simulated -- the block's own fragment shows a plain DC source there because extraction rebuilt it -- 2 path(s) exercised (control, supply)",
       "block 'ro_vco' characterized on the VCO path: 15-point tuning curve, 4.987% held-out error",
       "block 'inv1': input port 'in' is net 'xvco.outm1', which the deck itself gives as 0.0000..3.3000 V (a complementary pair drives it between 0 V and 3.3 V), derived and not measured -- 100% of the 3.3 V rail. The comparison below is judged over the whole range, which is what this block uses.",
@@ -3834,8 +4081,1145 @@
   },
   "spec": {
     "notes": [
-      "read as: Document states \"PLL \u2014 400 MHz ring-oscillator phase-locked loop\" with a seven-stage differential ring whose \"behaviour is a frequency, not a gain\" \u2192 oscillator/vco environment; \"Output ... 400 MHz\" is the highest stated frequency; \"Reference ... 10 MHz\" is the lowest; \"20 mV rms of wideband noise is specified on it\" \u2192 supply noise; \"hold 400 MHz to within 2%\"; control voltage range 1.75\u20131.95 V is the swing that matters; \"No small-signal specification ... Do not verify any of them against a frequency response\" plus the control voltage being the number to read \u2192 timing metric.",
+      "read as: Document states \"PLL \u2014 400 MHz ring-oscillator phase-locked loop\", \"seven-stage differential ring ... Oscillates with its inputs held at DC, so its behaviour is a frequency, not a gain\" (kind=oscillator, environment=vco, metric=timing); \"Reference ... 10 MHz\" and \"Output ... 400 MHz\" give min/max frequencies; \"20 mV rms of wideband noise is specified on it\"; control voltage range \"1.75 ... 1.95 V\" is the swing that matters; \"hold 400 MHz to within 2%\" is a tolerance on frequency, not duty, so no duty field.",
       "the document states 20 mV rms of supply noise as a condition to work under. That is a property of this block's environment, so it belongs in the stimulus rather than in the model"
+    ]
+  },
+  "nets": {
+    "notes": [
+      "port classes: supply span 3.3 V, threshold 1%",
+      "net aout: single -- one attachment (xvco.aout); nothing on the net to load it",
+      "net dd: one-way (inject 0%, load 0%; driver vdd) at 3.3 V [vdd ideal, xcp.dd I=-7.12 mA G=5.17 mS, xvco.dd I=-6.04 mA G=11 mS]; nothing on it moves its voltage",
+      "net dra: two-way (inject 37.4%, load 42.3%; driver xlf.dra) at 1.849 V [xcp.dra I=7.12 mA G=2.44 mS, xlf.dra I=-3.33e-19 A G=3.33 mS]",
+      "net pdn: logic -- the deck marks its source external: the digital side drives it",
+      "net pupb: logic -- the deck marks its source external: the digital side drives it",
+      "net vout: two-way (inject 2.36e-15%, load 2.77%; driver xlf.vout) at 1.849 V [xlf.vout I=1.6e-18 A G=20 mS, xvco.cont I=0 A G=570 uS]",
+      "net xvco.aout: one-way (inject 1.05e-11%, load 0%; driver xinv12.out) at 9.842e-08 V [xinv12.out I=8.68e-16 A G=2.49 mS, cout I=0 A G=0 S, outside I=0 A G=0 S]",
+      "net xvco.cont: one-way (inject 2.43e-15%, load 0%; driver outside) at 1.849 V [xinv1.co I=0 A G=0 S, xinv2.co I=0 A G=0 S, xinv3.co I=0 A G=0 S, xinv4.co I=0 A G=0 S, xinv5.co I=0 A G=0 S, xinv6.co I=0 A G=0 S, xinv7.co I=0 A G=0 S, outside I=1.6e-18 A G=20 mS]",
+      "net xvco.dd: one-way (inject 0%, load 0%; driver outside) at 3.3 V [xinv1.dd I=-651 uA G=1.33 mS, xinv2.dd I=-326 uA G=1.18 mS, xinv3.dd I=-652 uA G=1.33 mS, xinv4.dd I=-651 uA G=1.33 mS, xinv5.dd I=-651 uA G=1.33 mS, xinv6.dd I=-651 uA G=1.33 mS, xinv7.dd I=-651 uA G=1.33 mS, xinv11.dd I=-2.47 nA G=1.23 mS, xinv12.dd I=-242 pA G=8.9 nS, outside ideal]; nothing on it moves its voltage",
+      "net xvco.outm1: one-way (inject 0%, load 0%; driver xinv1.out-) at 0.008041 V [xinv1.out- I=326 uA G=45.8 uS, xinv2.in+ I=0 A G=0 S, xinv11.in I=0 A G=0 S]; the operating point does not balance here (largest current 326 uA), so injection is not judged, only loading",
+      "net xvco.outm2: two-way (inject 2.86e-05%, load 29.6%; driver xinv11.out) at 3.3 V [xinv2.out- I=-447 pA G=517 uS, xinv3.in+ I=0 A G=0 S, xinv11.out I=1.65 nA G=1.23 mS, xinv12.in I=0 A G=0 S]",
+      "net xvco.outm3: one-way (inject 0%, load 0%; driver xinv3.out-) at 1.042e-07 V [xinv3.out- I=326 uA G=793 uS, xinv4.in+ I=0 A G=0 S]; the operating point does not balance here (largest current 326 uA), so injection is not judged, only loading",
+      "net xvco.outm4: one-way (inject 0%, load 0%; driver xinv4.out-) at 0.008994 V [xinv4.out- I=326 uA G=45.8 uS, xinv5.in+ I=0 A G=0 S]; the operating point does not balance here (largest current 326 uA), so injection is not judged, only loading",
+      "net xvco.outm5: one-way (inject 0%, load 0%; driver xinv5.out-) at 0.007929 V [xinv5.out- I=326 uA G=45.8 uS, xinv6.in+ I=0 A G=0 S]; the operating point does not balance here (largest current 326 uA), so injection is not judged, only loading",
+      "net xvco.outm6: one-way (inject 0%, load 0%; driver xinv6.out-) at 0.008054 V [xinv6.out- I=326 uA G=45.8 uS, xinv7.in+ I=0 A G=0 S]; the operating point does not balance here (largest current 326 uA), so injection is not judged, only loading",
+      "net xvco.outm7: one-way (inject 0%, load 0%; driver xinv7.out-) at 0.008039 V [xinv1.in+ I=0 A G=0 S, xinv7.out- I=326 uA G=45.8 uS]; the operating point does not balance here (largest current 326 uA), so injection is not judged, only loading",
+      "net xvco.outp1: one-way (inject 0%, load 0%; driver xinv1.out+) at 0.00804 V [xinv1.out+ I=326 uA G=45.8 uS, xinv2.in- I=0 A G=0 S]; the operating point does not balance here (largest current 326 uA), so injection is not judged, only loading",
+      "net xvco.outp2: one-way (inject 0%, load 0%; driver xinv2.out+) at 1.042e-07 V [xinv2.out+ I=326 uA G=793 uS, xinv3.in- I=0 A G=0 S]; the operating point does not balance here (largest current 326 uA), so injection is not judged, only loading",
+      "net xvco.outp3: one-way (inject 0%, load 0%; driver xinv3.out+) at 0.01009 V [xinv3.out+ I=326 uA G=45.8 uS, xinv4.in- I=0 A G=0 S]; the operating point does not balance here (largest current 326 uA), so injection is not judged, only loading",
+      "net xvco.outp4: one-way (inject 0%, load 0%; driver xinv4.out+) at 0.007712 V [xinv4.out+ I=326 uA G=45.8 uS, xinv5.in- I=0 A G=0 S]; the operating point does not balance here (largest current 326 uA), so injection is not judged, only loading",
+      "net xvco.outp5: one-way (inject 0%, load 0%; driver xinv5.out+) at 0.00809 V [xinv5.out+ I=326 uA G=45.8 uS, xinv6.in- I=0 A G=0 S]; the operating point does not balance here (largest current 326 uA), so injection is not judged, only loading",
+      "net xvco.outp6: one-way (inject 0%, load 0%; driver xinv6.out+) at 0.008033 V [xinv6.out+ I=326 uA G=45.8 uS, xinv7.in- I=0 A G=0 S]; the operating point does not balance here (largest current 326 uA), so injection is not judged, only loading",
+      "net xvco.outp7: one-way (inject 0%, load 0%; driver xinv7.out+) at 0.008041 V [xinv1.in- I=0 A G=0 S, xinv7.out+ I=326 uA G=45.8 uS]; the operating point does not balance here (largest current 326 uA), so injection is not judged, only loading",
+      "net xvco.ss: one-way (inject 0%, load 0%; driver vss) at 0 V [vss ideal, xinv1.ss I=154 pA G=21.5 nS, xinv2.ss I=1.55 nA G=747 uS, xinv3.ss I=154 pA G=747 uS, xinv4.ss I=153 pA G=20.9 nS, xinv5.ss I=154 pA G=21.6 nS, xinv6.ss I=154 pA G=21.5 nS, xinv7.ss I=154 pA G=21.5 nS]; nothing on it moves its voltage",
+      "net xvco.sub: one-way (inject 0%, load 0%; driver ve) at 0 V [ve ideal, xinv1.sub I=32.5 fA G=8.08 pS, xinv2.sub I=6.6 pA G=8.07 pS, xinv3.sub I=20.4 fA G=8.09 pS, xinv4.sub I=33.7 fA G=8.08 pS, xinv5.sub I=32.4 fA G=8.08 pS, xinv6.sub I=32.5 fA G=8.08 pS, xinv7.sub I=32.5 fA G=8.08 pS, xinv11.sub I=3.3 pA G=2.01 pS, xinv12.sub I=1.03e-19 A G=2.09 pS]; nothing on it moves its voltage",
+      "net xvco.well: one-way (inject 0%, load 0%; driver vpe) at 3.3 V [vpe ideal, xinv1.well I=-6.59 pA G=4.05 pS, xinv2.well I=-3.3 pA G=4.08 pS, xinv3.well I=-6.59 pA G=4.05 pS, xinv4.well I=-6.58 pA G=4.05 pS, xinv5.well I=-6.59 pA G=4.05 pS, xinv6.well I=-6.59 pA G=4.05 pS, xinv7.well I=-6.59 pA G=4.05 pS, xinv11.well I=-2.05e-18 A G=2.05 pS, xinv12.well I=-3.3 pA G=2.09 pS]; nothing on it moves its voltage"
+    ],
+    "threshold": 0.01,
+    "r_ref_ohm": null,
+    "classes": [
+      {
+        "scope": "",
+        "net": "aout",
+        "kind": "single",
+        "inject": 0.0,
+        "load": 0.0,
+        "v_op": 9.842403e-08,
+        "driver": "",
+        "attaches": [
+          {
+            "label": "xvco.aout",
+            "kind": "pin",
+            "i_inject_a": 0.001803723,
+            "g_s": 0.00217459,
+            "g_dc_s": 0.001899549,
+            "ideal": false,
+            "note": ""
+          }
+        ],
+        "reason": "one attachment (xvco.aout); nothing on the net to load it"
+      },
+      {
+        "scope": "",
+        "net": "dd",
+        "kind": "one_way",
+        "inject": 0.0,
+        "load": 0.0,
+        "v_op": 3.3,
+        "driver": "vdd",
+        "attaches": [
+          {
+            "label": "vdd",
+            "kind": "vsource",
+            "i_inject_a": 0.0,
+            "g_s": 0.0,
+            "g_dc_s": 0.0,
+            "ideal": true,
+            "note": ""
+          },
+          {
+            "label": "xcp.dd",
+            "kind": "pin",
+            "i_inject_a": -0.00712148,
+            "g_s": 0.005170602,
+            "g_dc_s": 0.005170602,
+            "ideal": false,
+            "note": ""
+          },
+          {
+            "label": "xvco.dd",
+            "kind": "pin",
+            "i_inject_a": -0.00603741,
+            "g_s": 0.01101552,
+            "g_dc_s": 0.008732438,
+            "ideal": false,
+            "note": ""
+          }
+        ],
+        "reason": "held by an ideal source; nothing on it moves its voltage"
+      },
+      {
+        "scope": "",
+        "net": "dra",
+        "kind": "two_way",
+        "inject": 0.3735137088870948,
+        "load": 0.42306212461893966,
+        "v_op": 1.8495,
+        "driver": "xlf.dra",
+        "attaches": [
+          {
+            "label": "xcp.dra",
+            "kind": "pin",
+            "i_inject_a": 0.007121478,
+            "g_s": 0.002444296,
+            "g_dc_s": 0.002444296,
+            "ideal": false,
+            "note": ""
+          },
+          {
+            "label": "xlf.dra",
+            "kind": "pin",
+            "i_inject_a": -3.32885e-19,
+            "g_s": 0.003333333,
+            "g_dc_s": 0.002857143,
+            "ideal": false,
+            "note": ""
+          }
+        ],
+        "reason": "above the 1% threshold"
+      },
+      {
+        "scope": "",
+        "net": "pdn",
+        "kind": "logic",
+        "inject": 0.0,
+        "load": 0.0,
+        "v_op": 0.0,
+        "driver": "",
+        "attaches": [],
+        "reason": "the deck marks its source external: the digital side drives it"
+      },
+      {
+        "scope": "",
+        "net": "pupb",
+        "kind": "logic",
+        "inject": 0.0,
+        "load": 0.0,
+        "v_op": 0.0,
+        "driver": "",
+        "attaches": [],
+        "reason": "the deck marks its source external: the digital side drives it"
+      },
+      {
+        "scope": "",
+        "net": "vout",
+        "kind": "two_way",
+        "inject": 2.3609592826837787e-17,
+        "load": 0.027730416770891875,
+        "v_op": 1.8495,
+        "driver": "xlf.vout",
+        "attaches": [
+          {
+            "label": "xlf.vout",
+            "kind": "pin",
+            "i_inject_a": 1.602676e-18,
+            "g_s": 0.02,
+            "g_dc_s": 0.002857143,
+            "ideal": false,
+            "note": ""
+          },
+          {
+            "label": "xvco.cont",
+            "kind": "pin",
+            "i_inject_a": 0.0,
+            "g_s": 0.0005704265,
+            "g_dc_s": 1.473691e-23,
+            "ideal": false,
+            "note": ""
+          }
+        ],
+        "reason": "above the 1% threshold"
+      },
+      {
+        "scope": "xvco",
+        "net": "aout",
+        "kind": "one_way",
+        "inject": 1.0542240750999717e-13,
+        "load": 0.0,
+        "v_op": 9.842403e-08,
+        "driver": "xinv12.out",
+        "attaches": [
+          {
+            "label": "xinv12.out",
+            "kind": "pin",
+            "i_inject_a": 8.675894e-16,
+            "g_s": 0.002493833,
+            "g_dc_s": 0.002493833,
+            "ideal": false,
+            "note": ""
+          },
+          {
+            "label": "cout",
+            "kind": "capacitor",
+            "i_inject_a": 0.0,
+            "g_s": 0.0,
+            "g_dc_s": 0.0,
+            "ideal": false,
+            "note": ""
+          },
+          {
+            "label": "outside",
+            "kind": "parent",
+            "i_inject_a": 0,
+            "g_s": 0,
+            "g_dc_s": 0,
+            "ideal": false,
+            "note": ""
+          }
+        ],
+        "reason": "both below the 1% threshold"
+      },
+      {
+        "scope": "xvco",
+        "net": "cont",
+        "kind": "one_way",
+        "inject": 2.4282969696969695e-17,
+        "load": 0.0,
+        "v_op": 1.8495,
+        "driver": "outside",
+        "attaches": [
+          {
+            "label": "xinv1.co",
+            "kind": "pin",
+            "i_inject_a": 0.0,
+            "g_s": 0.0,
+            "g_dc_s": 0.0,
+            "ideal": false,
+            "note": ""
+          },
+          {
+            "label": "xinv2.co",
+            "kind": "pin",
+            "i_inject_a": 0.0,
+            "g_s": 0.0,
+            "g_dc_s": 0.0,
+            "ideal": false,
+            "note": ""
+          },
+          {
+            "label": "xinv3.co",
+            "kind": "pin",
+            "i_inject_a": 0.0,
+            "g_s": 0.0,
+            "g_dc_s": 0.0,
+            "ideal": false,
+            "note": ""
+          },
+          {
+            "label": "xinv4.co",
+            "kind": "pin",
+            "i_inject_a": 0.0,
+            "g_s": 0.0,
+            "g_dc_s": 0.0,
+            "ideal": false,
+            "note": ""
+          },
+          {
+            "label": "xinv5.co",
+            "kind": "pin",
+            "i_inject_a": 0.0,
+            "g_s": 0.0,
+            "g_dc_s": 0.0,
+            "ideal": false,
+            "note": ""
+          },
+          {
+            "label": "xinv6.co",
+            "kind": "pin",
+            "i_inject_a": 0.0,
+            "g_s": 0.0,
+            "g_dc_s": 0.0,
+            "ideal": false,
+            "note": ""
+          },
+          {
+            "label": "xinv7.co",
+            "kind": "pin",
+            "i_inject_a": 0.0,
+            "g_s": 0.0,
+            "g_dc_s": 0.0,
+            "ideal": false,
+            "note": ""
+          },
+          {
+            "label": "outside",
+            "kind": "parent",
+            "i_inject_a": 1.602676e-18,
+            "g_s": 0.02,
+            "g_dc_s": 0.002857143,
+            "ideal": false,
+            "note": ""
+          }
+        ],
+        "reason": "both below the 1% threshold"
+      },
+      {
+        "scope": "xvco",
+        "net": "dd",
+        "kind": "one_way",
+        "inject": 0.0,
+        "load": 0.0,
+        "v_op": 3.3,
+        "driver": "outside",
+        "attaches": [
+          {
+            "label": "xinv1.dd",
+            "kind": "pin",
+            "i_inject_a": -0.000651489,
+            "g_s": 0.001328324,
+            "g_dc_s": 0.001328324,
+            "ideal": false,
+            "note": ""
+          },
+          {
+            "label": "xinv2.dd",
+            "kind": "pin",
+            "i_inject_a": -0.000326113,
+            "g_s": 0.001181695,
+            "g_dc_s": 0.001181695,
+            "ideal": false,
+            "note": ""
+          },
+          {
+            "label": "xinv3.dd",
+            "kind": "pin",
+            "i_inject_a": -0.000651763,
+            "g_s": 0.001328555,
+            "g_dc_s": 0.001328555,
+            "ideal": false,
+            "note": ""
+          },
+          {
+            "label": "xinv4.dd",
+            "kind": "pin",
+            "i_inject_a": -0.00065146,
+            "g_s": 0.0013283,
+            "g_dc_s": 0.0013283,
+            "ideal": false,
+            "note": ""
+          },
+          {
+            "label": "xinv5.dd",
+            "kind": "pin",
+            "i_inject_a": -0.000651492,
+            "g_s": 0.001328327,
+            "g_dc_s": 0.001328327,
+            "ideal": false,
+            "note": ""
+          },
+          {
+            "label": "xinv6.dd",
+            "kind": "pin",
+            "i_inject_a": -0.000651488,
+            "g_s": 0.001328324,
+            "g_dc_s": 0.001328324,
+            "ideal": false,
+            "note": ""
+          },
+          {
+            "label": "xinv7.dd",
+            "kind": "pin",
+            "i_inject_a": -0.000651489,
+            "g_s": 0.001328324,
+            "g_dc_s": 0.001328324,
+            "ideal": false,
+            "note": ""
+          },
+          {
+            "label": "xinv11.dd",
+            "kind": "pin",
+            "i_inject_a": -2.46604e-09,
+            "g_s": 0.001233021,
+            "g_dc_s": 0.001233021,
+            "ideal": false,
+            "note": ""
+          },
+          {
+            "label": "xinv12.dd",
+            "kind": "pin",
+            "i_inject_a": -2.42151e-10,
+            "g_s": 8.902801e-09,
+            "g_dc_s": 8.902801e-09,
+            "ideal": false,
+            "note": ""
+          },
+          {
+            "label": "outside",
+            "kind": "parent",
+            "i_inject_a": -0.00712148,
+            "g_s": 0.005170602,
+            "g_dc_s": 0.005170602,
+            "ideal": true,
+            "note": ""
+          }
+        ],
+        "reason": "held by an ideal source; nothing on it moves its voltage"
+      },
+      {
+        "scope": "xvco",
+        "net": "outm1",
+        "kind": "one_way",
+        "inject": 0.0,
+        "load": 0.0,
+        "v_op": 0.008040635,
+        "driver": "xinv1.out-",
+        "attaches": [
+          {
+            "label": "xinv1.out-",
+            "kind": "pin",
+            "i_inject_a": 0.0003257443,
+            "g_s": 4.576695e-05,
+            "g_dc_s": 4.576695e-05,
+            "ideal": false,
+            "note": ""
+          },
+          {
+            "label": "xinv2.in+",
+            "kind": "pin",
+            "i_inject_a": 0.0,
+            "g_s": 0.0,
+            "g_dc_s": 0.0,
+            "ideal": false,
+            "note": ""
+          },
+          {
+            "label": "xinv11.in",
+            "kind": "pin",
+            "i_inject_a": 0.0,
+            "g_s": 0.0,
+            "g_dc_s": 0.0,
+            "ideal": false,
+            "note": ""
+          }
+        ],
+        "reason": "both below the 1% threshold; the operating point does not balance here (largest current 326 uA), so injection is not judged, only loading"
+      },
+      {
+        "scope": "xvco",
+        "net": "outm2",
+        "kind": "two_way",
+        "inject": 2.860408073081819e-07,
+        "load": 0.29551452287823754,
+        "v_op": 3.299998,
+        "driver": "xinv11.out",
+        "attaches": [
+          {
+            "label": "xinv2.out-",
+            "kind": "pin",
+            "i_inject_a": -4.47423e-10,
+            "g_s": 0.0005172219,
+            "g_dc_s": 0.0005172219,
+            "ideal": false,
+            "note": ""
+          },
+          {
+            "label": "xinv3.in+",
+            "kind": "pin",
+            "i_inject_a": 0.0,
+            "g_s": 0.0,
+            "g_dc_s": 0.0,
+            "ideal": false,
+            "note": ""
+          },
+          {
+            "label": "xinv11.out",
+            "kind": "pin",
+            "i_inject_a": 1.652114e-09,
+            "g_s": 0.00123302,
+            "g_dc_s": 0.00123302,
+            "ideal": false,
+            "note": ""
+          },
+          {
+            "label": "xinv12.in",
+            "kind": "pin",
+            "i_inject_a": 0.0,
+            "g_s": 0.0,
+            "g_dc_s": 0.0,
+            "ideal": false,
+            "note": ""
+          }
+        ],
+        "reason": "above the 1% threshold"
+      },
+      {
+        "scope": "xvco",
+        "net": "outm3",
+        "kind": "one_way",
+        "inject": 0.0,
+        "load": 0.0,
+        "v_op": 1.042079e-07,
+        "driver": "xinv3.out-",
+        "attaches": [
+          {
+            "label": "xinv3.out-",
+            "kind": "pin",
+            "i_inject_a": 0.0003261122,
+            "g_s": 0.0007926995,
+            "g_dc_s": 0.0007926995,
+            "ideal": false,
+            "note": ""
+          },
+          {
+            "label": "xinv4.in+",
+            "kind": "pin",
+            "i_inject_a": 0.0,
+            "g_s": 0.0,
+            "g_dc_s": 0.0,
+            "ideal": false,
+            "note": ""
+          }
+        ],
+        "reason": "both below the 1% threshold; the operating point does not balance here (largest current 326 uA), so injection is not judged, only loading"
+      },
+      {
+        "scope": "xvco",
+        "net": "outm4",
+        "kind": "one_way",
+        "inject": 0.0,
+        "load": 0.0,
+        "v_op": 0.008994023,
+        "driver": "xinv4.out-",
+        "attaches": [
+          {
+            "label": "xinv4.out-",
+            "kind": "pin",
+            "i_inject_a": 0.0003257006,
+            "g_s": 4.576441e-05,
+            "g_dc_s": 4.576441e-05,
+            "ideal": false,
+            "note": ""
+          },
+          {
+            "label": "xinv5.in+",
+            "kind": "pin",
+            "i_inject_a": 0.0,
+            "g_s": 0.0,
+            "g_dc_s": 0.0,
+            "ideal": false,
+            "note": ""
+          }
+        ],
+        "reason": "both below the 1% threshold; the operating point does not balance here (largest current 326 uA), so injection is not judged, only loading"
+      },
+      {
+        "scope": "xvco",
+        "net": "outm5",
+        "kind": "one_way",
+        "inject": 0.0,
+        "load": 0.0,
+        "v_op": 0.007928698,
+        "driver": "xinv5.out-",
+        "attaches": [
+          {
+            "label": "xinv5.out-",
+            "kind": "pin",
+            "i_inject_a": 0.0003257494,
+            "g_s": 4.576727e-05,
+            "g_dc_s": 4.576727e-05,
+            "ideal": false,
+            "note": ""
+          },
+          {
+            "label": "xinv6.in+",
+            "kind": "pin",
+            "i_inject_a": 0.0,
+            "g_s": 0.0,
+            "g_dc_s": 0.0,
+            "ideal": false,
+            "note": ""
+          }
+        ],
+        "reason": "both below the 1% threshold; the operating point does not balance here (largest current 326 uA), so injection is not judged, only loading"
+      },
+      {
+        "scope": "xvco",
+        "net": "outm6",
+        "kind": "one_way",
+        "inject": 0.0,
+        "load": 0.0,
+        "v_op": 0.008053716,
+        "driver": "xinv6.out-",
+        "attaches": [
+          {
+            "label": "xinv6.out-",
+            "kind": "pin",
+            "i_inject_a": 0.0003257437,
+            "g_s": 4.576692e-05,
+            "g_dc_s": 4.576692e-05,
+            "ideal": false,
+            "note": ""
+          },
+          {
+            "label": "xinv7.in+",
+            "kind": "pin",
+            "i_inject_a": 0.0,
+            "g_s": 0.0,
+            "g_dc_s": 0.0,
+            "ideal": false,
+            "note": ""
+          }
+        ],
+        "reason": "both below the 1% threshold; the operating point does not balance here (largest current 326 uA), so injection is not judged, only loading"
+      },
+      {
+        "scope": "xvco",
+        "net": "outm7",
+        "kind": "one_way",
+        "inject": 0.0,
+        "load": 0.0,
+        "v_op": 0.008038853,
+        "driver": "xinv7.out-",
+        "attaches": [
+          {
+            "label": "xinv1.in+",
+            "kind": "pin",
+            "i_inject_a": 0.0,
+            "g_s": 0.0,
+            "g_dc_s": 0.0,
+            "ideal": false,
+            "note": ""
+          },
+          {
+            "label": "xinv7.out-",
+            "kind": "pin",
+            "i_inject_a": 0.0003257443,
+            "g_s": 4.576696e-05,
+            "g_dc_s": 4.576696e-05,
+            "ideal": false,
+            "note": ""
+          }
+        ],
+        "reason": "both below the 1% threshold; the operating point does not balance here (largest current 326 uA), so injection is not judged, only loading"
+      },
+      {
+        "scope": "xvco",
+        "net": "outp1",
+        "kind": "one_way",
+        "inject": 0.0,
+        "load": 0.0,
+        "v_op": 0.008040315,
+        "driver": "xinv1.out+",
+        "attaches": [
+          {
+            "label": "xinv1.out+",
+            "kind": "pin",
+            "i_inject_a": 0.0003257443,
+            "g_s": 4.576695e-05,
+            "g_dc_s": 4.576695e-05,
+            "ideal": false,
+            "note": ""
+          },
+          {
+            "label": "xinv2.in-",
+            "kind": "pin",
+            "i_inject_a": 0.0,
+            "g_s": 0.0,
+            "g_dc_s": 0.0,
+            "ideal": false,
+            "note": ""
+          }
+        ],
+        "reason": "both below the 1% threshold; the operating point does not balance here (largest current 326 uA), so injection is not judged, only loading"
+      },
+      {
+        "scope": "xvco",
+        "net": "outp2",
+        "kind": "one_way",
+        "inject": 0.0,
+        "load": 0.0,
+        "v_op": 1.04208e-07,
+        "driver": "xinv2.out+",
+        "attaches": [
+          {
+            "label": "xinv2.out+",
+            "kind": "pin",
+            "i_inject_a": 0.0003261122,
+            "g_s": 0.0007926992,
+            "g_dc_s": 0.0007926992,
+            "ideal": false,
+            "note": ""
+          },
+          {
+            "label": "xinv3.in-",
+            "kind": "pin",
+            "i_inject_a": 0.0,
+            "g_s": 0.0,
+            "g_dc_s": 0.0,
+            "ideal": false,
+            "note": ""
+          }
+        ],
+        "reason": "both below the 1% threshold; the operating point does not balance here (largest current 326 uA), so injection is not judged, only loading"
+      },
+      {
+        "scope": "xvco",
+        "net": "outp3",
+        "kind": "one_way",
+        "inject": 0.0,
+        "load": 0.0,
+        "v_op": 0.01009131,
+        "driver": "xinv3.out+",
+        "attaches": [
+          {
+            "label": "xinv3.out+",
+            "kind": "pin",
+            "i_inject_a": 0.0003256504,
+            "g_s": 4.576172e-05,
+            "g_dc_s": 4.576172e-05,
+            "ideal": false,
+            "note": ""
+          },
+          {
+            "label": "xinv4.in-",
+            "kind": "pin",
+            "i_inject_a": 0.0,
+            "g_s": 0.0,
+            "g_dc_s": 0.0,
+            "ideal": false,
+            "note": ""
+          }
+        ],
+        "reason": "both below the 1% threshold; the operating point does not balance here (largest current 326 uA), so injection is not judged, only loading"
+      },
+      {
+        "scope": "xvco",
+        "net": "outp4",
+        "kind": "one_way",
+        "inject": 0.0,
+        "load": 0.0,
+        "v_op": 0.007711716,
+        "driver": "xinv4.out+",
+        "attaches": [
+          {
+            "label": "xinv4.out+",
+            "kind": "pin",
+            "i_inject_a": 0.0003257593,
+            "g_s": 4.576789e-05,
+            "g_dc_s": 4.576789e-05,
+            "ideal": false,
+            "note": ""
+          },
+          {
+            "label": "xinv5.in-",
+            "kind": "pin",
+            "i_inject_a": 0.0,
+            "g_s": 0.0,
+            "g_dc_s": 0.0,
+            "ideal": false,
+            "note": ""
+          }
+        ],
+        "reason": "both below the 1% threshold; the operating point does not balance here (largest current 326 uA), so injection is not judged, only loading"
+      },
+      {
+        "scope": "xvco",
+        "net": "outp5",
+        "kind": "one_way",
+        "inject": 0.0,
+        "load": 0.0,
+        "v_op": 0.008089801,
+        "driver": "xinv5.out+",
+        "attaches": [
+          {
+            "label": "xinv5.out+",
+            "kind": "pin",
+            "i_inject_a": 0.000325742,
+            "g_s": 4.576682e-05,
+            "g_dc_s": 4.576682e-05,
+            "ideal": false,
+            "note": ""
+          },
+          {
+            "label": "xinv6.in-",
+            "kind": "pin",
+            "i_inject_a": 0.0,
+            "g_s": 0.0,
+            "g_dc_s": 0.0,
+            "ideal": false,
+            "note": ""
+          }
+        ],
+        "reason": "both below the 1% threshold; the operating point does not balance here (largest current 326 uA), so injection is not judged, only loading"
+      },
+      {
+        "scope": "xvco",
+        "net": "outp6",
+        "kind": "one_way",
+        "inject": 0.0,
+        "load": 0.0,
+        "v_op": 0.008033447,
+        "driver": "xinv6.out+",
+        "attaches": [
+          {
+            "label": "xinv6.out+",
+            "kind": "pin",
+            "i_inject_a": 0.0003257446,
+            "g_s": 4.576697e-05,
+            "g_dc_s": 4.576697e-05,
+            "ideal": false,
+            "note": ""
+          },
+          {
+            "label": "xinv7.in-",
+            "kind": "pin",
+            "i_inject_a": 0.0,
+            "g_s": 0.0,
+            "g_dc_s": 0.0,
+            "ideal": false,
+            "note": ""
+          }
+        ],
+        "reason": "both below the 1% threshold; the operating point does not balance here (largest current 326 uA), so injection is not judged, only loading"
+      },
+      {
+        "scope": "xvco",
+        "net": "outp7",
+        "kind": "one_way",
+        "inject": 0.0,
+        "load": 0.0,
+        "v_op": 0.008041403,
+        "driver": "xinv7.out+",
+        "attaches": [
+          {
+            "label": "xinv1.in-",
+            "kind": "pin",
+            "i_inject_a": 0.0,
+            "g_s": 0.0,
+            "g_dc_s": 0.0,
+            "ideal": false,
+            "note": ""
+          },
+          {
+            "label": "xinv7.out+",
+            "kind": "pin",
+            "i_inject_a": 0.0003257442,
+            "g_s": 4.576695e-05,
+            "g_dc_s": 4.576695e-05,
+            "ideal": false,
+            "note": ""
+          }
+        ],
+        "reason": "both below the 1% threshold; the operating point does not balance here (largest current 326 uA), so injection is not judged, only loading"
+      },
+      {
+        "scope": "xvco",
+        "net": "ss",
+        "kind": "one_way",
+        "inject": 0.0,
+        "load": 0.0,
+        "v_op": 0.0,
+        "driver": "vss",
+        "attaches": [
+          {
+            "label": "vss",
+            "kind": "vsource",
+            "i_inject_a": 0.0,
+            "g_s": 0.0,
+            "g_dc_s": 0.0,
+            "ideal": true,
+            "note": ""
+          },
+          {
+            "label": "xinv1.ss",
+            "kind": "pin",
+            "i_inject_a": 1.535064e-10,
+            "g_s": 2.152682e-08,
+            "g_dc_s": 2.152682e-08,
+            "ideal": false,
+            "note": ""
+          },
+          {
+            "label": "xinv2.ss",
+            "kind": "pin",
+            "i_inject_a": 1.553102e-09,
+            "g_s": 0.0007469732,
+            "g_dc_s": 0.0007469732,
+            "ideal": false,
+            "note": ""
+          },
+          {
+            "label": "xinv3.ss",
+            "kind": "pin",
+            "i_inject_a": 1.543152e-10,
+            "g_s": 0.0007469369,
+            "g_dc_s": 0.0007469369,
+            "ideal": false,
+            "note": ""
+          },
+          {
+            "label": "xinv4.ss",
+            "kind": "pin",
+            "i_inject_a": 1.534229e-10,
+            "g_s": 2.090789e-08,
+            "g_dc_s": 2.090789e-08,
+            "ideal": false,
+            "note": ""
+          },
+          {
+            "label": "xinv5.ss",
+            "kind": "pin",
+            "i_inject_a": 1.535147e-10,
+            "g_s": 2.160478e-08,
+            "g_dc_s": 2.160478e-08,
+            "ideal": false,
+            "note": ""
+          },
+          {
+            "label": "xinv6.ss",
+            "kind": "pin",
+            "i_inject_a": 1.535055e-10,
+            "g_s": 2.151932e-08,
+            "g_dc_s": 2.151932e-08,
+            "ideal": false,
+            "note": ""
+          },
+          {
+            "label": "xinv7.ss",
+            "kind": "pin",
+            "i_inject_a": 1.535065e-10,
+            "g_s": 2.152766e-08,
+            "g_dc_s": 2.152766e-08,
+            "ideal": false,
+            "note": ""
+          }
+        ],
+        "reason": "held by an ideal source; nothing on it moves its voltage"
+      },
+      {
+        "scope": "xvco",
+        "net": "sub",
+        "kind": "one_way",
+        "inject": 0.0,
+        "load": 0.0,
+        "v_op": 0.0,
+        "driver": "ve",
+        "attaches": [
+          {
+            "label": "ve",
+            "kind": "vsource",
+            "i_inject_a": 0.0,
+            "g_s": 0.0,
+            "g_dc_s": 0.0,
+            "ideal": true,
+            "note": ""
+          },
+          {
+            "label": "xinv1.sub",
+            "kind": "pin",
+            "i_inject_a": 3.248253e-14,
+            "g_s": 8.080396e-12,
+            "g_dc_s": 8.080396e-12,
+            "ideal": false,
+            "note": ""
+          },
+          {
+            "label": "xinv2.sub",
+            "kind": "pin",
+            "i_inject_a": 6.600596e-12,
+            "g_s": 8.069594e-12,
+            "g_dc_s": 8.069594e-12,
+            "ideal": false,
+            "note": ""
+          },
+          {
+            "label": "xinv3.sub",
+            "kind": "pin",
+            "i_inject_a": 2.037666e-14,
+            "g_s": 8.085298e-12,
+            "g_dc_s": 8.085298e-12,
+            "ideal": false,
+            "note": ""
+          },
+          {
+            "label": "xinv4.sub",
+            "kind": "pin",
+            "i_inject_a": 3.37424e-14,
+            "g_s": 8.079998e-12,
+            "g_dc_s": 8.079998e-12,
+            "ideal": false,
+            "note": ""
+          },
+          {
+            "label": "xinv5.sub",
+            "kind": "pin",
+            "i_inject_a": 3.235656e-14,
+            "g_s": 8.080437e-12,
+            "g_dc_s": 8.080437e-12,
+            "ideal": false,
+            "note": ""
+          },
+          {
+            "label": "xinv6.sub",
+            "kind": "pin",
+            "i_inject_a": 3.249506e-14,
+            "g_s": 8.080392e-12,
+            "g_dc_s": 8.080392e-12,
+            "ideal": false,
+            "note": ""
+          },
+          {
+            "label": "xinv7.sub",
+            "kind": "pin",
+            "i_inject_a": 3.248113e-14,
+            "g_s": 8.080396e-12,
+            "g_dc_s": 8.080396e-12,
+            "ideal": false,
+            "note": ""
+          },
+          {
+            "label": "xinv11.sub",
+            "kind": "pin",
+            "i_inject_a": 3.300298e-12,
+            "g_s": 2.011599e-12,
+            "g_dc_s": 2.011599e-12,
+            "ideal": false,
+            "note": ""
+          },
+          {
+            "label": "xinv12.sub",
+            "kind": "pin",
+            "i_inject_a": 1.029905e-19,
+            "g_s": 2.092792e-12,
+            "g_dc_s": 2.092792e-12,
+            "ideal": false,
+            "note": ""
+          }
+        ],
+        "reason": "held by an ideal source; nothing on it moves its voltage"
+      },
+      {
+        "scope": "xvco",
+        "net": "well",
+        "kind": "one_way",
+        "inject": 0.0,
+        "load": 0.0,
+        "v_op": 3.3,
+        "driver": "vpe",
+        "attaches": [
+          {
+            "label": "vpe",
+            "kind": "vsource",
+            "i_inject_a": 0.0,
+            "g_s": 0.0,
+            "g_dc_s": 0.0,
+            "ideal": true,
+            "note": ""
+          },
+          {
+            "label": "xinv1.well",
+            "kind": "pin",
+            "i_inject_a": -6.58532e-12,
+            "g_s": 4.054129e-12,
+            "g_dc_s": 4.054129e-12,
+            "ideal": false,
+            "note": ""
+          },
+          {
+            "label": "xinv2.well",
+            "kind": "pin",
+            "i_inject_a": -3.3007e-12,
+            "g_s": 4.081191e-12,
+            "g_dc_s": 4.081191e-12,
+            "ideal": false,
+            "note": ""
+          },
+          {
+            "label": "xinv3.well",
+            "kind": "pin",
+            "i_inject_a": -6.59131e-12,
+            "g_s": 4.054129e-12,
+            "g_dc_s": 4.054129e-12,
+            "ideal": false,
+            "note": ""
+          },
+          {
+            "label": "xinv4.well",
+            "kind": "pin",
+            "i_inject_a": -6.58469e-12,
+            "g_s": 4.054129e-12,
+            "g_dc_s": 4.054129e-12,
+            "ideal": false,
+            "note": ""
+          },
+          {
+            "label": "xinv5.well",
+            "kind": "pin",
+            "i_inject_a": -6.58538e-12,
+            "g_s": 4.054129e-12,
+            "g_dc_s": 4.054129e-12,
+            "ideal": false,
+            "note": ""
+          },
+          {
+            "label": "xinv6.well",
+            "kind": "pin",
+            "i_inject_a": -6.58531e-12,
+            "g_s": 4.054129e-12,
+            "g_dc_s": 4.054129e-12,
+            "ideal": false,
+            "note": ""
+          },
+          {
+            "label": "xinv7.well",
+            "kind": "pin",
+            "i_inject_a": -6.58532e-12,
+            "g_s": 4.054129e-12,
+            "g_dc_s": 4.054129e-12,
+            "ideal": false,
+            "note": ""
+          },
+          {
+            "label": "xinv11.well",
+            "kind": "pin",
+            "i_inject_a": -2.05413e-18,
+            "g_s": 2.054127e-12,
+            "g_dc_s": 2.054127e-12,
+            "ideal": false,
+            "note": ""
+          },
+          {
+            "label": "xinv12.well",
+            "kind": "pin",
+            "i_inject_a": -3.3024e-12,
+            "g_s": 2.092792e-12,
+            "g_dc_s": 2.092792e-12,
+            "ideal": false,
+            "note": ""
+          }
+        ],
+        "reason": "held by an ideal source; nothing on it moves its voltage"
+      }
     ]
   }
 }
