@@ -127,10 +127,18 @@ DC_N=$(grep -oE 'dc checks=[0-9]+' "$UVMS" | head -1 | cut -d= -f2)
 DC_F=$(grep -oE 'dc checks=[0-9]+ failed=[0-9]+' "$UVMS" | head -1 | sed 's/.*failed=//')
 AC_N=$(grep -oE 'ac checks=[0-9]+' "$UVMS" | head -1 | cut -d= -f2)
 AC_F=$(grep -oE 'ac checks=[0-9]+ failed=[0-9]+' "$UVMS" | head -1 | sed 's/.*failed=//')
-W_DB=$(grep -oE 'worst [0-9.]+ dB' "$UVMS" | head -1 | awk '{print $2}')
-T_DB=$(grep -oE 'tol [0-9.]+ dB' "$UVMS" | head -1 | awk '{print $2}')
-W_DEG=$(grep -oE 'worst [0-9.]+ deg' "$UVMS" | head -1 | awk '{print $2}')
-T_DEG=$(grep -oE 'tol [0-9.]+ deg' "$UVMS" | head -1 | awk '{print $2}')
+# Two summary forms: older "worst 0.07 dB ... tol 0.25 dB", and current
+# "worst gain err -0.0065 dB at f = ... (tol 0.2500) | worst phase err
+# -1.7773 deg at f = ... (tol 4.0000)". The current values are signed and its
+# tolerances carry no unit, so each tolerance is read from its own half
+# (up to the next '|'; the line also starts with a UVM_INFO prefix).
+NUM='-?[0-9][0-9.eE+-]*'
+GAIN_PART=$(grep -m1 -oE "worst (gain err )?$NUM dB[^|]*" "$UVMS")
+PHASE_PART=$(grep -m1 -oE "worst (phase err )?$NUM deg[^|]*" "$UVMS")
+W_DB=$(printf '%s\n' "$GAIN_PART" | grep -oE -e "$NUM dB" | head -1 | awk '{print $1}')
+T_DB=$(printf '%s\n' "$GAIN_PART" | grep -oE "tol $NUM" | head -1 | awk '{print $2}')
+W_DEG=$(printf '%s\n' "$PHASE_PART" | grep -oE -e "$NUM deg" | head -1 | awk '{print $1}')
+T_DEG=$(printf '%s\n' "$PHASE_PART" | grep -oE "tol $NUM" | head -1 | awk '{print $2}')
 say "${DC_N:-?} DC checks (${DC_F:-?} failed) and ${AC_N:-?} AC checks (${AC_F:-?} failed): 41 DC"
 say "goldens and 10 AC goldens plus a constrained-random tail -- worst"
 say "magnitude error ${W_DB:-?} dB against a ${T_DB:-?} dB tolerance, worst phase"

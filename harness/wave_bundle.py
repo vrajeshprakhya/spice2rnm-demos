@@ -34,6 +34,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+from model_consts import first_pole_hz
 from wave_page import write_page
 
 HOME = Path.home()
@@ -91,7 +92,7 @@ def settle_time(rnm):
     """10 time constants of the slower pole, read from the model file: the
     start-up allowance prbs_vcd.py and prbs_sweep2.py score from."""
     src = Path(rnm).read_text()
-    pole = float(re.search(r"poles \(Hz\): \[([0-9.eE+-]+)", src).group(1))
+    pole = first_pole_hz(src)
     return 10 / (2 * math.pi * pole)
 
 
