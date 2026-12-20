@@ -74,3 +74,7 @@ $GUARD "$XEZIM" --max-time "$MAX_TIME" -DUVM_NO_DPI \
     top_pll_analog_loop_ms.sv \
     +UVM_NO_RELNOTES "$@" \
   2>&1 | grep -v 'compile-progress\|degraded to null\|not representable\|dpiexport'
+
+# The exit status of a pipeline is the filter's, not the simulator's:
+# pass the simulator's on, so a compile or elaboration error fails the run.
+exit ${PIPESTATUS[0]}
