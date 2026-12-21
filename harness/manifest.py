@@ -3,6 +3,7 @@
 
     python3 harness/manifest.py write  --demo NAME --out DIR [--wall S] [--s2r DIR]
                                        [--extra DIR ...] [--dest FILE]
+                                       [--demos-commit SHA] [--spice2rnm-commit SHA]
     python3 harness/manifest.py compare A/manifest.json B/manifest.json
 
 `write` reads what spice2rnm already left in DIR (every result.json, the
@@ -31,8 +32,10 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-WHY = re.compile(r"(block function from MEASUREMENT[^\n]*|not scored on edge timing[^\n]*)")
-SB = re.compile(r"\[(?:SB_SUMMARY|SYS_SB\w*)\]\s+(\w+) checks=(\d+) failed=(\d+)"
+WHY = re.compile(r"(block function from MEASUREMENT[^\n]*|not scored on edge timing[^\n]*"
+                 r"|clock from MEASUREMENT not proposal[^\n]*"
+                 r"|clock reduced from [^\n]*|clock RAISED from [^\n]*)")
+SB = re.compile(r"\[(?:SB_SUMMARY|SYS_SB\w*)\]\s+([\w-]+) checks=(\d+) failed=(\d+)"
                 r"(?: inconclusive=(\d+))?")
 COV_ALL = re.compile(r"\[COV_SUMMARY\] every expected bin hit \((\d+) of (\d+)\)")
 COV_MISS = re.compile(r"\[COV_SUMMARY\][^\n]*never hit[^\n]*")
@@ -85,12 +88,23 @@ def _form_from_text(r: dict):
     return m.group(1) if m else None
 
 
+def _slug(text):
+    """A model's own description as a form name like the others':
+    'exact event-driven two-port Norton RC model' -> 'two_port_norton_rc'."""
+    if not text:
+        return None
+    words = [w for w in re.split(r"[^0-9A-Za-z]+", text.lower())
+             if w and w not in ("exact", "event", "driven", "model", "generated", "a", "an", "the")]
+    return "_".join(words) or None
+
+
 def _block_entry(r: dict, form=None) -> dict:
     why = sorted({m.group(1)[:240] for w in (r.get("warnings") or [])
                   for m in [WHY.search(str(w))] if m})
     return {
         "module": r.get("module_name"),
-        "model_form": r.get("model_form") or form or _form_from_text(r),
+        "model_form": r.get("model_form") or form or _slug(_form_from_text(r)),
+        "model_desc": _form_from_text(r),
         "success": r.get("success"),
         "why": why,
         "timing_clock_hz": r.get("timing_clock_hz"),
@@ -137,8 +151,15 @@ def _blocks(out: Path) -> tuple:
         if not argv:
             argv = (d.get("meta") or {}).get("argv") or []
         rel = str(rp.parent.relative_to(out)) or "."
-        if d.get("result_type") == "PipelineResult":
+        rtype = d.get("result_type") or ""
+        if rtype == "PipelineResult":
             blocks.setdefault(rel, _block_entry(r))
+        elif r.get("module_name") and not r.get("block_results"):
+            # A single-model result of another kind (CodePhasePipelineResult,
+            # ...): the kind is its form unless the model says otherwise.
+            kind = re.sub(r"(Pipeline)?Result$", "", rtype)
+            kind = re.sub(r"(?<!^)(?=[A-Z])", "_", kind).lower() or None
+            blocks.setdefault(rel, _block_entry(r, kind))
         else:
             for k, v in _inner_blocks(r, rel).items():
                 blocks.setdefault(k, v)
@@ -184,6 +205,18 @@ def _envs(dirs) -> dict:
     return envs
 
 
+def _tilde(x):
+    """Home as ~, so a manifest reads the same from any account."""
+    home = str(Path.home())
+    if isinstance(x, str):
+        return "~" + x[len(home):] if x == home or x.startswith(home + "/") else x
+    if isinstance(x, list):
+        return [_tilde(v) for v in x]
+    if isinstance(x, dict):
+        return {k: _tilde(v) for k, v in x.items()}
+    return x
+
+
 def write(args) -> int:
     out = Path(args.out).resolve()
     s2r = Path(args.s2r).expanduser().resolve()
@@ -193,9 +226,13 @@ def write(args) -> int:
         "demo": args.demo,
         "written_utc": datetime.now(timezone.utc).isoformat(),
         "out_dir": str(out),
-        "spice2rnm_commit": _git(s2r, "rev-parse", "HEAD"),
+        # The commits the demo RAN at, when the demo passes them (it reads
+        # them at its start); else the checkouts' HEAD now, which a manifest
+        # written after the fact gets wrong if either has moved since.
+        "spice2rnm_commit": args.spice2rnm_commit or _git(s2r, "rev-parse", "HEAD"),
         "spice2rnm_dirty": bool(_git(s2r, "status", "--porcelain", "--untracked-files=no")),
-        "demos_commit": _git(here, "rev-parse", "HEAD"),
+        "demos_commit": args.demos_commit or _git(here, "rev-parse", "HEAD"),
+        "commits_from": "the demo's start" if args.demos_commit else "HEAD when written",
         "argv": argv,
         "nets": _nets_mode(argv, s2r),
         "wall_s": args.wall,
@@ -205,7 +242,7 @@ def write(args) -> int:
     }
     path = Path(args.dest).resolve() if args.dest else out / "manifest.json"
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(man, indent=2) + "\n")
+    path.write_text(json.dumps(_tilde(man), indent=2) + "\n")
     print("manifest: %s (%d block(s), %d environment(s))"
           % (path, len(blocks), len(man["uvm_ms"])))
     return 0
@@ -265,6 +302,8 @@ def main(argv=None) -> int:
     w.add_argument("--s2r", default=str(Path.home() / "spice2rnm"))
     w.add_argument("--extra", nargs="*", help="more directories holding UVM-MS run logs")
     w.add_argument("--dest", default=None, help="where to write it (default OUT/manifest.json)")
+    w.add_argument("--demos-commit", default=None, help="the demos commit the run used")
+    w.add_argument("--spice2rnm-commit", default=None, help="the spice2rnm commit the run used")
     c = sub.add_parser("compare")
     c.add_argument("a")
     c.add_argument("b")

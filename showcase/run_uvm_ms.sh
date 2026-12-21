@@ -157,7 +157,7 @@ for case_dir in "$HERE"/*/; do
       echo "Written by showcase/run_uvm_ms.sh at $(date -u +%Y-%m-%dT%H:%M:%SZ)."
     fi
     echo "xezim: $(xezim_id)"
-    echo "UVM:   $UVM_SRC"
+    echo "UVM:   ${UVM_SRC/#"$HOME"/\~}"
     echo
     echo "The time is the simulator's own [PHASE] total from each log, not wall clock."
     echo
