@@ -15,9 +15,9 @@ module ro_vco #(
   parameter int  JITTER_SEED = 1,                // LCG seed for reproducible jitter
   parameter real VDD = 3.3                       // V, swing fallback for unconnected supply
 ) (
-  output wreal   aout_v,
+  output s2r_nets_pkg::s2r_v   aout_v,
   input  wreal   cont_v,
-  input  wreal   dd_v
+  input  s2r_nets_pkg::s2r_v   dd_v
 );
 
   logic clk;

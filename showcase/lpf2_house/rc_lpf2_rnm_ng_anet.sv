@@ -8,16 +8,45 @@
 // ng_anet is declared by ng_ams_pkg, which is not generated here --
 // it belongs to the model library this wrapper joins. The
 // core stays plain `real` and compiles without either.
-module rc_lpf2_rnm_ng_anet import ng_ams_pkg::*; (input ng_anet ain, output ng_anet aout);
+//
+// Two-way Norton ports are exposed alongside the scalar ng_anet boundary.
+// Wire (aout_g, aout_j) to a downstream Norton block for dynamic outside
+// loading, or set G_LOAD/V_LOAD for a static load (0 = open-load).
+// Override G_SRC = 0 when driving externally via (ain_g, ain_j),
+// or 1/R_s for a finite source resistance on ain.
+// Unconnected Norton ports leave the scalar boundary backwards-compatible.
+module rc_lpf2_rnm_ng_anet import ng_ams_pkg::*; #(
+  parameter real G_SRC  = 1.0e4,
+  parameter real G_LOAD = 0.0,
+  parameter real V_LOAD = 0.0
+) (
+  input  ng_anet ain,
+  output ng_anet aout,
+  inout  s2r_nets_pkg::s2r_g ain_g,
+  inout  s2r_nets_pkg::s2r_j ain_j,
+  inout  s2r_nets_pkg::s2r_g aout_g,
+  inout  s2r_nets_pkg::s2r_j aout_j
+);
 
-  // Net -> variable, so the core's `input real` can take it.
-  real in_r;
+  // House/wreal net -> Norton source on (ain_g, ain_j); set G_SRC = 0.0
+  // when driving externally through (ain_g, ain_j), or 1/R_s for finite R_s.
+  real in_r = 0.0;
   always @(ain) in_r = ain;
+  assign ain_g = G_SRC;
+  assign ain_j = G_SRC * in_r;
 
-  // Variable -> net on the way back out.
-  real out_r;
+  // Norton output (aout_g, aout_j) carries outside loading into the core
+  // (static via G_LOAD/V_LOAD, or dynamic via external drivers on aout_g/aout_j).
+  // Scalar aout always observes the loaded node voltage.
+  real out_r = 0.0;
+  assign aout_g = G_LOAD;
+  assign aout_j = G_LOAD * V_LOAD;
+  always @(aout_g or aout_j) begin
+    if (aout_g != 0.0 || $realtime > 0.0)
+      out_r = s2r_nets_pkg::node_v(aout_g, aout_j, out_r);
+  end
   assign aout = out_r;
 
-  rc_lpf2_rnm u_rnm (.in_val(in_r), .out_val(out_r));
+  rc_lpf2_rnm u_rnm (.in_val_g(ain_g), .in_val_j(ain_j), .out_val_g(aout_g), .out_val_j(aout_j));
 
 endmodule : rc_lpf2_rnm_ng_anet

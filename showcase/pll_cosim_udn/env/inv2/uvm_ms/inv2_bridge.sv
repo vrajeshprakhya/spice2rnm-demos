@@ -35,6 +35,7 @@ module inv2_bridge import s2r_nets_pkg::*; (
       case (k)
         0: return top.u_dut.u_rnm_2.domain_reported;
         1: return top.u_dut.u_rnm_2.slew_reported;
+        2: return top.u_dut.u_rnm_5.load_clamp_reported;
         default: return 1'b0;
       endcase
     endfunction

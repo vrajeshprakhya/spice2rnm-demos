@@ -408,6 +408,13 @@ def race_system(cfg, rundir, outdir):
     label, base = cfg["label"], rundir / cfg["dir"]
     halves = {h: base / h for h in ("golden", "model")}
     models = [rundir / m for m in cfg["models"]]
+    # Under --nets udn (spice2rnm's default since its #149, so pll_cosim too)
+    # the models' nets come from s2r_nets_pkg, which xezim must compile before
+    # them. The run says which form it is: the package sits beside
+    # netlist_top.sv only under udn. Without it the model half exits 1.
+    pkg = models[0].parent / "s2r_nets_pkg.sv"
+    if pkg.is_file() and pkg not in models:
+        models.insert(0, pkg)
     need = [BRIDGE, NGLIB] + models
     for d in halves.values():
         need += [d / cfg["tb"], d / "boundary.log"]

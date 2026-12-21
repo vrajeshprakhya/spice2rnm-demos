@@ -35,10 +35,9 @@
 module cpump (
   input  logic  pupb,
   input  logic  pdn,
-  input  wreal   dra_v,
-  output wreal   dra_i,
-  output wreal   dra_g,
-  input  wreal   dd_v   // unused: the measured characteristic is one I(V) table per control state; no dependence on this pin was characterised
+  inout  s2r_nets_pkg::s2r_g   dra_g,
+  inout  s2r_nets_pkg::s2r_j   dra_j,
+  input  s2r_nets_pkg::s2r_v   dd_v   // unused: the measured characteristic is one I(V) table per control state; no dependence on this pin was characterised
 );
 
   // bit0=pdn, bit1=pupb -- the deck's own gate pins, in the bit order the
@@ -47,11 +46,22 @@ module cpump (
   // second one, the boundary having already applied it.
   logic [1:0] ctl;
   assign ctl = {pupb, pdn};
-  // always_comb assigns a variable and these ports are nets, so
-  // each value is computed into a variable and assigned onto the port.
-  real dra_i__d, dra_g__d;
-  assign dra_i = dra_i__d;
+
+  // Norton two-way port drivers: this cell stamps its local
+  // linearization (g, j = i + g*v) onto the resolved summing nets.
+  localparam real EPS_G = 1.0e-12;
+  localparam real EPS_J = 1.0e-12;
+  localparam int  MAX_DELTA_EVALS = 16;
+  real dra_g__d = 0.0;
+  real dra_j__d = 0.0;
+  real v_held = 0.0;
+  real i_cur = 0.0;
+  real t_pub_s = -1.0;
+  int  delta_evals = 0;
+  bit  primed = 1'b0;
+  bit  pub_flush = 1'b0;
   assign dra_g = dra_g__d;
+  assign dra_j = dra_j__d;
 
   localparam int NST = 4;   // 2**2 states
   localparam int NPT = 12;   // points per characteristic
@@ -190,8 +200,37 @@ module cpump (
     return VT[s][seg_of(s, v) + 1];
   endfunction
 
-  always_comb dra_i__d = iv_of(int'(ctl), dra_v);
-  always_comb dra_g__d = gv_of(int'(ctl), dra_v);
+  always @(ctl or dra_g or dra_j) begin : cp_norton
+    real v_now, i_now, g_now, j_now, dg, dj, t_now_s;
+    if (dra_g != 0.0 || $realtime > 0.0) begin
+      v_now = s2r_nets_pkg::node_v(dra_g, dra_j, v_held);
+      i_now = iv_of(int'(ctl), v_now);
+      g_now = gv_of(int'(ctl), v_now);
+      j_now = i_now + g_now * v_now;
+      v_held = v_now;
+      i_cur = i_now;
+      dg = g_now - dra_g__d; if (dg < 0.0) dg = -dg;
+      dj = j_now - dra_j__d; if (dj < 0.0) dj = -dj;
+      if (!primed
+          || dg > EPS_G * ((g_now < 0.0 ? -g_now : g_now) + 1.0)
+          || dj > EPS_J * ((j_now < 0.0 ? -j_now : j_now) + 1.0e-9)) begin
+        t_now_s = $realtime * 1.0e-15;
+        if (primed && t_now_s == t_pub_s) begin
+          delta_evals = delta_evals + 1;
+          if (delta_evals > MAX_DELTA_EVALS)
+            $error("cpump: zero-delay Norton loop exceeded %0d deltas at t=%g (v=%g, g=%g, j=%g)",
+                   MAX_DELTA_EVALS, t_now_s, v_now, g_now, j_now);
+        end else begin
+          delta_evals = 0;
+        end
+        dra_g__d = g_now;
+        dra_j__d = j_now;
+        t_pub_s = t_now_s;
+        primed = 1'b1;
+        pub_flush <= ~pub_flush;
+      end
+    end
+  end
 
 
 `ifndef SPICE2RNM_NO_ASSERT
@@ -210,20 +249,20 @@ module cpump (
   localparam real DOMAIN_EPS = 0.0; // exact -- no stimulus here overshoots, so no margin is earned
   bit domain_reported = 1'b0;
 
-  always @(dra_v) begin : domain_check
-    a_input_domain: assert (dra_v >= DOMAIN_LO - DOMAIN_EPS && dra_v <= DOMAIN_HI + DOMAIN_EPS)
+  always @(v_held) begin : domain_check
+    a_input_domain: assert (v_held >= DOMAIN_LO - DOMAIN_EPS && v_held <= DOMAIN_HI + DOMAIN_EPS)
     else if (!domain_reported) begin
       domain_reported = 1'b1;
       $warning("%m: input %0.6g V is outside the characterized range %0.6g..%0.6g V. the table clamps at its measured end points, so this model keeps running and returns the endpoint value -- it is not extrapolating, and it is no longer evidence. Reported once.",
-               dra_v, DOMAIN_LO, DOMAIN_HI);
+               v_held, DOMAIN_LO, DOMAIN_HI);
     end
   end
 
   bit nan_reported = 1'b0;
 
-  always @(dra_i) begin : output_health
+  always @(i_cur) begin : output_health
     // NaN is the one value that is not equal to itself.
-    a_output_finite: assert (dra_i == dra_i)
+    a_output_finite: assert (i_cur == i_cur)
     else if (!nan_reported) begin
       nan_reported = 1'b1;
       $error("%m: output current is NaN -- the voltage on the driven node is not a number, so whatever integrates that node has diverged. Reported once.");

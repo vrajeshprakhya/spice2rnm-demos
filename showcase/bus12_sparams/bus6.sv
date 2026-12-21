@@ -1,5 +1,5 @@
 `timescale 1ps/1fs
-// bus6: 12-port S-parameter model (exact PWL recursive convolution on pole-residue form (see NOTE 2); nets s2r_nport_pkg::sum_net).
+// bus6: 12-port S-parameter model (exact PWL recursive convolution on pole-residue form (see NOTE 2); nets s2r_nets_pkg::s2r_g/s2r_j).
 // Time: Norton relaxation coupling step TSTEP = 5 ps (coupling choice) (see NOTE 1).
 // source: bus6.s12p (sha256 1ea1d69405bb4032c33e30309cdf2a4337f642b42051e45eba9fe969f6a2ed98)
 // model p1 = file port 1
@@ -16,10 +16,11 @@
 // model p12 = file port 12
 // verdict, rules 1-4: PASS
 // through delay 0.154 ns; 0 Hz point from physics
+// nets: s2r_nets_pkg::s2r_g/s2r_j, from ~/s2r_runs/bus12_sparams/fit/touchstone/s2r_nets_pkg.sv; compile that file first, then s2r_nport_terms.sv for the terminations
 module bus6 #(
   parameter real Z = 50.0,       // ohm, reference port impedance
   parameter real TSTEP = 5     // ps, Norton relaxation coupling step (see NOTE 1)
-) (inout s2r_nport_pkg::sum_net p1_g, inout s2r_nport_pkg::sum_net p1_j, inout s2r_nport_pkg::sum_net p2_g, inout s2r_nport_pkg::sum_net p2_j, inout s2r_nport_pkg::sum_net p3_g, inout s2r_nport_pkg::sum_net p3_j, inout s2r_nport_pkg::sum_net p4_g, inout s2r_nport_pkg::sum_net p4_j, inout s2r_nport_pkg::sum_net p5_g, inout s2r_nport_pkg::sum_net p5_j, inout s2r_nport_pkg::sum_net p6_g, inout s2r_nport_pkg::sum_net p6_j, inout s2r_nport_pkg::sum_net p7_g, inout s2r_nport_pkg::sum_net p7_j, inout s2r_nport_pkg::sum_net p8_g, inout s2r_nport_pkg::sum_net p8_j, inout s2r_nport_pkg::sum_net p9_g, inout s2r_nport_pkg::sum_net p9_j, inout s2r_nport_pkg::sum_net p10_g, inout s2r_nport_pkg::sum_net p10_j, inout s2r_nport_pkg::sum_net p11_g, inout s2r_nport_pkg::sum_net p11_j, inout s2r_nport_pkg::sum_net p12_g, inout s2r_nport_pkg::sum_net p12_j);
+) (inout s2r_nets_pkg::s2r_g p1_g, inout s2r_nets_pkg::s2r_j p1_j, inout s2r_nets_pkg::s2r_g p2_g, inout s2r_nets_pkg::s2r_j p2_j, inout s2r_nets_pkg::s2r_g p3_g, inout s2r_nets_pkg::s2r_j p3_j, inout s2r_nets_pkg::s2r_g p4_g, inout s2r_nets_pkg::s2r_j p4_j, inout s2r_nets_pkg::s2r_g p5_g, inout s2r_nets_pkg::s2r_j p5_j, inout s2r_nets_pkg::s2r_g p6_g, inout s2r_nets_pkg::s2r_j p6_j, inout s2r_nets_pkg::s2r_g p7_g, inout s2r_nets_pkg::s2r_j p7_j, inout s2r_nets_pkg::s2r_g p8_g, inout s2r_nets_pkg::s2r_j p8_j, inout s2r_nets_pkg::s2r_g p9_g, inout s2r_nets_pkg::s2r_j p9_j, inout s2r_nets_pkg::s2r_g p10_g, inout s2r_nets_pkg::s2r_j p10_j, inout s2r_nets_pkg::s2r_g p11_g, inout s2r_nets_pkg::s2r_j p11_j, inout s2r_nets_pkg::s2r_g p12_g, inout s2r_nets_pkg::s2r_j p12_j);
   real p1_dg, p1_dj;
   assign p1_g = p1_dg;
   assign p1_j = p1_dj;

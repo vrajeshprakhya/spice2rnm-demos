@@ -9,9 +9,8 @@ module lpfilt #(
   parameter real DT    = 2e-09,     // output publish refresh interval only (s) (see NOTE 2)
   parameter real VINIT = 1.8495      // initial capacitor voltage (V)
 ) (
-  output wreal   dra_v,
-  input  wreal   dra_i,
-  input  wreal   dra_g,
+  inout  s2r_nets_pkg::s2r_g   dra_g,
+  inout  s2r_nets_pkg::s2r_j   dra_j,
   output wreal   vout_v
 );
 
@@ -22,6 +21,8 @@ module lpfilt #(
   localparam int  MAX_DELTA_EVALS = 16;      // zero-delay loop cap (see NOTE 3)
   localparam int  MAX_NEWTON = 32;           // bounded Newton cap (see NOTE 3)
   localparam real N_INJ = 300.0;                // injection self-resistance (ohm)
+  localparam real G_SELF = 0.003333333333;               // Norton self-conductance (S)
+  localparam real P_JSELF_INIT = 0.003333333333;         // initial Norton current per V (S)
 
   // Precomputed g = 0 modal tables and symmetric energy matrix (see NOTE 1)
   real LAM0 [0:NC-1];
@@ -61,6 +62,7 @@ module lpfilt #(
   real i_seen, di_seen, g_seen;
   bit  in_latched;
   real v_inj_pub, dv_inj_pub, v_out_pub, dv_out_pub;
+  real j_self_pub;
   real t_pub_s;
   int  delta_evals;
   real seg_t_hit;
@@ -391,6 +393,7 @@ module lpfilt #(
   task automatic publish_outputs(input real t_now_s);
     real denom, i_solved, di_sol_c, v_inj_n, dv_inj_n, v_out_n, dv_out_n;
     real m_dv, m_out_dv, dv1, dv2, ds1, ds2;
+    real j_self_n, dj_self;
     int i;
     compute_derivs(j_h, g_h);
     denom = 1.0 + N_INJ * g_h;
@@ -403,15 +406,17 @@ module lpfilt #(
     v_inj_n = vr_dra;
     v_out_n = vc_vout;
     dv_out_n = d_vout;
+    j_self_n = (1.0 * vc_int1) * G_SELF;
+    dj_self = j_self_n - j_self_pub; if (dj_self < 0.0) dj_self = -dj_self;
     dv1 = v_inj_n - v_inj_pub; if (dv1 < 0.0) dv1 = -dv1;
     dv2 = v_out_n - v_out_pub; if (dv2 < 0.0) dv2 = -dv2;
     ds1 = dv_inj_n - dv_inj_pub; if (ds1 < 0.0) ds1 = -ds1;
     ds2 = dv_out_n - dv_out_pub; if (ds2 < 0.0) ds2 = -ds2;
-    if (!primed || dv1 > EPS_V || dv2 > EPS_V || ds1 > EPS_DV || ds2 > EPS_DV) begin
+    if (!primed || dv1 > EPS_V || dv2 > EPS_V || ds1 > EPS_DV || ds2 > EPS_DV || dj_self > 1.0e-12 * ((j_self_n < 0.0 ? -j_self_n : j_self_n) + 1.0e-9)) begin
       if (primed && t_now_s == t_pub_s) begin
         delta_evals = delta_evals + 1;
         if (delta_evals > MAX_DELTA_EVALS)
-          $error("lpfilt: zero-delay algebraic loop exceeded %0d deltas at t=%g (v_inj=%g, i_in=%g, g_in=%g)", MAX_DELTA_EVALS, t_now_s, v_inj_n, dra_i, dra_g);
+          $error("lpfilt: zero-delay algebraic loop exceeded %0d deltas at t=%g (v_inj=%g, j_in=%g, g_in=%g)", MAX_DELTA_EVALS, t_now_s, v_inj_n, dra_j, dra_g);
       end else begin
         delta_evals = 0;
       end
@@ -419,6 +424,7 @@ module lpfilt #(
       dv_inj_pub = dv_inj_n;
       v_out_pub = v_out_n;
       dv_out_pub = dv_out_n;
+      j_self_pub = j_self_n;
       t_pub_s = t_now_s;
     end
   endtask
@@ -574,25 +580,28 @@ module lpfilt #(
   bit pub_flush = 1'b0;
 
   // Unified event loop: input changes, segment crossings, noise draws, output refresh
-  always @(dra_i or dra_g or init_tick or wake_seq) begin : rc_event
+  always @(dra_j or dra_g or init_tick or wake_seq) begin : rc_event
     real t_now_s, g_new, j_new, dj_new, max_d, d_abs, h_next, dt_fs;
     bit active_now, in_changed, held;
     real j_cur, g_cur, denom, v_inj_c, i_solved, di_sol_c, v_inj_n, dv_inj_n, v_out_n, dv_out_n;
     real m_dv, m_out_dv, dv1, dv2, ds1, ds2, dq;
     real x_0, x_1, x_2;
+    real j_self_n, dj_self, dg_abs, j_scale;
     pub_flush <= ~pub_flush;
     t_now_s = $realtime * 1.0e-15;
-    g_new = (dra_g > 0.0) ? dra_g : 0.0;
-    j_new = dra_i + g_new * v_inj_pub;
+    g_new = (dra_g - G_SELF > 1.0e-14 * (G_SELF + 1.0)) ? (dra_g - G_SELF) : 0.0;
+    j_new = dra_j - j_self_pub;
     d_abs = j_new - j_h; if (d_abs < 0.0) d_abs = -d_abs;
-    held = fast_ok && primed && g_new == g_seen && 0.0 == di_seen && 0.0 == v_lo_h && 0.0 == v_hi_h
-           && (dra_i == i_seen || d_abs <= 1.0e-12 * ((j_h < 0.0) ? -j_h : j_h) + 1.0e-21);
+    dg_abs = g_new - g_seen; if (dg_abs < 0.0) dg_abs = -dg_abs;
+    j_scale = ((j_h < 0.0) ? -j_h : j_h) + ((j_self_pub < 0.0) ? -j_self_pub : j_self_pub);
+    held = fast_ok && primed && dg_abs <= 1.0e-12 * (G_SELF + g_seen + 1.0) && 0.0 == di_seen && 0.0 == v_lo_h && 0.0 == v_hi_h
+           && d_abs <= 1.0e-12 * j_scale + 1.0e-18;
     if (held && $realtime == t_last_fs) begin
       // Same instant, inputs held: a driver's echo of this refresh.
-      i_seen = dra_i;
+      i_seen = j_new;
     end else if (held && $realtime - t_last_fs == fh_fs) begin
       // rc_step: one exact refresh over FH with held inputs; no calls, no arrays
-      i_seen = dra_i;
+      i_seen = j_new;
       x_0 = vc_c1;
       x_1 = vc_int1;
       x_2 = vc_vout;
@@ -622,15 +631,17 @@ module lpfilt #(
       v_inj_n = vr_dra;
       v_out_n = vc_vout;
       dv_out_n = d_vout;
+      j_self_n = (1.0 * vc_int1) * G_SELF;
+      dj_self = j_self_n - j_self_pub; if (dj_self < 0.0) dj_self = -dj_self;
       dv1 = v_inj_n - v_inj_pub; if (dv1 < 0.0) dv1 = -dv1;
       dv2 = v_out_n - v_out_pub; if (dv2 < 0.0) dv2 = -dv2;
       ds1 = dv_inj_n - dv_inj_pub; if (ds1 < 0.0) ds1 = -ds1;
       ds2 = dv_out_n - dv_out_pub; if (ds2 < 0.0) ds2 = -ds2;
-      if (!primed || dv1 > EPS_V || dv2 > EPS_V || ds1 > EPS_DV || ds2 > EPS_DV) begin
+      if (!primed || dv1 > EPS_V || dv2 > EPS_V || ds1 > EPS_DV || ds2 > EPS_DV || dj_self > 1.0e-12 * ((j_self_n < 0.0 ? -j_self_n : j_self_n) + 1.0e-9)) begin
         if (primed && t_now_s == t_pub_s) begin
           delta_evals = delta_evals + 1;
           if (delta_evals > MAX_DELTA_EVALS)
-            $error("lpfilt: zero-delay algebraic loop exceeded %0d deltas at t=%g (v_inj=%g, i_in=%g, g_in=%g)", MAX_DELTA_EVALS, t_now_s, v_inj_n, dra_i, dra_g);
+            $error("lpfilt: zero-delay algebraic loop exceeded %0d deltas at t=%g (v_inj=%g, j_in=%g, g_in=%g)", MAX_DELTA_EVALS, t_now_s, v_inj_n, dra_j, dra_g);
         end else begin
           delta_evals = 0;
         end
@@ -638,6 +649,7 @@ module lpfilt #(
         dv_inj_pub = dv_inj_n;
         v_out_pub = v_out_n;
         dv_out_pub = dv_out_n;
+        j_self_pub = j_self_n;
         t_pub_s = t_now_s;
       end
       max_d = 0.0;
@@ -659,12 +671,15 @@ module lpfilt #(
     end else if (!primed) begin
       t_last_s = t_now_s;
     end
-    g_new = (dra_g > 0.0) ? dra_g : 0.0;
+    g_new = (dra_g - G_SELF > 1.0e-14 * (G_SELF + 1.0)) ? (dra_g - G_SELF) : 0.0;
+    j_new = dra_j - j_self_pub;
     dj_new = 0.0;
-    in_changed = (!in_latched || dra_i != i_seen || dj_new != di_seen || g_new != g_seen);
+    d_abs = j_new - j_h; if (d_abs < 0.0) d_abs = -d_abs;
+    dg_abs = g_new - g_seen; if (dg_abs < 0.0) dg_abs = -dg_abs;
+    j_scale = ((j_h < 0.0) ? -j_h : j_h) + ((j_self_pub < 0.0) ? -j_self_pub : j_self_pub);
+    in_changed = (!in_latched || d_abs > 1.0e-12 * j_scale + 1.0e-18 || dj_new != di_seen || dg_abs > 1.0e-12 * (G_SELF + g_seen + 1.0));
     if (in_changed) begin
-      j_new = dra_i + g_new * v_inj_pub;
-      i_seen = dra_i;
+      i_seen = j_new;
       di_seen = dj_new;
       g_seen = g_new;
       in_latched = 1'b1;
@@ -717,7 +732,8 @@ module lpfilt #(
     end
   end
 
-  assign dra_v = v_inj_pub;
+  assign dra_g = G_SELF;
+  assign dra_j = j_self_pub;
   assign vout_v = v_out_pub;
 
   // Initialize modal arrays and state variables (see NOTE 1)
@@ -751,6 +767,7 @@ module lpfilt #(
     i_seen = 0.0; di_seen = 0.0; g_seen = -1.0; in_latched = 1'b0;
     v_inj_pub = VINIT; dv_inj_pub = 0.0;
     v_out_pub = VINIT; dv_out_pub = 0.0;
+    j_self_pub = P_JSELF_INIT * VINIT;
     q_total_c = 0.0; q_pulse_c = 0.0; q_last_pulse_c = 0.0;
     pulse_count = 0; in_pulse = 1'b0;
     has_wake = 1'b0; next_wake_s = 0.0; primed = 1'b0; wake_gen = 0;

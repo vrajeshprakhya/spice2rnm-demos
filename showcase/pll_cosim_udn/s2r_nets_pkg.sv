@@ -31,16 +31,12 @@ package s2r_nets_pkg;
     real v_hi;  // upper segment validity bound (V)
   } s2r_norton_t;
 
-  // One driver's value; a second driver is an error (see NOTE 1)
-  function automatic real resolve_single(input real drivers[]);
-    if (drivers.size() == 0) return UNDRIVEN_V;
-    if (drivers.size() > 1 && !multi_driver_reported) begin
-      multi_driver_reported = 1'b1;
-      $error("s2r_nets_pkg: %0d drivers on a one-way net; it takes one",
-             drivers.size());
-    end
-    return drivers[0];
-  endfunction
+  // Load capacitance payload (see NOTE 6)
+  typedef struct {
+    real c_f;   // summed capacitance (F)
+    int  n_pub; // pin publishers in the sum
+    int  n_fix; // fixed-part publishers (the composition) in the sum
+  } s2r_cload_t;
 
   // Sum of the drivers (see NOTE 2)
   function automatic real resolve_sum(input real drivers[]);
@@ -98,13 +94,28 @@ package s2r_nets_pkg;
     return tot;
   endfunction
 
-  nettype real s2r_v with resolve_single;  // one-way voltage (V)
-  nettype real s2r_dv with resolve_single; // one-way voltage slope (V/s)
+  // Sum of the load publishers (see NOTE 6)
+  function automatic s2r_cload_t resolve_cload(input s2r_cload_t drivers[]);
+    s2r_cload_t tot;
+    tot.c_f = 0.0;
+    tot.n_pub = 0;
+    tot.n_fix = 0;
+    foreach (drivers[k]) begin
+      tot.c_f   += drivers[k].c_f;
+      tot.n_pub += drivers[k].n_pub;
+      tot.n_fix += drivers[k].n_fix;
+    end
+    return tot;
+  endfunction
+
+  nettype real s2r_v;  // one-way voltage (V), one driver (see NOTE 1)
+  nettype real s2r_dv; // one-way voltage slope (V/s), one driver
   nettype real s2r_g with resolve_sum;     // two-way node conductance (S)
   nettype real s2r_j with resolve_sum;     // two-way node Norton current (A)
   nettype real s2r_dj with resolve_sum;    // two-way node current slope (A/s)
   nettype s2r_pwl_v_t s2r_pwl_v with resolve_pwl_v;   // one-way PWL voltage
   nettype s2r_norton_t s2r_norton with resolve_norton; // two-way PWL Norton node
+  nettype s2r_cload_t s2r_c with resolve_cload;       // load capacitance (F, pins)
 
   // Node voltage j/g; holds the last value while g = 0 (see NOTE 3)
   function automatic real node_v(input real g, input real j,
@@ -153,17 +164,16 @@ endpackage
 //
 // NOTE 1. One-way voltage. A one-way node has one driver and any number of
 //         readers whose input conductance does not move the driver's voltage.
-//         The resolution returns that driver's value. A second driver is a
-//         netlisting error, reported once per simulation with $error. A
-//         resolution function is not told which net it resolves, so the
-//         report gives the driver count; the value returned is then the first
-//         element of the driver array, whose order IEEE 1800 leaves to the
-//         simulator.
+//         s2r_v and s2r_dv are declared with no resolution function: IEEE
+//         1800-2017 6.6.7 permits such a net one continuous driver, so a
+//         second driver is a netlisting error the simulator itself reports,
+//         naming the net, instead of a value picked from an array whose order
+//         the standard leaves open. Unresolved, xezim also compiles the
+//         assignments that drive these nets; resolved, it interprets them,
+//         which cost the dcc2 environment 3.5x its run time.
 //
-//         With no driver the value is UNDRIVEN_V, 0.0 V: the real type's
-//         default. A simulator may or may not call the resolution function
-//         for an undriven net (xezim does not); returning the default makes
-//         both read the same.
+//         With no driver the net holds UNDRIVEN_V, 0.0 V: the real type's
+//         default, which is what an unresolved nettype starts at.
 //
 // NOTE 2. Two-way node as a Norton pair. Each block on node n drives its
 //         output conductance on n_g (S) and its Norton current on n_j (A),
@@ -202,3 +212,24 @@ endpackage
 //         zero-initialized structs, are unbounded). When every driver has dj
 //         = 0, the sum reduces identically to (sum g_k, sum j_k) regardless
 //         of t_ev.
+//
+// NOTE 6. Load capacitance (s2r_cload_t). Every model that loads a net drives
+//         c_f, its own input-pin capacitance in F, measured in ngspice, with
+//         n_pub = 1. The parent composition drives the part of the node no
+//         model publishes (explicit capacitors, wire, the channel-off
+//         capacitance of other drivers) with n_pub = 0. resolve_cload sums
+//         every field, so a driver reads its total load, the number of pins
+//         in it and whether a composition published the rest. The composition
+//         publishes with n_fix = 1 even when its fixed part is 0 F, so a net
+//         it wired with nothing on it reads {0 F, 0, 1}: a load of 0 F, which
+//         is different from an unconnected companion, {0, 0, 0}, where the
+//         driver keeps C_LOAD_F.
+//
+//         One struct net rather than two scalar summing nets. Measured on
+//         xezim d9d09b14 with the struct-nettype fix, 4 publishers on one
+//         net, every publisher updating each step: 52 us per update for the
+//         struct, 15 us for two scalar nets (3.4x). netlist_top's 370x figure
+//         is for a struct updated on every signal event; a load is published
+//         at time zero and on a change of fan-out, so the struct's cost is
+//         paid about once per net, and one net keeps the count and the sum
+//         from ever being read out of step.

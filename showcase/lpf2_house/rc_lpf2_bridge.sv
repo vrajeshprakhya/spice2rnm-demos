@@ -33,7 +33,6 @@ module rc_lpf2_bridge import ng_ams_pkg::*; (
     virtual function real get_result(input int k); return core.result(k); endfunction
     virtual function bit  get_flag(input int k);
       case (k)
-        0: return top.u_dut.u_rnm_0.u_rnm.domain_reported;
         default: return 1'b0;
       endcase
     endfunction

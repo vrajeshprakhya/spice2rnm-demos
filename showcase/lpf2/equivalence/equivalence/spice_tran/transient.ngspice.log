@@ -1,6 +1,6 @@
 # command : ~/ngspice-install/bin/ngspice -b ~/s2r_runs/lpf2/equivalence/spice_tran/transient.cir
-# started : 2026-12-20T23:15:49.088839+00:00
-# finished: 2026-12-20T23:15:52.343293+00:00
+# started : 2026-12-21T22:28:51.643831+00:00
+# finished: 2026-12-21T22:28:54.898564+00:00
 # exit    : 0
 
 --- stdout ---
@@ -24,18 +24,18 @@ mid                                          0
 vout                                         0
 vin#branch                                   0
 
- Reference value :  1.60536e-06
- Reference value :  2.60946e-06
- Reference value :  3.38063e-06
- Reference value :  4.03377e-06
- Reference value :  4.60776e-06
- Reference value :  5.12851e-06
- Reference value :  5.60788e-06
- Reference value :  6.05305e-06
- Reference value :  6.47110e-06
- Reference value :  6.86641e-06
- Reference value :  7.24033e-06
- Reference value :  7.59709e-06
+ Reference value :  1.61926e-06
+ Reference value :  2.61762e-06
+ Reference value :  3.38997e-06
+ Reference value :  4.04112e-06
+ Reference value :  4.61291e-06
+ Reference value :  5.13245e-06
+ Reference value :  5.61062e-06
+ Reference value :  6.05408e-06
+ Reference value :  6.47087e-06
+ Reference value :  6.86541e-06
+ Reference value :  7.23879e-06
+ Reference value :  7.59595e-06
 No. of Data Rows : 276355
 Note: Simulation executed from .control section
 

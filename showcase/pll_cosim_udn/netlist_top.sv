@@ -131,7 +131,7 @@ endmodule : analog_top
 //         source written `DC 3.3 trnoise(...)` is a noisy rail; a composition
 //         that made it a constant would remove a disturbance the design asked
 //         for, and every check downstream would agree about a circuit nobody
-//         ships. A transient of this deck put that source at 11.1 ps rms of
+//         ships. A transient of this deck put that source at 12.01 ps rms of
 //         period jitter.
 //
 //         White noise is a sample-and-hold at the source's own interval,

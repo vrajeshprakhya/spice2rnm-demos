@@ -23,7 +23,7 @@ module pll_analog_sys_bridge;
   // The analog/digital boundary, as the netlist declares it.
   logic  __ams_l_pdn = 1'b0;
   logic  __ams_l_pupb = 1'b0;
-  real   __ams_n_aout_v;
+  s2r_nets_pkg::s2r_v __ams_n_aout_v;
   real   __ams_n_vout_v;
 
   analog_top core (.pdn(__ams_l_pdn), .pupb(__ams_l_pupb), .aout_v(__ams_n_aout_v), .vout_v(__ams_n_vout_v));

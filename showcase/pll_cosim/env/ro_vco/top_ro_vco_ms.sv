@@ -11,7 +11,7 @@ module top;
   `include "uvm_macros.svh"
   `include "uvm_ms_includes.svh"
 
-  import ro_vco_ms_types_pkg::*;
+  import s2r_nets_pkg::*;
   import ro_vco_proxy_pkg::*;
   import ro_vco_points_pkg::*;
   import ro_vco_ms_pkg::*;
@@ -20,10 +20,10 @@ module top;
   `include "ro_vco_ms_tb.svh"
   `include "ro_vco_ms_test.svh"
 
-  ro_vco_wire lsel_net;   // DUT instance sensed
-  ro_vco_wire d0_net;   // drives cont_v
-  ro_vco_wire s0_net;   // senses aout_v
-  ro_vco_wire s1_net;   // senses aout_v of the context instance
+  s2r_v lsel_net;   // DUT instance sensed
+  s2r_v d0_net;   // drives cont_v
+  s2r_v s0_net;   // senses aout_v
+  s2r_v s1_net;   // senses aout_v of the context instance
 
   ro_vco_bridge u_bridge (.lsel(lsel_net), .d0(d0_net), .s0(s0_net), .s1(s1_net));
   ro_vco_dms    u_dut    (.lsel(lsel_net), .d0(d0_net), .s0(s0_net), .s1(s1_net));
