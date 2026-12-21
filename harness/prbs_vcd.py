@@ -16,7 +16,7 @@ the chirp figure rather than being a third incompatible measurement.
 import subprocess, math, re
 import os
 from pathlib import Path
-from model_consts import first_pole_hz, tstep_seconds
+from model_consts import compile_first, dut_lines, first_pole_hz, tstep_seconds
 
 HOME = Path.home()
 NGSPICE = Path(os.environ.get("NGSPICE") or HOME / "ngspice-install/bin/ngspice")
@@ -35,7 +35,7 @@ T_END = N_BITS * UI
 
 src = RNM.read_text()
 DT = tstep_seconds(src)
-POLE0 = first_pole_hz(src)
+POLE0 = first_pole_hz(src, RNM.parent / "result.json")
 TAU = 1 / (2 * math.pi * POLE0)
 print(f"{RATE/1e6:.0f} Mb/s, UI={UI*1e9:.2f} ns, {N_BITS} bits -> {T_END*1e9:.0f} ns")
 print(f"filter tau = {TAU*1e9:.1f} ns  ({TAU/UI:.1f} UI) -- so ISI should be plainly visible")
@@ -120,9 +120,9 @@ print(f"  {len(spice)} reference points")
 # --- testbench: stimulus, spice replay, live error, VCD -------------------
 VCD = OUT / "tb_prbs.vcd"
 tb = ["`timescale 1fs/1fs", "module tb;",
-      "  real in_val, out_val;",
+      # plain reals, or the Norton pairs a --nets udn model has (model_consts)
+      *dut_lines("rc_lpf2_rnm", src),
       "  real spice_ref, err;",
-      "  rc_lpf2_rnm dut(.in_val(in_val), .out_val(out_val));",
       "",
       "  // the residual, computed live so it is a trace in its own right",
       "  always @(out_val, spice_ref) err = out_val - spice_ref;",
@@ -174,7 +174,7 @@ VCD.unlink(missing_ok=True)
 # --wave: xezim compiles $dumpfile/$dumpvars in only when asked (an active
 # dump costs speed, so it is off by default). Without it the testbench's
 # dump calls do nothing and no VCD is written.
-r = subprocess.run([str(XEZIM), "--wave", str(RNM), str(OUT / "tb_prbs.sv")],
+r = subprocess.run([str(XEZIM), "--wave", *map(str, compile_first(RNM)), str(RNM), str(OUT / "tb_prbs.sv")],
                    capture_output=True, text=True, timeout=1800)
 if not VCD.exists():
     print("no vcd:\n", r.stdout[-2000:], r.stderr[-2000:]); raise SystemExit(1)

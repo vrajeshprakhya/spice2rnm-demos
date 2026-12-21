@@ -92,7 +92,7 @@ def settle_time(rnm):
     """10 time constants of the slower pole, read from the model file: the
     start-up allowance prbs_vcd.py and prbs_sweep2.py score from."""
     src = Path(rnm).read_text()
-    pole = first_pole_hz(src)
+    pole = first_pole_hz(src, Path(rnm).parent / "result.json")
     return 10 / (2 * math.pi * pole)
 
 

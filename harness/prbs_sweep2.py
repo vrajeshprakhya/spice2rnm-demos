@@ -23,7 +23,7 @@ Measured with that model: 0.53% to 0.96% rms from 5 to 320 Mb/s.
 import subprocess, math, re
 import os
 from pathlib import Path
-from model_consts import first_pole_hz, tstep_seconds
+from model_consts import compile_first, dut_lines, first_pole_hz, tstep_seconds
 
 HOME = Path.home()
 NGSPICE = Path(os.environ.get("NGSPICE") or HOME / "ngspice-install/bin/ngspice")
@@ -39,7 +39,7 @@ RATES = [5e6, 10e6, 20e6, 40e6, 80e6, 160e6, 320e6]
 
 src = RNM.read_text()
 DT = tstep_seconds(src)
-POLE0 = first_pole_hz(src)
+POLE0 = first_pole_hz(src, RNM.parent / "result.json")
 TAU = 1.0 / (2 * math.pi * POLE0)
 SETTLE = 10 * TAU
 print(f"tau = {TAU*1e9:.1f} ns   comparison opens at 10*tau = {SETTLE*1e9:.0f} ns")
@@ -125,9 +125,9 @@ for rate in RATES:
     spice = read_cols(d / "spice.txt")
 
     sample = min(ui / 20.0, 2e-10)
-    tb = ["`timescale 1fs/1fs", "module tb;", "  real in_val, out_val;",
+    tb = ["`timescale 1fs/1fs", "module tb;",
+          *dut_lines("rc_lpf2_rnm", src),
           "  integer logfile;",
-          "  rc_lpf2_rnm dut(.in_val(in_val), .out_val(out_val));",
           "  initial begin", f'    logfile = $fopen("{d}/model.txt", "w");',
           "    forever begin", f"      #({sample*1e15:.6f});",
           '      $fwrite(logfile, "%.9e %.9g\\n", $realtime/1.0e15, out_val);',
@@ -140,7 +140,7 @@ for rate in RATES:
         prev = tfs
     tb += ["    $fclose(logfile);", "    $finish;", "  end", "endmodule"]
     (d / "tb.sv").write_text("\n".join(tb) + "\n")
-    subprocess.run([str(XEZIM), str(RNM), str(d / "tb.sv")],
+    subprocess.run([str(XEZIM), *map(str, compile_first(RNM)), str(RNM), str(d / "tb.sv")],
                    capture_output=True, text=True, timeout=3600)
     if not (d / "model.txt").exists():
         print(f"  {tag}: xezim failed"); continue
