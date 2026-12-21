@@ -33,7 +33,7 @@ cd "$ROOT"
 # and in a curated copy that flattens it.
 SEARCH=${SEARCH:-"../analog ../../cpump ../../lpfilt ../../ro_vco . .. ../.. ../../.. ../../../.. ../../analog ../../../analog"}
 ANALOG=""
-for f in netlist_top.sv cpump.sv lpfilt.sv ro_vco.sv; do
+for f in s2r_nets_pkg.sv cpump.sv lpfilt.sv ro_vco.sv netlist_top.sv; do
   found=""
   for d in $SEARCH; do [ -f "$d/$f" ] && { found="$d/$f"; break; }; done
   [ -n "$found" ] || { echo "ERROR: $f not found on: $SEARCH" >&2

@@ -12,7 +12,7 @@ XEZIM="${XEZIM:-$HOME/xezim_fix/target/release/xezim}"
 # from the tree it was generated in and from a copy of it.
 SEARCH=${SEARCH:-"../analog ../../cpump ../../lpfilt ../../ro_vco ../../../demo4b_pll_deck . .. ../.. ../../.. ../../../.. ../../analog ../../../analog"}
 SRC=""
-for f in netlist_top.sv cpump.sv lpfilt.sv ro_vco.sv pfd.sv divn.sv pll_analog_rtl_loop.sv; do
+for f in s2r_nets_pkg.sv cpump.sv lpfilt.sv ro_vco.sv netlist_top.sv pfd.sv divn.sv pll_analog_rtl_loop.sv; do
   found=""
   for d in $SEARCH; do [ -f "$d/$f" ] && { found="$d/$f"; break; }; done
   [ -n "$found" ] || { echo "ERROR: $f not found on: $SEARCH" >&2

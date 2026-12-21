@@ -11,7 +11,7 @@ module top;
   `include "uvm_macros.svh"
   `include "uvm_ms_includes.svh"
 
-  import inv1_ms_types_pkg::*;
+  import s2r_nets_pkg::*;
   import inv1_proxy_pkg::*;
   import inv1_points_pkg::*;
   import inv1_ms_pkg::*;
@@ -20,9 +20,9 @@ module top;
   `include "inv1_ms_tb.svh"
   `include "inv1_ms_test.svh"
 
-  inv1_wire lsel_net;   // DUT instance sensed
-  inv1_wire d0_net;   // drives in_v
-  inv1_wire s0_net;   // senses out_v
+  s2r_v lsel_net;   // DUT instance sensed
+  s2r_v d0_net;   // drives in_v
+  s2r_v s0_net;   // senses out_v
 
   inv1_bridge u_bridge (.lsel(lsel_net), .d0(d0_net), .s0(s0_net));
   inv1_dms    u_dut    (.lsel(lsel_net), .d0(d0_net), .s0(s0_net));

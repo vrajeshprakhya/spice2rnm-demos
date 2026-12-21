@@ -606,8 +606,13 @@ curate_bus12() {  # src-dir, dest-name
     (cd "$src" && find fit/touchstone/waveforms race -type f 2>/dev/null | sort) |
       while read -r f; do printf '  %10s  %s\n' "$(wc -c < "$src/$f")" "$f"; done
   } > "$dst/MANIFEST.txt"
-  # Named, not counted: the model, the verdict on it, and the race.
-  for need in bus6.sv s2r_nport_pkg.sv bus6_verdict.json race.log; do
+  # Named, not counted: the model, its nets, the verdict on it, and the race.
+  # The nets: --nets udn (spice2rnm's default since #149) gives s2r_nets_pkg.sv
+  # plus the terminations in s2r_nport_terms.sv; --nets legacy gives
+  # s2r_nport_pkg.sv, which holds both.
+  if [ -f "$dst/s2r_nets_pkg.sv" ]; then nets="s2r_nets_pkg.sv s2r_nport_terms.sv"
+  else nets="s2r_nport_pkg.sv"; fi
+  for need in bus6.sv $nets bus6_verdict.json race.log; do
     [ -f "$dst/$need" ] || { echo "curation for $2 has no $need"; exit 1; }
   done
   echo "  $2: $n files"

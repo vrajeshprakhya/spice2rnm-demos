@@ -1,6 +1,6 @@
-inv1                   PASS  metric=timing  duty_error=0.063pp  threshold=0.500pp  rise_mean=+5.58ps worst=+9.65ps  fall_mean=+5.89ps worst=+9.90ps  (rms 0.0555 against 0.15, reported not judged)
-inv2                   PASS  metric=timing  duty_error=0.063pp  threshold=0.500pp  rise_mean=+8.02ps worst=+13.38ps  fall_mean=+8.34ps worst=+13.49ps  (rms 0.05566 against 0.15, reported not judged)
-ro_vco                 PASS  metric=frequency_at_control  worst_in_band=0.002451%  threshold=2.0%  (whole range 6.501%, reported not judged)
+inv1                   PASS  metric=timing  duty_error=0.100pp  threshold=0.500pp  rise_mean=+6.22ps worst=+10.33ps  fall_mean=+5.50ps worst=+9.50ps  (rms 0.05555 against 0.15, reported not judged)
+inv2                   PASS  metric=timing  duty_error=0.045pp  threshold=0.500pp  rise_mean=+8.57ps worst=+13.87ps  fall_mean=+8.19ps worst=+13.51ps  (rms 0.05672 against 0.15, reported not judged)
+ro_vco                 PASS  metric=frequency_at_control  worst_in_band=0.002285%  threshold=2.0%  (whole range 4.781%, reported not judged)
 cpump                  PASS  metric=current_at_state_and_voltage  worst=0.5487%  threshold=2.0%  at state 00
 lpfilt                 PASS  metric=voltage_from_injected_current  worst=0.09582%  threshold=2.0%
 cosim system           PASS  boundary_samples=116018

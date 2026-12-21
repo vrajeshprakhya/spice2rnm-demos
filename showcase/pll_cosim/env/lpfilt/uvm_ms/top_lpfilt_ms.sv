@@ -11,7 +11,7 @@ module top;
   `include "uvm_macros.svh"
   `include "uvm_ms_includes.svh"
 
-  import lpfilt_ms_types_pkg::*;
+  import s2r_nets_pkg::*;
   import lpfilt_proxy_pkg::*;
   import lpfilt_points_pkg::*;
   import lpfilt_ms_pkg::*;
@@ -20,12 +20,12 @@ module top;
   `include "lpfilt_ms_tb.svh"
   `include "lpfilt_ms_test.svh"
 
-  lpfilt_wire lsel_net;   // DUT instance sensed
-  lpfilt_wire d0_net;   // drives dra_i
-  lpfilt_wire s0_net;   // senses dra_v
-  lpfilt_wire s1_net;   // senses vout_v
-  lpfilt_wire s2_net;   // senses dra_v of the context instance
-  lpfilt_wire s3_net;   // senses vout_v of the context instance
+  s2r_v lsel_net;   // DUT instance sensed
+  s2r_v d0_net;   // drives dra_i
+  s2r_v s0_net;   // senses dra_v
+  s2r_v s1_net;   // senses vout_v
+  s2r_v s2_net;   // senses dra_v of the context instance
+  s2r_v s3_net;   // senses vout_v of the context instance
 
   lpfilt_bridge u_bridge (.lsel(lsel_net), .d0(d0_net), .s0(s0_net), .s1(s1_net), .s2(s2_net), .s3(s3_net));
   lpfilt_dms    u_dut    (.lsel(lsel_net), .d0(d0_net), .s0(s0_net), .s1(s1_net), .s2(s2_net), .s3(s3_net));

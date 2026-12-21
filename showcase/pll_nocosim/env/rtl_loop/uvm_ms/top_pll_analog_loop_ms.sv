@@ -30,7 +30,8 @@ module top_pll_analog_loop_ms;
   //--------------------------------------------------------------------
   logic pdn;
   logic pupb;
-  real  aout_v, dra_v, vout_v;
+  s2r_nets_pkg::s2r_v aout_v;
+  real  dra_v, vout_v;
   analog_top u_analog (
     .pdn(pdn),
     .pupb(pupb),

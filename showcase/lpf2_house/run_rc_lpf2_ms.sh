@@ -45,6 +45,7 @@ $GUARD "$XEZIM" --max-time "$MAX_TIME" -DUVM_NO_DPI \
     "$UVM/uvm_pkg.sv" \
     "$UVM_MS/uvm_ms_pkg.sv" \
     "${HOUSE_NET_SRC:-../house_lib/ng_ams_pkg.sv}" \
+    s2r_nets_pkg.sv \
     rc_lpf2_proxy_pkg.sv \
     rc_lpf2_points_pkg.sv \
     rc_lpf2_rnm.sv \

@@ -1,0 +1,213 @@
+{
+  "demo": "pll_nocosim",
+  "written_utc": "2026-12-21T23:20:48.471455+00:00",
+  "out_dir": "~/demos_refresh/showcase/pll_nocosim",
+  "spice2rnm_commit": "6be88b83c1af16ea1f21ebd7fc68cfcba1a98ae8",
+  "spice2rnm_dirty": false,
+  "demos_commit": "3c18cc8c35b8ac001cdb0634f7448a6cdb706938",
+  "argv": [
+    "~/s2r_6be88b8/spice2rnm/__main__.py",
+    "~/s2r_runs/demo4b_pll_deck/pll_analog.cir",
+    "~/s2r_runs/demo4b_pll_deck/pfd.sv",
+    "~/s2r_runs/demo4b_pll_deck/divn.sv",
+    "--hierarchical",
+    "--emit-assertions",
+    "--spec",
+    "~/s2r_runs/demo4b_pll_deck/pll_spec.md",
+    "--derive-pll-loop",
+    "--emit-uvm-ms",
+    "--uvm-ms-lib",
+    "~/uvm_ms_demo/ms",
+    "--out-dir",
+    "~/s2r_runs/demo4b_pll",
+    "--ngspice-bin",
+    "~/ngspice-install/bin/ngspice",
+    "--xezim-bin",
+    "~/xezim_fix/target/release/xezim"
+  ],
+  "nets": "udn (default)",
+  "wall_s": null,
+  "system": {
+    ".": {
+      "type": "HierarchicalPipelineResult",
+      "mode": "hierarchical",
+      "success": true,
+      "standalone_wrapper_equivalence": {},
+      "cosim_system_equivalence": {}
+    }
+  },
+  "blocks": {
+    "inv1": {
+      "module": "inv1",
+      "model_form": "wiener",
+      "success": true,
+      "why": [
+        "not scored on edge timing: 59% of the DC sweep sits at a rail, but the circuit does not toggle its input"
+      ],
+      "timing_clock_hz": null,
+      "equivalence": {
+        "success": true,
+        "checked": true,
+        "metric": "rms_voltage",
+        "rms_error_norm": 0.01615511099788958,
+        "threshold": 0.15,
+        "max_error_norm": 0.9985281067553593
+      }
+    },
+    "inv2": {
+      "module": "inv2",
+      "model_form": "scheduled_lag",
+      "success": true,
+      "why": [
+        "not scored on edge timing: 59% of the DC sweep sits at a rail, but the circuit does not toggle its input"
+      ],
+      "timing_clock_hz": null,
+      "equivalence": {
+        "success": true,
+        "checked": true,
+        "metric": "rms_voltage",
+        "rms_error_norm": 0.025855296159348052,
+        "threshold": 0.15,
+        "max_error_norm": 0.9990090974358179
+      }
+    },
+    "cpump": {
+      "module": "cpump",
+      "model_form": "charge_pump",
+      "success": true,
+      "why": [],
+      "timing_clock_hz": null,
+      "equivalence": {
+        "success": true,
+        "checked": true,
+        "metric": "current_at_state_and_voltage"
+      }
+    },
+    "lpfilt": {
+      "module": "lpfilt",
+      "model_form": "rc_network",
+      "success": true,
+      "why": [],
+      "timing_clock_hz": null,
+      "equivalence": {
+        "success": true,
+        "checked": true,
+        "metric": "voltage_from_injected_current"
+      }
+    },
+    "ro_vco": {
+      "module": "ro_vco",
+      "model_form": "vco",
+      "success": true,
+      "why": [],
+      "timing_clock_hz": null,
+      "equivalence": {
+        "success": true,
+        "checked": true,
+        "metric": "frequency_at_control"
+      }
+    }
+  },
+  "uvm_ms": {
+    "inv1": {
+      "log": "~/demos_refresh/showcase/uvm_ms_runs/pll_nocosim/inv1.log",
+      "checks": {
+        "dc": {
+          "checks": 53,
+          "failed": 0
+        },
+        "duty": {
+          "checks": 8,
+          "failed": 0
+        },
+        "off_grid": {
+          "checks": 4,
+          "failed": 0
+        },
+        "step_sens": {
+          "checks": 5,
+          "failed": 0
+        },
+        "range": {
+          "checks": 2,
+          "failed": 0
+        }
+      },
+      "coverage": "16 of 16",
+      "coverage_missing": [],
+      "uvm_error": 0,
+      "uvm_fatal": 0
+    },
+    "inv2": {
+      "log": "~/demos_refresh/showcase/uvm_ms_runs/pll_nocosim/inv2.log",
+      "checks": {
+        "dc": {
+          "checks": 56,
+          "failed": 0
+        },
+        "duty": {
+          "checks": 8,
+          "failed": 0
+        },
+        "off_grid": {
+          "checks": 3,
+          "failed": 0
+        },
+        "step_sens": {
+          "checks": 3,
+          "failed": 0
+        },
+        "range": {
+          "checks": 3,
+          "failed": 0
+        }
+      },
+      "coverage": "16 of 16",
+      "coverage_missing": [],
+      "uvm_error": 0,
+      "uvm_fatal": 0
+    },
+    "ro_vco": {
+      "log": "~/demos_refresh/showcase/uvm_ms_runs/pll_nocosim/ro_vco.log",
+      "checks": {
+        "rate": {
+          "checks": 25,
+          "failed": 0
+        },
+        "off_grid": {
+          "checks": 7,
+          "failed": 0
+        },
+        "step_sens": {
+          "checks": 5,
+          "failed": 0
+        },
+        "range": {
+          "checks": 3,
+          "failed": 0
+        }
+      },
+      "coverage": "10 of 10",
+      "coverage_missing": [],
+      "uvm_error": 0,
+      "uvm_fatal": 0
+    },
+    "pll_analog_loop": {
+      "log": "~/demos_refresh/showcase/uvm_ms_runs/pll_nocosim/rtl_loop.log",
+      "checks": {
+        "rate": {
+          "checks": 3,
+          "failed": 0
+        },
+        "finite": {
+          "checks": 3,
+          "failed": 0
+        }
+      },
+      "coverage": null,
+      "coverage_missing": [],
+      "uvm_error": 0,
+      "uvm_fatal": 0
+    }
+  }
+}

@@ -44,7 +44,7 @@ $GUARD "$XEZIM" --max-time "$MAX_TIME" -DUVM_NO_DPI \
     -I "$UVM" -I "$UVM_MS" -I "$ROOT" \
     "$UVM/uvm_pkg.sv" \
     "$UVM_MS/uvm_ms_pkg.sv" \
-    dcc_ms_types_pkg.sv \
+    s2r_nets_pkg.sv \
     dcc_proxy_pkg.sv \
     dcc_points_pkg.sv \
     dcc_rnm.sv \

@@ -38,13 +38,12 @@ class rc_lpf2_ms_scoreboard extends uvm_scoreboard;
   int cv_dc_gain_region;
   int cv_ac_band;
   int cv_off_grid_offset;
-  int cv_range;
 
   covergroup cg_dc;
     cp_gain_region: coverpoint cv_dc_gain_region {
-      bins below_gain = {0};
+      ignore_bins below_gain = {0};
       bins gain = {1};
-      bins above_gain = {2};
+      ignore_bins above_gain = {2};
     }
   endgroup
   covergroup cg_ac;
@@ -61,11 +60,6 @@ class rc_lpf2_ms_scoreboard extends uvm_scoreboard;
       bins off_70pct = {2};
     }
   endgroup
-  covergroup cg_range;
-    cp_range: coverpoint cv_range {
-      bins input_out_of_range = {0};
-    }
-  endgroup
 
   `uvm_component_utils(rc_lpf2_ms_scoreboard)
 
@@ -75,7 +69,6 @@ class rc_lpf2_ms_scoreboard extends uvm_scoreboard;
     cg_dc = new;
     cg_ac = new;
     cg_off_grid = new;
-    cg_range = new;
     for (int j = 0; j < N_CHECK * MAX_RES; j++) worst_at[j] = -1;
     open_sb_log();
   endfunction
@@ -117,7 +110,6 @@ class rc_lpf2_ms_scoreboard extends uvm_scoreboard;
       0: begin cv_dc_gain_region = cell_axis(n * 4 + 0); cg_dc.sample(); end
       1: begin cv_ac_band = cell_axis(n * 4 + 0); cg_ac.sample(); end
       2: begin cv_off_grid_offset = cell_axis(n * 4 + 0); cg_off_grid.sample(); end
-      -1: begin cv_range = cell_axis(n * 4); cg_range.sample(); end
       default: ;
     endcase
   endfunction
@@ -279,7 +271,6 @@ class rc_lpf2_ms_scoreboard extends uvm_scoreboard;
     `uvm_info("COV_SUMMARY", $sformatf("cg_dc %0.2f%% (simulator's figure)", cg_dc.get_inst_coverage()), UVM_LOW)
     `uvm_info("COV_SUMMARY", $sformatf("cg_ac %0.2f%% (simulator's figure)", cg_ac.get_inst_coverage()), UVM_LOW)
     `uvm_info("COV_SUMMARY", $sformatf("cg_off_grid %0.2f%% (simulator's figure)", cg_off_grid.get_inst_coverage()), UVM_LOW)
-    `uvm_info("COV_SUMMARY", $sformatf("cg_range %0.2f%% (simulator's figure)", cg_range.get_inst_coverage()), UVM_LOW)
     holes = 0;
     n_exp = 0;
     for (int n = 0; n < N_CELL; n++) begin

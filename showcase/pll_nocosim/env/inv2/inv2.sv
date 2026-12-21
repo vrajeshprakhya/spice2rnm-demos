@@ -8,12 +8,12 @@
 module inv2 #(
   parameter real TSTEP = 418.175             // fs, output publish refresh cadence only (not integration step)
 ) (
-  input  wreal dd_v,   // unused: not a signal path for this block: the fit is from in to out
-  input  wreal ss_v,   // unused: not a signal path for this block: the fit is from in to out
-  input  wreal sub_v,   // unused: not a signal path for this block: the fit is from in to out
-  input  wreal well_v,   // unused: not a signal path for this block: the fit is from in to out
-  input  wreal in_v,
-  output wreal out_v
+  input  s2r_nets_pkg::s2r_v dd_v,   // unused: not a signal path for this block: the fit is from in to out
+  input  s2r_nets_pkg::s2r_v ss_v,   // unused: not a signal path for this block: the fit is from in to out
+  input  s2r_nets_pkg::s2r_v sub_v,   // unused: not a signal path for this block: the fit is from in to out
+  input  s2r_nets_pkg::s2r_v well_v,   // unused: not a signal path for this block: the fit is from in to out
+  input  wreal               in_v,
+  output s2r_nets_pkg::s2r_v out_v
 );
 
   // Publish cadence and schedule constants (see NOTE 2)

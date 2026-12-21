@@ -11,7 +11,7 @@ module top;
   `include "uvm_macros.svh"
   `include "uvm_ms_includes.svh"
 
-  import cpump_ms_types_pkg::*;
+  import s2r_nets_pkg::*;
   import cpump_proxy_pkg::*;
   import cpump_points_pkg::*;
   import cpump_ms_pkg::*;
@@ -20,11 +20,11 @@ module top;
   `include "cpump_ms_tb.svh"
   `include "cpump_ms_test.svh"
 
-  cpump_wire lsel_net;   // DUT instance sensed
-  cpump_wire d0_net;   // drives pupb
-  cpump_wire d1_net;   // drives pdn
-  cpump_wire d2_net;   // drives dra_v
-  cpump_wire s0_net;   // senses dra_i
+  s2r_v lsel_net;   // DUT instance sensed
+  s2r_v d0_net;   // drives pupb
+  s2r_v d1_net;   // drives pdn
+  s2r_v d2_net;   // drives dra_v
+  s2r_v s0_net;   // senses dra_i
 
   cpump_bridge u_bridge (.lsel(lsel_net), .d0(d0_net), .d1(d1_net), .d2(d2_net), .s0(s0_net));
   cpump_dms    u_dut    (.lsel(lsel_net), .d0(d0_net), .d1(d1_net), .d2(d2_net), .s0(s0_net));

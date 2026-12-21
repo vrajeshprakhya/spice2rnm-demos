@@ -11,7 +11,7 @@ module top;
   `include "uvm_macros.svh"
   `include "uvm_ms_includes.svh"
 
-  import pi_therm_ms_types_pkg::*;
+  import s2r_nets_pkg::*;
   import pi_therm_proxy_pkg::*;
   import pi_therm_points_pkg::*;
   import pi_therm_ms_pkg::*;
@@ -20,11 +20,11 @@ module top;
   `include "pi_therm_ms_tb.svh"
   `include "pi_therm_ms_test.svh"
 
-  pi_therm_wire lsel_net;   // DUT instance sensed
-  pi_therm_wire d0_net;   // drives code
-  pi_therm_wire d1_net;   // drives in_val
-  pi_therm_wire s0_net;   // senses out_val
-  pi_therm_wire s1_net;   // senses out_val of the context instance
+  s2r_v lsel_net;   // DUT instance sensed
+  s2r_v d0_net;   // drives code
+  s2r_v d1_net;   // drives in_val
+  s2r_v s0_net;   // senses out_val
+  s2r_v s1_net;   // senses out_val of the context instance
 
   pi_therm_bridge u_bridge (.lsel(lsel_net), .d0(d0_net), .d1(d1_net), .s0(s0_net), .s1(s1_net));
   pi_therm_dms    u_dut    (.lsel(lsel_net), .d0(d0_net), .d1(d1_net), .s0(s0_net), .s1(s1_net));

@@ -29,7 +29,7 @@ resolve() {
 }
 
 MODELS=()
-for f in netlist_top.sv cpump.sv lpfilt.sv ro_vco.sv; do
+for f in s2r_nets_pkg.sv cpump.sv lpfilt.sv ro_vco.sv netlist_top.sv; do
   p="$(resolve "$f")" || exit 1
   MODELS+=("$p")
 done

@@ -11,7 +11,7 @@ module top;
   `include "uvm_macros.svh"
   `include "uvm_ms_includes.svh"
 
-  import rc_lpf2_ms_types_pkg::*;
+  import s2r_nets_pkg::*;
   import rc_lpf2_proxy_pkg::*;
   import rc_lpf2_points_pkg::*;
   import rc_lpf2_ms_pkg::*;
@@ -20,10 +20,10 @@ module top;
   `include "rc_lpf2_ms_tb.svh"
   `include "rc_lpf2_ms_test.svh"
 
-  rc_lpf2_wire lsel_net;   // DUT instance sensed
-  rc_lpf2_wire d0_net;   // drives in_val
-  rc_lpf2_wire s0_net;   // senses out_val
-  rc_lpf2_wire s1_net;   // senses out_val of the context instance
+  s2r_v lsel_net;   // DUT instance sensed
+  s2r_v d0_net;   // drives in_val
+  s2r_v s0_net;   // senses out_val
+  s2r_v s1_net;   // senses out_val of the context instance
 
   rc_lpf2_bridge u_bridge (.lsel(lsel_net), .d0(d0_net), .s0(s0_net), .s1(s1_net));
   rc_lpf2_dms    u_dut    (.lsel(lsel_net), .d0(d0_net), .s0(s0_net), .s1(s1_net));

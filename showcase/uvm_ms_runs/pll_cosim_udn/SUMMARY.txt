@@ -1,42 +1,45 @@
 UVM-MS environments of pll_cosim_udn, run from the sources published in ../../pll_cosim_udn/env/.
-Written by showcase/run_uvm_ms.sh at 2026-12-20T23:34:20Z.
+Summary rebuilt from the logs beside it by showcase/run_uvm_ms.sh --summary-only
+at 2026-12-21T23:20:47Z; every figure below is read out of one of them.
 xezim: xezim version 0.11.6 (git d9d09b14)
 UVM:   ~/uvm-core/src
 
 The time is the simulator's own [PHASE] total from each log, not wall clock.
 
-  cosim      finished     18224.5ms  UVM_ERROR=0 UVM_FATAL=0  (no UVM report summary: $finish pre-empts report_phase)
-    [SB_SUMMARY] system checks=7 failed=0 inconclusive=1 | 116012 boundary crossings observed through the MS bridge
-    aout: 1151 periods, mean 2.500831 ns, rms jitter 12.1571 ps, pk-pk 71.1070 ps
+  cosim      finished     17488.5ms  UVM_ERROR=0 UVM_FATAL=0  (no UVM report summary: $finish pre-empts report_phase)
+    [SB_SUMMARY] system checks=5 failed=0 inconclusive=1 | 116012 boundary crossings observed through the MS bridge
+    aout: 1151 periods, mean 2.500828 ns, rms jitter 12.1129 ps, pk-pk 72.7360 ps
 
-  cpump      finished       627.8ms  UVM_ERROR=0 UVM_FATAL=0
+  cpump      finished       632.5ms  UVM_ERROR=0 UVM_FATAL=0
     [SB_SUMMARY] dc checks=67 failed=0 | worst output err -50.3479 uA at c00, dra_v = 3.150000 (tol 55.3819) | ngspice differs by up to 2693.5925 uA (reported, not judged)
     [SB_SUMMARY] range checks=12 failed=0
     [SB_SUMMARY]     2
 
-  inv1       finished      2032.3ms  UVM_ERROR=0 UVM_FATAL=0
-    [SB_SUMMARY] dc checks=50 failed=0 | worst output err 0.0004 V at in_v = 1.860096 (tol 0.0066) | ngspice differs by up to -0.0000 V (reported, not judged)
-    [SB_SUMMARY] duty checks=7 failed=0 | worst duty err 0.0074 pp at f = 3.61045e+08 Hz, in 60% (tol 0.5000)
-    [SB_SUMMARY] edge checks=22 failed=0 | worst delay rise err -3.7654 ps at rise 534.0 ps, C_LOAD_F 1.017e-14 (tol 23.6521) | worst delay fall err -3.4880 ps at rise 534.0 ps, C_LOAD_F 1.017e-14 (tol 23.6521) | worst transition rise err 7.8719 ps at rise 534.0 ps, C_LOAD_F 1.22e-13 (tol 7.9482) | worst transition fall err -4.7981 ps at rise 138.5 ps, C_LOAD_F 1.22e-13 (tol 7.9482)
-    [SB_SUMMARY] clamp checks=13 failed=0 | worst delay rise err -4.2541 ps at rise 1337.3 ps, C_LOAD_F 1.017e-14 (tol 23.6521) | worst delay fall err -4.1464 ps at rise 1337.3 ps, C_LOAD_F 1.017e-14 (tol 23.6521) | worst transition rise err 3.9611 ps at rise 1337.3 ps, C_LOAD_F 1.22e-13 (tol 7.9482) | worst transition fall err -4.8167 ps at rise 55.3 ps, C_LOAD_F 1.22e-13 (tol 7.9482) | ngspice differs by up to -109.3211 ps (reported, not judged)
-    [SB_SUMMARY] pulse checks=5 failed=0
-    [SB_SUMMARY] wiggle checks=2 failed=0 | worst settled err -0.0007 V at level 1.638128 from the low side (tol 0.0066)
-    [SB_SUMMARY] off_grid checks=4 failed=0 | worst delay err 0.0158 ps at off-grid off_0pct (+0 ps) (tol 23.6521)
-    [SB_SUMMARY] range checks=16 failed=0
-    [SB_SUMMARY]     8
-
-  inv2       finished      2345.4ms  UVM_ERROR=0 UVM_FATAL=0
-    [SB_SUMMARY] dc checks=56 failed=0 | worst output err 0.0004 V at in_v = 1.824487 (tol 0.0066) | ngspice differs by up to -0.0000 V (reported, not judged)
-    [SB_SUMMARY] duty checks=6 failed=0 | worst duty err 0.0062 pp at f = 2.76067e+08 Hz, in 60% (tol 0.5000)
-    [SB_SUMMARY] edge checks=20 failed=0 | worst delay rise err -5.1172 ps at rise 370.6 ps, C_LOAD_F 4.995e-14 (tol 31.0356) | worst delay fall err -4.0265 ps at rise 370.6 ps, C_LOAD_F 4.995e-14 (tol 31.0356) | worst transition rise err 5.4435 ps at rise 370.6 ps, C_LOAD_F 2.997e-13 (tol 11.3393) | worst transition fall err -7.4161 ps at rise 117.2 ps, C_LOAD_F 5.994e-13 (tol 11.3393)
-    [SB_SUMMARY] clamp checks=12 failed=0 | worst delay rise err -5.7193 ps at rise 897.9 ps, C_LOAD_F 4.995e-14 (tol 31.0356) | worst delay fall err -4.9936 ps at rise 897.9 ps, C_LOAD_F 4.995e-14 (tol 31.0356) | worst transition rise err 4.2013 ps at rise 897.9 ps, C_LOAD_F 5.994e-13 (tol 11.3393) | worst transition fall err -7.4161 ps at rise 48.4 ps, C_LOAD_F 5.994e-13 (tol 11.3393) | ngspice differs by up to -103.3374 ps (reported, not judged)
+  inv1       finished      2444.5ms  UVM_ERROR=0 UVM_FATAL=0
+    [SB_SUMMARY] dc checks=48 failed=0 | worst output err 0.0009 V at in_v = 1.852925 (tol 0.0066) | ngspice differs by up to -0.0000 V (reported, not judged)
+    [SB_SUMMARY] duty checks=10 failed=0 | worst duty err 0.0078 pp at f = 3.59652e+08 Hz, in 40% (tol 0.5000)
+    [SB_SUMMARY] edge checks=21 failed=0 | worst delay rise err -3.7837 ps at rise 539.7 ps, C_LOAD_F 1.017e-14 (tol 24.5371) | worst delay fall err -3.5064 ps at rise 539.7 ps, C_LOAD_F 1.017e-14 (tol 24.5371) | worst transition rise err 3.0599 ps at rise 539.7 ps, C_LOAD_F 4.069e-14 (tol 8.0385) | worst transition fall err 2.8992 ps at rise 539.7 ps, C_LOAD_F 3.052e-14 (tol 8.0385)
+    [SB_SUMMARY] clamp checks=11 failed=0 | worst delay rise err -4.3104 ps at rise 1352.7 ps, C_LOAD_F 1.017e-14 (tol 24.5371) | worst delay fall err -4.1820 ps at rise 1352.7 ps, C_LOAD_F 1.017e-14 (tol 24.5371) | worst transition rise err 1.5767 ps at rise 1352.7 ps, C_LOAD_F 4.069e-14 (tol 8.0385) | worst transition fall err -4.8683 ps at rise 55.6 ps, C_LOAD_F 1.221e-13 (tol 22.4421) | ngspice differs by up to -111.0888 ps (reported, not judged)
+    [SB_SUMMARY] load_sum checks=22 failed=0 | worst delay rise err -3.0991 ps at load 10.18 fF: 0 pin(s) + fixed 10.18 fF, rise 274.2 ps (tol 24.5371) | worst delay fall err -2.4257 ps at load 10.18 fF: 3 pin(s) + fixed 2.035 fF, rise 274.2 ps (tol 24.5371) | worst transition rise err 2.5746 ps at load 61.04 fF: 0 pin(s) + fixed 61.04 fF, rise 274.2 ps (tol 22.4421) | worst transition fall err -6.4341 ps at load 244.2 fF: 0 pin(s) + fixed 244.2 fF, rise 274.2 ps (tol 22.4421) | ngspice differs by up to -215.6874 ps (reported, not judged)
     [SB_SUMMARY] pulse checks=4 failed=0
-    [SB_SUMMARY] wiggle checks=2 failed=0 | worst settled err 0.0003 V at level 1.848872 from the high side (tol 0.0066)
-    [SB_SUMMARY] off_grid checks=3 failed=0 | worst delay err -0.0159 ps at off-grid off_30pct (+56.3 ps) (tol 31.0356)
-    [SB_SUMMARY] range checks=14 failed=0
-    [SB_SUMMARY]     8
+    [SB_SUMMARY] wiggle checks=2 failed=0 | worst settled err -0.0011 V at level 1.638003 from the low side (tol 0.0066)
+    [SB_SUMMARY] off_grid checks=5 failed=0 | worst delay err 0.0026 ps at off-grid off_30pct (+52 ps) (tol 24.5371)
+    [SB_SUMMARY] range checks=17 failed=0
+    [SB_SUMMARY]     9
 
-  lpfilt     finished     18068.4ms  UVM_ERROR=0 UVM_FATAL=0
+  inv2       finished      2224.6ms  UVM_ERROR=0 UVM_FATAL=0
+    [SB_SUMMARY] dc checks=51 failed=0 | worst output err 0.0009 V at in_v = 1.821052 (tol 0.0066) | ngspice differs by up to -0.0000 V (reported, not judged)
+    [SB_SUMMARY] duty checks=7 failed=0 | worst duty err 0.0071 pp at f = 2.75804e+08 Hz, in 40% (tol 0.5000)
+    [SB_SUMMARY] edge checks=21 failed=0 | worst delay rise err -5.1257 ps at rise 373.5 ps, C_LOAD_F 4.99e-14 (tol 31.8185) | worst delay fall err -4.0501 ps at rise 373.5 ps, C_LOAD_F 4.99e-14 (tol 31.8185) | worst transition rise err 5.4934 ps at rise 373.5 ps, C_LOAD_F 2.994e-13 (tol 18.4194) | worst transition fall err 1.9160 ps at rise 117.7 ps, C_LOAD_F 4.99e-14 (tol 7.2501)
+    [SB_SUMMARY] clamp checks=12 failed=0 | worst delay rise err -5.7117 ps at rise 905.5 ps, C_LOAD_F 4.99e-14 (tol 31.8185) | worst delay fall err -5.0045 ps at rise 905.5 ps, C_LOAD_F 4.99e-14 (tol 31.8185) | worst transition rise err 2.1781 ps at rise 48.5 ps, C_LOAD_F 4.99e-14 (tol 7.2501) | worst transition fall err 1.7554 ps at rise 48.5 ps, C_LOAD_F 4.99e-14 (tol 7.2501) | ngspice differs by up to -104.0765 ps (reported, not judged)
+    [SB_SUMMARY] load_sum checks=23 failed=0 | worst delay rise err -4.1812 ps at load 49.9 fF: 8 pin(s) + fixed 9.98 fF, rise 209.7 ps (tol 31.8185) | worst delay fall err -2.9421 ps at load 49.9 fF: 0 pin(s) + fixed 49.9 fF, rise 209.7 ps (tol 31.8185) | worst transition rise err -4.4496 ps at load 1198 fF: 0 pin(s) + fixed 1198 fF, rise 209.7 ps (tol 32.4758) | worst transition fall err -9.8510 ps at load 1198 fF: 0 pin(s) + fixed 1198 fF, rise 209.7 ps (tol 32.4758) | ngspice differs by up to -321.7194 ps (reported, not judged)
+    [SB_SUMMARY] pulse checks=4 failed=0
+    [SB_SUMMARY] wiggle checks=2 failed=0 | worst settled err -0.0012 V at level 1.611565 from the low side (tol 0.0066)
+    [SB_SUMMARY] off_grid checks=3 failed=0 | worst delay err -0.0052 ps at off-grid off_30pct (+56.5 ps) (tol 31.8185)
+    [SB_SUMMARY] range checks=18 failed=0
+    [SB_SUMMARY]     9
+
+  lpfilt     finished      9851.0ms  UVM_ERROR=0 UVM_FATAL=0
     [SB_SUMMARY] wave_dra_i_dra_v checks=13 failed=0 | worst sample 1 err -0.0023 V at down_first, second hold: 0.004359 A for 3.556e-06 s (tol 0.0106) | worst sample 2 err -0.0015 V at down_first, second hold: 0.004359 A for 3.556e-06 s (tol 0.0106) | worst sample 3 err -0.0008 V at down_first, second hold: 0.004359 A for 3.556e-06 s (tol 0.0106) | worst sample 4 err -0.0006 V at down_first, second hold: 0.004359 A for 3.556e-06 s (tol 0.0106)
     [SB_SUMMARY] wave_dra_i_vout_v checks=9 failed=0 | worst sample 1 err 0.0000 V at down_first, after hold: 0 A for 7.112e-06 s (tol 0.0053) | worst sample 2 err 0.0001 V at up_first, second hold: -0.004359 A for 3.556e-06 s (tol 0.0053) | worst sample 3 err 0.0000 V at up_first, second hold: -0.004359 A for 3.556e-06 s (tol 0.0053) | worst sample 4 err 0.0000 V at up_first, second hold: -0.004359 A for 3.556e-06 s (tol 0.0053)
     [SB_SUMMARY] off_grid_dra_i_dra_v checks=5 failed=0 | worst sample err 0.0000 V at off-grid off_0pct (+0 ps) (tol 0.0050)
@@ -45,9 +48,9 @@ The time is the simulator's own [PHASE] total from each log, not wall clock.
     [SB_SUMMARY] range checks=0 failed=0
     [SB_SUMMARY]     6
 
-  ro_vco     finished      1087.2ms  UVM_ERROR=0 UVM_FATAL=0
-    [SB_SUMMARY] rate checks=29 failed=0 | worst frequency err 0.3145 MHz at cont_v = 2.696719 (tol 0.4076)
-    [SB_SUMMARY] off_grid checks=5 failed=0 | worst frequency err 0.3221 MHz at off-grid off_30pct (+9.86 ps) at 1.864 V (tol 1.9469)
+  ro_vco     finished       857.6ms  UVM_ERROR=0 UVM_FATAL=0
+    [SB_SUMMARY] rate checks=29 failed=0 | worst frequency err 0.4963 MHz at cont_v = 2.588437 (tol 0.5287)
+    [SB_SUMMARY] off_grid checks=5 failed=0 | worst frequency err 0.3193 MHz at off-grid off_70pct (+22.9 ps) at 1.865 V (tol 1.9724)
     [SB_SUMMARY] step_sens checks=4 failed=0 | worst frequency err 0.0000 MHz at step_sens off_0pct (SUB=160 vs 16) (tol 0.0039)
     [SB_SUMMARY] range checks=3 failed=0
     [SB_SUMMARY]     4

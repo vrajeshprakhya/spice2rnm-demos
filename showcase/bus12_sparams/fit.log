@@ -1,9 +1,11 @@
   ngspice: /opt/homebrew/bin/ngspice (PATH)
   xezim:   ~/xezim_fix/target/release/xezim (--xezim-bin)
+  nets: udn -- wrote ~/s2r_runs/bus12_sparams/fit/s2r_nets_pkg.sv; one-way analog ports and nets use s2r_nets_pkg::s2r_v
 model: the 12-PORT model (passive, reciprocal 12-port, 10 MHz-50 GHz)
 nets: every port of the n-port model is two-way: it is written as a Norton pair (conductance and current per port), so the port's admittance is the fitted Y matrix and whatever is connected to it moves it
 A full S-parameter model from bus6.s12p, with no netlist
   sha256 1ea1d69405bb4032c33e30309cdf2a4337f642b42051e45eba9fe969f6a2ed98
+  nets: udn -- using s2r_nets_pkg::s2r_g/s2r_j from ~/s2r_runs/bus12_sparams/fit/touchstone/s2r_nets_pkg.sv
 
 [1/4] the measurement
   12-port, 0.01 to 50 GHz, 5000 points, 50 ohm reference
@@ -284,12 +286,12 @@ A full S-parameter model from bus6.s12p, with no netlist
 
 [4/4] writing the model
   wrote ~/s2r_runs/bus12_sparams/fit/touchstone/bus6.sv
-  wrote ~/s2r_runs/bus12_sparams/fit/touchstone/s2r_nport_pkg.sv
+  wrote ~/s2r_runs/bus12_sparams/fit/touchstone/s2r_nport_terms.sv
   wrote ~/s2r_runs/bus12_sparams/fit/touchstone/bus6_model.json
 
 rules 5-8: the model in circuits, in xezim
   circuit A: p1 src 25, p2 src 25, p3 300, p4 40, p5 75, p6 120, p7 33, p8 60, p9 200, p10 47, p11 150, p12 27
-    xezim: 2.4 s for 6000 steps
+    xezim: 2.5 s for 6000 steps
     model against the file, port 1: signal -309 to 308 mV, largest gap 0.631 mV at 2.030 ns, rms 0.158 mV  within
     model against the file, port 2: signal -317 to 350 mV, largest gap 0.578 mV at 3.960 ns, rms 0.136 mV  within
     model against the file, port 3: signal -214 to 212 mV, largest gap 1.733 mV at 2.985 ns, rms 0.355 mV  within
@@ -421,5 +423,5 @@ rules 5-8: the model in circuits, in xezim
     F4 caught
   RULES 5-8: PASS  (5A PASS, 6A PASS, 5B PASS, 7 PASS, 6B PASS, 8F1 PASS, 8F2 PASS, 8F3 PASS, 8F4 PASS)
 
-89 s
+94 s
 PASS: rules 1-4 and 5-8

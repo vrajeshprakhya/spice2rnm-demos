@@ -1,6 +1,6 @@
 # command : ~/ngspice-install/bin/ngspice -b ~/s2r_runs/lpf2/equivalence/small_signal/ac/characterize.cir
-# started : 2026-12-20T23:15:53.510583+00:00
-# finished: 2026-12-20T23:15:53.516072+00:00
+# started : 2026-12-21T22:28:59.743500+00:00
+# finished: 2026-12-21T22:28:59.749123+00:00
 # exit    : 0
 
 --- stdout ---

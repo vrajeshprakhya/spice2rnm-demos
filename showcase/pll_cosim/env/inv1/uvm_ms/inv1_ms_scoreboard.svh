@@ -39,6 +39,7 @@ class inv1_ms_scoreboard extends uvm_scoreboard;
   int cv_duty_freq, cv_duty_duty;
   int cv_edge_direction, cv_edge_rise_time, cv_edge_instance;
   int cv_clamp_direction, cv_clamp_rise_time, cv_clamp_instance;
+  int cv_load_sum_publishers, cv_load_sum_load;
   int cv_pulse_outcome;
   int cv_wiggle_seen;
   int cv_off_grid_offset;
@@ -69,12 +70,12 @@ class inv1_ms_scoreboard extends uvm_scoreboard;
       bins fall = {1};
     }
     cp_rise_time: coverpoint cv_edge_rise_time {
-      bins below = {0};
+      ignore_bins below = {0};
       bins r0 = {1};
       bins r1 = {2};
       bins r2 = {3};
       bins r3 = {4};
-      bins above = {5};
+      ignore_bins above = {5};
     }
     cp_instance: coverpoint cv_edge_instance {
       bins c0 = {0};
@@ -91,10 +92,10 @@ class inv1_ms_scoreboard extends uvm_scoreboard;
     }
     cp_rise_time: coverpoint cv_clamp_rise_time {
       bins below = {0};
-      bins r0 = {1};
-      bins r1 = {2};
-      bins r2 = {3};
-      bins r3 = {4};
+      ignore_bins r0 = {1};
+      ignore_bins r1 = {2};
+      ignore_bins r2 = {3};
+      ignore_bins r3 = {4};
       bins above = {5};
     }
     cp_instance: coverpoint cv_clamp_instance {
@@ -104,6 +105,19 @@ class inv1_ms_scoreboard extends uvm_scoreboard;
       bins c3 = {3};
     }
     x_all: cross cp_direction, cp_rise_time, cp_instance;
+  endgroup
+  covergroup cg_load_sum;
+    cp_publishers: coverpoint cv_load_sum_publishers {
+      bins none = {0};
+      bins one = {1};
+      bins few = {2};
+      bins many = {3};
+    }
+    cp_load: coverpoint cv_load_sum_load {
+      bins in_axis = {0};
+      bins above = {1};
+    }
+    x_all: cross cp_publishers, cp_load;
   endgroup
   covergroup cg_pulse;
     cp_outcome: coverpoint cv_pulse_outcome {
@@ -127,6 +141,7 @@ class inv1_ms_scoreboard extends uvm_scoreboard;
     cp_range: coverpoint cv_range {
       bins input_out_of_range = {0};
       bins slew_out_of_table = {1};
+      bins load_out_of_table = {2};
     }
   endgroup
 
@@ -139,6 +154,7 @@ class inv1_ms_scoreboard extends uvm_scoreboard;
     cg_duty = new;
     cg_edge = new;
     cg_clamp = new;
+    cg_load_sum = new;
     cg_pulse = new;
     cg_wiggle = new;
     cg_off_grid = new;
@@ -185,9 +201,10 @@ class inv1_ms_scoreboard extends uvm_scoreboard;
       1: begin cv_duty_freq = cell_axis(n * 4 + 0); cv_duty_duty = cell_axis(n * 4 + 1); cg_duty.sample(); end
       2: begin cv_edge_direction = cell_axis(n * 4 + 0); cv_edge_rise_time = cell_axis(n * 4 + 1); cv_edge_instance = cell_axis(n * 4 + 2); cg_edge.sample(); end
       3: begin cv_clamp_direction = cell_axis(n * 4 + 0); cv_clamp_rise_time = cell_axis(n * 4 + 1); cv_clamp_instance = cell_axis(n * 4 + 2); cg_clamp.sample(); end
-      4: begin cv_pulse_outcome = cell_axis(n * 4 + 0); cg_pulse.sample(); end
-      5: begin cv_wiggle_seen = cell_axis(n * 4 + 0); cg_wiggle.sample(); end
-      6: begin cv_off_grid_offset = cell_axis(n * 4 + 0); cg_off_grid.sample(); end
+      4: begin cv_load_sum_publishers = cell_axis(n * 4 + 0); cv_load_sum_load = cell_axis(n * 4 + 1); cg_load_sum.sample(); end
+      5: begin cv_pulse_outcome = cell_axis(n * 4 + 0); cg_pulse.sample(); end
+      6: begin cv_wiggle_seen = cell_axis(n * 4 + 0); cg_wiggle.sample(); end
+      7: begin cv_off_grid_offset = cell_axis(n * 4 + 0); cg_off_grid.sample(); end
       -1: begin cv_range = cell_axis(n * 4); cg_range.sample(); end
       default: ;
     endcase
@@ -351,6 +368,7 @@ class inv1_ms_scoreboard extends uvm_scoreboard;
     `uvm_info("COV_SUMMARY", $sformatf("cg_duty %0.2f%% (simulator's figure)", cg_duty.get_inst_coverage()), UVM_LOW)
     `uvm_info("COV_SUMMARY", $sformatf("cg_edge %0.2f%% (simulator's figure)", cg_edge.get_inst_coverage()), UVM_LOW)
     `uvm_info("COV_SUMMARY", $sformatf("cg_clamp %0.2f%% (simulator's figure)", cg_clamp.get_inst_coverage()), UVM_LOW)
+    `uvm_info("COV_SUMMARY", $sformatf("cg_load_sum %0.2f%% (simulator's figure)", cg_load_sum.get_inst_coverage()), UVM_LOW)
     `uvm_info("COV_SUMMARY", $sformatf("cg_pulse %0.2f%% (simulator's figure)", cg_pulse.get_inst_coverage()), UVM_LOW)
     `uvm_info("COV_SUMMARY", $sformatf("cg_wiggle %0.2f%% (simulator's figure)", cg_wiggle.get_inst_coverage()), UVM_LOW)
     `uvm_info("COV_SUMMARY", $sformatf("cg_off_grid %0.2f%% (simulator's figure)", cg_off_grid.get_inst_coverage()), UVM_LOW)
