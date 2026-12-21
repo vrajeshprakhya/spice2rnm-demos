@@ -1,0 +1,39 @@
+# command : ~/ngspice-install/bin/ngspice -b ~/s2r_runs/demo4_pll_udn/inv1/equivalence/spice_tran/transient.cir
+# started : 2026-12-20T23:14:20.939298+00:00
+# finished: 2026-12-20T23:14:20.971537+00:00
+# exit    : 0
+
+--- stdout ---
+
+Note: No compatibility mode selected!
+
+
+Circuit: subckt fragment: inv1
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+out                                        3.3
+in                                           0
+ss                                           0
+sub                                          0
+dd                                         3.3
+well                                       3.3
+vctx_in#branch                               0
+vctx_well#branch                  -5.55834e-19
+vctx_sub#branch                     3.3003e-12
+vctx_ss#branch                     6.64637e-10
+vctx_dd#branch                    -6.67938e-10
+
+
+No. of Data Rows : 7170
+Note: Simulation executed from .control section
+
+--- stderr ---
+

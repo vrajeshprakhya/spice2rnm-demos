@@ -285,7 +285,7 @@ A full S-parameter model from bus6.s12p, with no netlist
 
 rules 5-8: the model in circuits, in xezim
   circuit A: p1 src 25, p2 src 25, p3 300, p4 40, p5 75, p6 120, p7 33, p8 60, p9 200, p10 47, p11 150, p12 27
-    xezim: 2.5 s for 6000 steps
+    xezim: 2.4 s for 6000 steps
     model against the file, port 1: signal -309 to 308 mV, largest gap 0.631 mV at 2.030 ns, rms 0.158 mV  within
     model against the file, port 2: signal -317 to 350 mV, largest gap 0.578 mV at 3.960 ns, rms 0.136 mV  within
     model against the file, port 3: signal -214 to 212 mV, largest gap 1.733 mV at 2.985 ns, rms 0.355 mV  within
@@ -417,5 +417,5 @@ rules 5-8: the model in circuits, in xezim
     F4 caught
   RULES 5-8: PASS  (5A PASS, 6A PASS, 5B PASS, 7 PASS, 6B PASS, 8F1 PASS, 8F2 PASS, 8F3 PASS, 8F4 PASS)
 
-93 s
+89 s
 PASS: rules 1-4 and 5-8

@@ -122,6 +122,27 @@ CASES = {
                       "sweep, not a deck kept beside the model's run",
             "cpump": "charge pump: the same, its SPICE side is the "
                      "characterisation sweep"}},
+    # The same PLL generated with --nets udn: the models' nets come from
+    # s2r_nets_pkg, which has to be compiled before anything that uses it.
+    "pll_cosim_udn": {
+        "run": "demo4_pll_udn",
+        "pairs": [waveform("inverter inv1", "inv1/equivalence"),
+                  waveform("inverter inv2", "inv2/equivalence"),
+                  rc("loop filter lpfilt", "lpfilt")],
+        "system": {"label": "whole PLL, co-simulated",
+                   "dir": "cosim",
+                   "models": ["cosim/analog/s2r_nets_pkg.sv",
+                              "cosim/analog/netlist_top.sv",
+                              "cpump/cpump.sv", "lpfilt/lpfilt.sv",
+                              "ro_vco/ro_vco.sv"],
+                   "rtl": ["pfd.sv", "divn.sv"],
+                   "tb": "tb_pll.sv",
+                   "pass": "PLL-OK"},
+        "not_raced": {
+            "ro_vco": "oscillator: its SPICE side is the characterisation "
+                      "sweep, not a deck kept beside the model's run",
+            "cpump": "charge pump: the same, its SPICE side is the "
+                     "characterisation sweep"}},
     "pll_nocosim": {
         "run": "demo4b_pll",
         "pairs": [waveform("inverter inv1", "inv1/equivalence"),
@@ -242,18 +263,23 @@ def prepare(pair, rundir, tmp):
         log = (eq / "xezim.log").read_text()
         m = re.search(r"^# command\s*:\s*(.+)$", log, re.M)
         files = m.group(1).split()[1:]
-        model = Path(files[0])
         tb = eq / "tb_equiv.sv"
+        # Every source the check compiled ahead of its testbench, in its
+        # order: under --nets udn that is s2r_nets_pkg.sv first and then
+        # the model, so taking only the first file raced the package alone.
+        srcs = [Path(f) for f in files
+                if f.endswith(".sv") and Path(f).name != tb.name]
         for f in eq.glob("*.hex"):
             shutil.copy(f, tmp / f.name)
-        shutil.copy(model, tmp / model.name)
+        for f in srcs:
+            shutil.copy(f, tmp / f.name)
         copy_rewritten(tb, tmp / tb.name)
         sp = tmp / "spice"
         sp.mkdir()
         deck = eq / "spice_tran" / "transient.cir"
         copy_rewritten(deck, sp / deck.name)
         return ([(sp, deck.name, spice_stop_s(deck.read_text()))],
-                (tmp, [model.name, tb.name], tb.read_text()))
+                (tmp, [f.name for f in srcs] + [tb.name], tb.read_text()))
     if kind == "rc":
         blk = rundir / pair["dir"]
         eq = blk / "equivalence"

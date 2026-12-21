@@ -1,11 +1,11 @@
 UVM-MS environments of pll_nocosim, run from the sources published in ../../pll_nocosim/env/.
-Written by showcase/run_uvm_ms.sh at 2026-12-20T19:59:20Z.
+Written by showcase/run_uvm_ms.sh at 2026-12-20T23:35:33Z.
 xezim: xezim version 0.11.6 (git d9d09b14)
 UVM:   ~/uvm-core/src
 
 The time is the simulator's own [PHASE] total from each log, not wall clock.
 
-  inv1       finished      3277.1ms  UVM_ERROR=0 UVM_FATAL=0
+  inv1       finished      3259.7ms  UVM_ERROR=0 UVM_FATAL=0
     [SB_SUMMARY] dc checks=53 failed=0 | worst output err -0.0006 V at in_v = 1.654125 (tol 0.0066) | ngspice differs by up to -0.0000 V (reported, not judged)
     [SB_SUMMARY] duty checks=8 failed=0 | worst duty err -0.9464 pp at f = 1.0633e+09 Hz, in 60% (reported, not judged)
     [SB_SUMMARY] off_grid checks=4 failed=0 | worst duty err 0.0002 pp at off-grid off_30pct (+1.12 ps) at f = 1.0633e+09 Hz, vs the model at 0% (tol 0.5000) | ngspice differs by up to -0.8996 pp (reported, not judged)
@@ -13,7 +13,7 @@ The time is the simulator's own [PHASE] total from each log, not wall clock.
     [SB_SUMMARY] range checks=2 failed=0
     [SB_SUMMARY]     5
 
-  inv2       finished      7106.9ms  UVM_ERROR=0 UVM_FATAL=0
+  inv2       finished      7160.6ms  UVM_ERROR=0 UVM_FATAL=0
     [SB_SUMMARY] dc checks=56 failed=0 | worst output err 0.0004 V at in_v = 1.810875 (tol 0.0066) | ngspice differs by up to -0.0000 V (reported, not judged)
     [SB_SUMMARY] duty checks=8 failed=0 | worst duty err 0.8471 pp at f = 7.10196e+08 Hz, in 40% (reported, not judged)
     [SB_SUMMARY] off_grid checks=3 failed=0 | worst duty err -0.0000 pp at off-grid off_70pct (+0.293 ps) at f = 7.10196e+08 Hz, vs the model at 0% (tol 0.5000) | ngspice differs by up to 0.8470 pp (reported, not judged)
@@ -21,14 +21,14 @@ The time is the simulator's own [PHASE] total from each log, not wall clock.
     [SB_SUMMARY] range checks=3 failed=0
     [SB_SUMMARY]     5
 
-  ro_vco     finished       845.5ms  UVM_ERROR=0 UVM_FATAL=0
+  ro_vco     finished       842.0ms  UVM_ERROR=0 UVM_FATAL=0
     [SB_SUMMARY] rate checks=25 failed=0 | worst frequency err 0.4677 MHz at cont_v = 2.588437 (tol 0.5246) | ngspice differs by up to -14.7569 MHz (reported, not judged)
     [SB_SUMMARY] off_grid checks=7 failed=0 | worst frequency err 0.4053 MHz at off-grid off_0pct (+0 ps) at 1.894 V (tol 1.9123)
     [SB_SUMMARY] step_sens checks=5 failed=0 | worst frequency err 0.0000 MHz at step_sens off_0pct (SUB=160 vs 16) (tol 0.0038)
     [SB_SUMMARY] range checks=3 failed=0
     [SB_SUMMARY]     4
 
-  rtl_loop   finished     47505.2ms  UVM_ERROR=0 UVM_FATAL=0
+  rtl_loop   finished     48148.3ms  UVM_ERROR=0 UVM_FATAL=0
     [SB_SUMMARY] rate checks=3 failed=0 | worst +0.0103% against 2.000% [SPEC]
     [SB_SUMMARY] control-window checks=3 failed=0 | the specification states 1.7500..1.9500 V [SPEC]
     [SB_SUMMARY] tuning-curve checks=3 failed=0 | worst 0.76 mV from where the MEASURED curve puts that frequency [MEASURED]

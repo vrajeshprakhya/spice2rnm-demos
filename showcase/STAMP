@@ -1,7 +1,7 @@
-Last curated: 2026-12-20T19:58:58Z  (every case)
-Whole showcase: 2026-12-20T19:58:58Z  (last full refresh)
-spice2rnm:  3614adf
-demos:      76d7c85
+Last curated: 2026-12-20T23:34:20Z  (every case)
+Whole showcase: 2026-12-20T23:34:20Z  (last full refresh)
+spice2rnm:  a16837f
+demos:      efc9988
 xezim:      d9d09b14
 xezim-core: unknown
 
@@ -14,11 +14,11 @@ xezim note: the binary was d9d09b14 PLUS an uncommitted fix, not d9d09b14 as
   aionhw/xezim as eb027c3f. Without it, pll_cosim's system UVM-MS
   environment compares nothing (system checks=5 failed=5).
 Timing note: each timing.txt / timing.json says which machine and when.
-  All races are Mac (Apple M4 Max) figures from the 2026-12-20 3614adf full
-  refresh (19:42-19:59Z), pll_nocosim's included. lpf2_house is not raced;
-  it points to lpf2's. The machine was NOT idle: xezim release builds and
-  tests ran during part of the refresh, so treat the wall times and races
-  as loaded figures. The demo wall times in the run summary below are the
+  All races are Mac (Apple M4 Max) figures from the 2026-12-20 a16837f full
+  refresh (runs 23:06-23:23Z, races re-run at 23:31-23:34Z after the race
+  fix below), pll_nocosim's and pll_cosim_udn's included. No other
+  simulation ran on the machine meanwhile. lpf2_house is not raced; it
+  points to lpf2's. The demo wall times in the run summary below are the
   M4's.
 
 LLM note: this refresh ran with spice2rnm's model options REACHABLE (the
@@ -34,6 +34,72 @@ LLM note: this refresh ran with spice2rnm's model options REACHABLE (the
   run at the spec's frequencies with its tolerance. pll_nocosim's inverters
   are not scored on timing (no co-simulation in that demo), so they stay in
   the Wiener form, scored on rms voltage. Every verdict passes.
+Refresh note (2026-12-20, a16837f): full refresh of every case, a new
+  case pll_cosim_udn, and uvm_ms_runs/ regenerated for pll_cosim,
+  pll_cosim_udn and pll_nocosim. Mac (Apple M4 Max), ngspice-46, xezim
+  d9d09b14 + struct fix, Claude API reachable, vcd2fst from GTKWave.
+  - pll_cosim_udn is pll_cosim generated with --nets udn: every model's
+    analog nets come from spice2rnm's s2r_nets_pkg instead of each
+    generator's own wreal/real ports. It was never run before this.
+  - Classification, measured by port_class (threshold 1%, the default):
+    dra two-way (inject 37.4%, load 42.3%; xcp.dra 7.12 mA at 2.44 mS
+    against xlf.dra 3.33 mS), carried as the Norton pair dra_g/dra_j with
+    dra_v = node_v(g, j) beside it. aout one-way (single driver xvco.aout).
+    dd one-way (inject 0%, load 0%: an ideal source). vout MEASURED
+    TWO-WAY (inject ~0%, load 2.77%: xvco.cont's 570 uS real admittance at
+    the band's top against xlf.vout's 20 mS) but carried as a voltage,
+    since no block has a Norton pin on it; the expectation was one-way.
+    pdn and pupb are logic (the digital side drives them). Inside the VCO,
+    outm2 measures two-way (load 29.6%) and the rest one-way; those nets
+    are internal to ro_vco's model.
+  - Parity, from a separate pair of runs on this revision with ngspice's
+    trnoise pinned (it seeds from getpid() and ignores rndseed; srand was
+    interposed for both) and the LLM advisor's replies replayed, so both
+    modes saw the same transistors and the same stimuli:
+      boundary traces: identical event for event (116,018 records);
+      dra probe: equal at all 29,008 events within 53 pV;
+      result.json: 3,472 numeric fields, 3 differ outside timing --
+        the dra probe worst by 4e-13 V, cpump's equivalence worst by
+        0.76 nA (1.5e-5 relative: udn reaches the current through the
+        node solve j/g rather than directly);
+      system UVM-MS environment: all 31 output lines identical (5 checks,
+        0 failed, 1 inconclusive: vout, judged on window means);
+      per-block environments: inv1, inv2, ro_vco identical; cpump 0.7 nA
+        (as above); lpfilt's dra samples during a 4.36 mA hold differ by
+        up to 2.3 mV (tolerance 10.6 mV, both pass). In udn a reader sees
+        dra through lpfilt's Norton current, republished once per DT
+        (2 ns); the error is bounded by |dV/dt| x DT and fell to 0.3 mV at
+        DT = 0.2 ns. Settled values agree to 1 uV.
+  - The two runs published here are ordinary, unpinned runs, so their
+    transistor references differ: pll_cosim's golden had vout still moving
+    (5 checks, vout INCONCLUSIVE at 4.7 mV); pll_cosim_udn's golden
+    settled it, adding the settled-value and settling-time invariants (7
+    checks, vout INCONCLUSIVE at 2.3 mV). The inconclusive check is vout in
+    both.
+  - Cost: the whole co-simulated PLL's model half takes 2.10 s in udn
+    against 1.79 s in legacy (median of 3, one core each, 116,018 boundary
+    records each), 12.2x against 14.3x faster than the transistors.
+    Elaboration is the same (10.5 ms against 10.0 ms). xezim's profile puts
+    the difference in continuous assignments onto the udn nets (aout_v,
+    dd_v, with a resolution function): 60,410 run on its interpreted path
+    (272.7 ms) where legacy's run compiled. Only scalar nettypes are used
+    (s2r_v, s2r_g, s2r_j), not the struct net netlist_top's note says is
+    ~370x slower. Per-block environments: lpfilt 18.1 s against 7.7 s,
+    inv1 2.0 against 1.7 s, inv2 2.3 against 1.6 s. Generated SV: models,
+    top and package 3,446 lines against 3,166 (+204 for s2r_nets_pkg).
+  - spice2rnm fixes made on the way: #142 (fa04fa9) -- under udn a Norton
+    net had no <net>_v, so the co-simulation probe of dra failed to
+    elaborate, and reading dra_g/dra_j from the system bridge instead
+    corrupted the bridge's record queue on xezim (blank probe records,
+    duplicated vpupb records); analog_top now gives every Norton net its
+    voltage. #143 (a16837f) -- the udn netlist_top passes MODEL_STYLE lint
+    (it had 11 findings): a short header, numbered NOTES, one line per net
+    with its classification and measurement, no unconnected legacy nets.
+  - demos changes: demo_4a_pll_cosim.sh --nets; refresh.sh curates and
+    races pll_cosim_udn; both PLL cases publish the cpump and lpfilt
+    environments; published udn environments find s2r_nets_pkg; the
+    inverter races carry every compiled source (they raced the package
+    alone under udn).
 Refresh note (2026-12-20, 3614adf): full refresh of every case, and
   uvm_ms_runs/ regenerated. Mac (Apple M4 Max), ngspice-46, xezim d9d09b14 +
   struct fix, Claude API reachable, vcd2fst from GTKWave; demos 76d7c85
@@ -116,21 +182,22 @@ Refresh note (2026-12-14, 324008b): regenerated on the Mac (Apple M4 Max,
   demo 4a line is the first run's.
 
 Cases: when each was curated, at which revisions, from which run
-  lpf2           2026-12-20T19:58:58Z  spice2rnm 3614adf  demos 76d7c85  xezim d9d09b14  xezim-core unknown  run lpf2 finished 2026-12-20T19:47Z
-  dcc2           2026-12-20T19:58:58Z  spice2rnm 3614adf  demos 76d7c85  xezim d9d09b14  xezim-core unknown  run dcc2 finished 2026-12-20T19:48Z
-  pi             2026-12-20T19:58:58Z  spice2rnm 3614adf  demos 76d7c85  xezim d9d09b14  xezim-core unknown  run demo3_pi finished 2026-12-20T19:48Z
-  pll_cosim      2026-12-20T19:58:58Z  spice2rnm 3614adf  demos 76d7c85  xezim d9d09b14  xezim-core unknown  run demo4_pll finished 2026-12-20T19:53Z
-  pll_nocosim    2026-12-20T19:58:58Z  spice2rnm 3614adf  demos 76d7c85  xezim d9d09b14  xezim-core unknown  run demo4b_pll finished 2026-12-20T19:46Z
-  lpf2_house     2026-12-20T19:58:58Z  spice2rnm 3614adf  demos 76d7c85  xezim d9d09b14  xezim-core unknown  run lpf2 finished 2026-12-20T19:47Z
-  bus12_sparams  2026-12-20T19:58:58Z  spice2rnm 3614adf  demos 76d7c85  xezim d9d09b14  xezim-core unknown  run bus12_sparams finished 2026-12-20T19:55Z
+  lpf2           2026-12-20T23:34:20Z  spice2rnm a16837f  demos efc9988  xezim d9d09b14  xezim-core unknown  run lpf2 finished 2026-12-20T23:15Z
+  dcc2           2026-12-20T23:34:20Z  spice2rnm a16837f  demos efc9988  xezim d9d09b14  xezim-core unknown  run dcc2 finished 2026-12-20T23:16Z
+  pi             2026-12-20T23:34:20Z  spice2rnm a16837f  demos efc9988  xezim d9d09b14  xezim-core unknown  run demo3_pi finished 2026-12-20T23:16Z
+  pll_cosim      2026-12-20T23:34:20Z  spice2rnm a16837f  demos efc9988  xezim d9d09b14  xezim-core unknown  run demo4_pll finished 2026-12-20T23:21Z
+  pll_cosim_udn  2026-12-20T23:34:20Z  spice2rnm a16837f  demos efc9988  xezim d9d09b14  xezim-core unknown  run demo4_pll_udn finished 2026-12-20T23:15Z
+  pll_nocosim    2026-12-20T23:34:20Z  spice2rnm a16837f  demos efc9988  xezim d9d09b14  xezim-core unknown  run demo4b_pll finished 2026-12-20T23:10Z
+  lpf2_house     2026-12-20T23:34:20Z  spice2rnm a16837f  demos efc9988  xezim d9d09b14  xezim-core unknown  run lpf2 finished 2026-12-20T23:15Z
+  bus12_sparams  2026-12-20T23:34:20Z  spice2rnm a16837f  demos efc9988  xezim d9d09b14  xezim-core unknown  run bus12_sparams finished 2026-12-20T23:23Z
 
 Run summary:
-    demo_1_lpf.sh      23 s   exit 0
-    demo_2_dcc.sh      23 s   exit 0
-    demo_3_pi.sh       17 s   exit 0
-    demo_4a_pll_cosim.sh  305 s   exit 0
-    demo_7_sparams_bus12.sh  167 s   exit 0
-    TOTAL             535 s
+    demo_1_lpf.sh      20 s   exit 0
+    demo_2_dcc.sh      22 s   exit 0
+    demo_3_pi.sh       15 s   exit 0
+    demo_4a_pll_cosim.sh  312 s   exit 0
+    demo_7_sparams_bus12.sh  118 s   exit 0
+    TOTAL             487 s
   
     demo 1  LPF
       chirp          rms_error_norm=0.0007276060438188863
@@ -156,9 +223,9 @@ Run summary:
       equivalence    equivalence  : 5 pass, 0 fail
       floor          floor        : PASS
       system         system       : PASS -- 4 boundary signal(s), 0 failed
-      vout           vout worst |diff| 0.0003672 V
+      vout           vout worst |diff| 0.001096 V
       lock           locked within 0.00% of 400.00 MHz
-      UVM-MS env     UVM-MS env   : system checks=7 failed=0 inconclusive=0
+      UVM-MS env     UVM-MS env   : system checks=5 failed=0 inconclusive=1
   
     demo 7  12-port bus
       rule 1         rule 1 worst term: S43 all: rms 0.00263
@@ -167,7 +234,7 @@ Run summary:
       rules 5-8      RULES 5-8: PASS
       circuit B      circuit B worst 6.64 mV
       quiet          quiet-line worst 3.9%
-      race           model 2.46 s, SPICE 6.34 s: SPICE/model 2.58x -> model faster (S PASS)
+      race           model 2.44 s, SPICE 6.29 s: SPICE/model 2.58x -> model faster (S PASS)
   
     problems
       none
