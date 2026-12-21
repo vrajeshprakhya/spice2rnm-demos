@@ -37,6 +37,13 @@ XEZIM="${XEZIM:-$HOME/xezim/target/release/xezim}"
 # does not). Without it the step simply runs to the end.
 limit() { if command -v timeout >/dev/null 2>&1; then timeout "$@"; else shift; "$@"; fi; }
 OUT="$HOME/s2r_runs/demo4b_pll"
+# A record of this run, written however the demo ends: harness/manifest.py
+# reads the run's result.json and logs into $OUT/manifest.json (commits,
+# argv, net mode, each block's model form and why, verdicts, UVM-MS check
+# counts and coverage, wall time). Two runs then compare from files:
+#   python3 harness/manifest.py compare A/manifest.json B/manifest.json
+DEMO_T0=$(date +%s)
+trap '[ -d "$OUT" ] && python3 "$HERE/harness/manifest.py" write --demo "$(basename "$0" .sh)" --out "$OUT" --wall $(( $(date +%s) - DEMO_T0 )) --s2r "$S2R" || true' EXIT
 # START FROM EMPTY, for the reason demos 1-4a do: a previous run's files
 # linger otherwise, and the day the tool stops emitting one of them a
 # stale copy gets published beside today's model. Guarded to this run
