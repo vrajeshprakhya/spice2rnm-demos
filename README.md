@@ -13,6 +13,7 @@ one question.
 | `demo_4b_pll_nocosim.sh` | the same PLL | the same circuit with no co-simulation anywhere: operating bands read off the deck and the specification instead of probed, and the loop closed around the customer's RTL in pure SystemVerilog |
 | `demo_4c_pll_knob_noise.sh` | the same PLL, noise on the knob | demo 4a with the shake moved from the supply to the loop filter's resistors: the filter model carries that noise, each source is replay-checked, and the loop is checked against the transistors again |
 | `demo_7_sparams_bus12.sh` | 6-wire coupled bus, 12-port Touchstone | every one of the 144 S-parameter terms in one SystemVerilog model: the eight n-port rules passed, and the model raced against SPICE on the same circuit |
+| `demo_8_load_nets.sh` | one inverter at two fan-outs | load nets (`--nets udn`): each receiver publishes its pin capacitance, the composition the rest, and both instances of the one driver model track ngspice -- needs spice2rnm with load nets (branch `load-sum`) |
 
 Demos 4a and 4b are the same circuit from opposite ends. Demo 4a starts from a
 co-simulation that already runs and uses it as the reference. Demo 4b starts
@@ -113,7 +114,7 @@ install.
 ```
 demo_1_lpf.sh  demo_2_dcc.sh  demo_3_pi.sh
 demo_4a_pll_cosim.sh  demo_4b_pll_nocosim.sh  demo_4c_pll_knob_noise.sh
-demo_7_sparams_bus12.sh
+demo_7_sparams_bus12.sh  demo_8_load_nets.sh
 netlists/
   rc_lpf2.cir    the two-pole filter: demo 1's input
   dcc.cir        the duty-cycle corrector: demo 2

@@ -1,0 +1,74 @@
+* inv1 driving one inv2 (xa) and four inv2 (xb): fan-out in one composition
+.param vcc=3.3
+
+*==================== transistor models ====================
+.model N1 NMOS
+*+version = 3.2.4
++version = 3.3.0
++Level=        8
++Tnom=27.0
++Nch= 2.498E+17  Tox=9E-09 Xj=1.00000E-07
++Lint=9.36e-8 Wint=1.47e-7
++Vth0= .6322    K1= .756  K2= -3.83e-2  K3= -2.612
++Dvt0= 2.812  Dvt1= 0.462  Dvt2=-9.17e-2
++Nlx= 3.52291E-08  W0= 1.163e-6
++K3b= 2.233
++Vsat= 86301.58  Ua= 6.47e-9  Ub= 4.23e-18  Uc=-4.706281E-11
++Rdsw= 650  U0= 388.3203 wr=1
++A0= .3496967 Ags=.1    B0=0.546    B1= 1
++Keta=-3.605872E-02  A1= 2.778747E-02  A2= .9
++Voff=-6.735529E-02  NFactor= 1.139926  Cit= 1.622527E-04
++Eta0= 1.0281729E-02  Etab=-5.042203E-03
++Dsub= .31871233 Pclm= 1.114846
++Pdiblc1= 2.45357E-03  Pdiblc2= 6.406289E-03
++Drout= .31871233  Pscbe1= 5000000  Pscbe2= 5E-09
++Pvag= 0 delta=0.01
+
+.model P1 PMOS
++version = 3.3.0
++Level=        8
++Tnom=27.0
++Nch= 3.533024E+17  Tox=9E-09 Xj=1.00000E-07
++Lint=6.23e-8 Wint=1.22e-7
++Vth0=-.6732829 K1= .8362093  K2=-8.606622E-02  K3= 1.82
++Dvt0= 1.903801  Dvt1= .5333922  Dvt2=-.1862677
++Nlx= 1.28e-8  W0= 2.1e-6
++K3b= -0.24
++Vsat= 103503.2  Ua= 1.39995E-09  Ub= 1.e-19  Uc=-2.73e-11
++Rdsw= 460  U0= 138.7609
++A0= .4716551 Ags=0.12
++Keta=-1.871516E-03  A1= .3417965  A2= 0.83
++Voff=-.074182  NFactor= 1.54389  Cit=-1.015667E-03
++Eta0= 6.024776E-02  Etab=-4.64593E-03
++Dsub= .23222404 Pclm= .989
++Pdiblc1= 2.07418E-02  Pdiblc2= 1.33813E-3
++Drout= .3222404  Pscbe1= 118000  Pscbe2= 1E-09
++Pvag= 0
+
+*==================== cells ====================
+
+.subckt inv1 dd ss sub well in out
+mn1  out in  ss  sub  n1  w=2u  l=0.35u  AS=3p AD=3p PS=4u PD=4u
+mp1  out in  dd  well  p1  w=4u l=0.35u  AS=7p AD=7p PS=6u PD=6u
+.ends inv1
+
+.subckt inv2 dd ss sub well in out
+mn1  out in  ss  sub  n1  w=6u  l=0.35u  AS=12p AD=12p PS=16u PD=16u
+mp1  out in  dd  well  p1  w=12u l=0.35u  AS=24p AD=24p PS=28u PD=28u
+.ends inv2
+vdd dd 0 dc 3.3
+vin in 0 dc 1.65 pulse(0 3.3 1n 270p 270p 2n 4.54n)
+xa dd 0 0 dd in a inv1
+xb dd 0 0 dd in b inv1
+xa1 dd 0 0 dd a ya1 inv2
+xb1 dd 0 0 dd b yb1 inv2
+xb2 dd 0 0 dd b yb2 inv2
+xb3 dd 0 0 dd b yb3 inv2
+xb4 dd 0 0 dd b yb4 inv2
+ca1 ya1 0 0.2pF
+cb1 yb1 0 0.2pF
+cb2 yb2 0 0.2pF
+cb3 yb3 0 0.2pF
+cb4 yb4 0 0.2pF
+.tran 1p 20n
+.end
