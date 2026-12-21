@@ -1,5 +1,6 @@
 UVM-MS environments of pll_nocosim, run from the sources published in ../../pll_nocosim/env/.
-Written by showcase/run_uvm_ms.sh at 2026-12-21T22:49:13Z.
+Summary rebuilt from the logs beside it by showcase/run_uvm_ms.sh --summary-only
+at 2026-12-21T23:20:48Z; every figure below is read out of one of them.
 xezim: xezim version 0.11.6 (git d9d09b14)
 UVM:   ~/uvm-core/src
 
