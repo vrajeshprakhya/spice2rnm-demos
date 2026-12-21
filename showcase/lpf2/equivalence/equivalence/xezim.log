@@ -1,6 +1,6 @@
 # command : ~/xezim/target/release/xezim ~/s2r_runs/lpf2/rc_lpf2_rnm.sv ~/s2r_runs/lpf2/equivalence/tb_equiv.sv
-# started : 2026-12-20T23:15:53.192108+00:00
-# finished: 2026-12-20T23:15:53.192118+00:00
+# started : 2026-12-21T20:26:09.895623+00:00
+# finished: 2026-12-21T20:26:09.895632+00:00
 # exit    : 0
 
 --- stdout ---

@@ -31,17 +31,6 @@ package s2r_nets_pkg;
     real v_hi;  // upper segment validity bound (V)
   } s2r_norton_t;
 
-  // One driver's value; a second driver is an error (see NOTE 1)
-  function automatic real resolve_single(input real drivers[]);
-    if (drivers.size() == 0) return UNDRIVEN_V;
-    if (drivers.size() > 1 && !multi_driver_reported) begin
-      multi_driver_reported = 1'b1;
-      $error("s2r_nets_pkg: %0d drivers on a one-way net; it takes one",
-             drivers.size());
-    end
-    return drivers[0];
-  endfunction
-
   // Sum of the drivers (see NOTE 2)
   function automatic real resolve_sum(input real drivers[]);
     real total;
@@ -98,8 +87,8 @@ package s2r_nets_pkg;
     return tot;
   endfunction
 
-  nettype real s2r_v with resolve_single;  // one-way voltage (V)
-  nettype real s2r_dv with resolve_single; // one-way voltage slope (V/s)
+  nettype real s2r_v;  // one-way voltage (V), one driver (see NOTE 1)
+  nettype real s2r_dv; // one-way voltage slope (V/s), one driver
   nettype real s2r_g with resolve_sum;     // two-way node conductance (S)
   nettype real s2r_j with resolve_sum;     // two-way node Norton current (A)
   nettype real s2r_dj with resolve_sum;    // two-way node current slope (A/s)
@@ -153,17 +142,16 @@ endpackage
 //
 // NOTE 1. One-way voltage. A one-way node has one driver and any number of
 //         readers whose input conductance does not move the driver's voltage.
-//         The resolution returns that driver's value. A second driver is a
-//         netlisting error, reported once per simulation with $error. A
-//         resolution function is not told which net it resolves, so the
-//         report gives the driver count; the value returned is then the first
-//         element of the driver array, whose order IEEE 1800 leaves to the
-//         simulator.
+//         s2r_v and s2r_dv are declared with no resolution function: IEEE
+//         1800-2017 6.6.7 permits such a net one continuous driver, so a
+//         second driver is a netlisting error the simulator itself reports,
+//         naming the net, instead of a value picked from an array whose order
+//         the standard leaves open. Unresolved, xezim also compiles the
+//         assignments that drive these nets; resolved, it interprets them,
+//         which cost the dcc2 environment 3.5x its run time.
 //
-//         With no driver the value is UNDRIVEN_V, 0.0 V: the real type's
-//         default. A simulator may or may not call the resolution function
-//         for an undriven net (xezim does not); returning the default makes
-//         both read the same.
+//         With no driver the net holds UNDRIVEN_V, 0.0 V: the real type's
+//         default, which is what an unresolved nettype starts at.
 //
 // NOTE 2. Two-way node as a Norton pair. Each block on node n drives its
 //         output conductance on n_g (S) and its Norton current on n_j (A),

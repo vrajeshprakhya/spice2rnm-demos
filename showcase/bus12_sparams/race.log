@@ -1,8 +1,8 @@
 12 ports; pairs per family {'R': 19, 'X': 27, 'T': 15, 'F': 19}; pole-terms 1854; ladder N=50; 3 runs per side
-B run 0 sv    cpu    2.44 s wall    2.44 s load 1.62  largest gap 6.64 mV vs exact
-B run 0 spice cpu    6.24 s wall    6.24 s load 1.57  largest gap 7.75 mV vs exact
-B run 1 spice cpu    6.42 s wall    6.42 s load 1.53  largest gap 7.75 mV vs exact
-B run 1 sv    cpu    2.47 s wall    2.48 s load 1.56  largest gap 6.64 mV vs exact
-B run 2 sv    cpu    2.43 s wall    2.43 s load 1.60  largest gap 6.64 mV vs exact
-B run 2 spice cpu    6.29 s wall    6.30 s load 1.60  largest gap 7.75 mV vs exact
-B 30 ns, 12 ports: model 2.44 s, SPICE 6.29 s: SPICE/model 2.58x -> model faster (S PASS)
+B run 0 sv    cpu    2.45 s wall    2.45 s load 3.76  largest gap 6.64 mV vs exact
+B run 0 spice cpu    6.27 s wall    6.27 s load 3.76  largest gap 7.75 mV vs exact
+B run 1 spice cpu    6.31 s wall    6.31 s load 3.69  largest gap 7.75 mV vs exact
+B run 1 sv    cpu    2.45 s wall    2.46 s load 3.60  largest gap 6.64 mV vs exact
+B run 2 sv    cpu    2.43 s wall    2.43 s load 3.60  largest gap 6.64 mV vs exact
+B run 2 spice cpu    6.29 s wall    6.30 s load 3.47  largest gap 7.75 mV vs exact
+B 30 ns, 12 ports: model 2.45 s, SPICE 6.29 s: SPICE/model 2.57x -> model faster (S PASS)

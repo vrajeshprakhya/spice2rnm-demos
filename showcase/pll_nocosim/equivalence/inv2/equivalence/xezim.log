@@ -1,6 +1,6 @@
 # command : ~/xezim_fix/target/release/xezim ~/s2r_runs/demo4b_pll/inv2/inv2.sv ~/s2r_runs/demo4b_pll/inv2/equivalence/tb_equiv.sv
-# started : 2026-12-20T23:09:42.422132+00:00
-# finished: 2026-12-20T23:09:42.422139+00:00
+# started : 2026-12-21T20:19:57.629511+00:00
+# finished: 2026-12-21T20:19:57.629518+00:00
 # exit    : 0
 
 --- stdout ---

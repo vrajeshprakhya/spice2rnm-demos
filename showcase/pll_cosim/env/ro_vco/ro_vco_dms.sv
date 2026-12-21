@@ -19,7 +19,7 @@ module ro_vco_dms import ro_vco_ms_types_pkg::*; (
 
   // declared by the model, not driven by this plan
   wreal dd_v;
-  assign dd_v = 3.29658832;   // held constant
+  assign dd_v = 3.29785441;   // held constant
   wreal s0_0, s0_1;
   ro_vco u_rnm_0 (.cont_v(d0), .aout_v(s0_0), .dd_v(dd_v));   // context instance
   ro_vco #(.SUB(160)) u_rnm_1 (.cont_v(d0), .aout_v(s0_1), .dd_v(dd_v));   // step-sensitivity companion (other publish step)

@@ -1,12 +1,12 @@
 # command : ~/xezim_fix/target/release/xezim ~/s2r_runs/demo4_pll/inv2/inv2.sv ~/s2r_runs/demo4_pll/inv2/equivalence/tb_equiv.sv
-# started : 2026-12-20T23:20:53.571036+00:00
-# finished: 2026-12-20T23:20:53.571048+00:00
+# started : 2026-12-21T20:30:29.138841+00:00
+# finished: 2026-12-21T20:30:29.138857+00:00
 # exit    : 0
 
 --- stdout ---
 === xezim 0.11.6 ===
 git d9d09b14-dirty (2026-11-15T18:08:51-08:00)
-Simulation finished at time 14491818 ($finish called)
+Simulation finished at time 12452979 ($finish called)
 
 --- stderr ---
 

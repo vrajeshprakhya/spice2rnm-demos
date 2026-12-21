@@ -26,7 +26,7 @@ class inv2_ms_test extends uvm_test;
     if (!rand_seq.randomize())
       `uvm_error(get_type_name(), "randomization of the random sequence failed")
     rand_seq.start(tb.agent.sequencer);
-    #(10010836.1);
+    #(10024748.3);
     phase.drop_objection(this, "inv2 plan");
   endtask
 

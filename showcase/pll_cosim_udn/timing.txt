@@ -7,18 +7,18 @@ generated model. Each side gets one CPU core: ngspice is limited to
 1 thread, and the model uses one core as it is.
 
   what                     SPICE           model           simulated time          model is
-  inverter inv1            0.0297 s        0.0173 s        11.08 ns each           1.71x faster
-  inverter inv2            0.0293 s        0.017 s         14.49 ns each           1.72x faster
-  loop filter lpfilt       0.00822 s       0.0136 s        3.556 us each           1.66x SLOWER
-  whole PLL, co-simulated  25.8 s          2.11 s          2.9 us each             12.2x faster
+  inverter inv1            0.0298 s        0.0161 s        11.07 ns each           1.85x faster
+  inverter inv2            0.0323 s        0.0178 s        14.51 ns each           1.81x faster
+  loop filter lpfilt       0.00881 s       0.0149 s        3.556 us each           1.69x SLOWER
+  whole PLL, co-simulated  25.7 s          1.84 s          2.9 us each             14x faster
 
 Notes:
-  - inverter inv1: over 3 runs SPICE took 0.029 s to 0.0339 s and the model 0.0173 s to 0.0175 s; the table shows the median of each.
-  - inverter inv2: over 3 runs SPICE took 0.0292 s to 0.0315 s and the model 0.017 s to 0.0175 s; the table shows the median of each.
-  - loop filter lpfilt: over 3 runs SPICE took 0.00819 s to 0.00829 s and the model 0.0133 s to 0.0137 s; the table shows the median of each.
-  - whole PLL, co-simulated: over 3 runs SPICE took 25.7 s to 25.9 s and the model 2.11 s to 2.14 s; the table shows the median of each.
+  - inverter inv1: over 3 runs SPICE took 0.0296 s to 0.0335 s and the model 0.0157 s to 0.0178 s; the table shows the median of each.
+  - inverter inv2: over 3 runs SPICE took 0.0319 s to 0.0338 s and the model 0.0176 s to 0.0181 s; the table shows the median of each.
+  - loop filter lpfilt: over 3 runs SPICE took 0.0088 s to 0.00891 s and the model 0.0147 s to 0.0149 s; the table shows the median of each.
+  - whole PLL, co-simulated: over 3 runs SPICE took 25.6 s to 25.7 s and the model 1.84 s to 1.84 s; the table shows the median of each.
   - whole PLL, co-simulated: both halves run the design's own testbench and RTL, one with the transistors in ngspice and one with the generated models. Each half writes its own log files as part of the job. Every timed run locked, and logged as many boundary samples as the saved run, within 1%.
-  - whole PLL, co-simulated: result.json also holds the times spice2rnm recorded during the original run, 25.5 s for SPICE and 2.1 s for the model. That was one run with no limit on ngspice's threads, so those two times are not this race and their ratio should not be quoted.
+  - whole PLL, co-simulated: result.json also holds the times spice2rnm recorded during the original run, 25.6 s for SPICE and 1.85 s for the model. That was one run with no limit on ngspice's threads, so those two times are not this race and their ratio should not be quoted.
   - ro_vco: not raced, oscillator: its SPICE side is the characterisation sweep, not a deck kept beside the model's run.
   - cpump: not raced, charge pump: the same, its SPICE side is the characterisation sweep.
 
@@ -32,8 +32,8 @@ check left in the run directory, from a scratch copy.
 
 ngspice threads: 1, set in a .spiceinit beside each deck.
 Most cores used in any run (CPU time over wall time): SPICE 1.07, model 1.00.
-Measured 2026-12-20T23:34Z on Apple M4 Max (16 hardware threads).
-Run directory ~/s2r_runs/demo4_pll_udn (finished 2026-12-20T23:15Z).
+Measured 2026-12-21T20:37Z on Apple M4 Max (16 hardware threads).
+Run directory ~/s2r_runs/demo4_pll_udn (finished 2026-12-21T20:25Z).
 Simulators: ngspice-46; xezim built as d9d09b14-dirty (its checkout is at d9d09b14).
 The model raced is the one in that run directory; STAMP says
 which spice2rnm revision made the run.
