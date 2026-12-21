@@ -11,6 +11,7 @@ it together took about an hour on a laptop.
 | 3 | phase interpolator | a block with no amplitude transfer at all, verified on edge position per code | [03-phase-interpolator.md](03-phase-interpolator.md) |
 | 4 | phase-locked loop | three measuring problems in one netlist, composed and checked against the transistors | [04-pll-cosimulation.md](04-pll-cosimulation.md) |
 | 4b | the same PLL | the same circuit with no SPICE in the loop at all | [05-pll-systemverilog-only.md](05-pll-systemverilog-only.md) |
+| 8 | one inverter at two fan-outs | load nets: receivers publish their pin capacitance, and both instances of one driver model track ngspice | [08-load-nets-fanout.md](08-load-nets-fanout.md) |
 
 The last two are the same circuit from opposite ends. Case 4 starts from a
 co-simulation that already runs and uses it as the reference. Case 4b starts

@@ -11,6 +11,7 @@ the demos read them from here, so what is published is what ran.
 | `pi_therm.cir` | demo 3 | a thermometer-coded phase interpolator, 8 codes |
 | `pll_analog.cir` | demos 4 and 4b | the analog half of a 400 MHz ring-oscillator PLL: charge pump, loop filter, seven-stage differential ring with its output buffers |
 | `pll_analog_knob.cir` | demo 4c | the same PLL with the noise moved from the supply to the knob: a quiet rail, and thermal noise on the loop filter's three resistors at 1000x its real size, a stress case stated in the deck |
+| `inv_fanout.cir` | demo 8 | two CMOS inverter cells (inv1, and inv2 three times wider) on the PLL deck's 0.35 um models: one inv1 drives one inv2 on net `a`, another drives four on net `b`, each inv2 output loaded with 0.2 pF |
 
 **Provenance of the PLL deck.** It is `examples/pll/pll_analog.cir` from
 [ams-cosim](https://github.com/vrajeshprakhya/ams-cosim) with exactly
