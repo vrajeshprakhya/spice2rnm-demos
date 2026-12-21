@@ -13,27 +13,30 @@
 # every piece rather than failing halfway through a twelve-minute run.
 #
 #   DEMO_PAUSE=1 ./demo_4a_pll_cosim.sh    pause between acts, for presenting live
-#   ./demo_4a_pll_cosim.sh --nets udn       generate on spice2rnm's s2r_nets_pkg
-#                                           (one-way s2r_v, two-way Norton
-#                                           s2r_g/s2r_j) instead of the legacy
-#                                           per-generator net types; its own
+#   ./demo_4a_pll_cosim.sh --nets udn       pass --nets udn explicitly; its own
 #                                           run directory, demo4_pll_udn
+#
+# With no --nets the demo passes none, so spice2rnm's own default applies.
+# Since spice2rnm #149 that default is udn (s2r_nets_pkg: one-way s2r_v,
+# two-way Norton s2r_g/s2r_j, load nets), so the plain run and the
+# --nets udn run generate the same thing into two directories; the
+# showcase's pll_cosim and pll_cosim_udn cases are both udn from then on.
 
 set -u
-# spice2rnm's --nets, passed through. legacy (the default) runs exactly
-# as before: the option is not even passed, so the command is unchanged.
-NETS=legacy
+# spice2rnm's --nets, passed through when given. Unset: nothing is passed
+# and spice2rnm's default (udn) applies.
+NETS=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --nets) NETS="${2:-}"; shift 2 ;;
     --nets=*) NETS="${1#--nets=}"; shift ;;
-    *) echo "unknown argument: $1 (only --nets legacy|udn)" >&2; exit 2 ;;
+    *) echo "unknown argument: $1 (only --nets <mode>)" >&2; exit 2 ;;
   esac
 done
 case "$NETS" in
-  legacy) RUN_SUFFIX="" ; NETS_ARGS=() ;;
+  "")     RUN_SUFFIX="" ; NETS_ARGS=() ;;
   udn)    RUN_SUFFIX="_udn" ; NETS_ARGS=(--nets udn) ;;
-  *) echo "--nets must be legacy or udn, not '$NETS'" >&2; exit 2 ;;
+  *)      RUN_SUFFIX="_$NETS" ; NETS_ARGS=(--nets "$NETS") ;;
 esac
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 S2R="${S2R:-$HOME/spice2rnm}"
@@ -48,6 +51,13 @@ XEZIM="${XEZIM:-$HOME/xezim/target/release/xezim}"
 limit() { if command -v timeout >/dev/null 2>&1; then timeout "$@"; else shift; "$@"; fi; }
 BRIDGE="${BRIDGE:-$COSIM/ams_bridge.so}"
 OUT="$HOME/s2r_runs/demo4_pll$RUN_SUFFIX"
+# A record of this run, written however the demo ends: harness/manifest.py
+# reads the run's result.json and logs into $OUT/manifest.json (commits,
+# argv, net mode, each block's model form and why, verdicts, UVM-MS check
+# counts and coverage, wall time). Two runs then compare from files:
+#   python3 harness/manifest.py compare A/manifest.json B/manifest.json
+DEMO_T0=$(date +%s)
+trap '[ -d "$OUT" ] && python3 "$HERE/harness/manifest.py" write --demo "$(basename "$0" .sh)" --out "$OUT" --wall $(( $(date +%s) - DEMO_T0 )) --s2r "$S2R" || true' EXIT
 # START FROM EMPTY. A previous run's files linger otherwise, and the day
 # the tool stops emitting one of them, refresh.sh publishes the stale
 # copy beside today's model -- which is exactly the drift this showcase
@@ -168,7 +178,7 @@ say "      $PLL/pfd.sv $PLL/divn.sv $PLL/tb_pll.sv \\"
 say "      --hierarchical --emit-assertions \\"
 say "      --llm-block-function \\"
 say "      --emit-uvm-ms --uvm-ms-lib $UVM_MS_LIB \\"
-[ "$NETS" = legacy ] || say "      --nets $NETS \\"
+[ -z "$NETS" ] || say "      --nets $NETS \\"
 say "      --out-dir $OUT"
 echo
 say "This takes about 16 minutes, most of it measuring the ring's tuning"

@@ -26,6 +26,13 @@ NGLIB="${NGLIB:-$HOME/ngspice-46-shared/src/.libs}"
 XEZIM="${XEZIM:-$HOME/xezim/target/release/xezim}"
 BRIDGE="${BRIDGE:-$COSIM/ams_bridge.so}"
 OUT="$HOME/s2r_runs/demo4c_knob"
+# A record of this run, written however the demo ends: harness/manifest.py
+# reads the run's result.json and logs into $OUT/manifest.json (commits,
+# argv, net mode, each block's model form and why, verdicts, UVM-MS check
+# counts and coverage, wall time). Two runs then compare from files:
+#   python3 harness/manifest.py compare A/manifest.json B/manifest.json
+DEMO_T0=$(date +%s)
+trap '[ -d "$OUT" ] && python3 "$HERE/harness/manifest.py" write --demo "$(basename "$0" .sh)" --out "$OUT" --wall $(( $(date +%s) - DEMO_T0 )) --s2r "$S2R" || true' EXIT
 PLL="$HOME/s2r_runs/demo4c_knob_deck"
 PLL_SRC="${PLL_SRC:-$HERE/rtl/pll}"
 DECK_SRC="$HERE/netlists/pll_analog_knob.cir"

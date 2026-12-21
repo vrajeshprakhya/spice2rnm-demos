@@ -194,6 +194,12 @@ for case_dir in "$HERE"/*/; do
     ran=$((ran + 1))
     summarize_env "$log" "$blk" "$sum" || total_fail=$((total_fail + 1))
   done
+  # The case's manifest beside its SUMMARY.txt (refresh.sh wipes the case
+  # directory, not this one): blocks, forms and verdicts from the published
+  # result.json, check counts and coverage from the logs just written.
+  python3 "$HERE/../harness/manifest.py" write --demo "$c" --out "$case_dir" \
+      --extra "$out" --dest "$out/manifest.json" --s2r "${S2R:-$HOME/spice2rnm}" \
+      || echo "  (no manifest for $c)"
 done
 
 echo

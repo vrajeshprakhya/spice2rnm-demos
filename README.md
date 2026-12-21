@@ -149,6 +149,11 @@ harness/
                  read from its log and verdict (demo 7)
   race_w.py      the speed race: the bus model in xezim against an
                  RLGC ladder of the same bus in ngspice (demo 7)
+  manifest.py    every demo's record: <out>/manifest.json (commits,
+                 argv, net mode, each block's form and why, verdicts,
+                 UVM-MS check counts and coverage, wall time), written
+                 however the demo ends; `manifest.py compare A B` diffs
+                 two runs without rerunning either
 specs/
   rc_lpf2_spec.md  the filter's specification, in English
   dcc_spec.md      the duty-cycle corrector's -- demo 2 reads it
