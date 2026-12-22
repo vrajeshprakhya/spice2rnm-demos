@@ -105,7 +105,7 @@ beat
 
 hr "2. One command: fit, judge, and simulate the model"
 say "  python3 -m spice2rnm --touchstone bus6.s12p --out-dir \$OUT/fit \\"
-say "      --nport-waveforms --xezim-bin \$XEZIM"
+say "      --nport-waveforms --llm-block-function --xezim-bin \$XEZIM"
 echo
 say "The tool finds which ports are the two ends of each wire, fits all"
 say "144 terms in four families (reflection R, near-end crosstalk X,"
@@ -115,7 +115,7 @@ say "simulates the generated SystemVerilog in xezim. A few minutes."
 echo
 FT0=$(date +%s)
 ( cd "$OUT" && $TIMEOUT "$PYTHON" -u -m spice2rnm --touchstone bus6.s12p \
-    --out-dir fit --nport-waveforms --xezim-bin "$XEZIM" ) > "$OUT/fit.log" 2>&1
+    --out-dir fit --nport-waveforms --llm-block-function --xezim-bin "$XEZIM" ) > "$OUT/fit.log" 2>&1
 rc=$?
 FIT_S=$(( $(date +%s) - FT0 ))
 VERDICT="$OUT/fit/touchstone/bus6_verdict.json"

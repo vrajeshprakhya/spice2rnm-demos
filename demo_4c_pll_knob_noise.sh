@@ -116,12 +116,13 @@ beat
 hr "2. One command"
 say "  python3 -m spice2rnm $NETLIST \\"
 say "      $PLL/pfd.sv $PLL/divn.sv $PLL/tb_pll.sv \\"
-say "      --hierarchical --emit-assertions --out-dir $OUT"
+say "      --hierarchical --emit-assertions --llm-block-function --out-dir $OUT"
 echo
 say "About 12 minutes, most of it timing the ring oscillator."
 python3 -m spice2rnm \
   "$NETLIST" "$PLL/pfd.sv" "$PLL/divn.sv" "$PLL/tb_pll.sv" \
   --hierarchical --emit-assertions \
+  --llm-block-function \
   --out-dir "$OUT" \
   --ngspice-bin "$NGSPICE" --xezim-bin "$XEZIM" \
   --ngspice-lib "$NGLIB" --ams-bridge "$BRIDGE" \

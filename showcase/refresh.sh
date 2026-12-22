@@ -178,7 +178,7 @@ if [ "${1:-}" != "--no-run" ]; then
       --input-node vin --output-node vout \
       --ngspice-bin "$NGSPICE" \
       --emit-uvm-ms --emit-assertions --style-from "$HERE/house_lib" \
-      --model-ports house ) \
+      --model-ports house --llm-block-function ) \
     | grep -E "house style|SUCCESS|FAILED" | sed 's/^/  /'
   # Same whitelist curate() applies, but in place: characterisation
   # scratch, waveform dumps and build products are not deliverables.
