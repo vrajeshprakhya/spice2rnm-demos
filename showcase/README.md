@@ -141,7 +141,8 @@ lpf2/
   run_rc_lpf2_ms.sh           compiles and runs the whole thing
   result.json                 the run's own record: fit, verdict, warnings
   timing.txt, timing.json     SPICE against the model on the same job:
-                              both wall-clock times and the ratio
+                              setup and simulation times, and the
+                              ratio of the simulation times
 ```
 
 ### Where each example actually lives
@@ -242,8 +243,12 @@ equivalence check against each other: the transistor circuit in ngspice,
 and the generated model in xezim, fed the same input over the same stretch
 of simulated time. Each side gets one CPU core: ngspice is limited to one
 thread, because extra threads can slow it down on a small circuit and make
-the model look faster than it is. The file gives both wall-clock times and
-the ratio, says when the result is too close to call, says when the two
+the model look faster than it is. The file gives both wall-clock times,
+split into setup (SPICE reading and setting up its deck, the model
+compiling and elaborating) and simulation, and the ratio of the simulation
+times: setup is shown in its own columns and left out of the ratio, because
+on a short job it is most of the time. `timing.json` keeps every run behind
+each figure. The file says when the result is too close to call, says when the two
 sides did not simulate the same length of time, and names every block it
 could not race and why. The figures are measured on every
 refresh, on the machine and at the revisions named at the bottom of the

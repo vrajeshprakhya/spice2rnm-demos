@@ -20,6 +20,19 @@ sides finish in under REPEAT_BELOW_S seconds the race is run three times and
 the median kept with the spread printed; otherwise once, and it says so. The
 whole PLL is always run three times.
 
+SETUP IS NOT SIMULATION. On a short job the fixed cost of getting started
+is much of the time: on the lpfilt race (3.6 us simulated) xezim spends
+nearly half of its 30 ms starting, compiling and elaborating, and ngspice
+half of its 8 ms starting, reading the deck and setting up. A ratio of the
+totals is then a ratio of start-up costs. So every run is paired with a
+SETUP run of each side, the same job stopped before any meaningful
+simulated time (see setup_deck and stop_at_time0), and
+
+    simulation = total - setup        (each side, each run)
+
+The headline ratio is SPICE simulation over model simulation. Setup and the
+totals are shown beside it, in their own columns, and nothing is hidden.
+
 ONE CORE EACH. ngspice is limited to one thread. Its installed default here
 is 8, and on a circuit of two transistors the threads spend their time
 waiting for each other: SPICE came out several times slower than it is, and
@@ -41,6 +54,7 @@ import statistics
 import subprocess
 import sys
 import tempfile
+import textwrap
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -71,6 +85,16 @@ SYSTEM_RUNS = 3
 # Closer than this, or with the two sides' times overlapping, a ratio is
 # the machine's mood and not a result, and the table says so.
 CLOSE = 0.10
+# Simulation time is a difference of two wall times, so on a tiny job noise
+# can make it zero or negative. It is floored here, and the row says so.
+SIM_FLOOR_S = 1e-4
+CAPTION = (
+    "The ratio is SIMULATION time only (SPICE sim over model sim). Setup is "
+    "excluded from it and shown in its own columns: SPICE setup is the same "
+    "deck stopped after one output step (start ngspice, read the deck, set "
+    "up, operating point); model compile is the same xezim command stopped "
+    "at time 0 (start xezim, parse, elaborate, time-0 initialisation). "
+    "sim = total - setup, per run; each column is the median over the runs.")
 
 
 # ------------------------------------------------------------------ the pairs
@@ -177,6 +201,95 @@ def copy_rewritten(src, dst):
 def spice_stop_s(deck_text):
     m = re.search(r"(?im)^\s*\.?tran\s+(\S+)\s+(\S+)", deck_text)
     return float(m.group(2)) if m else None
+
+
+SETUP_PREFIX = "setup_"
+
+
+def setup_deck(deck_text):
+    """The SPICE half of a setup run: the same deck with its transient cut to
+    ONE output step (stop = tstep), so ngspice still starts, reads and parses
+    the deck, builds the circuit, takes its operating point (or the uic
+    initial solution) and writes a result, but simulates no meaningful
+    stretch of time. tstep is the smallest stop that is the deck's own
+    number and that every ngspice accepts. A tstart (or tmax) is dropped:
+    stopping before tstart would be an error, and tmax cannot bound a step
+    that is already at most tstep. Its wrdata files get a setup_ prefix so
+    the setup run never overwrites the real result. Returns (text, stop_s),
+    or (None, None) when there is no tran line to cut."""
+    m = re.search(r"(?im)^([ \t]*\.?tran)[ \t]+(\S+)[ \t]+\S+(.*)$", deck_text)
+    if not m:
+        return None, None
+    uic = " uic" if re.search(r"(?i)\buic\b", m.group(3)) else ""
+    text = (deck_text[:m.start()] + "%s %s %s%s" % (m.group(1), m.group(2),
+                                                    m.group(2), uic)
+            + deck_text[m.end():])
+    text = re.sub(r"(?m)^(\s*wrdata\s+)(\S+)", r"\g<1>%s\2" % SETUP_PREFIX,
+                  text)
+    try:
+        return text, float(m.group(2))
+    except ValueError:
+        return text, None
+
+
+def stop_at_time0(tb_text):
+    """The model half of a setup run: the same testbench with one line added,
+    `initial #0 $finish;`, in its last module. xezim then starts, parses and
+    elaborates exactly the files the race compiles, runs the time-0 part of
+    every process (the model's initial state, the bench's $fopen and
+    $readmemh: the counterpart of SPICE's operating point) and stops at
+    time 0, before any simulated time. The #0 puts the $finish after the
+    other time-0 initial blocks have run up to their first delay.
+
+    Not the other two ways in: xezim's --max-time is tracked in whole
+    nanoseconds (1 ns is a tenth of the inverter races' 10 ns job), and
+    --compile stops before the simulator is built and time 0 is evaluated,
+    which on lpfilt leaves about 5 ms of start-up inside 'simulation'. The
+    one extra process this adds to compile is a single statement."""
+    i = tb_text.rindex("endmodule")
+    return tb_text[:i] + "  initial #0 $finish;\n" + tb_text[i:]
+
+
+def setup_name(name):
+    return Path(name).stem + "_t0" + Path(name).suffix
+
+
+def data_rows(stdout):
+    """ngspice -b prints 'No. of Data Rows : N' after each analysis."""
+    return [int(n) for n in re.findall(r"No\. of Data Rows\s*:\s*(\d+)",
+                                       stdout)]
+
+
+def xezim_phases(stdout):
+    """xezim --profile's own split: [PHASE] compilation / simulation / total,
+    in ms, plus its simulation loop line."""
+    scale = {"ms": 1.0, "s": 1e3, "us": 1e-3, "µs": 1e-3}
+    ph = {k: float(v) * scale[u] for k, v, u in re.findall(
+        r"\[PHASE\]\s+(\w+):\s*([\d.]+)\s*(ms|s|us|µs)\b", stdout)}
+    loop = re.search(r"\[PROF\] (simulation_loop=.*)", stdout)
+    return {"phase_ms": ph, "simulation_loop": loop.group(1) if loop else None}
+
+
+class Portable:
+    """Makes a command or a banner safe to publish: the scratch directory,
+    the run directory and the tools' install paths become names, and any
+    home directory left becomes ~."""
+    def __init__(self, **paths):
+        self.subs = sorted(((str(v), "$" + k.upper()) for k, v in paths.items()
+                            if v), key=lambda kv: -len(kv[0]))
+
+    def __call__(self, s):
+        if isinstance(s, (list, tuple)):
+            return [self(x) for x in s]
+        for a, b in self.subs:
+            s = s.replace(a, b)
+        s = s.replace(str(HOME), "~")
+        return re.sub(r"(?<![\w.~/-])/(Users|home)/[^/\s]+", "~", s)
+
+
+def portable_base(**more):
+    return Portable(xezim=XEZIM, ngspice=NGSPICE, bridge=BRIDGE, nglib=NGLIB,
+                    **more)
 
 
 def model_stop_s(stdout, *texts):
@@ -320,38 +433,136 @@ def prepare(pair, rundir, tmp):
     raise ValueError(kind)
 
 
-def race_once(spice_jobs, model_job):
-    t_sp, sp_cores, problems = 0.0, 0.0, []
-    for cwd, deck, _stop in spice_jobs:
-        dt, cores, p = run([NGSPICE, "-b", deck], cwd)
-        t_sp += dt
-        sp_cores = max(sp_cores, cores)
+def outputs(cwd, inputs):
+    """What one run left in cwd: every file that is not an input, with its
+    size and line count, so a run that wrote less than it should shows."""
+    out = {}
+    for f in sorted(Path(cwd).iterdir()):
+        if f.is_file() and f.name not in inputs:
+            data = f.read_bytes()
+            out[f.name] = {"bytes": len(data), "lines": len(data.splitlines())}
+    return out
+
+
+def clear_outputs(cwd, inputs):
+    """Every run starts from its inputs alone, so what it wrote is counted
+    fresh and a file left by an earlier run cannot pass for a result."""
+    for f in Path(cwd).iterdir():
+        if f.is_file() and f.name not in inputs:
+            f.unlink()
+
+
+def run_spice(jobs, setup):
+    """Each ngspice job once, its real deck or (setup) its setup deck.
+    Returns (seconds, most cores, per-job records, problems)."""
+    t, cores, recs, problems = 0.0, 0.0, [], []
+    for j in jobs:
+        deck = j["setup_deck"] if setup else j["deck"]
+        clear_outputs(j["cwd"], j["inputs"])
+        dt, c, p = run([NGSPICE, "-b", deck], j["cwd"])
+        t += dt
+        cores = max(cores, c)
+        out = outputs(j["cwd"], j["inputs"])
+        recs.append({"deck": deck, "seconds": dt, "cores": c,
+                     "exit": p.returncode,
+                     "simulated_s": j["setup_stop_s" if setup else "stop_s"],
+                     "data_rows": data_rows(p.stdout + p.stderr),
+                     "outputs": out})
+        what = "the setup run of " if setup else ""
         if p.returncode != 0:
-            problems.append("ngspice exit %d on %s" % (p.returncode, deck))
-        wrote = [f for f in Path(cwd).iterdir()
-                 if f.suffix == ".txt" and f.stat().st_size > 0]
-        if not wrote:
-            problems.append("ngspice wrote no result for %s" % deck)
-    cwd, files, _tb = model_job
-    t_m, m_cores, p = run([XEZIM] + files, cwd)
-    if p.returncode != 0 or "Simulation finished" not in p.stdout:
-        problems.append("xezim did not finish (exit %d)" % p.returncode)
-    problems += core_problems(sp_cores, m_cores)
-    m_stop = model_stop_s(p.stdout, *[(Path(cwd) / f).read_text()
-                                      for f in files])
+            problems.append("ngspice exit %d on %s%s"
+                            % (p.returncode, what, j["deck"]))
+        if not any(o["bytes"] for o in out.values()):
+            problems.append("ngspice wrote no result for %s%s"
+                            % (what, j["deck"]))
+    return t, cores, recs, problems
+
+
+def run_model(job, setup):
+    """One xezim run, the real command or (setup) the one stopped at time 0.
+    Returns (record, the finished process)."""
+    clear_outputs(job["cwd"], job["inputs"])
+    dt, c, p = run(job["setup_cmd" if setup else "cmd"], job["cwd"],
+                   job.get("env"))
     xz = re.search(r"^git (\S+)", p.stdout, re.M)
-    return (t_sp, t_m, m_stop, (xz.group(1) if xz else None), problems,
-            sp_cores, m_cores)
+    return ({"seconds": dt, "cores": c, "exit": p.returncode,
+             "finished": "Simulation finished" in p.stdout,
+             "simulated_s": model_stop_s(p.stdout, *job["texts"]),
+             "xezim_build": xz.group(1) if xz else None,
+             "outputs": outputs(job["cwd"], job["inputs"])}, p)
+
+
+def setup_problems(who, rec):
+    if rec["exit"] == 0 and rec["simulated_s"] == 0:
+        return []
+    return ["%s setup run did not stop cleanly at time 0 (exit %d, stopped "
+            "at %s)" % (who, rec["exit"], fmt_t(rec["simulated_s"])
+                        if rec["simulated_s"] else "?")]
+
+
+def sample(spice, model, problems):
+    """One run of the race, both sides, as a record. spice and model are
+    dicts with total_s, setup_s, cores, setup_cores and the run records."""
+    flags = []
+    for who, s in (("SPICE", spice), ("the model", model)):
+        sim = s["total_s"] - s["setup_s"]
+        if sim < SIM_FLOOR_S:
+            flags.append("%s simulation came out at %s (total %s minus setup "
+                         "%s), so it is floored at %s"
+                         % (who, fmt_s(sim), fmt_s(s["total_s"]),
+                            fmt_s(s["setup_s"]), fmt_s(SIM_FLOOR_S)))
+            sim = SIM_FLOOR_S
+        s["sim_s"] = sim
+    return {"spice": spice, "model": model, "problems": problems,
+            "flags": flags}
+
+
+def race_once(spice_jobs, model_job):
+    """One run: SPICE's real decks, their setup decks, the model's real run,
+    its setup run, in that order."""
+    sp_t, sp_c, sp_recs, problems = run_spice(spice_jobs, False)
+    su_t, su_c, su_recs, pr = run_spice(spice_jobs, True)
+    problems += pr
+    m_rec, p = run_model(model_job, False)
+    if p.returncode != 0 or not m_rec["finished"]:
+        problems.append("xezim did not finish (exit %d)" % p.returncode)
+    ms_rec, _ = run_model(model_job, True)
+    problems += setup_problems("the model's", ms_rec)
+    problems += core_problems(sp_c, m_rec["cores"])
+    return sample({"total_s": sp_t, "setup_s": su_t, "cores": sp_c,
+                   "setup_cores": su_c, "jobs": sp_recs,
+                   "setup_jobs": su_recs},
+                  {"total_s": m_rec["seconds"], "setup_s": ms_rec["seconds"],
+                   "cores": m_rec["cores"], "setup_cores": ms_rec["cores"],
+                   "run": m_rec, "setup_run": ms_rec},
+                  problems)
+
+
+def profile_model(job):
+    """One extra, UNTIMED run of the model with --profile, for xezim's own
+    split of compilation and simulation: a cross-check of the setup run,
+    never a time in the table (profiling adds overhead)."""
+    clear_outputs(job["cwd"], job["inputs"])
+    cmd = job["cmd"][:1] + ["--profile"] + job["cmd"][1:]
+    p = subprocess.run(cmd, cwd=job["cwd"], capture_output=True, text=True,
+                       timeout=TIMEOUT_S, env=job.get("env"))
+    return dict(xezim_phases(p.stdout + p.stderr), exit=p.returncode)
 
 
 def not_timed(label, why, spice_runs=1):
-    return {"label": label, "spice_runs": spice_runs,
-            "spice_seconds": None, "model_seconds": None,
-            "spice_samples": [], "model_samples": [],
-            "spice_cores": [], "model_cores": [],
-            "spice_simulated_s": None, "model_simulated_s": None,
-            "xezim_build": None, "speedup": None, "verdict": None,
-            "problems": [why]}
+    row = {"label": label, "spice_runs": spice_runs,
+           "spice_simulated_s": None, "model_simulated_s": None,
+           "xezim_build": None, "speedup": None, "speedup_total": None,
+           "verdict": None, "verdict_total": None,
+           "flags": [], "problems": [why], "commands": None,
+           "xezim_profile": None, "runs": []}
+    for side in ("spice", "model"):
+        for k in ("seconds", "setup_seconds", "sim_seconds"):
+            row["%s_%s" % (side, k)] = None
+        for k in ("samples", "setup_samples", "sim_samples", "cores",
+                  "setup_cores"):
+            row["%s_%s" % (side, k)] = []
+    return row
 
 
 def stale(name):
@@ -360,29 +571,47 @@ def stale(name):
             "model not shown here" % name)
 
 
-def result_row(label, spice_runs, samples, sp_stop):
-    problems = sorted({p for s in samples for p in s[4]})
-    sp, mo = [s[0] for s in samples], [s[1] for s in samples]
-    t_sp, t_m = statistics.median(sp), statistics.median(mo)
-    return {
-        "label": label,
-        "spice_runs": spice_runs,
-        "spice_seconds": t_sp,
-        "model_seconds": t_m,
-        "spice_samples": sp,
-        "model_samples": mo,
-        "spice_cores": [s[5] for s in samples],
-        "model_cores": [s[6] for s in samples],
+def result_row(label, spice_runs, samples, sp_stop, commands=None,
+               profile=None):
+    """Medians and every run behind them. speedup is the SIMULATION ratio;
+    speedup_total, the ratio of the totals, is kept beside it."""
+    problems = sorted({p for s in samples for p in s["problems"]})
+    flags = sorted({f for s in samples for f in s["flags"]})
+    row = {"label": label, "spice_runs": spice_runs}
+    for side in ("spice", "model"):
+        for key, name in (("total_s", ""), ("setup_s", "setup_"),
+                          ("sim_s", "sim_")):
+            xs = [s[side][key] for s in samples]
+            row["%s_%sseconds" % (side, name)] = statistics.median(xs)
+            row["%s_%ssamples" % (side, name)] = xs
+        row["%s_cores" % side] = [s[side]["cores"] for s in samples]
+        row["%s_setup_cores" % side] = [s[side]["setup_cores"]
+                                        for s in samples]
+    ok = not problems
+    row.update({
         "spice_simulated_s": sp_stop,
-        "model_simulated_s": samples[-1][2],
-        "xezim_build": samples[-1][3],
-        "speedup": (t_sp / t_m) if t_m and not problems else None,
-        "verdict": verdict_of(sp, mo) if not problems else None,
+        "model_simulated_s": samples[-1]["model"]["run"]["simulated_s"],
+        "xezim_build": samples[-1]["model"]["run"]["xezim_build"],
+        "speedup": (row["spice_sim_seconds"] / row["model_sim_seconds"])
+        if ok else None,
+        "speedup_basis": "simulation time: total minus setup, each side",
+        "speedup_total": (row["spice_seconds"] / row["model_seconds"])
+        if ok and row["model_seconds"] else None,
+        "verdict": verdict_of(row["spice_sim_samples"],
+                              row["model_sim_samples"]) if ok else None,
+        "verdict_total": verdict_of(row["spice_samples"],
+                                    row["model_samples"]) if ok else None,
+        "flags": flags,
         "problems": problems,
-    }
+        "commands": commands,
+        "xezim_profile": profile,
+        "runs": samples,
+    })
+    return row
 
 
 def race(pair, rundir, outdir):
+    label = pair["label"]
     with tempfile.TemporaryDirectory(prefix="sim_race_") as tmp:
         tmp = Path(tmp)
         spice_jobs, model_job = prepare(pair, rundir, tmp)
@@ -394,27 +623,65 @@ def race(pair, rundir, outdir):
         cwd, files, _tb = model_job
         shown = outdir / files[0]
         if shown.is_file() and shown.read_bytes() != (cwd / files[0]).read_bytes():
-            return not_timed(pair["label"], stale(files[0]), len(spice_jobs))
-        for jcwd, _deck, _stop in spice_jobs:
+            return not_timed(label, stale(files[0]), len(spice_jobs))
+        jobs = []
+        for jcwd, deck, stop in spice_jobs:
+            jcwd = Path(jcwd)
             limit_threads(jcwd)
+            text, sstop = setup_deck((jcwd / deck).read_text())
+            if text is None:
+                return not_timed(label, "no tran line in %s to cut short for "
+                                 "the setup run" % deck, len(spice_jobs))
+            sdeck = SETUP_PREFIX + deck
+            (jcwd / sdeck).write_text(text)
+            jobs.append({"cwd": jcwd, "deck": deck, "stop_s": stop,
+                         "setup_deck": sdeck, "setup_stop_s": sstop,
+                         "inputs": {deck, sdeck, ".spiceinit"}})
+        # The testbench is the last file compiled, in every kind of pair.
+        tb0 = setup_name(files[-1])
+        (cwd / tb0).write_text(stop_at_time0((cwd / files[-1]).read_text()))
+        mjob = {"cwd": cwd, "cmd": [XEZIM] + files,
+                "setup_cmd": [XEZIM] + files[:-1] + [tb0],
+                "inputs": {f.name for f in cwd.iterdir() if f.is_file()},
+                "texts": [(cwd / f).read_text() for f in files]}
         samples = []
         while True:
-            r = race_once(spice_jobs, model_job)
+            r = race_once(jobs, mjob)
             samples.append(r)
-            if r[4]:
+            if r["problems"]:
                 break
-            if len(samples) >= 3 or max(r[0], r[1]) >= REPEAT_BELOW_S:
+            if len(samples) >= 3 or max(r["spice"]["total_s"],
+                                        r["model"]["total_s"]) >= REPEAT_BELOW_S:
                 break
-    stops = [j[2] for j in spice_jobs]
+        profile = None if r["problems"] else profile_model(mjob)
+        port = portable_base(scratch=tmp, runs=rundir.parent)
+        commands = {
+            "spice": [{"cwd": port(str(j["cwd"])),
+                       "total": port([NGSPICE, "-b", j["deck"]]),
+                       "setup": port([NGSPICE, "-b", j["setup_deck"]])}
+                      for j in jobs],
+            "model": {"cwd": port(str(cwd)), "total": port(mjob["cmd"]),
+                      "setup": port(mjob["setup_cmd"])}}
+    stops = [j["stop_s"] for j in jobs]
     sp_stop = sum(stops) if all(s is not None for s in stops) else None
-    return result_row(pair["label"], len(spice_jobs), samples, sp_stop)
+    return result_row(label, len(spice_jobs), samples, sp_stop, commands,
+                      profile)
 
 
 def race_system(cfg, rundir, outdir):
     """The whole loop, both halves run again from scratch copies of the
     testbenches the co-simulation saved. Each run must lock and must log as
     many boundary samples as the saved run (within 1%), so a half that
-    stopped early cannot pass for a quick one."""
+    stopped early cannot pass for a quick one.
+
+    The setup split fits as it does for the pairs: each half's setup run is
+    its own command with the bench stopped at time 0 (stop_at_time0). For
+    the model half that is xezim compiling models, RTL and bench. For the
+    SPICE half it is xezim compiling the RTL and bench, plus, at time 0,
+    loading libngspice, sourcing the deck and issuing bg_tran; ngspice
+    takes its operating point on its own thread after that, so the setup
+    run may stop before the operating point is done and that part of setup
+    is then counted as the half's simulation."""
     label, base = cfg["label"], rundir / cfg["dir"]
     halves = {h: base / h for h in ("golden", "model")}
     models = [rundir / m for m in cfg["models"]]
@@ -444,33 +711,34 @@ def race_system(cfg, rundir, outdir):
     rtl = [str(deckdir / f) for f in cfg["rtl"]]
     env = dict(os.environ)
     env["LD_LIBRARY_PATH"] = "%s:%s" % (NGLIB, env.get("LD_LIBRARY_PATH", ""))
+    tb0 = setup_name(cfg["tb"])
     with tempfile.TemporaryDirectory(prefix="sim_race_") as tmp:
-        dirs, saved = {}, {}
+        jobs, saved = {}, {}
         for h, src in halves.items():
-            d = dirs[h] = Path(tmp) / h
+            d = Path(tmp) / h
             d.mkdir()
-            (d / cfg["tb"]).write_text(
-                (src / cfg["tb"]).read_text().replace(str(src), str(d)))
+            text = (src / cfg["tb"]).read_text().replace(str(src), str(d))
+            (d / cfg["tb"]).write_text(text)
+            (d / tb0).write_text(stop_at_time0(text))
             with (src / "boundary.log").open() as fh:
                 saved[h] = sum(1 for _ in fh)
-        limit_threads(dirs["golden"])
-        cmds = {"golden": ([XEZIM, "--dpi-lib", str(BRIDGE)] + rtl
-                           + [str(dirs["golden"] / cfg["tb"])], env),
-                "model": ([XEZIM] + [str(p) for p in models] + rtl
-                          + [str(dirs["model"] / cfg["tb"])], None)}
-        texts = {h: [Path(a).read_text() for a in c if a.endswith(".sv")]
-                 for h, (c, _env) in cmds.items()}
+            if h == "golden":
+                limit_threads(d)
+                head = [XEZIM, "--dpi-lib", str(BRIDGE)] + rtl
+            else:
+                head = [XEZIM] + [str(p) for p in models] + rtl
+            cmd = head + [str(d / cfg["tb"])]
+            jobs[h] = {"cwd": d, "cmd": cmd, "setup_cmd": head + [str(d / tb0)],
+                       "env": env if h == "golden" else None,
+                       "inputs": {f.name for f in d.iterdir() if f.is_file()},
+                       "texts": [Path(a).read_text() for a in cmd
+                                 if a.endswith(".sv")]}
         samples = []
         for _ in range(SYSTEM_RUNS):
-            got, problems = {}, []
+            recs, problems = {}, []
             for h in ("golden", "model"):
-                d = dirs[h]
-                for f in ("boundary.log", "golden_analog.raw"):
-                    (d / f).unlink(missing_ok=True)
-                dt, cores, p = run(cmds[h][0], d, cmds[h][1])
-                got[h] = (dt, cores, model_stop_s(p.stdout, *texts[h]),
-                          p.stdout)
                 side = "SPICE half" if h == "golden" else "model half"
+                rec, p = run_model(jobs[h], False)
                 if p.returncode != 0 or "AMS-FAIL" in p.stdout:
                     problems.append("%s failed (exit %d)"
                                     % (side, p.returncode))
@@ -478,22 +746,39 @@ def race_system(cfg, rundir, outdir):
                                    p.stdout):
                     problems.append("%s did not report %s"
                                     % (side, cfg["pass"]))
-                n = 0
-                if (d / "boundary.log").is_file():
-                    with (d / "boundary.log").open() as fh:
-                        n = sum(1 for _ in fh)
+                n = rec["outputs"].get("boundary.log", {}).get("lines", 0)
+                rec["boundary_samples"] = n
+                rec["saved_boundary_samples"] = saved[h]
                 if abs(n - saved[h]) > 0.01 * saved[h]:
                     problems.append("%s logged %d samples, the saved run %d"
                                     % (side, n, saved[h]))
-            g, mo = got["golden"], got["model"]
-            problems += core_problems(g[1], mo[1])
-            xz = re.search(r"^git (\S+)", mo[3], re.M)
-            samples.append((g[0], mo[0], mo[2], xz.group(1) if xz else None,
-                            problems, g[1], mo[1]))
-            sp_stop = g[2]
+                srec, sp = run_model(jobs[h], True)
+                problems += setup_problems("the %s's" % side, srec)
+                if "AMS-FAIL" in sp.stdout:
+                    problems.append("the %s's setup run reported AMS-FAIL"
+                                    % side)
+                recs[h] = (rec, srec)
+            (g, gs), (mo, ms) = recs["golden"], recs["model"]
+            problems += core_problems(g["cores"], mo["cores"])
+            samples.append(sample(
+                {"total_s": g["seconds"], "setup_s": gs["seconds"],
+                 "cores": g["cores"], "setup_cores": gs["cores"],
+                 "jobs": [g], "setup_jobs": [gs]},
+                {"total_s": mo["seconds"], "setup_s": ms["seconds"],
+                 "cores": mo["cores"], "setup_cores": ms["cores"],
+                 "run": mo, "setup_run": ms},
+                problems))
+            sp_stop = g["simulated_s"]
             if problems:
                 break
-    return result_row(label, 1, samples, sp_stop)
+        profile = None if problems else profile_model(jobs["model"])
+        port = portable_base(scratch=tmp, runs=rundir.parent)
+        cmds = {h: {"cwd": port(str(j["cwd"])), "total": port(j["cmd"]),
+                    "setup": port(j["setup_cmd"])}
+                for h, j in jobs.items()}
+        commands = {"spice": [cmds["golden"]], "model": cmds["model"],
+                    "spice_env": port("LD_LIBRARY_PATH=%s:..." % NGLIB)}
+    return result_row(label, 1, samples, sp_stop, commands, profile)
 
 
 # ------------------------------------------------------------------ report
@@ -509,6 +794,54 @@ def cores_line(rows):
         return "Cores used: nothing was timed."
     return ("Most cores used in any run (CPU time over wall time): SPICE "
             "%.2f, model %.2f." % (max(sp), max(mo)))
+
+
+def span(xs):
+    lo, hi = min(xs), max(xs)
+    return fmt_s(lo) if lo == hi else "%s to %s" % (fmt_s(lo), fmt_s(hi))
+
+
+def banner(text):
+    """A tool's version text, without its decoration."""
+    return [l.strip("* ").strip() for l in text.splitlines()
+            if l.strip("* ").strip()]
+
+
+def records_line(r):
+    """What the last run of each side reported and wrote, and its setup run."""
+    last = r["runs"][-1]
+    sp, mo = last["spice"], last["model"]
+    parts = []
+    rows = sum(sum(j.get("data_rows") or []) for j in sp["jobs"])
+    srows = sum(sum(j.get("data_rows") or []) for j in sp["setup_jobs"])
+    if rows:
+        parts.append("ngspice %d data rows (setup run %d)" % (rows, srows))
+    for who, j in (("SPICE half", sp["jobs"][0]), ("model half", mo["run"])):
+        if "boundary_samples" in j:
+            parts.append("%s %d boundary samples (saved run %d)"
+                         % (who, j["boundary_samples"],
+                            j["saved_boundary_samples"]))
+
+    def wrote(rec):
+        return ", ".join("%s %d lines" % (n, o["lines"])
+                         for n, o in rec["outputs"].items()) or "nothing"
+    parts.append("model wrote %s (setup run: %s)"
+                 % (wrote(mo["run"]), wrote(mo["setup_run"])))
+    return "; ".join(parts)
+
+
+def commands_lines(r):
+    c = r["commands"]
+    sp = c["spice"]
+    out = ["%s:" % r["label"],
+           "  SPICE  (in %s) %s" % (sp[0]["cwd"], " ".join(sp[0]["total"]))]
+    if len(sp) > 1:
+        out.append("         and %d more like it, one per deck" % (len(sp) - 1))
+    out.append("         setup: %s" % sp[0]["setup"][-1])
+    out.append("  model  (in %s) %s" % (c["model"]["cwd"],
+                                       " ".join(c["model"]["total"])))
+    out.append("         setup: %s" % c["model"]["setup"][-1])
+    return out
 
 
 def write_report(case, cfg, rows, recorded, outdir, rundir):
@@ -541,8 +874,11 @@ def write_report(case, cfg, rows, recorded, outdir, rundir):
           "%d thread, and the model uses one core as it is."
           % NGSPICE_THREADS, ""]
     w = max([len(r["label"]) for r in rows] + [len("what")])
-    L.append("  %-*s  %-14s  %-14s  %-22s  %s"
-             % (w, "what", "SPICE", "model", "simulated time", "model is"))
+    row_fmt = "  %-*s  %-10s %-10s %-10s  %-10s %-10s %-10s  %-16s  %s"
+    L.append("  %-*s  %-32s  %-32s" % (w, "", " SPICE (ngspice) ".center(32, "-"),
+                                       " model (xezim) ".center(32, "-")))
+    L.append(row_fmt % (w, "what", "setup", "sim", "total", "compile", "sim",
+                        "total", "simulated time", "model is (sim only)"))
     for r in rows:
         if r["problems"]:
             verdict = "NOT TIMED: " + "; ".join(r["problems"])
@@ -552,6 +888,8 @@ def write_report(case, cfg, rows, recorded, outdir, rundir):
             verdict = "%.3gx faster" % r["speedup"]
         else:
             verdict = "%.3gx SLOWER" % (1.0 / r["speedup"])
+        if r["flags"] and not r["problems"]:
+            verdict += " (sim floored, see notes)"
         if r["problems"]:
             sim = "-"
         elif same_window(r):
@@ -559,25 +897,48 @@ def write_report(case, cfg, rows, recorded, outdir, rundir):
         else:
             sim = "%s / %s" % (fmt_t(r["spice_simulated_s"]),
                                fmt_t(r["model_simulated_s"]))
-        L.append("  %-*s  %-14s  %-14s  %-22s  %s"
-                 % (w, r["label"], fmt_s(r["spice_seconds"]),
-                    fmt_s(r["model_seconds"]), sim, verdict))
+        L.append(row_fmt
+                 % (w, r["label"], fmt_s(r["spice_setup_seconds"]),
+                    fmt_s(r["spice_sim_seconds"]), fmt_s(r["spice_seconds"]),
+                    fmt_s(r["model_setup_seconds"]),
+                    fmt_s(r["model_sim_seconds"]), fmt_s(r["model_seconds"]),
+                    sim, verdict))
     L.append("")
+    L += textwrap.wrap(CAPTION, 74, initial_indent="  ",
+                       subsequent_indent="  ") + [""]
     notes = []
     for r in rows:
         if len(r["spice_samples"]) > 1:
             notes.append(
-                "%s: over %d runs SPICE took %s to %s and the model %s to %s; "
-                "the table shows the median of each."
+                "%s: over %d runs, SPICE took %s (setup %s, sim %s) and the "
+                "model %s (compile %s, sim %s); the table shows the median of "
+                "each. Ratio of the totals, SPICE over model: %s."
                 % (r["label"], len(r["spice_samples"]),
-                   fmt_s(min(r["spice_samples"])),
-                   fmt_s(max(r["spice_samples"])),
-                   fmt_s(min(r["model_samples"])),
-                   fmt_s(max(r["model_samples"]))))
+                   span(r["spice_samples"]), span(r["spice_setup_samples"]),
+                   span(r["spice_sim_samples"]), span(r["model_samples"]),
+                   span(r["model_setup_samples"]),
+                   span(r["model_sim_samples"]),
+                   "%.3g" % r["speedup_total"] if r["speedup_total"] else "-"))
         elif r["spice_samples"]:
             notes.append("%s: one run only, because a side took over %g s; "
-                         "expect it to vary between refreshes."
-                         % (r["label"], REPEAT_BELOW_S))
+                         "expect it to vary between refreshes. Ratio of the "
+                         "totals, SPICE over model: %s."
+                         % (r["label"], REPEAT_BELOW_S,
+                            "%.3g" % r["speedup_total"]
+                            if r["speedup_total"] else "-"))
+        if r["runs"]:
+            notes.append("%s: records, last run: %s." % (r["label"],
+                                                       records_line(r)))
+        prof = r.get("xezim_profile") or {}
+        if prof.get("phase_ms"):
+            notes.append(
+                "%s: xezim's own --profile split, from one extra untimed run "
+                "(profiling adds overhead, so this is a cross-check of the "
+                "setup run, not a time in the table): %s."
+                % (r["label"], ", ".join("%s %.1f ms" % kv for kv in
+                                         prof["phase_ms"].items())))
+        for fl in r["flags"]:
+            notes.append("%s: %s." % (r["label"], fl))
         if cfg.get("slow_why") and r["verdict"] == "SLOWER":
             notes.append("%s: the model is the SLOWER side here, for %s."
                          % (r["label"], cfg["slow_why"]))
@@ -596,7 +957,8 @@ def write_report(case, cfg, rows, recorded, outdir, rundir):
         notes.append(
             "too close to call: the two medians are within %.0f%%, or the two "
             "sides' times overlap, so neither side is shown to be faster. The "
-            "ratio in brackets is SPICE time over model time." % (100 * CLOSE))
+            "ratio in brackets is SPICE simulation time over model "
+            "simulation time." % (100 * CLOSE))
     if cfg.get("system"):
         notes.append(
             "%s: both halves run the design's own testbench and RTL, one with "
@@ -606,6 +968,14 @@ def write_report(case, cfg, rows, recorded, outdir, rundir):
             "saved run, within 1%%." % cfg["system"]["label"]
             if not rows[-1]["problems"] else
             "%s: not timed, see the table." % cfg["system"]["label"])
+        notes.append(
+            "%s: setup is split the same way, each half's own command with "
+            "the bench stopped at time 0. Both halves compile the same RTL "
+            "and bench, so SPICE setup here is that compile plus loading "
+            "ngspice and reading the deck; ngspice takes its operating point "
+            "on its own thread once started, and the setup run may stop "
+            "before that is done, so that part can land in SPICE sim."
+            % cfg["system"]["label"])
     if recorded:
         notes.append(
             "%s: result.json also holds the times spice2rnm recorded during "
@@ -618,9 +988,18 @@ def write_report(case, cfg, rows, recorded, outdir, rundir):
         notes.append("%s: not raced, %s." % (name, why))
     if notes:
         L += ["Notes:"] + ["  - " + n for n in notes] + [""]
-    L += ["How it was measured: wall clock on this machine, start to finish",
+    L += ["Commands (each run from a scratch copy, $SCRATCH; the setup",
+          "runs differ only in the file shown):"]
+    for r in rows:
+        if r["commands"]:
+            L += ["  " + line for line in commands_lines(r)]
+    L += ["",
+          "How it was measured: wall clock on this machine, start to finish",
           "as a user would run each side (start the program, read the input,",
-          "simulate, write the result), the two sides taking turns. Median",
+          "simulate, write the result), the two sides taking turns. Each run",
+          "of a side is followed by its setup run (SPICE: the deck stopped",
+          "after one output step; model: the bench stopped at time 0), and",
+          "simulation is total minus setup within that run. Median",
           "of 3 runs when both finish in under %g s, otherwise one run%s."
           % (REPEAT_BELOW_S, " (the\nwhole PLL is always 3 runs)"
              if cfg.get("system") else ""),
@@ -638,17 +1017,34 @@ def write_report(case, cfg, rows, recorded, outdir, rundir):
              git_rev(Path(XEZIM).parent.parent.parent)),
           "The model raced is the one in that run directory; STAMP says",
           "which spice2rnm revision made the run."]
-    text = "\n".join(L).replace(str(HOME), "~") + "\n"
+    text = Portable()("\n".join(L)) + "\n"
     outdir.mkdir(parents=True, exist_ok=True)
     (outdir / "timing.txt").write_text(text)
     js = {"case": case, "measured_utc": now, "cpu": cpu,
           "hardware_threads": os.cpu_count(),
           "ngspice_threads": NGSPICE_THREADS, "ngspice": ngv,
           "run_dir": str(rundir).replace(str(HOME), "~"),
-          "run_finished_utc": finished, "races": rows,
+          "run_finished_utc": finished,
+          "tools": {"ngspice_banner": banner(ng),
+                    "xezim_version": banner(subprocess.run(
+                        [XEZIM, "-V"], capture_output=True,
+                        text=True).stdout)},
+          "note": CAPTION,
+          "setup_method": {
+              "spice": "the same deck with its tran stop cut to one output "
+                       "step (stop = tstep, tstart dropped), wrdata renamed "
+                       "setup_*",
+              "model": "the same xezim command with the testbench's last "
+                       "module given `initial #0 $finish;`, so it stops at "
+                       "time 0"},
+          "speedup_basis": "simulation time: total minus setup, each side, "
+                           "each run; median over runs",
+          "sim_floor_s": SIM_FLOOR_S,
+          "races": rows,
           "recorded_in_result_json": recorded,
           "not_raced": cfg.get("not_raced") or {}}
-    (outdir / "timing.json").write_text(json.dumps(js, indent=2) + "\n")
+    (outdir / "timing.json").write_text(
+        Portable()(json.dumps(js, indent=2)) + "\n")
     return text
 
 
