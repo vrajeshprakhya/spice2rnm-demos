@@ -289,9 +289,19 @@ def prepare(pair, rundir, tmp):
         sp = tmp / "spice"
         sp.mkdir()
         copy_rewritten(eq / "rc_tran.cir", sp / "rc_tran.cir")
+        # Under --nets udn or ee the model's nets come from s2r_nets_pkg,
+        # which xezim compiles ahead of the model. The run writes it at its
+        # top; ee's model calls the package's functions, so without it the
+        # model half does not compile.
+        names = [model.name, "tb_rc.sv"]
+        for pkg in (blk / "s2r_nets_pkg.sv", rundir / "s2r_nets_pkg.sv"):
+            if pkg.is_file():
+                shutil.copy(pkg, tmp / pkg.name)
+                names.insert(0, pkg.name)
+                break
         return ([(sp, "rc_tran.cir",
                   spice_stop_s((eq / "rc_tran.cir").read_text()))],
-                (tmp, [model.name, "tb_rc.sv"],
+                (tmp, names,
                  (eq / "tb_rc.sv").read_text()))
     if kind == "pi":
         jobs = []
@@ -408,10 +418,10 @@ def race_system(cfg, rundir, outdir):
     label, base = cfg["label"], rundir / cfg["dir"]
     halves = {h: base / h for h in ("golden", "model")}
     models = [rundir / m for m in cfg["models"]]
-    # Under --nets udn (spice2rnm's default since its #149, so pll_cosim too)
-    # the models' nets come from s2r_nets_pkg, which xezim must compile before
-    # them. The run says which form it is: the package sits beside
-    # netlist_top.sv only under udn. Without it the model half exits 1.
+    # Under --nets udn or ee (ee is spice2rnm's default since its #153, so
+    # pll_cosim too) the models' nets come from s2r_nets_pkg, which xezim
+    # must compile before them. The run says which form it is: the package
+    # sits beside netlist_top.sv only then. Without it the model half exits 1.
     pkg = models[0].parent / "s2r_nets_pkg.sv"
     if pkg.is_file() and pkg not in models:
         models.insert(0, pkg)
