@@ -356,13 +356,19 @@ def fmt_t(s):
     return "%.3g s" % s
 
 
-def git_rev(path):
+def tool_out(cmd, timeout=30):
+    """stdout of a short informational command (a version banner, a git
+    revision), or "" if it fails or hangs: the report never waits on one."""
     try:
-        return subprocess.run(["git", "-C", str(path), "rev-parse", "--short",
-                               "HEAD"], capture_output=True, text=True,
-                              check=True).stdout.strip()
+        return subprocess.run(cmd, capture_output=True, text=True,
+                              timeout=timeout).stdout
     except Exception:
-        return "unknown"
+        return ""
+
+
+def git_rev(path):
+    return tool_out(["git", "-C", str(path), "rev-parse", "--short",
+                     "HEAD"]).strip() or "unknown"
 
 
 # ------------------------------------------------------------------ one race
@@ -852,12 +858,10 @@ def write_report(case, cfg, rows, recorded, outdir, rundir):
                         Path("/proc/cpuinfo").read_text()).group(1).strip()
     except Exception:
         try:                                # macOS
-            cpu = subprocess.run(["sysctl", "-n", "machdep.cpu.brand_string"],
-                                 capture_output=True, text=True,
-                                 check=True).stdout.strip() or cpu
+            cpu = tool_out(["sysctl", "-n", "machdep.cpu.brand_string"]).strip() or cpu
         except Exception:
             pass
-    ng = subprocess.run([NGSPICE, "-v"], capture_output=True, text=True).stdout
+    ng = tool_out([NGSPICE, "-v"])
     ngv = (re.search(r"(ngspice-\S+)", ng) or [None, "ngspice"])[1]
     finished = "not recorded: no result.json at its top"
     for f in ("result.json", "verdict.txt"):
@@ -1026,9 +1030,7 @@ def write_report(case, cfg, rows, recorded, outdir, rundir):
           "run_dir": str(rundir).replace(str(HOME), "~"),
           "run_finished_utc": finished,
           "tools": {"ngspice_banner": banner(ng),
-                    "xezim_version": banner(subprocess.run(
-                        [XEZIM, "-V"], capture_output=True,
-                        text=True).stdout)},
+                    "xezim_version": banner(tool_out([XEZIM, "-V"]))},
           "note": CAPTION,
           "setup_method": {
               "spice": "the same deck with its tran stop cut to one output "
