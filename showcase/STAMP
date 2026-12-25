@@ -35,7 +35,58 @@ Timing note (2026-12-25): each timing.txt / timing.json says which machine
   refresh's own race of those three had left their recorded-stimulus pairs
   NOT TIMED; see the refresh note); bus12_sparams by demo 7 (race_w.py) at
   18:09Z. Load average 1.3-2.3 throughout; other agents shared the
-  machine. lpf2_house is not raced; it points to lpf2's.
+  machine. lpf2_house is not raced; it points to lpf2's. dcc2 and
+  pll_nocosim were raced again at 19:15Z and 19:17Z on longer stimuli
+  (load 2.5-3.1; see the race note below), so their files are from then.
+Race note (2026-12-25, longer dcc2 and pll_nocosim races): on 89c6921
+  their equivalence checks' own stimulus is only 8 ns (dcc2, four clock
+  cycles) and 10-15 ns (pll_nocosim's inv1/inv2), 3-5 ms of model
+  simulation, so the 18:11-18:19Z figures (dcc2 6.28x, inv1/inv2
+  9.45x/9.27x) sat at the timing floor. harness/sim_race.py now races
+  them on a longer stimulus, as #62 did the PLL's filter and co-simulated
+  inverters, on the same runs, models and xezim (c09ec79d):
+  - pll_nocosim inv1/inv2: their input nodes inside the ring oscillator,
+    v(xvco.outm1)/v(xvco.outm2), over the whole 2.9 us lock (about 1,150
+    oscillator cycles), as recorded by pll_cosim's transistor PLL (demo 4a;
+    demo 4b runs none). The inverters are the same transistor circuit (the
+    same PLL netlist and block deck); the models are demo 4b's own,
+    characterised on 0-3.3 V, and the recorded nodes swing 0.12-3.36 V
+    (each model warns once that its input left 0..3.3 V). Sampled at 1% of
+    the swing, 149,503 and 128,436 events, as pll_cosim's.
+  - dcc2: its demo runs no larger system to record from, so it races on
+    its check's own clock (2 ns, 200 ps edges, 0-1.8 V) made longer: 1,000
+    cycles (2 us), the duty swept 35% -> 65% -> 35% (the spec's input range;
+    its verification notes ask for clocks at several input duties), each
+    edge jittered 2 ps rms (seeded); every corner plus a step each time a
+    ramp moves 1% of the swing, 202,002 events.
+  Both sides get the same events (SPICE through an XSPICE filesource, its
+  step by spice2rnm's own rule from them). Simulation time, median of 3,
+  SPICE over model, wall (instructions retired, /usr/bin/time -l, which
+  sim_race.py now records for every race):
+    dcc2       1.55x (1.44x)   was 6.28x; on the 8 ns clock now 6.14x (7.86x)
+    inv1       7.72x (5.77x)   was 9.45x; on 10.5 ns now 8.19x (7.59x)
+    inv2       7.93x (5.89x)   was 9.27x; on 15.0 ns now 8.49x (7.61x)
+    lpfilt     4.09x (5.31x)   re-measured, same recorded stimulus (4.01x)
+  SPICE simulates 3.20 s (dcc2), 1.90 s and 1.64 s; the model 2.07 s,
+  0.246 s and 0.207 s. Wall time moves with the load: dcc2 measured
+  1.44x twice before the published run under load 2.5, and 1.55x in it
+  under 3.1, while its instruction ratio stayed 1.44-1.45x. Accuracy on
+  the same stimulus, from one more untimed run of each side (the model's
+  output logged at every change; spice2rnm's own timing comparison): dcc2
+  2,000 of 2,000 output edges,
+  duty error -0.080 pp (worst single cycle 0.27 pp), edges within 10.3 ps;
+  inv1 2,318 of 2,318, +0.325 pp (worst cycle 0.50 pp), within 14.0 ps;
+  inv2 2,318 of 2,318, +0.223 pp (0.41 pp), within 22.6 ps. The check
+  allows 0.5 pp of mean duty error. dcc2's model and bench cost about
+  195k instructions per input event, the PLL inverters' about 41k: most
+  likely because dcc2's edge model is not #168's compiled cell and forks a
+  settle process on most input changes that do not cross its threshold
+  (not profiled further). The figure depends on how finely the ramps are
+  sampled: at 4% of the swing (single runs, totals) SPICE, whose step
+  follows the events, gains 3.5x and the model 2.4x, so the ratio falls
+  to about 1.0, and the model's duty error grows to +0.22 pp (worst cycle
+  0.67 pp). 1% is the tolerance every recorded race here uses.
+  --stimulus own still races the short check stimulus.
 Previous timing note (2026-12-21 refresh):
   All races are Mac (Apple M4 Max) figures from the 2026-12-21 6be88b8 full
   refresh (runs 22:19-22:36Z, races at 22:45-22:48Z; pll_cosim's raced
@@ -177,15 +228,15 @@ Refresh note (2026-12-25, 89c6921): full refresh of every case and of
     environment is now the edge form, which has no step_sens check (its
     edge, clamp, pulse, wiggle, off-grid and range checks all pass).
   - Speed (simulation time, SPICE over model): no race is slower than SPICE.
-    lpf2 12.3x (0.79x at #62), dcc2 6.28x (3.14x), pi 2,570x, pll_cosim
+    lpf2 12.3x (0.79x at #62), dcc2 1.55x (3.14x), pi 2,570x, pll_cosim
     inv1/inv2 7.60x/7.81x (0.90x/0.88x), lpfilt 3.44x (0.16x), whole PLL
     26.5x (13.7x); pll_cosim_udn 7.71x/7.83x, 4.30x, 26.4x; pll_nocosim
-    inv1/inv2 9.45x/9.27x (3.47x/1.24x), lpfilt 4.01x (0.16x);
+    inv1/inv2 7.72x/7.93x (3.47x/1.24x), lpfilt 4.09x (0.16x);
     bus12_sparams 7.01x (2.77x), every run 6.64 mV from the exact response.
-    dcc2's and pll_nocosim's inverter races use their equivalence checks'
-    own stimulus, which is now short (dcc2 8 ns, 507.7 ns at #62; the
-    inverters 10-15 ns), so their model simulation is 3-5 ms and those
-    ratios are close to the timing floor.
+    dcc2 and pll_nocosim's inverters race on longer stimuli since the race
+    note above (their checks' own are now 8-15 ns, at the timing floor:
+    dcc2 6.28x, inv1/inv2 9.45x/9.27x on them); #62's dcc2 figure was on
+    a 507.7 ns check stimulus.
 LLM note (2026-12-21 refresh): it ran with spice2rnm's model options REACHABLE (the
   Claude API); earlier stamps before 2026-12-10 had no model. It changes what
   the spec readers and the block-function advisor decide: pll_cosim's

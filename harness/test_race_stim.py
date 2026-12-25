@@ -76,6 +76,47 @@ card = rs.filesource_card("in", "0", "w.txt")
 check("filesource drives the node", card.startswith("a_s2r_in %v([in]) ")
       and 'file="w.txt"' in card and "amplstep=false" in card, card)
 
+# A clock: its shape read back from a sampled PWL card, then rebuilt longer.
+P, E = 2e-9, 200e-12
+card_pts = []
+for k in range(4):
+    t0 = k * P
+    card_pts += [(t0, 0.0), (t0 + E, 1.8), (t0 + 0.6 * P, 1.8),
+                 (t0 + 0.6 * P + E, 0.0)]
+fine = []
+for (ta, va), (tb, vb) in zip(card_pts, card_pts[1:]):
+    for j in range(25):
+        fine.append((ta + (tb - ta) * j / 25, va + (vb - va) * j / 25))
+card = "VCLK clk 0 PWL(" + " ".join("%.9e %.9g" % p for p in fine) + ")"
+check("PWL points read back", len(rs.pwl_points(card)) == len(fine))
+sh = rs.clock_shape(rs.pwl_points(card))
+check("clock shape: period, edge, swing, duty",
+      abs(sh["period_s"] - P) < 1e-15 and abs(sh["edge_s"] - E) < 1e-15
+      and sh["v_lo"] == 0.0 and sh["v_hi"] == 1.8
+      and abs(sh["duty"] - 0.6) < 1e-6, sh)
+du = rs.duty_sweep(5, 0.35, 0.65)
+check("duty sweep: lo, up to hi, back to lo",
+      [round(d, 6) for d in du] == [0.35, 0.5, 0.65, 0.5, 0.35], du)
+corners = rs.clock_corners(P, E, 0.0, 1.8, rs.duty_sweep(100, 0.35, 0.65),
+                           2e-12, seed=7)
+check("clock corners: 4 a cycle, plus start and end",
+      len(corners) == 4 * 100 + 2 and corners[0] == (0.0, 0.0)
+      and corners[-1][1] == 0.0)
+check("clock corners are seeded", corners == rs.clock_corners(
+    P, E, 0.0, 1.8, rs.duty_sweep(100, 0.35, 0.65), 2e-12, seed=7))
+ev = rs.clock_events(corners)
+check("clock events: every corner kept",
+      {rs.q(t) for t, _ in corners} <= {t for t, _ in ev})
+steps = [abs(ev[j + 1][1] - ev[j][1]) for j in range(len(ev) - 1)]
+check("clock events: no step on a ramp larger than 1% of the swing",
+      max(steps) <= 0.018 + 1e-12, max(steps))
+check("clock events: 100 a ramp, none on the flats",
+      len(ev) == 1 + 2 * 100 * 100 + 2 * 100 + 1, len(ev))
+mid = 0.9
+cr = [ev[j][0] for j in range(len(ev) - 1)
+      if (ev[j][1] < mid) != (ev[j + 1][1] < mid)]
+check("clock events: one mid crossing per edge", len(cr) == 200, len(cr))
+
 with tempfile.TemporaryDirectory() as td:
     p = Path(td) / "t.raw"
     names = ["time", "v(dra)", "v(xlf.int1)"]

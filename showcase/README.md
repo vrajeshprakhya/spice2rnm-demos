@@ -257,15 +257,24 @@ verdict are simulation time only, for every race. `timing.json` keeps
 every run behind each figure: setup, simulation and total for each side.
 
 A race also has to be long enough to mean something. Most pairs race on
-the stimulus their equivalence check used; two would not: the PLL's loop
+the stimulus their equivalence check used; three would not: the PLL's loop
 filter (one constant current step, about 8 ms of SPICE, less than xezim
-takes to start) and the co-simulated PLL's inverters (11-14 ns). Those
-race on what the demo itself put through them instead: the signal the
-transistor PLL recorded at that block over the whole co-simulated lock
-(2.9 us) — the charge pump's output current into the filter, and each
-inverter's input node inside the ring oscillator — sampled at events, the
-same events on both sides. The file's notes say which stimulus each race
-used and why; `harness/race_stim.py` says how it is read. The file says when the result is too close to call, says when the two
+takes to start), the PLL's inverters (10-15 ns) and the duty-cycle
+corrector (four clock cycles, 8 ns). The PLL's blocks race on what the
+demo itself put through them instead: the signal the transistor PLL
+recorded at that block over the whole co-simulated lock (2.9 us) — the
+charge pump's output current into the filter, and each inverter's input
+node inside the ring oscillator — sampled at events, the same events on
+both sides. `pll_nocosim` runs no transistor PLL, so its blocks race on
+`pll_cosim`'s recording: the same circuits. `dcc2`'s demo runs no larger
+system to record from, so it races on its check's own clock made longer
+(1,000 cycles, 2 us), its duty swept across the spec's 35-65% input range
+and its edges jittered, as the spec's verification notes ask. Each file's
+notes say which stimulus each race used and why, and for those races how
+closely the model's output edges matched SPICE's on it (edge counts, duty
+error, edge timing); `harness/race_stim.py` says how each stimulus is read
+or built. Each run also records the instructions each side retired
+(`/usr/bin/time -l`), beside the wall times. The file says when the result is too close to call, says when the two
 sides did not simulate the same length of time, and names every block it
 could not race and why. The figures are measured on every
 refresh, on the machine and at the revisions named at the bottom of the

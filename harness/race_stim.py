@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Recorded stimuli for the races that are too short to mean anything.
+"""Longer stimuli for the races that are too short to mean anything.
 
 The equivalence checks drive each block with a stimulus built to CHECK it:
 the loop filter gets one constant current step (2,000 samples, 3.6 us), the
@@ -25,9 +25,17 @@ piecewise-constant segments whose values conserve charge exactly (each is
 the mean current over its segment), because that is what the filter
 integrates; the voltage is level-crossing sampled.
 
+A CLOCK, where there is nothing recorded: dcc2's demo runs no larger
+system, so its race stimulus is built, its check's own clock (period, edge
+time and swing measured from the check deck's PWL by clock_shape) made
+longer, its duty swept across the spec's input range and its edges
+jittered (clock_corners), then given as events: every corner, and a step
+on each ramp each time it moves the same 1% of its swing (clock_events).
+
 Pure Python (no numpy): the harness runs with the system python3.
 """
 import array
+import math
 import re
 import struct
 import sys
@@ -150,6 +158,108 @@ def level_events(t, x, tol):
 
 def tol_of(x):
     return TOL_FRAC * (max(x) - min(x))
+
+
+# ------------------------------------------------------------------ clocks
+def pwl_points(card_line):
+    """[(t, v)] from a one-line SPICE source with a PWL(...) value."""
+    body = card_line[card_line.index("PWL(") + 4:card_line.rindex(")")]
+    f = [spice_number(s) for s in body.replace(",", " ").split()]
+    return list(zip(f[0::2], f[1::2]))
+
+
+def clock_shape(points):
+    """The shape of a sampled trapezoidal clock: {period_s, edge_s, v_lo,
+    v_hi, duty}. The period is the median time between rising crossings of
+    the mid level, the duty the mean high time over period, and the edge
+    the 0-100% ramp time, swing over the median slope at the crossings
+    (taken over the two samples either side, so a sampled ramp gives its
+    own slope). Raises ValueError if there are not two full cycles."""
+    t = [p[0] for p in points]
+    v = [p[1] for p in points]
+    lo, hi = min(v), max(v)
+    mid = (lo + hi) / 2.0
+    rises, falls, slopes = [], [], []
+    for k in range(1, len(v)):
+        a, b = v[k - 1], v[k]
+        if (a < mid) != (b < mid) and a != b:
+            tc = t[k - 1] + (t[k] - t[k - 1]) * (mid - a) / (b - a)
+            (rises if b > a else falls).append(tc)
+            i, j = max(k - 2, 0), min(k + 1, len(v) - 1)
+            slopes.append(abs(v[j] - v[i]) / (t[j] - t[i]))
+    if len(rises) < 3:
+        raise ValueError("the stimulus is not a clock: %d rising edges"
+                         % len(rises))
+    per = sorted(rises[j + 1] - rises[j] for j in range(len(rises) - 1))
+    period = per[len(per) // 2]
+    duty = [min(f for f in falls if f > r) - r for r in rises[:-1]
+            if any(f > r for f in falls)]
+    slopes.sort()
+    return {"period_s": period, "edge_s": (hi - lo) / slopes[len(slopes) // 2],
+            "v_lo": lo, "v_hi": hi,
+            "duty": sum(duty) / len(duty) / period if duty else None}
+
+
+def duty_sweep(n, lo, hi):
+    """One duty per cycle: a slow triangle from lo up to hi and back to lo
+    over n cycles (the first and last cycle at lo, the middle one at hi)."""
+    if n < 2:
+        return [lo] * n
+    half = (n - 1) / 2.0
+    return [lo + (hi - lo) * (1.0 - abs(k - half) / half) for k in range(n)]
+
+
+def clock_corners(period_s, edge_s, v_lo, v_hi, duties, jitter_s=0.0,
+                  seed=1):
+    """[(t, v)] in seconds: the corners of a trapezoidal clock, one cycle
+    per entry of `duties` (the duty at the mid level, high time over
+    period). Cycle k's rising edge is centred on (k + 1/2) * period and its
+    falling edge duty_k * period later, each moved by its own Gaussian
+    jitter of `jitter_s` rms (seeded, so the same clock every time); the
+    clock starts and ends low, half a period from its first and last edge.
+    edge_s is the 0-100% ramp time."""
+    import random
+    rnd = random.Random(seed)
+    h = edge_s / 2.0
+    pts = [(0.0, v_lo)]
+    for k, d in enumerate(duties):
+        tr = (k + 0.5) * period_s + rnd.gauss(0.0, jitter_s)
+        tf = tr + d * period_s + rnd.gauss(0.0, jitter_s)
+        for t, v in ((tr - h, v_lo), (tr + h, v_hi), (tf - h, v_hi),
+                     (tf + h, v_lo)):
+            if t <= pts[-1][0]:
+                raise ValueError("clock corners out of order at cycle %d: "
+                                 "jitter too large for the edge and duty" % k)
+            pts.append((t, v))
+    pts.append((len(duties) * period_s + period_s / 2.0, v_lo))
+    return pts
+
+
+def clock_events(corners, tol_frac=None):
+    """[(t_q, v)]: a clock given by its corners, as events: EVERY CORNER,
+    AND ON EACH RAMP A STEP EACH TIME IT HAS MOVED TOL_FRAC OF ITS SWING,
+    the tolerance every recorded voltage here is sampled at.
+
+    The corners alone are exact for SPICE (a trapezoid is the lines between
+    them) but not for an event-driven model: it wakes on a CHANGE of its
+    input, and a ramp's first corner is no change (the clock is still at
+    its rail there), so the model would take the ramp's slope from the end
+    of the previous edge (dcc2's model put its edges up to 230 ps early
+    that way). The steps give it each ramp as a staircase, as the check's
+    clock (sampled every 7.8 ps) did; every step lies on the ramp, so the
+    lines between the events are still exactly the trapezoid, and the
+    flats carry no events but their corners."""
+    tol_frac = TOL_FRAC if tol_frac is None else tol_frac
+    swing = max(v for _, v in corners) - min(v for _, v in corners)
+    pts = [corners[0]]
+    for (t0, v0), (t1, v1) in zip(corners, corners[1:]):
+        m = max(1, int(math.ceil(abs(v1 - v0) / (tol_frac * swing) - 1e-9)))
+        for j in range(1, m + 1):
+            pts.append((t0 + (t1 - t0) * j / m, v0 + (v1 - v0) * j / m))
+    ev = [(q(t), v) for t, v in pts]
+    if any(ev[j][0] >= ev[j + 1][0] for j in range(len(ev) - 1)):
+        raise ValueError("two clock events in the same quantum")
+    return ev
 
 
 # ------------------------------------------------------------------ writers

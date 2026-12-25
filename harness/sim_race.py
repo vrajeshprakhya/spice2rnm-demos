@@ -38,11 +38,20 @@ their own columns and in timing.json, and nothing is hidden.
 A RACE HAS TO BE LONG ENOUGH TO MEAN SOMETHING. The pairs race on the
 stimulus their equivalence check used, except where that is too short to
 time: the PLL's loop filter (one constant current step, about 8 ms of
-SPICE) and the co-simulated PLL's inverters (11-14 ns). Those race on what
-the demo itself put through them instead, the signal the transistor PLL
-recorded at that block over the whole co-simulated lock (race_stim.py says
-how it is read and sampled). --stimulus own races the old short stimulus,
-kept for comparison.
+SPICE), the PLL's inverters (10-15 ns) and dcc2 (8 ns, four cycles). The
+PLL's blocks race on what the demo itself put through them instead, the
+signal the transistor PLL recorded at that block over the whole
+co-simulated lock (demo 4b, which runs no transistor PLL, on demo 4a's
+recording: the same circuits). dcc2's demo runs no larger system, so it
+races on its check's own clock made longer, with the duty swept across the
+spec's input range and the edges jittered (check_clock). race_stim.py says
+how each is read or built, and sampled. Each row of timing.json says which
+stimulus it used and why, and for a waveform pair on such a stimulus, how
+closely the model's output edges matched SPICE's on it (accuracy).
+--stimulus own races the old short stimulus, kept for comparison.
+
+Each run also records the instructions each side retired (macOS, from
+/usr/bin/time -l), split into setup and simulation the same way.
 
 ONE CORE EACH. ngspice is limited to one thread. Its installed default here
 is 8, and on a circuit of two transistors the threads spend their time
@@ -146,13 +155,40 @@ def recorded_current(inst, run=None, why=""):
                 "transistor PLL recorded it")}
 
 
-def recorded_voltage(vec, why=""):
-    return {"kind": "voltage", "raw": GOLDEN_RAW, "vec": vec, "run": None,
+def recorded_voltage(vec, run=None, why=""):
+    return {"kind": "voltage", "raw": GOLDEN_RAW, "vec": vec, "run": run,
             "why": why or (
                 "what this inverter sees in the PLL: its input node inside "
                 "the ring oscillator (%s) over the whole co-simulated lock, "
                 "about 1,150 oscillator cycles, as the transistor PLL "
                 "recorded it" % vec)}
+
+
+def check_clock(cycles, duty, jitter_s, why, seed=1):
+    """A LONGER RUN OF THE CHECK'S OWN CLOCK, for a clock-path block whose
+    demo runs no larger system to record from. The period, edge time and
+    swing are measured from the clock the equivalence check drove
+    (race_stim.clock_shape, from the deck's PWL), so the block sees the
+    edges it was checked on; what changes is the length (`cycles`), the
+    duty, swept slowly across `duty` = (lo, hi) and back, and each edge's
+    timing, moved by `jitter_s` rms (seeded: the same events every run).
+    Both sides get the same events: every corner, and a step on each ramp
+    each time it moves 1% of the swing (race_stim.clock_events says why
+    not the corners alone), with SPICE's step set by spice2rnm's own rule
+    from them, as for a recorded voltage."""
+    return {"kind": "clock", "cycles": cycles, "duty": duty,
+            "jitter_s": jitter_s, "seed": seed, "run": None, "raw": None,
+            "why": why}
+
+
+NOCOSIM_INV_WHY = (
+    "what this inverter sees in the PLL: its input node inside the ring "
+    "oscillator (%s) over the whole lock, about 1,150 oscillator cycles. "
+    "Demo 4b runs no transistor PLL; the inverter is the same transistor "
+    "circuit as demo 4a's (the same PLL netlist and block deck), so this "
+    "is demo 4a's recording (the transistor half of its co-simulation). "
+    "The model is demo 4b's own, characterised on a 0-3.3 V input; the "
+    "recorded node swings from about 0.12 V to 3.36 V")
 
 
 PLL_PAIRS_RECORDED = [
@@ -167,7 +203,22 @@ CASES = {
     "lpf2": {"run": "lpf2",
              "pairs": [waveform("RC low-pass filter (rc_lpf2)", "equivalence")]},
     "dcc2": {"run": "dcc2",
-             "pairs": [waveform("duty-cycle corrector (dcc)", "equivalence")],
+             # The check drives 4 cycles (8 ns): 3-5 ms of model
+             # simulation, at the timing floor. Demo 2 runs no larger
+             # system, so there is nothing recorded to race on; the race
+             # runs the check's own clock for longer instead, doing what
+             # the spec says this block is for.
+             "pairs": [waveform("duty-cycle corrector (dcc)", "equivalence",
+                                check_clock(1000, (0.35, 0.65), 2e-12, why=(
+                 "the DCC's job (specs/dcc_spec.md): a clock arriving with "
+                 "its duty degraded upstream, anywhere in the stated 35-65% "
+                 "input range, behind a PLL whose edges jitter. So the "
+                 "check's own clock (its period, edges and rail-to-rail "
+                 "swing) over 1,000 cycles, its duty swept slowly from 35% "
+                 "to 65% and back, each edge jittered 2 ps rms; the spec's "
+                 "verification notes ask for clocks at several input "
+                 "duties across that range, with the output duty "
+                 "measured")))],
              # Printed only while the model is the slower side, so it
              # cannot outlive the problem it explains.
              "slow_why": (
@@ -218,12 +269,22 @@ CASES = {
                      "characterisation sweep"}},
     "pll_nocosim": {
         "run": "demo4b_pll",
-        # The inverters keep their own stimulus: 40,318 SPICE points, a
-        # quarter of a second of SPICE simulation, long enough to race. The filter is the same circuit and
-        # the same generated model as demo 4a's, and demo 4b runs no
-        # transistor PLL, so it is raced on demo 4a's recording.
-        "pairs": [waveform("inverter inv1", "inv1/equivalence"),
-                  waveform("inverter inv2", "inv2/equivalence"),
+        # Demo 4b runs no transistor PLL, so nothing of its own is
+        # recorded. Its inverters are the same transistor circuit as demo
+        # 4a's (the same PLL netlist, the same per-block deck), so they
+        # race on demo 4a's recording of their input nodes, as its filter
+        # (the same circuit and the same generated model) does. Their
+        # models are not demo 4a's: demo 4b characterises them without the
+        # PLL's waveforms, on a 0-3.3 V input, and the ring's nodes swing
+        # from about 0.12 V to 3.36 V, so the race is also a test of the
+        # model on what it will really see. (The check's own stimulus, 10-15 ns since
+        # spice2rnm #167, is too short to time: 3-5 ms of model simulation.)
+        "pairs": [waveform("inverter inv1", "inv1/equivalence",
+                           recorded_voltage("v(xvco.outm1)", run="demo4_pll",
+                                            why=NOCOSIM_INV_WHY % "v(xvco.outm1)")),
+                  waveform("inverter inv2", "inv2/equivalence",
+                           recorded_voltage("v(xvco.outm2)", run="demo4_pll",
+                                            why=NOCOSIM_INV_WHY % "v(xvco.outm2)")),
                   rc("loop filter lpfilt", "lpfilt", recorded_current(
                       "xlf", run="demo4_pll", why=(
                           "the filter's job in the PLL: the charge pump's "
@@ -368,15 +429,28 @@ def model_stop_s(stdout, *texts):
     return int(m.group(1)) * min(steps)
 
 
+# INSTRUCTIONS AS WELL AS WALL TIME, where the system can count them: on
+# macOS /usr/bin/time -l reports the instructions the process retired, as
+# harness/race_w.py already uses. Wall time on a shared machine moves with
+# the load; the instruction count barely does, so it is the steadier of the
+# two figures. Both are recorded; the headline ratio stays wall time.
+TIME_L = sys.platform == "darwin" and os.access("/usr/bin/time", os.X_OK)
+
+
 def run(cmd, cwd, env=None):
-    """Returns (wall seconds, cores used, the finished process)."""
+    """Returns (wall seconds, cores used, the finished process). The
+    process carries .instructions: retired, from /usr/bin/time -l, or
+    None where that is not available."""
+    pre = ["/usr/bin/time", "-l"] if TIME_L else []
     c0 = resource.getrusage(resource.RUSAGE_CHILDREN)
     t0 = time.perf_counter()
-    p = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True,
+    p = subprocess.run(pre + cmd, cwd=cwd, capture_output=True, text=True,
                        timeout=TIMEOUT_S, env=env)
     dt = time.perf_counter() - t0
     c1 = resource.getrusage(resource.RUSAGE_CHILDREN)
     cpu = (c1.ru_utime - c0.ru_utime) + (c1.ru_stime - c0.ru_stime)
+    m = re.search(r"(\d+)\s+instructions retired", p.stderr or "")
+    p.instructions = int(m.group(1)) if m else None
     return dt, cpu / dt, p
 
 
@@ -404,6 +478,13 @@ def fmt_s(s):
     if s is None:
         return "-"
     return "%.3g s" % s if s < 100 else "%.0f s" % s
+
+
+def fmt_i(n):
+    """An instruction count, in M or G."""
+    if n is None:
+        return "-"
+    return "%.3g G" % (n / 1e9) if n >= 1e9 else "%.3g M" % (n / 1e6)
 
 
 def fmt_t(s):
@@ -603,16 +684,23 @@ def rewrite_wave_replay(tb, cwd, dts_hex):
     return tb[:head] + "\n".join(new) + "\n" + tb[m.end():], plan
 
 
+SYNTHESIZED = "synthesized"
+
+
 def stimulus_source(stim, rundir):
-    """The recording a stimulus is read from, or None if it is absent."""
+    """The recording a stimulus is read from, or None if it is absent.
+    A stimulus built here rather than read (a clock) needs none."""
+    if stim["kind"] == "clock":
+        return SYNTHESIZED
     run = rundir.parent / stim["run"] if stim.get("run") else rundir
     raw = run / stim["raw"]
     return raw if raw.is_file() else None
 
 
 def apply_recorded(pair, raw, spice_jobs, model_job):
-    """Rewrite the scratch copy of a pair to run the recorded stimulus
-    instead of the check's own, on BOTH sides: the SPICE deck's source and
+    """Rewrite the scratch copy of a pair to run its race stimulus (a
+    recording, or a clock built from the check's) instead of the check's
+    own, on BOTH sides: the SPICE deck's source and
     stop time, and the bench's replay. Nothing else in either file changes.
     Returns (spice_jobs, a record of the stimulus for timing.json)."""
     stim = pair["stim"]
@@ -662,12 +750,33 @@ def apply_recorded(pair, raw, spice_jobs, model_job):
                      "centred on the bench's instant (its breakpoints make "
                      "ngspice land on every step)")
     else:
-        t, x, extra = race_stim.node_voltage(raw, stim["vec"])
-        tol = race_stim.tol_of(x)
-        events = race_stim.level_events(t, x, tol)
+        pwl = [i for i, l in enumerate(deck.splitlines()) if "PWL(" in l]
+        if stim["kind"] == "clock":
+            if len(pwl) != 1:
+                raise ValueError("%s has no single PWL clock to measure"
+                                 % deck_name)
+            shape = race_stim.clock_shape(
+                race_stim.pwl_points(deck.splitlines()[pwl[0]]))
+            lo, hi = stim["duty"]
+            corners = race_stim.clock_corners(
+                shape["period_s"], shape["edge_s"], shape["v_lo"],
+                shape["v_hi"], race_stim.duty_sweep(stim["cycles"], lo, hi),
+                stim["jitter_s"], stim["seed"])
+            events = race_stim.clock_events(corners)
+            t = [e[0] * race_stim.QUANTUM_S for e in events]
+            x = [e[1] for e in events]
+            tol = race_stim.tol_of(x)
+            extra = {"vector": "the check's clock, %d cycles" % stim["cycles"],
+                     "corners": len(corners),
+                     "check_clock": shape, "cycles": stim["cycles"],
+                     "duty_sweep": [lo, hi], "jitter_rms_s": stim["jitter_s"],
+                     "seed": stim["seed"]}
+        else:
+            t, x, extra = race_stim.node_voltage(raw, stim["vec"])
+            tol = race_stim.tol_of(x)
+            events = race_stim.level_events(t, x, tol)
         t_end = events[-1][0]
         dts, vs = race_stim.replay_hex(events)
-        pwl = [i for i, l in enumerate(deck.splitlines()) if "PWL(" in l]
         lines = deck.splitlines(keepends=True)
         if len(pwl) != 1 or (
                 pwl[0] + 1 < len(lines) and lines[pwl[0] + 1].startswith("+")):
@@ -704,24 +813,30 @@ def apply_recorded(pair, raw, spice_jobs, model_job):
         lines[pwl[0]] = race_stim.filesource_card(
             src.group(2), src.group(3), race_stim.WAVE_FILE)
         deck = "".join(lines)
+        stop = t_end * race_stim.QUANTUM_S
+        tran = re.search(r"(?im)^\s*tran\s+(\S+)\s+\S+", deck)
+        if not tran:
+            raise ValueError("no tran line in %s" % deck_name)
         # spice2rnm's own rule for this deck: an output step a quarter of
         # the mean spacing of the input's samples.
-        stop = t_end * race_stim.QUANTUM_S
+        tstep = "%.6g" % (stop / (4 * len(events)))
+        step_why = ("spice2rnm's rule for this deck, a quarter of the "
+                    "events' mean spacing: %s s" % tstep)
         deck, n = re.subn(r"(?im)^(\s*tran)\s+\S+\s+\S+",
-                          lambda mm: "%s %.6g %.15g" % (
-                              mm.group(1), stop / (4 * len(events)), stop),
+                          lambda mm: "%s %s %.15g" % (mm.group(1), tstep, stop),
                           deck, count=1)
-        if n != 1:
-            raise ValueError("no tran line in %s" % deck_name)
         n_events = len(events)
         spice_src = ("XSPICE filesource reading the events in order, "
                      "linear between them like a PWL (a PWL this long costs "
                      "ngspice a scan from its first point at every "
-                     "evaluation: 48.9 s against 2.07 s on inv1)")
+                     "evaluation: 48.9 s against 2.07 s on inv1); step: %s"
+                     % step_why)
     deck_p.write_text(deck)
     tb_p.write_text(tb)
     rec = race_stim.summary(t, x, events, tol, extra)
-    rec.update({"kind": "recorded " + stim["kind"], "events": n_events,
+    rec.update({"kind": ("synthesized clock" if stim["kind"] == "clock"
+                         else "recorded " + stim["kind"]),
+                "events": n_events,
                 "source": str(raw), "why": stim["why"],
                 "spice_source": spice_src,
                 "simulated_s": t_end * race_stim.QUANTUM_S})
@@ -760,6 +875,7 @@ def run_spice(jobs, setup):
         cores = max(cores, c)
         out = outputs(j["cwd"], j["inputs"])
         recs.append({"deck": deck, "seconds": dt, "cores": c,
+                     "instructions": p.instructions,
                      "exit": p.returncode,
                      "simulated_s": j["setup_stop_s" if setup else "stop_s"],
                      "data_rows": data_rows(p.stdout + p.stderr),
@@ -782,6 +898,7 @@ def run_model(job, setup):
                    job.get("env"))
     xz = re.search(r"^git (\S+)", p.stdout, re.M)
     return ({"seconds": dt, "cores": c, "exit": p.returncode,
+             "instructions": p.instructions,
              "finished": "Simulation finished" in p.stdout,
              "simulated_s": model_stop_s(p.stdout, *job["texts"]),
              "xezim_build": xz.group(1) if xz else None,
@@ -796,10 +913,22 @@ def setup_problems(who, rec):
                         if rec["simulated_s"] else "?")]
 
 
+def insn_sum(recs):
+    """Instructions over several run records, None if any is unknown."""
+    xs = [r.get("instructions") for r in recs]
+    return None if not xs or None in xs else sum(xs)
+
+
 def sample(spice, model, problems):
     """One run of the race, both sides, as a record. spice and model are
-    dicts with total_s, setup_s, cores, setup_cores and the run records."""
+    dicts with total_s, setup_s, cores, setup_cores and the run records,
+    and optionally instructions and setup_instructions (the same split as
+    the times: sim_instructions = instructions - setup_instructions)."""
     flags = []
+    for s in (spice, model):
+        a, b = s.get("instructions"), s.get("setup_instructions")
+        s["sim_instructions"] = a - b if a is not None and b is not None \
+            else None
     for who, s in (("SPICE", spice), ("the model", model)):
         sim = s["total_s"] - s["setup_s"]
         if sim < SIM_FLOOR_S:
@@ -827,10 +956,14 @@ def race_once(spice_jobs, model_job):
     problems += core_problems(sp_c, m_rec["cores"])
     return sample({"total_s": sp_t, "setup_s": su_t, "cores": sp_c,
                    "setup_cores": su_c, "jobs": sp_recs,
-                   "setup_jobs": su_recs},
+                   "setup_jobs": su_recs,
+                   "instructions": insn_sum(sp_recs),
+                   "setup_instructions": insn_sum(su_recs)},
                   {"total_s": m_rec["seconds"], "setup_s": ms_rec["seconds"],
                    "cores": m_rec["cores"], "setup_cores": ms_rec["cores"],
-                   "run": m_rec, "setup_run": ms_rec},
+                   "run": m_rec, "setup_run": ms_rec,
+                   "instructions": m_rec["instructions"],
+                   "setup_instructions": ms_rec["instructions"]},
                   problems)
 
 
@@ -845,15 +978,126 @@ def profile_model(job):
     return dict(xezim_phases(p.stdout + p.stderr), exit=p.returncode)
 
 
+# The accuracy run's logger: the bench's own log writes the output once per
+# input event, and on dcc2's clock the events are on the input's ramps while
+# the output switches a few hundred ps later, in the flat after them, so
+# that log misses every output edge. This writes it at every change.
+ACC_LOG = "acc_out.txt"
+ACC_LOGGER = """  // sim_race ACCURACY RUN ONLY (untimed): the output at every change.
+  int s2r_acc_fd = 0;
+  always @(%(out)s) begin
+    if (s2r_acc_fd == 0) s2r_acc_fd = $fopen("%(log)s", "w");
+    $fwrite(s2r_acc_fd, "%%.15e %%.12g\\n", $realtime/1.0e15, %(out)s);
+  end
+"""
+
+
+def read_columns(path):
+    """(t, v): the first and last number of every all-numeric line."""
+    t, v = [], []
+    with open(path) as fh:
+        for line in fh:
+            f = line.split()
+            if len(f) >= 2:
+                try:
+                    a, b = float(f[0]), float(f[-1])
+                except ValueError:
+                    continue
+                t.append(a)
+                v.append(b)
+    return t, v
+
+
+def accuracy(spice_job, mjob, files):
+    """Edge timing of the model against SPICE on the race's own stimulus,
+    from one more UNTIMED run of each side: SPICE's real deck, and the
+    model with ACC_LOGGER added to its bench. Scored by spice2rnm's own
+    equivalence._timing_compare (threshold at SPICE's mid level, edges
+    paired by direction, duty error = mean model duty - mean SPICE duty),
+    on SPICE's timepoints, the model's output taken as it holds between
+    its changes. Also the worst single cycle's duty difference, when both
+    sides have the same cycles. None when the output has no edges."""
+    import bisect
+    deck_text = (spice_job["cwd"] / spice_job["deck"]).read_text()
+    wr = re.search(r"(?m)^\s*wrdata\s+(\S+)", deck_text)
+    tb_name = files[-1]
+    tb = (mjob["cwd"] / tb_name).read_text()
+    out = re.search(r"\$fwrite\(logfile,[^;]*,\s*(\w+)\);", tb)
+    if not wr or not out:
+        return {"note": "no SPICE wrdata or no logged model output to compare"}
+    clear_outputs(spice_job["cwd"], spice_job["inputs"])
+    subprocess.run([NGSPICE, "-b", spice_job["deck"]], cwd=spice_job["cwd"],
+                   capture_output=True, timeout=TIMEOUT_S)
+    acc_tb = Path(tb_name).stem + "_acc.sv"
+    i = tb.rindex("endmodule")
+    (mjob["cwd"] / acc_tb).write_text(
+        tb[:i] + ACC_LOGGER % {"out": out.group(1), "log": ACC_LOG} + tb[i:])
+    clear_outputs(mjob["cwd"], mjob["inputs"] | {acc_tb})
+    subprocess.run([XEZIM] + files[:-1] + [acc_tb], cwd=mjob["cwd"],
+                   capture_output=True, timeout=TIMEOUT_S, env=mjob.get("env"))
+    ts, vs = read_columns(spice_job["cwd"] / wr.group(1))
+    tm, vm = read_columns(mjob["cwd"] / ACC_LOG)
+    if not ts or not tm:
+        return {"note": "a side wrote no output (SPICE %d rows, model %d)"
+                % (len(ts), len(tm))}
+    held = []
+    for t in ts:
+        k = bisect.bisect_right(tm, t) - 1
+        held.append(vm[k] if k >= 0 else vm[0])
+    eq = s2r_equivalence()
+    tc = eq._timing_compare(ts, held, vs)
+    if not tc:
+        return None
+    rec = {k: tc[k] for k in (
+        "ref_edges", "model_edges", "edges_compared", "edges_unmatched",
+        "ref_duty", "model_duty", "duty_error_pp", "duty_cycles_compared",
+        "edge_skew_s", "edge_jitter_s", "edge_worst_s", "edge_mean_rise_s",
+        "edge_mean_fall_s", "model_edges_before_window") if k in tc}
+    cs = eq.threshold_crossings(ts, vs, tc["threshold_v"])
+    cm = [c for c in eq.threshold_crossings(ts, held, tc["threshold_v"])
+          if c[0] >= cs[0][0]]
+    ds, dm = eq.duty_cycles(cs), eq.duty_cycles(cm)
+    if ds and len(ds) == len(dm):
+        rec["duty_worst_cycle_pp"] = 100.0 * max(
+            abs(a - b) for a, b in zip(ds, dm))
+    rec.update({"spice_rows": len(ts), "model_changes": len(tm),
+                "method": "spice2rnm equivalence._timing_compare on SPICE's "
+                          "timepoints, the model held between its changes; "
+                          "one untimed run of each side, the model's bench "
+                          "logging its output at every change"})
+    return rec
+
+
+def accuracy_line(a):
+    if not a or "ref_edges" not in a:
+        return (a or {}).get("note") or "no edges to compare"
+    s = ("%d SPICE output edges, %d model (%d paired, %d unmatched); duty "
+         "error %+.3f pp (SPICE %.2f%%, model %.2f%%, mean over %d cycles)"
+         % (a["ref_edges"], a["model_edges"], a.get("edges_compared", 0),
+            a.get("edges_unmatched", 0), a.get("duty_error_pp", float("nan")),
+            100 * a.get("ref_duty", float("nan")),
+            100 * a.get("model_duty", float("nan")),
+            a.get("duty_cycles_compared", 0)))
+    if "duty_worst_cycle_pp" in a:
+        s += ", worst single cycle %.3f pp" % a["duty_worst_cycle_pp"]
+    if "edge_worst_s" in a:
+        s += "; edge timing skew %+.1f ps, worst %.1f ps" % (
+            1e12 * a.get("edge_skew_s", 0.0), 1e12 * a["edge_worst_s"])
+    return s
+
+
 def not_timed(label, why, spice_runs=1):
     row = {"label": label, "spice_runs": spice_runs,
            "spice_simulated_s": None, "model_simulated_s": None,
            "xezim_build": None, "speedup": None, "speedup_total": None,
+           "speedup_instructions": None,
            "verdict": None, "verdict_total": None,
            "flags": [], "problems": [why], "commands": None,
-           "xezim_profile": None, "runs": [], "stimulus": None}
+           "xezim_profile": None, "runs": [], "stimulus": None,
+           "accuracy": None}
     for side in ("spice", "model"):
-        for k in ("seconds", "setup_seconds", "sim_seconds"):
+        for k in ("seconds", "setup_seconds", "sim_seconds", "instructions",
+                  "setup_instructions", "sim_instructions"):
             row["%s_%s" % (side, k)] = None
         for k in ("samples", "setup_samples", "sim_samples", "cores",
                   "setup_cores"):
@@ -880,6 +1124,12 @@ def result_row(label, spice_runs, samples, sp_stop, commands=None,
             xs = [s[side][key] for s in samples]
             row["%s_%sseconds" % (side, name)] = statistics.median(xs)
             row["%s_%ssamples" % (side, name)] = xs
+        for key, name in (("instructions", ""), ("setup_instructions",
+                                                  "setup_"),
+                          ("sim_instructions", "sim_")):
+            xs = [s[side].get(key) for s in samples]
+            row["%s_%sinstructions" % (side, name)] = (
+                statistics.median(xs) if xs and None not in xs else None)
         row["%s_cores" % side] = [s[side]["cores"] for s in samples]
         row["%s_setup_cores" % side] = [s[side]["setup_cores"]
                                         for s in samples]
@@ -893,6 +1143,10 @@ def result_row(label, spice_runs, samples, sp_stop, commands=None,
         "speedup_basis": "simulation time: total minus setup, each side",
         "speedup_total": (row["spice_seconds"] / row["model_seconds"])
         if ok and row["model_seconds"] else None,
+        "speedup_instructions": (
+            row["spice_sim_instructions"] / row["model_sim_instructions"])
+        if ok and row["spice_sim_instructions"]
+        and row["model_sim_instructions"] else None,
         "verdict": verdict_of(row["spice_sim_samples"],
                               row["model_sim_samples"]) if ok else None,
         "verdict_total": verdict_of(row["spice_samples"],
@@ -974,6 +1228,16 @@ def race(pair, rundir, outdir, stimulus="recorded"):
                                         r["model"]["total_s"]) >= REPEAT_BELOW_S:
                 break
         profile = None if r["problems"] else profile_model(mjob)
+        # Accuracy on the race's own stimulus, where the check's figures
+        # say nothing about it: a waveform pair raced on a longer stimulus.
+        acc = None
+        if (stim.get("events") and pair["kind"] == "waveform"
+                and not r["problems"]):
+            try:
+                acc = accuracy(jobs[0], mjob, files)
+            except Exception as exc:  # a report, never a stopped race
+                acc = {"note": "accuracy not measured: %s: %s"
+                       % (type(exc).__name__, exc)}
         port = portable_base(scratch=tmp, runs=rundir.parent)
         commands = {
             "spice": [{"cwd": port(str(j["cwd"])),
@@ -987,6 +1251,7 @@ def race(pair, rundir, outdir, stimulus="recorded"):
     row = result_row(label, len(spice_jobs), samples, sp_stop, commands,
                      profile)
     row["stimulus"] = stim
+    row["accuracy"] = acc
     return row
 
 
@@ -1085,10 +1350,14 @@ def race_system(cfg, rundir, outdir):
             samples.append(sample(
                 {"total_s": g["seconds"], "setup_s": gs["seconds"],
                  "cores": g["cores"], "setup_cores": gs["cores"],
-                 "jobs": [g], "setup_jobs": [gs]},
+                 "jobs": [g], "setup_jobs": [gs],
+                 "instructions": g["instructions"],
+                 "setup_instructions": gs["instructions"]},
                 {"total_s": mo["seconds"], "setup_s": ms["seconds"],
                  "cores": mo["cores"], "setup_cores": ms["cores"],
-                 "run": mo, "setup_run": ms},
+                 "run": mo, "setup_run": ms,
+                 "instructions": mo["instructions"],
+                 "setup_instructions": ms["instructions"]},
                 problems))
             sp_stop = g["simulated_s"]
             if problems:
@@ -1253,8 +1522,34 @@ def write_report(case, cfg, rows, recorded, outdir, rundir):
                          % (r["label"], REPEAT_BELOW_S,
                             "%.3g" % r["speedup_total"]
                             if r["speedup_total"] else "-"))
+        if r.get("speedup_instructions"):
+            notes.append(
+                "%s: instructions retired (/usr/bin/time -l), median: SPICE "
+                "setup %s, sim %s; model compile %s, sim %s; simulation "
+                "ratio, SPICE over model, %.3gx."
+                % (r["label"], fmt_i(r["spice_setup_instructions"]),
+                   fmt_i(r["spice_sim_instructions"]),
+                   fmt_i(r["model_setup_instructions"]),
+                   fmt_i(r["model_sim_instructions"]),
+                   r["speedup_instructions"]))
         st = r.get("stimulus") or {}
-        if st.get("events"):
+        if st.get("kind") == "synthesized clock":
+            cc = st["check_clock"]
+            notes.append(
+                "%s: stimulus is the equivalence check's own clock (%s "
+                "period, %s edges 0-100%%, %.3g-%.3g V, %.0f%% duty), made "
+                "longer: %d cycles (%s), the duty swept from %.0f%% to %.0f%% "
+                "and back, each edge jittered %s rms (seed %d); %d events, "
+                "its %d corners and a step each time a ramp moves %.3g V "
+                "(1%% of its swing), the same on both sides; SPICE takes "
+                "them as %s. Why this one: %s."
+                % (r["label"], fmt_t(cc["period_s"]), fmt_t(cc["edge_s"]),
+                   cc["v_lo"], cc["v_hi"], 100 * cc["duty"], st["cycles"],
+                   fmt_t(st["simulated_s"]), 100 * st["duty_sweep"][0],
+                   100 * st["duty_sweep"][1], fmt_t(st["jitter_rms_s"]),
+                   st["seed"], st["events"], st["corners"], st["tolerance"],
+                   st["spice_source"], st["why"]))
+        elif st.get("events"):
             notes.append(
                 "%s: stimulus recorded in the transistor PLL, %s over %s "
                 "(%s, %d recorded points), sampled at events: %d, one each "
@@ -1269,6 +1564,12 @@ def write_report(case, cfg, rows, recorded, outdir, rundir):
         elif st.get("note"):
             notes.append("%s: stimulus is %s: %s." % (r["label"], st["kind"],
                                                      st["note"]))
+        if r.get("accuracy") is not None:
+            notes.append("%s: accuracy on this stimulus (one more, untimed, "
+                         "run of each side; the model's bench logging its "
+                         "output at every change; spice2rnm's own timing "
+                         "comparison): %s." % (r["label"],
+                                              accuracy_line(r.get("accuracy"))))
         if r["runs"]:
             notes.append("%s: records, last run: %s." % (r["label"],
                                                        records_line(r)))
@@ -1383,6 +1684,9 @@ def write_report(case, cfg, rows, recorded, outdir, rundir):
           "speedup_basis": "simulation time: total minus setup, each side, "
                            "each run; median over runs",
           "stimulus_mode": STIMULUS_MODE[0],
+          "instructions": ("retired, from /usr/bin/time -l, each run and "
+                           "its setup run; sim = total - setup"
+                           if TIME_L else None),
           "sim_floor_s": SIM_FLOOR_S,
           "races": rows,
           "recorded_in_result_json": recorded,
@@ -1399,9 +1703,11 @@ def main():
     ap.add_argument("--out", required=True, help="directory for timing.txt")
     ap.add_argument("--stimulus", choices=("recorded", "own"),
                     default="recorded",
-                    help="race the PLL's loop filter and co-simulated "
-                    "inverters on the signal the transistor PLL recorded at "
-                    "them (default), or on the equivalence check's own "
+                    help="race the pairs whose check stimulus is too short "
+                    "on their longer race stimulus (default: the PLL's "
+                    "blocks on the signal the transistor PLL recorded at "
+                    "them, dcc2 on its check's clock made longer; the name "
+                    "is historical), or on the equivalence check's own "
                     "short stimulus, as before")
     ap.add_argument("--no-system", action="store_true",
                     help="skip the whole-PLL race (the pairs only)")
