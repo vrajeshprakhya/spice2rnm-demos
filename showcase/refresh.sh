@@ -598,6 +598,9 @@ curate_bus12() {  # src-dir, dest-name
     [ -f "$f" ] || continue
     cp "$f" "$dst/"; n=$((n + 1))
   done
+  # race_w.py's record of every run (setup, sim, total, instructions, the
+  # pairing it checked, each run's gap against the exact response).
+  if [ -f "$src/race/race.json" ]; then cp "$src/race/race.json" "$dst/"; n=$((n + 1)); fi
   {
     echo "Not published for $2, with sizes in bytes:"
     echo

@@ -20,18 +20,29 @@ sides finish in under REPEAT_BELOW_S seconds the race is run three times and
 the median kept with the spread printed; otherwise once, and it says so. The
 whole PLL is always run three times.
 
-SETUP IS NOT SIMULATION. On a short job the fixed cost of getting started
-is much of the time: on the lpfilt race (3.6 us simulated) xezim spends
-nearly half of its 30 ms starting, compiling and elaborating, and ngspice
-half of its 8 ms starting, reading the deck and setting up. A ratio of the
-totals is then a ratio of start-up costs. So every run is paired with a
-SETUP run of each side, the same job stopped before any meaningful
-simulated time (see setup_deck and stop_at_time0), and
+SETUP IS NOT SIMULATION: COMPILE FIRST, THEN TIME THE RUN. That is how a
+simulator is timed in a commercial flow, and on a short job the fixed cost
+of getting started is much of the time: on the loop filter's own check
+stimulus (3.6 us simulated) xezim spent 13 ms of its 22 ms starting,
+compiling and elaborating, and ngspice 5 of its 8 ms reading and setting up
+the deck. A ratio of the totals is then a ratio of start-up costs. So every
+run is paired with a SETUP run of each side, the same job stopped before
+any meaningful simulated time (see setup_deck and stop_at_time0), and
 
     simulation = total - setup        (each side, each run)
 
-The headline ratio is SPICE simulation over model simulation. Setup and the
-totals are shown beside it, in their own columns, and nothing is hidden.
+The headline ratio, and the verdict, are SPICE simulation over model
+simulation, for every race. Setup and the totals are recorded beside it, in
+their own columns and in timing.json, and nothing is hidden.
+
+A RACE HAS TO BE LONG ENOUGH TO MEAN SOMETHING. The pairs race on the
+stimulus their equivalence check used, except where that is too short to
+time: the PLL's loop filter (one constant current step, about 8 ms of
+SPICE) and the co-simulated PLL's inverters (11-14 ns). Those race on what
+the demo itself put through them instead, the signal the transistor PLL
+recorded at that block over the whole co-simulated lock (race_stim.py says
+how it is read and sampled). --stimulus own races the old short stimulus,
+kept for comparison.
 
 ONE CORE EACH. ngspice is limited to one thread. Its installed default here
 is 8, and on a circuit of two transistors the threads spend their time
@@ -40,7 +51,8 @@ the model got the credit. The model side runs on one core as it is. The
 cores each side really used (CPU time over wall time) are measured on every
 run, and a race where either side used more than one is not timed.
 
-    python3 harness/sim_race.py CASE [--runs ~/s2r_runs] [--out DIR]
+    python3 harness/sim_race.py CASE [--runs ~/s2r_runs] --out DIR
+                                [--stimulus recorded|own] [--no-system]
 
 writes DIR/timing.txt (for a reader) and DIR/timing.json (for a tool).
 """
@@ -58,6 +70,9 @@ import textwrap
 import time
 from datetime import datetime, timezone
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import race_stim  # noqa: E402
 
 HOME = Path.home()
 NGSPICE = os.environ.get("NGSPICE", str(HOME / "ngspice-install/bin/ngspice"))
@@ -88,6 +103,8 @@ CLOSE = 0.10
 # Simulation time is a difference of two wall times, so on a tiny job noise
 # can make it zero or negative. It is floored here, and the row says so.
 SIM_FLOOR_S = 1e-4
+# --stimulus, for timing.json.
+STIMULUS_MODE = ["recorded"]
 CAPTION = (
     "The ratio is SIMULATION time only (SPICE sim over model sim). Setup is "
     "excluded from it and shown in its own columns: SPICE setup is the same "
@@ -98,16 +115,51 @@ CAPTION = (
 
 
 # ------------------------------------------------------------------ the pairs
-def waveform(label, eqdir):
+def waveform(label, eqdir, stim=None):
     """The waveform route: spice_tran/transient.cir against the model run by
     tb_equiv.sv. The model's file is read from the command the check itself
     recorded in xezim.log, so the race runs exactly what was compared."""
-    return {"kind": "waveform", "label": label, "dir": eqdir}
+    return {"kind": "waveform", "label": label, "dir": eqdir, "stim": stim}
 
 
-def rc(label, blockdir):
+def rc(label, blockdir, stim=None):
     """The RC route: rc_tran.cir against tb_rc.sv driving <block>.sv."""
-    return {"kind": "rc", "label": label, "dir": blockdir}
+    return {"kind": "rc", "label": label, "dir": blockdir, "stim": stim}
+
+
+# RECORDED STIMULI, for the pairs whose equivalence stimulus is too short to
+# race (see race_stim.py). Each is a signal the transistor PLL recorded AT
+# THAT BLOCK during the demo's own whole-PLL co-simulation, over the whole
+# run: the job the block really does in the demo, not one made longer to
+# suit the race. `run` names another run directory when the case has no
+# recording of its own.
+GOLDEN_RAW = "cosim/golden/golden_analog.raw"
+
+
+def recorded_current(inst, run=None, why=""):
+    return {"kind": "current", "raw": GOLDEN_RAW, "inst": inst, "run": run,
+            "why": why or (
+                "the filter's job in the PLL: the charge pump's output "
+                "current into it over the whole co-simulated lock, one "
+                "up or down pulse per 100 ns reference cycle, as the "
+                "transistor PLL recorded it")}
+
+
+def recorded_voltage(vec, why=""):
+    return {"kind": "voltage", "raw": GOLDEN_RAW, "vec": vec, "run": None,
+            "why": why or (
+                "what this inverter sees in the PLL: its input node inside "
+                "the ring oscillator (%s) over the whole co-simulated lock, "
+                "about 1,150 oscillator cycles, as the transistor PLL "
+                "recorded it" % vec)}
+
+
+PLL_PAIRS_RECORDED = [
+    waveform("inverter inv1", "inv1/equivalence",
+             recorded_voltage("v(xvco.outm1)")),
+    waveform("inverter inv2", "inv2/equivalence",
+             recorded_voltage("v(xvco.outm2)")),
+    rc("loop filter lpfilt", "lpfilt", recorded_current("xlf"))]
 
 
 CASES = {
@@ -128,9 +180,7 @@ CASES = {
            "pairs": [{"kind": "pi", "label": "phase interpolator, all 9 codes"}]},
     "pll_cosim": {
         "run": "demo4_pll",
-        "pairs": [waveform("inverter inv1", "inv1/equivalence"),
-                  waveform("inverter inv2", "inv2/equivalence"),
-                  rc("loop filter lpfilt", "lpfilt")],
+        "pairs": PLL_PAIRS_RECORDED,
         # The whole loop, in both halves of the co-simulation the run
         # already made: same testbench, same RTL, only the analog differs.
         "system": {"label": "whole PLL, co-simulated",
@@ -150,9 +200,7 @@ CASES = {
     # s2r_nets_pkg, which has to be compiled before anything that uses it.
     "pll_cosim_udn": {
         "run": "demo4_pll_udn",
-        "pairs": [waveform("inverter inv1", "inv1/equivalence"),
-                  waveform("inverter inv2", "inv2/equivalence"),
-                  rc("loop filter lpfilt", "lpfilt")],
+        "pairs": PLL_PAIRS_RECORDED,
         "system": {"label": "whole PLL, co-simulated",
                    "dir": "cosim",
                    "models": ["cosim/analog/s2r_nets_pkg.sv",
@@ -169,9 +217,20 @@ CASES = {
                      "characterisation sweep"}},
     "pll_nocosim": {
         "run": "demo4b_pll",
+        # The inverters keep their own stimulus: 40,318 SPICE points, a
+        # quarter of a second of SPICE simulation, long enough to race. The filter is the same circuit and
+        # the same generated model as demo 4a's, and demo 4b runs no
+        # transistor PLL, so it is raced on demo 4a's recording.
         "pairs": [waveform("inverter inv1", "inv1/equivalence"),
                   waveform("inverter inv2", "inv2/equivalence"),
-                  rc("loop filter lpfilt", "lpfilt")],
+                  rc("loop filter lpfilt", "lpfilt", recorded_current(
+                      "xlf", run="demo4_pll", why=(
+                          "the filter's job in the PLL: the charge pump's "
+                          "output current into it over the whole lock. "
+                          "Demo 4b runs no transistor PLL; its filter is "
+                          "the same circuit and the same generated model "
+                          "as demo 4a's, so this is demo 4a's recording "
+                          "(the transistor half of its co-simulation)")))],
         "not_raced": {
             "ro_vco": "oscillator: its SPICE side is the characterisation "
                       "sweep, not a deck kept beside the model's run",
@@ -439,6 +498,144 @@ def prepare(pair, rundir, tmp):
     raise ValueError(kind)
 
 
+# The RC bench's stimulus, replayed from data like the waveform benches':
+# at each event, log the output, then apply the next current.
+RC_REPLAY = """initial begin
+    fd = $fopen("%(log)s", "w");
+    begin : replay_i
+      reg [63:0] I_DT [0:%(last)d];
+      reg [63:0] I_A  [0:%(last)d];
+      $readmemh("i_dt.hex", I_DT);
+      $readmemh("i_a.hex", I_A);
+      for (k = 0; k < %(n)d; k = k + 1) begin
+        if ($bitstoreal(I_DT[k]) >= 0.0) #($bitstoreal(I_DT[k]));
+        $fwrite(fd, "%%0.9e %%0.9e\\n", $realtime * 1.0e-15, %(out)s);
+        %(drv)s = $bitstoreal(I_A[k]);
+      end
+    end
+    $fclose(fd);
+    $finish;
+  end
+endmodule
+"""
+
+
+def stimulus_source(stim, rundir):
+    """The recording a stimulus is read from, or None if it is absent."""
+    run = rundir.parent / stim["run"] if stim.get("run") else rundir
+    raw = run / stim["raw"]
+    return raw if raw.is_file() else None
+
+
+def apply_recorded(pair, raw, spice_jobs, model_job):
+    """Rewrite the scratch copy of a pair to run the recorded stimulus
+    instead of the check's own, on BOTH sides: the SPICE deck's source and
+    stop time, and the bench's replay. Nothing else in either file changes.
+    Returns (spice_jobs, a record of the stimulus for timing.json)."""
+    stim = pair["stim"]
+    (sp, deck_name, _stop), = spice_jobs
+    cwd, files, _tb = model_job
+    deck_p, tb_p = Path(sp) / deck_name, cwd / files[-1]
+    deck, tb = deck_p.read_text(), tb_p.read_text()
+    if not re.match(r"\s*`timescale\s+1\s*fs\s*/", tb):
+        raise ValueError("%s is not 1fs/1fs; the replay is in fs" % tb_p.name)
+    if stim["kind"] == "current":
+        m = re.search(r"(?im)^(\s*I\S*\s+0\s+(\S+)\s+)DC\s+\S+\s*$", deck)
+        if not m:
+            raise ValueError("no current source into a node in %s" % deck_name)
+        t, x, extra = race_stim.injected_current(raw, deck, m.group(2),
+                                                 stim["inst"])
+        tol = race_stim.tol_of(x)
+        segs, t_end = race_stim.charge_segments(t, x, tol)
+        deck = (deck[:m.start()] + m.group(1)
+                + race_stim.pwl_card(race_stim.step_pwl(segs, t_end))
+                + deck[m.end():])
+        # Keep the deck's own output step (the model's DT): only the stop
+        # moves.
+        deck, n = re.subn(r"(?im)^(\s*\.tran\s+\S+\s+)\S+",
+                          lambda mm: mm.group(1) + "%.15g"
+                          % (t_end * race_stim.QUANTUM_S), deck, count=1)
+        events = segs + [(t_end, segs[-1][1])]
+        dts, vs = race_stim.replay_hex(events)
+        (cwd / "i_dt.hex").write_text(dts)
+        (cwd / "i_a.hex").write_text(vs)
+        log = re.search(r'\$fopen\("([^"]+)"', tb)
+        drv = re.search(r"(?m)^\s*real\s+(\w+)\s*=\s*0\.0\s*;", tb)
+        i0 = tb.index("initial begin")
+        if not log or not drv or n != 1:
+            raise ValueError("%s or %s is not in the shape this rewrites"
+                             % (deck_name, tb_p.name))
+        out = re.search(r"\$realtime\s*\*\s*1\.0e-15\s*,\s*(\w+)\s*\)", tb)
+        if not out:
+            raise ValueError("no output logged in %s" % tb_p.name)
+        tb = tb[:i0] + RC_REPLAY % {
+            "log": log.group(1), "last": len(events) - 1, "n": len(events),
+            "drv": drv.group(1), "out": out.group(1)}
+        n_events = len(segs)
+        spice_src = ("a PWL current source, each step a 0.2 ps ramp "
+                     "centred on the bench's instant (its breakpoints make "
+                     "ngspice land on every step)")
+    else:
+        t, x, extra = race_stim.node_voltage(raw, stim["vec"])
+        tol = race_stim.tol_of(x)
+        events = race_stim.level_events(t, x, tol)
+        t_end = events[-1][0]
+        n_old = len((cwd / "in_v.hex").read_text().split())
+        new_tb, a = re.subn(r"\[0:%d\]" % (n_old - 1),
+                            "[0:%d]" % (len(events) - 1), tb)
+        new_tb, b = re.subn(r"\bk < %d\b" % n_old, "k < %d" % len(events),
+                            new_tb)
+        pwl = [i for i, l in enumerate(deck.splitlines()) if "PWL(" in l]
+        lines = deck.splitlines(keepends=True)
+        if a < 2 or b < 1 or len(pwl) != 1 or (
+                pwl[0] + 1 < len(lines) and lines[pwl[0] + 1].startswith("+")):
+            raise ValueError("%s or %s is not in the shape this rewrites"
+                             % (deck_name, tb_p.name))
+        tb = new_tb
+        dts, vs = race_stim.replay_hex(events)
+        (cwd / "in_dt.hex").write_text(dts)
+        (cwd / "in_v.hex").write_text(vs)
+        # NOT a PWL source at this length. ngspice finds a PWL's current
+        # segment by scanning from its first point at every evaluation, so
+        # the cost grows with the square of the points: inv1's 149,218
+        # took 48.9 s, against 2.07 s for the same events read in order by
+        # XSPICE's filesource (outputs within 2.8 mV of each other). The
+        # deck's output step (below) already resolves every sample, so the
+        # PWL's breakpoints are not needed.
+        src = re.match(r"\s*(\S+)\s+(\S+)\s+(\S+)\s+PWL\(", lines[pwl[0]])
+        if not src:
+            raise ValueError("%s: the PWL source is not V name n+ n- PWL("
+                             % deck_name)
+        (Path(sp) / race_stim.WAVE_FILE).write_text(
+            race_stim.wave_file(events))
+        lines[pwl[0]] = race_stim.filesource_card(
+            src.group(2), src.group(3), race_stim.WAVE_FILE)
+        deck = "".join(lines)
+        # spice2rnm's own rule for this deck: an output step a quarter of
+        # the mean spacing of the input's samples.
+        stop = t_end * race_stim.QUANTUM_S
+        deck, n = re.subn(r"(?im)^(\s*tran)\s+\S+\s+\S+",
+                          lambda mm: "%s %.6g %.15g" % (
+                              mm.group(1), stop / (4 * len(events)), stop),
+                          deck, count=1)
+        if n != 1:
+            raise ValueError("no tran line in %s" % deck_name)
+        n_events = len(events)
+        spice_src = ("XSPICE filesource reading the events in order, "
+                     "linear between them like a PWL (a PWL this long costs "
+                     "ngspice a scan from its first point at every "
+                     "evaluation: 48.9 s against 2.07 s on inv1)")
+    deck_p.write_text(deck)
+    tb_p.write_text(tb)
+    rec = race_stim.summary(t, x, events, tol, extra)
+    rec.update({"kind": "recorded " + stim["kind"], "events": n_events,
+                "source": str(raw), "why": stim["why"],
+                "spice_source": spice_src,
+                "simulated_s": t_end * race_stim.QUANTUM_S})
+    stop = t_end * race_stim.QUANTUM_S
+    return [(sp, deck_name, stop)], rec
+
+
 def outputs(cwd, inputs):
     """What one run left in cwd: every file that is not an input, with its
     size and line count, so a run that wrote less than it should shows."""
@@ -561,7 +758,7 @@ def not_timed(label, why, spice_runs=1):
            "xezim_build": None, "speedup": None, "speedup_total": None,
            "verdict": None, "verdict_total": None,
            "flags": [], "problems": [why], "commands": None,
-           "xezim_profile": None, "runs": []}
+           "xezim_profile": None, "runs": [], "stimulus": None}
     for side in ("spice", "model"):
         for k in ("seconds", "setup_seconds", "sim_seconds"):
             row["%s_%s" % (side, k)] = None
@@ -616,20 +813,41 @@ def result_row(label, spice_runs, samples, sp_stop, commands=None,
     return row
 
 
-def race(pair, rundir, outdir):
+def race(pair, rundir, outdir, stimulus="recorded"):
     label = pair["label"]
     with tempfile.TemporaryDirectory(prefix="sim_race_") as tmp:
         tmp = Path(tmp)
         spice_jobs, model_job = prepare(pair, rundir, tmp)
+        stim = {"kind": "the equivalence check's own"}
+        if pair.get("stim") and stimulus == "recorded":
+            raw = stimulus_source(pair["stim"], rundir)
+            if raw is None:
+                stim["note"] = ("the recorded stimulus was not found (%s), "
+                                "so this is the check's own, too short to "
+                                "mean much" % pair["stim"]["raw"])
+            else:
+                try:
+                    spice_jobs, stim = apply_recorded(pair, raw, spice_jobs,
+                                                      model_job)
+                except (ValueError, KeyError) as exc:
+                    return not_timed(label, "could not set up the recorded "
+                                     "stimulus: %s" % exc, len(spice_jobs))
+        elif pair.get("stim"):
+            stim["note"] = ("raced with --stimulus own: the short check "
+                            "stimulus, kept for comparison")
         # THE MODEL RACED MUST BE THE MODEL PUBLISHED. A run directory can
         # be re-run after its case was curated (the PLL's was, a week
         # later), and a time measured on that newer model would sit beside
         # files it says nothing about. In a full refresh the two are always
         # the same file; after --only on another case they may not be.
         cwd, files, _tb = model_job
-        shown = outdir / files[0]
-        if shown.is_file() and shown.read_bytes() != (cwd / files[0]).read_bytes():
-            return not_timed(label, stale(files[0]), len(spice_jobs))
+        # Every model source, not files[0] alone: under --nets udn that is
+        # s2r_nets_pkg.sv, and the model itself went unchecked.
+        for f in files[:-1]:
+            shown = outdir / f
+            if (f != "s2r_nets_pkg.sv" and shown.is_file()
+                    and shown.read_bytes() != (cwd / f).read_bytes()):
+                return not_timed(label, stale(f), len(spice_jobs))
         jobs = []
         for jcwd, deck, stop in spice_jobs:
             jcwd = Path(jcwd)
@@ -640,9 +858,12 @@ def race(pair, rundir, outdir):
                                  "the setup run" % deck, len(spice_jobs))
             sdeck = SETUP_PREFIX + deck
             (jcwd / sdeck).write_text(text)
+            # Every file the deck reads (a recorded stimulus's data file as
+            # well as the deck itself) is an input, kept between runs.
             jobs.append({"cwd": jcwd, "deck": deck, "stop_s": stop,
                          "setup_deck": sdeck, "setup_stop_s": sstop,
-                         "inputs": {deck, sdeck, ".spiceinit"}})
+                         "inputs": {f.name for f in jcwd.iterdir()
+                                    if f.is_file()}})
         # The testbench is the last file compiled, in every kind of pair.
         tb0 = setup_name(files[-1])
         (cwd / tb0).write_text(stop_at_time0((cwd / files[-1]).read_text()))
@@ -670,8 +891,10 @@ def race(pair, rundir, outdir):
                       "setup": port(mjob["setup_cmd"])}}
     stops = [j["stop_s"] for j in jobs]
     sp_stop = sum(stops) if all(s is not None for s in stops) else None
-    return result_row(label, len(spice_jobs), samples, sp_stop, commands,
-                      profile)
+    row = result_row(label, len(spice_jobs), samples, sp_stop, commands,
+                     profile)
+    row["stimulus"] = stim
+    return row
 
 
 def race_system(cfg, rundir, outdir):
@@ -813,6 +1036,13 @@ def banner(text):
             if l.strip("* ").strip()]
 
 
+def race_stim_name(source):
+    """A recording's path from its run directory's name down."""
+    p = Path(source).parts
+    i = next((k for k in range(len(p) - 1, -1, -1) if p[k] == "cosim"), 0)
+    return "/".join(p[max(i - 1, 0):])
+
+
 def records_line(r):
     """What the last run of each side reported and wrote, and its setup run."""
     last = r["runs"][-1]
@@ -930,6 +1160,22 @@ def write_report(case, cfg, rows, recorded, outdir, rundir):
                          % (r["label"], REPEAT_BELOW_S,
                             "%.3g" % r["speedup_total"]
                             if r["speedup_total"] else "-"))
+        st = r.get("stimulus") or {}
+        if st.get("events"):
+            notes.append(
+                "%s: stimulus recorded in the transistor PLL, %s over %s "
+                "(%s, %d recorded points), sampled at events: %d, one each "
+                "time it moved by more than %.3g %s (1%% of its range); "
+                "both sides get the same events; SPICE takes them as %s. "
+                "Why this one: %s."
+                % (r["label"], st["vector"], fmt_t(st["window_s"]),
+                   race_stim_name(st["source"]), st["recorded_points"],
+                   st["events"], st["tolerance"],
+                   "A" if st["kind"].endswith("current") else "V",
+                   st["spice_source"], st["why"]))
+        elif st.get("note"):
+            notes.append("%s: stimulus is %s: %s." % (r["label"], st["kind"],
+                                                     st["note"]))
         if r["runs"]:
             notes.append("%s: records, last run: %s." % (r["label"],
                                                        records_line(r)))
@@ -1008,7 +1254,9 @@ def write_report(case, cfg, rows, recorded, outdir, rundir):
           % (REPEAT_BELOW_S, " (the\nwhole PLL is always 3 runs)"
              if cfg.get("system") else ""),
           "Both read the pair the equivalence",
-          "check left in the run directory, from a scratch copy.", "",
+          "check left in the run directory, from a scratch copy; a race on",
+          "a recorded stimulus changes only the input (and stop time) of",
+          "both, as its note says.", "",
           "ngspice threads: %d, set in a .spiceinit beside each deck."
           % NGSPICE_THREADS,
           cores_line(rows),
@@ -1041,6 +1289,7 @@ def write_report(case, cfg, rows, recorded, outdir, rundir):
                        "time 0"},
           "speedup_basis": "simulation time: total minus setup, each side, "
                            "each run; median over runs",
+          "stimulus_mode": STIMULUS_MODE[0],
           "sim_floor_s": SIM_FLOOR_S,
           "races": rows,
           "recorded_in_result_json": recorded,
@@ -1055,6 +1304,14 @@ def main():
     ap.add_argument("case", choices=sorted(set(CASES) | set(NOT_RACED_CASES)))
     ap.add_argument("--runs", default=str(HOME / "s2r_runs"))
     ap.add_argument("--out", required=True, help="directory for timing.txt")
+    ap.add_argument("--stimulus", choices=("recorded", "own"),
+                    default="recorded",
+                    help="race the PLL's loop filter and co-simulated "
+                    "inverters on the signal the transistor PLL recorded at "
+                    "them (default), or on the equivalence check's own "
+                    "short stimulus, as before")
+    ap.add_argument("--no-system", action="store_true",
+                    help="skip the whole-PLL race (the pairs only)")
     a = ap.parse_args()
     out = Path(a.out)
     if a.case in NOT_RACED_CASES:
@@ -1065,7 +1322,10 @@ def main():
         (out / "timing.json").unlink(missing_ok=True)
         print(text, end="")
         return 0
+    STIMULUS_MODE[0] = a.stimulus
     cfg = CASES[a.case]
+    if a.no_system:
+        cfg = dict(cfg, system=None)
     rundir = Path(a.runs) / cfg["run"]
     if not rundir.is_dir():
         print("sim_race: no run directory %s; nothing timed" % rundir)
@@ -1073,7 +1333,7 @@ def main():
     rows = []
     for pair in cfg["pairs"]:
         print("  racing %s ..." % pair["label"], flush=True)
-        rows.append(race(pair, rundir, out))
+        rows.append(race(pair, rundir, out, a.stimulus))
     recorded = None
     if cfg.get("system"):
         print("  racing %s ..." % cfg["system"]["label"], flush=True)

@@ -61,34 +61,52 @@ Not published for bus12_sparams, with sizes in bytes:
          974  fit/touchstone/waveforms/faultF4_B/pkg.sv
         2447  fit/touchstone/waveforms/faultF4_B/tb.sv
          130  fit/touchstone/waveforms/faultF4_B/xezim.log
-         860  race/race.json
+        2944  race/race.json
           18  race/spice_0/.spiceinit
       260047  race/spice_0/deck.cir
-       43961  race/spice_0/ngspice.log
+       44834  race/spice_0/ngspice.log
     11556746  race/spice_0/out.txt
+      260049  race/spice_0/setup_deck.cir
+       43936  race/spice_0/setup_ngspice.log
+       23413  race/spice_0/setup_out.txt
           18  race/spice_1/.spiceinit
       260047  race/spice_1/deck.cir
-       43929  race/spice_1/ngspice.log
+       44834  race/spice_1/ngspice.log
     11556746  race/spice_1/out.txt
+      260049  race/spice_1/setup_deck.cir
+       43936  race/spice_1/setup_ngspice.log
+       23413  race/spice_1/setup_out.txt
           18  race/spice_2/.spiceinit
       260047  race/spice_2/deck.cir
-       43961  race/spice_2/ngspice.log
+       44834  race/spice_2/ngspice.log
     11556746  race/spice_2/out.txt
+      260049  race/spice_2/setup_deck.cir
+       43936  race/spice_2/setup_ngspice.log
+       23413  race/spice_2/setup_out.txt
       144549  race/sv_0/drive.txt
       210524  race/sv_0/model.sv
-     1404450  race/sv_0/out.txt
+     1439565  race/sv_0/out.txt
          974  race/sv_0/pkg.sv
-        2219  race/sv_0/tb.sv
-         130  race/sv_0/xezim.log
+       10148  race/sv_0/s2r_nets_pkg.sv
+         892  race/sv_0/setup_xezim.log
+        2469  race/sv_0/tb_t0.sv
+        2447  race/sv_0/tb.sv
+         907  race/sv_0/xezim.log
       144549  race/sv_1/drive.txt
       210524  race/sv_1/model.sv
-     1404450  race/sv_1/out.txt
+     1439565  race/sv_1/out.txt
          974  race/sv_1/pkg.sv
-        2219  race/sv_1/tb.sv
-         130  race/sv_1/xezim.log
+       10148  race/sv_1/s2r_nets_pkg.sv
+         892  race/sv_1/setup_xezim.log
+        2469  race/sv_1/tb_t0.sv
+        2447  race/sv_1/tb.sv
+         907  race/sv_1/xezim.log
       144549  race/sv_2/drive.txt
       210524  race/sv_2/model.sv
-     1404450  race/sv_2/out.txt
+     1439565  race/sv_2/out.txt
          974  race/sv_2/pkg.sv
-        2219  race/sv_2/tb.sv
-         130  race/sv_2/xezim.log
+       10148  race/sv_2/s2r_nets_pkg.sv
+         892  race/sv_2/setup_xezim.log
+        2469  race/sv_2/tb_t0.sv
+        2447  race/sv_2/tb.sv
+         907  race/sv_2/xezim.log

@@ -1,108 +1,1183 @@
 {
   "case": "pll_nocosim",
-  "measured_utc": "2026-12-21T22:48Z",
+  "measured_utc": "2026-12-25T00:16Z",
   "cpu": "Apple M4 Max",
   "hardware_threads": 16,
   "ngspice_threads": 1,
   "ngspice": "ngspice-46",
-  "run_dir": "~/s2r_runs/demo4b_pll",
+  "run_dir": "~/demos-longrace-runs/s2r_runs/demo4b_pll",
   "run_finished_utc": "2026-12-21T22:23Z",
+  "tools": {
+    "ngspice_banner": [
+      "ngspice-46 : Circuit level simulation program",
+      "Compiled with KLU Direct Linear Solver",
+      "The U. C. Berkeley CAD Group",
+      "Copyright 1985-1994, Regents of the University of California.",
+      "Copyright 2001-2025, The ngspice team.",
+      "Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html",
+      "Please file your bug-reports at http://ngspice.sourceforge.net/bugrep.html"
+    ],
+    "xezim_version": [
+      "xezim version 0.11.6",
+      "git d9d09b14-dirty (2026-11-15T18:08:51-08:00)",
+      "tag 0.11.6"
+    ]
+  },
+  "note": "The ratio is SIMULATION time only (SPICE sim over model sim). Setup is excluded from it and shown in its own columns: SPICE setup is the same deck stopped after one output step (start ngspice, read the deck, set up, operating point); model compile is the same xezim command stopped at time 0 (start xezim, parse, elaborate, time-0 initialisation). sim = total - setup, per run; each column is the median over the runs.",
+  "setup_method": {
+    "spice": "the same deck with its tran stop cut to one output step (stop = tstep, tstart dropped), wrdata renamed setup_*",
+    "model": "the same xezim command with the testbench's last module given `initial #0 $finish;`, so it stops at time 0"
+  },
+  "speedup_basis": "simulation time: total minus setup, each side, each run; median over runs",
+  "stimulus_mode": "recorded",
+  "sim_floor_s": 0.0001,
   "races": [
     {
       "label": "inverter inv1",
       "spice_runs": 1,
-      "spice_seconds": 0.19469333300366998,
-      "model_seconds": 0.0811396250501275,
+      "spice_seconds": 0.23223833413794637,
       "spice_samples": [
-        0.19469333300366998,
-        0.19153208285570145,
-        0.21093249996192753
+        0.23223833413794637,
+        0.23594729113392532,
+        0.23180766589939594
       ],
-      "model_samples": [
-        0.0811396250501275,
-        0.08147658314555883,
-        0.080765541177243
+      "spice_setup_seconds": 0.010755416005849838,
+      "spice_setup_samples": [
+        0.011426874902099371,
+        0.009634624933823943,
+        0.010755416005849838
+      ],
+      "spice_sim_seconds": 0.2210522498935461,
+      "spice_sim_samples": [
+        0.220811459235847,
+        0.22631266620010138,
+        0.2210522498935461
       ],
       "spice_cores": [
-        0.9947490086696974,
-        0.9949769101794488,
-        0.9951619595742157
+        0.9934880081552425,
+        0.9933955964214022,
+        0.992771309383171
+      ],
+      "spice_setup_cores": [
+        0.8824810008331628,
+        0.839887391110753,
+        0.877418409001315
+      ],
+      "model_seconds": 0.10068033286370337,
+      "model_samples": [
+        0.10068033286370337,
+        0.10035554110072553,
+        0.10093258298002183
+      ],
+      "model_setup_seconds": 0.036591375013813376,
+      "model_setup_samples": [
+        0.03721554088406265,
+        0.036591375013813376,
+        0.035601957933977246
+      ],
+      "model_sim_seconds": 0.06376416608691216,
+      "model_sim_samples": [
+        0.06346479197964072,
+        0.06376416608691216,
+        0.06533062504604459
       ],
       "model_cores": [
-        0.9886538168057994,
-        0.9837550484512309,
-        0.9818419940501032
+        0.975503330257736,
+        0.984629238367842,
+        0.9830125918766867
+      ],
+      "model_setup_cores": [
+        0.9277844464914501,
+        0.9339632628481106,
+        0.9502005497207436
       ],
       "spice_simulated_s": 1.4107e-08,
       "model_simulated_s": 1.410955e-08,
       "xezim_build": "d9d09b14-dirty",
-      "speedup": 2.3994852439038232,
+      "speedup": 3.466715923050673,
+      "speedup_basis": "simulation time: total minus setup, each side",
+      "speedup_total": 2.3066901700885363,
       "verdict": "faster",
-      "problems": []
+      "verdict_total": "faster",
+      "flags": [],
+      "problems": [],
+      "commands": {
+        "spice": [
+          {
+            "cwd": "$SCRATCH/spice",
+            "total": [
+              "$NGSPICE",
+              "-b",
+              "transient.cir"
+            ],
+            "setup": [
+              "$NGSPICE",
+              "-b",
+              "setup_transient.cir"
+            ]
+          }
+        ],
+        "model": {
+          "cwd": "$SCRATCH",
+          "total": [
+            "$XEZIM",
+            "s2r_nets_pkg.sv",
+            "inv1.sv",
+            "tb_equiv.sv"
+          ],
+          "setup": [
+            "$XEZIM",
+            "s2r_nets_pkg.sv",
+            "inv1.sv",
+            "tb_equiv_t0.sv"
+          ]
+        }
+      },
+      "xezim_profile": {
+        "phase_ms": {
+          "compilation": 6.6,
+          "simulation": 93.7,
+          "total": 100.2
+        },
+        "simulation_loop": "simulation_loop=92.6ms iters=9526 avg=9.72\u00b5s/iter",
+        "exit": 0
+      },
+      "runs": [
+        {
+          "spice": {
+            "total_s": 0.23223833413794637,
+            "setup_s": 0.011426874902099371,
+            "cores": 0.9934880081552425,
+            "setup_cores": 0.8824810008331628,
+            "jobs": [
+              {
+                "deck": "transient.cir",
+                "seconds": 0.23223833413794637,
+                "cores": 0.9934880081552425,
+                "exit": 0,
+                "simulated_s": 1.4107e-08,
+                "data_rows": [
+                  40318
+                ],
+                "outputs": {
+                  "tran_result.txt": {
+                    "bytes": 1330494,
+                    "lines": 40318
+                  }
+                }
+              }
+            ],
+            "setup_jobs": [
+              {
+                "deck": "setup_transient.cir",
+                "seconds": 0.011426874902099371,
+                "cores": 0.8824810008331628,
+                "exit": 0,
+                "simulated_s": 6.12285e-13,
+                "data_rows": [
+                  59
+                ],
+                "outputs": {
+                  "setup_tran_result.txt": {
+                    "bytes": 1947,
+                    "lines": 59
+                  }
+                }
+              }
+            ],
+            "sim_s": 0.220811459235847
+          },
+          "model": {
+            "total_s": 0.10068033286370337,
+            "setup_s": 0.03721554088406265,
+            "cores": 0.975503330257736,
+            "setup_cores": 0.9277844464914501,
+            "run": {
+              "seconds": 0.10068033286370337,
+              "cores": 0.975503330257736,
+              "exit": 0,
+              "finished": true,
+              "simulated_s": 1.410955e-08,
+              "xezim_build": "d9d09b14-dirty",
+              "outputs": {
+                "sv_out.txt": {
+                  "bytes": 162217,
+                  "lines": 5760
+                },
+                "xezim_cov.json": {
+                  "bytes": 542,
+                  "lines": 13
+                }
+              }
+            },
+            "setup_run": {
+              "seconds": 0.03721554088406265,
+              "cores": 0.9277844464914501,
+              "exit": 0,
+              "finished": true,
+              "simulated_s": 0.0,
+              "xezim_build": "d9d09b14-dirty",
+              "outputs": {
+                "sv_out.txt": {
+                  "bytes": 18,
+                  "lines": 1
+                },
+                "xezim_cov.json": {
+                  "bytes": 522,
+                  "lines": 13
+                }
+              }
+            },
+            "sim_s": 0.06346479197964072
+          },
+          "problems": [],
+          "flags": []
+        },
+        {
+          "spice": {
+            "total_s": 0.23594729113392532,
+            "setup_s": 0.009634624933823943,
+            "cores": 0.9933955964214022,
+            "setup_cores": 0.839887391110753,
+            "jobs": [
+              {
+                "deck": "transient.cir",
+                "seconds": 0.23594729113392532,
+                "cores": 0.9933955964214022,
+                "exit": 0,
+                "simulated_s": 1.4107e-08,
+                "data_rows": [
+                  40318
+                ],
+                "outputs": {
+                  "tran_result.txt": {
+                    "bytes": 1330494,
+                    "lines": 40318
+                  }
+                }
+              }
+            ],
+            "setup_jobs": [
+              {
+                "deck": "setup_transient.cir",
+                "seconds": 0.009634624933823943,
+                "cores": 0.839887391110753,
+                "exit": 0,
+                "simulated_s": 6.12285e-13,
+                "data_rows": [
+                  59
+                ],
+                "outputs": {
+                  "setup_tran_result.txt": {
+                    "bytes": 1947,
+                    "lines": 59
+                  }
+                }
+              }
+            ],
+            "sim_s": 0.22631266620010138
+          },
+          "model": {
+            "total_s": 0.10035554110072553,
+            "setup_s": 0.036591375013813376,
+            "cores": 0.984629238367842,
+            "setup_cores": 0.9339632628481106,
+            "run": {
+              "seconds": 0.10035554110072553,
+              "cores": 0.984629238367842,
+              "exit": 0,
+              "finished": true,
+              "simulated_s": 1.410955e-08,
+              "xezim_build": "d9d09b14-dirty",
+              "outputs": {
+                "sv_out.txt": {
+                  "bytes": 162217,
+                  "lines": 5760
+                },
+                "xezim_cov.json": {
+                  "bytes": 542,
+                  "lines": 13
+                }
+              }
+            },
+            "setup_run": {
+              "seconds": 0.036591375013813376,
+              "cores": 0.9339632628481106,
+              "exit": 0,
+              "finished": true,
+              "simulated_s": 0.0,
+              "xezim_build": "d9d09b14-dirty",
+              "outputs": {
+                "sv_out.txt": {
+                  "bytes": 18,
+                  "lines": 1
+                },
+                "xezim_cov.json": {
+                  "bytes": 522,
+                  "lines": 13
+                }
+              }
+            },
+            "sim_s": 0.06376416608691216
+          },
+          "problems": [],
+          "flags": []
+        },
+        {
+          "spice": {
+            "total_s": 0.23180766589939594,
+            "setup_s": 0.010755416005849838,
+            "cores": 0.992771309383171,
+            "setup_cores": 0.877418409001315,
+            "jobs": [
+              {
+                "deck": "transient.cir",
+                "seconds": 0.23180766589939594,
+                "cores": 0.992771309383171,
+                "exit": 0,
+                "simulated_s": 1.4107e-08,
+                "data_rows": [
+                  40318
+                ],
+                "outputs": {
+                  "tran_result.txt": {
+                    "bytes": 1330494,
+                    "lines": 40318
+                  }
+                }
+              }
+            ],
+            "setup_jobs": [
+              {
+                "deck": "setup_transient.cir",
+                "seconds": 0.010755416005849838,
+                "cores": 0.877418409001315,
+                "exit": 0,
+                "simulated_s": 6.12285e-13,
+                "data_rows": [
+                  59
+                ],
+                "outputs": {
+                  "setup_tran_result.txt": {
+                    "bytes": 1947,
+                    "lines": 59
+                  }
+                }
+              }
+            ],
+            "sim_s": 0.2210522498935461
+          },
+          "model": {
+            "total_s": 0.10093258298002183,
+            "setup_s": 0.035601957933977246,
+            "cores": 0.9830125918766867,
+            "setup_cores": 0.9502005497207436,
+            "run": {
+              "seconds": 0.10093258298002183,
+              "cores": 0.9830125918766867,
+              "exit": 0,
+              "finished": true,
+              "simulated_s": 1.410955e-08,
+              "xezim_build": "d9d09b14-dirty",
+              "outputs": {
+                "sv_out.txt": {
+                  "bytes": 162217,
+                  "lines": 5760
+                },
+                "xezim_cov.json": {
+                  "bytes": 542,
+                  "lines": 13
+                }
+              }
+            },
+            "setup_run": {
+              "seconds": 0.035601957933977246,
+              "cores": 0.9502005497207436,
+              "exit": 0,
+              "finished": true,
+              "simulated_s": 0.0,
+              "xezim_build": "d9d09b14-dirty",
+              "outputs": {
+                "sv_out.txt": {
+                  "bytes": 18,
+                  "lines": 1
+                },
+                "xezim_cov.json": {
+                  "bytes": 522,
+                  "lines": 13
+                }
+              }
+            },
+            "sim_s": 0.06533062504604459
+          },
+          "problems": [],
+          "flags": []
+        }
+      ],
+      "stimulus": {
+        "kind": "the equivalence check's own"
+      }
     },
     {
       "label": "inverter inv2",
       "spice_runs": 1,
-      "spice_seconds": 0.19449933408759534,
-      "model_seconds": 0.1785990830976516,
+      "spice_seconds": 0.22592112515121698,
       "spice_samples": [
-        0.19449933408759534,
-        0.19229404209181666,
-        0.19692137488164008
+        0.22592112515121698,
+        0.22607049997895956,
+        0.22361812484450638
       ],
-      "model_samples": [
-        0.1785990830976516,
-        0.1779676671139896,
-        0.18072591698728502
+      "spice_setup_seconds": 0.012258000206202269,
+      "spice_setup_samples": [
+        0.012258000206202269,
+        0.011504958150908351,
+        0.012292084051296115
+      ],
+      "spice_sim_seconds": 0.21366312494501472,
+      "spice_sim_samples": [
+        0.21366312494501472,
+        0.2145655418280512,
+        0.21132604079321027
       ],
       "spice_cores": [
-        0.993628080561771,
-        0.9943417794957102,
-        0.9945796900804617
+        0.9924260064211717,
+        0.9928053417889069,
+        0.9918024317314122
+      ],
+      "spice_setup_cores": [
+        0.8768967057580154,
+        0.8685820381894191,
+        0.874302514947973
+      ],
+      "model_seconds": 0.20958050014451146,
+      "model_samples": [
+        0.21123762498609722,
+        0.20937170810066164,
+        0.20958050014451146
+      ],
+      "model_setup_seconds": 0.03717812499962747,
+      "model_setup_samples": [
+        0.03801354207098484,
+        0.03717812499962747,
+        0.03716737497597933
+      ],
+      "model_sim_seconds": 0.17241312516853213,
+      "model_sim_samples": [
+        0.17322408291511238,
+        0.17219358310103416,
+        0.17241312516853213
       ],
       "model_cores": [
-        0.9932077865316462,
-        0.9917644191343423,
-        0.9933384375226625
+        0.9875986818812718,
+        0.9906257243709452,
+        0.9902638836003147
+      ],
+      "model_setup_cores": [
+        0.9434006421457107,
+        0.9439152727672944,
+        0.9464214253154383
       ],
       "spice_simulated_s": 2.11209e-08,
       "model_simulated_s": 2.1118253000000002e-08,
       "xezim_build": "d9d09b14-dirty",
-      "speedup": 1.0890276182507055,
-      "verdict": "close",
-      "problems": []
+      "speedup": 1.239250925567071,
+      "speedup_basis": "simulation time: total minus setup, each side",
+      "speedup_total": 1.0779682508412674,
+      "verdict": "faster",
+      "verdict_total": "close",
+      "flags": [],
+      "problems": [],
+      "commands": {
+        "spice": [
+          {
+            "cwd": "$SCRATCH/spice",
+            "total": [
+              "$NGSPICE",
+              "-b",
+              "transient.cir"
+            ],
+            "setup": [
+              "$NGSPICE",
+              "-b",
+              "setup_transient.cir"
+            ]
+          }
+        ],
+        "model": {
+          "cwd": "$SCRATCH",
+          "total": [
+            "$XEZIM",
+            "s2r_nets_pkg.sv",
+            "inv2.sv",
+            "tb_equiv.sv"
+          ],
+          "setup": [
+            "$XEZIM",
+            "s2r_nets_pkg.sv",
+            "inv2.sv",
+            "tb_equiv_t0.sv"
+          ]
+        }
+      },
+      "xezim_profile": {
+        "phase_ms": {
+          "compilation": 7.8,
+          "simulation": 266.5,
+          "total": 274.3
+        },
+        "simulation_loop": "simulation_loop=265.2ms iters=86344 avg=3.07\u00b5s/iter",
+        "exit": 0
+      },
+      "runs": [
+        {
+          "spice": {
+            "total_s": 0.22592112515121698,
+            "setup_s": 0.012258000206202269,
+            "cores": 0.9924260064211717,
+            "setup_cores": 0.8768967057580154,
+            "jobs": [
+              {
+                "deck": "transient.cir",
+                "seconds": 0.22592112515121698,
+                "cores": 0.9924260064211717,
+                "exit": 0,
+                "simulated_s": 2.11209e-08,
+                "data_rows": [
+                  40318
+                ],
+                "outputs": {
+                  "tran_result.txt": {
+                    "bytes": 1330494,
+                    "lines": 40318
+                  }
+                }
+              }
+            ],
+            "setup_jobs": [
+              {
+                "deck": "setup_transient.cir",
+                "seconds": 0.012258000206202269,
+                "cores": 0.8768967057580154,
+                "exit": 0,
+                "simulated_s": 9.16707e-13,
+                "data_rows": [
+                  59
+                ],
+                "outputs": {
+                  "setup_tran_result.txt": {
+                    "bytes": 1947,
+                    "lines": 59
+                  }
+                }
+              }
+            ],
+            "sim_s": 0.21366312494501472
+          },
+          "model": {
+            "total_s": 0.21123762498609722,
+            "setup_s": 0.03801354207098484,
+            "cores": 0.9875986818812718,
+            "setup_cores": 0.9434006421457107,
+            "run": {
+              "seconds": 0.21123762498609722,
+              "cores": 0.9875986818812718,
+              "exit": 0,
+              "finished": true,
+              "simulated_s": 2.1118253000000002e-08,
+              "xezim_build": "d9d09b14-dirty",
+              "outputs": {
+                "sv_out.txt": {
+                  "bytes": 162371,
+                  "lines": 5760
+                },
+                "xezim_cov.json": {
+                  "bytes": 417,
+                  "lines": 12
+                }
+              }
+            },
+            "setup_run": {
+              "seconds": 0.03801354207098484,
+              "cores": 0.9434006421457107,
+              "exit": 0,
+              "finished": true,
+              "simulated_s": 0.0,
+              "xezim_build": "d9d09b14-dirty",
+              "outputs": {
+                "sv_out.txt": {
+                  "bytes": 18,
+                  "lines": 1
+                },
+                "xezim_cov.json": {
+                  "bytes": 399,
+                  "lines": 12
+                }
+              }
+            },
+            "sim_s": 0.17322408291511238
+          },
+          "problems": [],
+          "flags": []
+        },
+        {
+          "spice": {
+            "total_s": 0.22607049997895956,
+            "setup_s": 0.011504958150908351,
+            "cores": 0.9928053417889069,
+            "setup_cores": 0.8685820381894191,
+            "jobs": [
+              {
+                "deck": "transient.cir",
+                "seconds": 0.22607049997895956,
+                "cores": 0.9928053417889069,
+                "exit": 0,
+                "simulated_s": 2.11209e-08,
+                "data_rows": [
+                  40318
+                ],
+                "outputs": {
+                  "tran_result.txt": {
+                    "bytes": 1330494,
+                    "lines": 40318
+                  }
+                }
+              }
+            ],
+            "setup_jobs": [
+              {
+                "deck": "setup_transient.cir",
+                "seconds": 0.011504958150908351,
+                "cores": 0.8685820381894191,
+                "exit": 0,
+                "simulated_s": 9.16707e-13,
+                "data_rows": [
+                  59
+                ],
+                "outputs": {
+                  "setup_tran_result.txt": {
+                    "bytes": 1947,
+                    "lines": 59
+                  }
+                }
+              }
+            ],
+            "sim_s": 0.2145655418280512
+          },
+          "model": {
+            "total_s": 0.20937170810066164,
+            "setup_s": 0.03717812499962747,
+            "cores": 0.9906257243709452,
+            "setup_cores": 0.9439152727672944,
+            "run": {
+              "seconds": 0.20937170810066164,
+              "cores": 0.9906257243709452,
+              "exit": 0,
+              "finished": true,
+              "simulated_s": 2.1118253000000002e-08,
+              "xezim_build": "d9d09b14-dirty",
+              "outputs": {
+                "sv_out.txt": {
+                  "bytes": 162371,
+                  "lines": 5760
+                },
+                "xezim_cov.json": {
+                  "bytes": 417,
+                  "lines": 12
+                }
+              }
+            },
+            "setup_run": {
+              "seconds": 0.03717812499962747,
+              "cores": 0.9439152727672944,
+              "exit": 0,
+              "finished": true,
+              "simulated_s": 0.0,
+              "xezim_build": "d9d09b14-dirty",
+              "outputs": {
+                "sv_out.txt": {
+                  "bytes": 18,
+                  "lines": 1
+                },
+                "xezim_cov.json": {
+                  "bytes": 399,
+                  "lines": 12
+                }
+              }
+            },
+            "sim_s": 0.17219358310103416
+          },
+          "problems": [],
+          "flags": []
+        },
+        {
+          "spice": {
+            "total_s": 0.22361812484450638,
+            "setup_s": 0.012292084051296115,
+            "cores": 0.9918024317314122,
+            "setup_cores": 0.874302514947973,
+            "jobs": [
+              {
+                "deck": "transient.cir",
+                "seconds": 0.22361812484450638,
+                "cores": 0.9918024317314122,
+                "exit": 0,
+                "simulated_s": 2.11209e-08,
+                "data_rows": [
+                  40318
+                ],
+                "outputs": {
+                  "tran_result.txt": {
+                    "bytes": 1330494,
+                    "lines": 40318
+                  }
+                }
+              }
+            ],
+            "setup_jobs": [
+              {
+                "deck": "setup_transient.cir",
+                "seconds": 0.012292084051296115,
+                "cores": 0.874302514947973,
+                "exit": 0,
+                "simulated_s": 9.16707e-13,
+                "data_rows": [
+                  59
+                ],
+                "outputs": {
+                  "setup_tran_result.txt": {
+                    "bytes": 1947,
+                    "lines": 59
+                  }
+                }
+              }
+            ],
+            "sim_s": 0.21132604079321027
+          },
+          "model": {
+            "total_s": 0.20958050014451146,
+            "setup_s": 0.03716737497597933,
+            "cores": 0.9902638836003147,
+            "setup_cores": 0.9464214253154383,
+            "run": {
+              "seconds": 0.20958050014451146,
+              "cores": 0.9902638836003147,
+              "exit": 0,
+              "finished": true,
+              "simulated_s": 2.1118253000000002e-08,
+              "xezim_build": "d9d09b14-dirty",
+              "outputs": {
+                "sv_out.txt": {
+                  "bytes": 162371,
+                  "lines": 5760
+                },
+                "xezim_cov.json": {
+                  "bytes": 417,
+                  "lines": 12
+                }
+              }
+            },
+            "setup_run": {
+              "seconds": 0.03716737497597933,
+              "cores": 0.9464214253154383,
+              "exit": 0,
+              "finished": true,
+              "simulated_s": 0.0,
+              "xezim_build": "d9d09b14-dirty",
+              "outputs": {
+                "sv_out.txt": {
+                  "bytes": 18,
+                  "lines": 1
+                },
+                "xezim_cov.json": {
+                  "bytes": 399,
+                  "lines": 12
+                }
+              }
+            },
+            "sim_s": 0.17241312516853213
+          },
+          "problems": [],
+          "flags": []
+        }
+      ],
+      "stimulus": {
+        "kind": "the equivalence check's own"
+      }
     },
     {
       "label": "loop filter lpfilt",
       "spice_runs": 1,
-      "spice_seconds": 0.00818870891816914,
-      "model_seconds": 0.013296708930283785,
+      "spice_seconds": 0.07797270896844566,
       "spice_samples": [
-        0.008532250067219138,
-        0.007974290987476707,
-        0.00818870891816914
+        0.07982320804148912,
+        0.07430658396333456,
+        0.07797270896844566
       ],
-      "model_samples": [
-        0.013310582842677832,
-        0.013296708930283785,
-        0.012911250116303563
+      "spice_setup_seconds": 0.00944175012409687,
+      "spice_setup_samples": [
+        0.00944175012409687,
+        0.008911750046536326,
+        0.009814250050112605
+      ],
+      "spice_sim_seconds": 0.06815845891833305,
+      "spice_sim_samples": [
+        0.07038145791739225,
+        0.06539483391679823,
+        0.06815845891833305
       ],
       "spice_cores": [
-        0.8926133130181511,
-        0.8981362745913766,
-        0.8958677214331915
+        0.9646943776047618,
+        0.978486644411971,
+        0.9783423073176927
+      ],
+      "spice_setup_cores": [
+        0.816268159896603,
+        0.8394535260678678,
+        0.8105560750317788
+      ],
+      "model_seconds": 0.45024262508377433,
+      "model_samples": [
+        0.45024262508377433,
+        0.4489152499008924,
+        0.4502787080127746
+      ],
+      "model_setup_seconds": 0.016836582915857434,
+      "model_setup_samples": [
+        0.016836582915857434,
+        0.014825791819021106,
+        0.016997624887153506
+      ],
+      "model_sim_seconds": 0.4334060421679169,
+      "model_sim_samples": [
+        0.4334060421679169,
+        0.43408945808187127,
+        0.4332810831256211
       ],
       "model_cores": [
-        0.9284341749766609,
-        0.9284252264772023,
-        0.9340691173483937
+        0.9953855433314699,
+        0.9949272164369659,
+        0.9936934437222062
       ],
-      "spice_simulated_s": 3.5559605e-06,
-      "model_simulated_s": 3.55596e-06,
+      "model_setup_cores": [
+        0.8960250470890778,
+        0.8974225567453401,
+        0.849295127751121
+      ],
+      "spice_simulated_s": 2.89995e-06,
+      "model_simulated_s": 2.89995e-06,
       "xezim_build": "d9d09b14-dirty",
-      "speedup": 0.6158447899479118,
+      "speedup": 0.15726236435791555,
+      "speedup_basis": "simulation time: total minus setup, each side",
+      "speedup_total": 0.17317931405081355,
       "verdict": "SLOWER",
-      "problems": []
+      "verdict_total": "SLOWER",
+      "flags": [],
+      "problems": [],
+      "commands": {
+        "spice": [
+          {
+            "cwd": "$SCRATCH/spice",
+            "total": [
+              "$NGSPICE",
+              "-b",
+              "rc_tran.cir"
+            ],
+            "setup": [
+              "$NGSPICE",
+              "-b",
+              "setup_rc_tran.cir"
+            ]
+          }
+        ],
+        "model": {
+          "cwd": "$SCRATCH",
+          "total": [
+            "$XEZIM",
+            "s2r_nets_pkg.sv",
+            "lpfilt.sv",
+            "tb_rc.sv"
+          ],
+          "setup": [
+            "$XEZIM",
+            "s2r_nets_pkg.sv",
+            "lpfilt.sv",
+            "tb_rc_t0.sv"
+          ]
+        }
+      },
+      "xezim_profile": {
+        "phase_ms": {
+          "compilation": 7.8,
+          "simulation": 428.2,
+          "total": 436.0
+        },
+        "simulation_loop": "simulation_loop=427.3ms iters=2674 avg=159.78\u00b5s/iter",
+        "exit": 0
+      },
+      "runs": [
+        {
+          "spice": {
+            "total_s": 0.07982320804148912,
+            "setup_s": 0.00944175012409687,
+            "cores": 0.9646943776047618,
+            "setup_cores": 0.816268159896603,
+            "jobs": [
+              {
+                "deck": "rc_tran.cir",
+                "seconds": 0.07982320804148912,
+                "cores": 0.9646943776047618,
+                "exit": 0,
+                "simulated_s": 2.89995e-06,
+                "data_rows": [
+                  16033
+                ],
+                "outputs": {
+                  "rc_tran.txt": {
+                    "bytes": 529122,
+                    "lines": 16034
+                  }
+                }
+              }
+            ],
+            "setup_jobs": [
+              {
+                "deck": "setup_rc_tran.cir",
+                "seconds": 0.00944175012409687,
+                "cores": 0.816268159896603,
+                "exit": 0,
+                "simulated_s": 1.77798025e-09,
+                "data_rows": [
+                  58
+                ],
+                "outputs": {
+                  "setup_rc_tran.txt": {
+                    "bytes": 1947,
+                    "lines": 59
+                  }
+                }
+              }
+            ],
+            "sim_s": 0.07038145791739225
+          },
+          "model": {
+            "total_s": 0.45024262508377433,
+            "setup_s": 0.016836582915857434,
+            "cores": 0.9953855433314699,
+            "setup_cores": 0.8960250470890778,
+            "run": {
+              "seconds": 0.45024262508377433,
+              "cores": 0.9953855433314699,
+              "exit": 0,
+              "finished": true,
+              "simulated_s": 2.89995e-06,
+              "xezim_build": "d9d09b14-dirty",
+              "outputs": {
+                "rc_model.txt": {
+                  "bytes": 33915,
+                  "lines": 1044
+                }
+              }
+            },
+            "setup_run": {
+              "seconds": 0.016836582915857434,
+              "cores": 0.8960250470890778,
+              "exit": 0,
+              "finished": true,
+              "simulated_s": 0.0,
+              "xezim_build": "d9d09b14-dirty",
+              "outputs": {
+                "rc_model.txt": {
+                  "bytes": 32,
+                  "lines": 1
+                }
+              }
+            },
+            "sim_s": 0.4334060421679169
+          },
+          "problems": [],
+          "flags": []
+        },
+        {
+          "spice": {
+            "total_s": 0.07430658396333456,
+            "setup_s": 0.008911750046536326,
+            "cores": 0.978486644411971,
+            "setup_cores": 0.8394535260678678,
+            "jobs": [
+              {
+                "deck": "rc_tran.cir",
+                "seconds": 0.07430658396333456,
+                "cores": 0.978486644411971,
+                "exit": 0,
+                "simulated_s": 2.89995e-06,
+                "data_rows": [
+                  16033
+                ],
+                "outputs": {
+                  "rc_tran.txt": {
+                    "bytes": 529122,
+                    "lines": 16034
+                  }
+                }
+              }
+            ],
+            "setup_jobs": [
+              {
+                "deck": "setup_rc_tran.cir",
+                "seconds": 0.008911750046536326,
+                "cores": 0.8394535260678678,
+                "exit": 0,
+                "simulated_s": 1.77798025e-09,
+                "data_rows": [
+                  58
+                ],
+                "outputs": {
+                  "setup_rc_tran.txt": {
+                    "bytes": 1947,
+                    "lines": 59
+                  }
+                }
+              }
+            ],
+            "sim_s": 0.06539483391679823
+          },
+          "model": {
+            "total_s": 0.4489152499008924,
+            "setup_s": 0.014825791819021106,
+            "cores": 0.9949272164369659,
+            "setup_cores": 0.8974225567453401,
+            "run": {
+              "seconds": 0.4489152499008924,
+              "cores": 0.9949272164369659,
+              "exit": 0,
+              "finished": true,
+              "simulated_s": 2.89995e-06,
+              "xezim_build": "d9d09b14-dirty",
+              "outputs": {
+                "rc_model.txt": {
+                  "bytes": 33915,
+                  "lines": 1044
+                }
+              }
+            },
+            "setup_run": {
+              "seconds": 0.014825791819021106,
+              "cores": 0.8974225567453401,
+              "exit": 0,
+              "finished": true,
+              "simulated_s": 0.0,
+              "xezim_build": "d9d09b14-dirty",
+              "outputs": {
+                "rc_model.txt": {
+                  "bytes": 32,
+                  "lines": 1
+                }
+              }
+            },
+            "sim_s": 0.43408945808187127
+          },
+          "problems": [],
+          "flags": []
+        },
+        {
+          "spice": {
+            "total_s": 0.07797270896844566,
+            "setup_s": 0.009814250050112605,
+            "cores": 0.9783423073176927,
+            "setup_cores": 0.8105560750317788,
+            "jobs": [
+              {
+                "deck": "rc_tran.cir",
+                "seconds": 0.07797270896844566,
+                "cores": 0.9783423073176927,
+                "exit": 0,
+                "simulated_s": 2.89995e-06,
+                "data_rows": [
+                  16033
+                ],
+                "outputs": {
+                  "rc_tran.txt": {
+                    "bytes": 529122,
+                    "lines": 16034
+                  }
+                }
+              }
+            ],
+            "setup_jobs": [
+              {
+                "deck": "setup_rc_tran.cir",
+                "seconds": 0.009814250050112605,
+                "cores": 0.8105560750317788,
+                "exit": 0,
+                "simulated_s": 1.77798025e-09,
+                "data_rows": [
+                  58
+                ],
+                "outputs": {
+                  "setup_rc_tran.txt": {
+                    "bytes": 1947,
+                    "lines": 59
+                  }
+                }
+              }
+            ],
+            "sim_s": 0.06815845891833305
+          },
+          "model": {
+            "total_s": 0.4502787080127746,
+            "setup_s": 0.016997624887153506,
+            "cores": 0.9936934437222062,
+            "setup_cores": 0.849295127751121,
+            "run": {
+              "seconds": 0.4502787080127746,
+              "cores": 0.9936934437222062,
+              "exit": 0,
+              "finished": true,
+              "simulated_s": 2.89995e-06,
+              "xezim_build": "d9d09b14-dirty",
+              "outputs": {
+                "rc_model.txt": {
+                  "bytes": 33915,
+                  "lines": 1044
+                }
+              }
+            },
+            "setup_run": {
+              "seconds": 0.016997624887153506,
+              "cores": 0.849295127751121,
+              "exit": 0,
+              "finished": true,
+              "simulated_s": 0.0,
+              "xezim_build": "d9d09b14-dirty",
+              "outputs": {
+                "rc_model.txt": {
+                  "bytes": 32,
+                  "lines": 1
+                }
+              }
+            },
+            "sim_s": 0.4332810831256211
+          },
+          "problems": [],
+          "flags": []
+        }
+      ],
+      "stimulus": {
+        "window_s": 2.89995e-06,
+        "recorded_points": 667170,
+        "events": 1043,
+        "tolerance": 7.839640763923281e-05,
+        "range": [
+          -0.004274637439601575,
+          0.003565003324321705
+        ],
+        "vector": "(v(dra) - v(xlf.int1)) / 300 ohm",
+        "kind": "recorded current",
+        "source": "~/demos-longrace-runs/s2r_runs/demo4_pll/cosim/golden/golden_analog.raw",
+        "why": "the filter's job in the PLL: the charge pump's output current into it over the whole lock. Demo 4b runs no transistor PLL; its filter is the same circuit and the same generated model as demo 4a's, so this is demo 4a's recording (the transistor half of its co-simulation)",
+        "spice_source": "a PWL current source, each step a 0.2 ps ramp centred on the bench's instant (its breakpoints make ngspice land on every step)",
+        "simulated_s": 2.89995e-06
+      }
     }
   ],
   "recorded_in_result_json": null,

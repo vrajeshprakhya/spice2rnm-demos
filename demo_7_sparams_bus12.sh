@@ -146,16 +146,25 @@ say "  - SPICE: the same bus as a 50-cell coupled RLGC ladder in ngspice,"
 say "    one thread (num_threads=1). The ladder is built from the same L,"
 say "    C and R that made the file."
 say "  - the model: the generated SystemVerilog in xezim."
-say "Timed is the CPU time of the simulator process only (not Python,"
-say "not file writing). 3 runs per side, sides alternating, each started"
-say "only when the machine's load is low; a run that used more than one"
-say "core is NOT TIMED. The result is the ratio of the medians."
+say "Timed is simulation, as every other showcase race: the wall time of"
+say "each simulator run, minus a setup run of the same side (SPICE: the"
+say "deck stopped after one output step; the model: stopped at time 0)."
+say "3 runs per side, sides alternating, each started only when the"
+say "machine's load is low; a run that used more than one core is NOT"
+say "TIMED. The result is the ratio of the medians of simulation time."
 say "Each run's largest gap is against the exact response from the file."
+say "The race refuses to time a model that is wrong: the bench, its"
+say "terminations and the model must be on the same declared nets, and"
+say "every run must be within 30 mV of the exact response."
 echo
 XEZIM="$XEZIM" NGSPICE="$NGSPICE" "$PYTHON" -u "$HARNESS/race_w.py" "$WIRES" "$OUT/bus6.s12p" \
   "$OUT/fit/touchstone/bus6_model.json" "$OUT/race" > "$OUT/race.log" 2>&1
 race_rc=$?
 sed 's/^/    /' "$OUT/race.log"
+if [ "$race_rc" -eq 2 ]; then
+  echo; say "THE RACE IS INVALID (see above), so it is not a timing."
+  exit 1
+fi
 if [ "$race_rc" -ne 0 ]; then
   echo; say "THE RACE DID NOT FINISH (exit $race_rc)."
   exit 1

@@ -1,8 +1,16 @@
 12 ports; pairs per family {'R': 19, 'X': 27, 'T': 15, 'F': 19}; pole-terms 1854; ladder N=50; 3 runs per side
-B run 0 sv    cpu    0.19 s wall    0.19 s load 3.36  largest gap 651.51 mV vs exact
-B run 0 spice cpu    6.35 s wall    6.35 s load 3.36  largest gap 7.75 mV vs exact
-B run 1 spice cpu    6.30 s wall    6.30 s load 3.26  largest gap 7.75 mV vs exact
-B run 1 sv    cpu    0.19 s wall    0.19 s load 3.43  largest gap 651.51 mV vs exact
-B run 2 sv    cpu    0.19 s wall    0.19 s load 3.43  largest gap 651.51 mV vs exact
-B run 2 spice cpu    6.35 s wall    6.35 s load 3.43  largest gap 7.75 mV vs exact
-B 30 ns, 12 ports: model 0.19 s, SPICE 6.35 s: SPICE/model 34.12x -> model faster (S PASS)
+nets: udn (spice2rnm's net mode); accuracy limit 30 mV against the exact response
+pairing: bench, terminations and model all on s2r_nets_pkg::s2r_g, s2r_nets_pkg::s2r_j; packages declared: s2r_nets_pkg; same nets as the published bus6.sv
+B run 0 sv    total  2.718 s = setup  0.117 s + sim  2.600 s  instr sim 60245 Mi  cores 1.00  load 3.32  largest gap 6.64 mV vs exact
+B run 0 spice total  7.261 s = setup  0.039 s + sim  7.222 s  instr sim 61702 Mi  cores 1.00  load 3.45  largest gap 7.75 mV vs exact
+B run 1 spice total  7.263 s = setup  0.036 s + sim  7.228 s  instr sim 61704 Mi  cores 1.00  load 3.50  largest gap 7.75 mV vs exact
+B run 1 sv    total  2.721 s = setup  0.114 s + sim  2.607 s  instr sim 60241 Mi  cores 1.00  load 3.49  largest gap 6.64 mV vs exact
+B run 2 sv    total  2.720 s = setup  0.115 s + sim  2.605 s  instr sim 60242 Mi  cores 1.00  load 3.49  largest gap 6.64 mV vs exact
+B run 2 spice total  7.282 s = setup  0.038 s + sim  7.244 s  instr sim 61693 Mi  cores 1.00  load 3.45  largest gap 7.75 mV vs exact
+
+  wall, median of 3       setup       sim         total       instr setup  instr sim  instr total
+  SPICE (ngspice)          0.0383 s    7.23 s      7.26 s      423 Mi       61702 Mi   62126 Mi
+  model (xezim)            0.115 s     2.61 s      2.72 s      2059 Mi      60242 Mi   62299 Mi
+  SPICE/model: simulation 2.77x (the verdict), totals 2.67x, instructions on simulation 1.02x
+  xezim d9d09b14-dirty (~/s2r_stage5/refresh9/home/xezim_fix/target/release/xezim); ngspice ~/s2r_stage5/refresh9/home/ngspice-install/bin/ngspice
+B 30 ns, 12 ports, simulation time: model 2.605 s, SPICE 7.228 s: SPICE/model 2.77x -> model faster (S PASS)

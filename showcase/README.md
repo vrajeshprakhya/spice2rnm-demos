@@ -246,9 +246,23 @@ thread, because extra threads can slow it down on a small circuit and make
 the model look faster than it is. The file gives both wall-clock times,
 split into setup (SPICE reading and setting up its deck, the model
 compiling and elaborating) and simulation, and the ratio of the simulation
-times: setup is shown in its own columns and left out of the ratio, because
-on a short job it is most of the time. `timing.json` keeps every run behind
-each figure. The file says when the result is too close to call, says when the two
+times: compile first, then time the run, as a simulator is timed in a
+commercial flow. Setup is measured on every run (SPICE: the same deck
+stopped after its first step; the model: the same design stopped at time
+0) and kept in its own columns, with the totals, but the ratio and the
+verdict are simulation time only, for every race. `timing.json` keeps
+every run behind each figure: setup, simulation and total for each side.
+
+A race also has to be long enough to mean something. Most pairs race on
+the stimulus their equivalence check used; two would not: the PLL's loop
+filter (one constant current step, about 8 ms of SPICE, less than xezim
+takes to start) and the co-simulated PLL's inverters (11-14 ns). Those
+race on what the demo itself put through them instead: the signal the
+transistor PLL recorded at that block over the whole co-simulated lock
+(2.9 us) — the charge pump's output current into the filter, and each
+inverter's input node inside the ring oscillator — sampled at events, the
+same events on both sides. The file's notes say which stimulus each race
+used and why; `harness/race_stim.py` says how it is read. The file says when the result is too close to call, says when the two
 sides did not simulate the same length of time, and names every block it
 could not race and why. The figures are measured on every
 refresh, on the machine and at the revisions named at the bottom of the

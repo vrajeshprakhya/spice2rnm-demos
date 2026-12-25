@@ -20,6 +20,60 @@ Timing note: each timing.txt / timing.json says which machine and when.
   pll_cosim_udn's included. No other simulation ran on the machine
   meanwhile. lpf2_house is not raced; it points to lpf2's. The demo wall
   times in the run summary below are the M4's.
+Race note (2026-12-24, demos branch long-races): every case's timing.txt /
+  timing.json was RE-RACED, on the same runs (copies of the 2026-12-21
+  run directories, models byte-identical to the ones published here) and
+  the same xezim (d9d09b14 + struct fix; the files name the copies,
+  ~/demos-longrace-runs/s2r_runs), with two changes to
+  harness/sim_race.py:
+  - The ratio and the verdict are simulation time only, for every race
+    (compile first, then time the run): each side's setup run (SPICE: the
+    deck stopped after its first step; model: the design stopped at time
+    0) is subtracted from its total, and setup and total stay in their own
+    columns and in timing.json.
+  - The PLL's loop filter and the co-simulated inverters race on the
+    signal the transistor PLL recorded at them over the whole 2.9 us
+    co-simulated lock, sampled at events, instead of their equivalence
+    check's own stimulus (one current step, 8 ms of SPICE; 11-14 ns).
+    pll_nocosim's filter uses pll_cosim's recording (same circuit, same
+    model). harness/sim_race.py --stimulus own races the old ones.
+  CORRECTION: the 2026-12-21 lpfilt rows (model 0.0131 s, "1.62x SLOWER";
+  0.0128 s and 0.0133 s in pll_cosim_udn and pll_nocosim) came from a broken
+  race: the model was compiled without s2r_nets_pkg.sv (fixed by demos
+  #60) and its output was all zeros. Raced correctly on that stimulus the
+  model takes about 22 ms (11 ms of it setup) against SPICE's 8 ms: 0.37x
+  on totals, about 0.3x on simulation time. The machine was shared with
+  other work during this re-race (load 5-9), so small times carry a few
+  ms of noise; each file's notes give every run.
+  bus12_sparams races with harness/race_w.py, not sim_race.py. It was
+  re-raced too (2026-12-25T03:49Z, Apple M4 Max, load 3.1-3.6), after a
+  fix to race_w.py, on a copy of its 2026-12-21 run directory
+  (~/demos-longrace-runs/s2r_runs/bus12_sparams; bus6_model.json
+  byte-identical to the one here), spice2rnm 6be88b8, and the same
+  xezim and ngspice. race_w.py now times like sim_race.py: wall time,
+  simulation = total minus a setup run of each side, the ratio on
+  simulation only, and the instructions retired from /usr/bin/time -l.
+  It used to time the CPU of the whole run. Median of 3:
+    SPICE  setup 0.038 s  sim 7.23 s  total 7.26 s  (sim 61.7 G instr)
+    model  setup 0.115 s  sim 2.61 s  total 2.72 s  (sim 60.2 G instr)
+    simulation 2.77x faster (totals 2.67x; instructions 1.02x)
+  Every run of the model is 6.64 mV from the exact response, the figure
+  rule 5 measured on the same circuit in the fit. SPICE's ladder is
+  7.75 mV off. race.log and race.json give every run.
+  CORRECTION: the 2026-12-21 bus12_sparams race was invalid (model
+  0.19 s, SPICE 6.35 s, "34.12x"; the refresh note and run summary
+  below still quote it). race_w.py wrote its bench on the legacy nets
+  (s2r_nport_pkg::sum_net), but spice2rnm 6be88b8's udn default gave it
+  udn terminations and a udn model (s2r_nets_pkg::s2r_g/s2r_j). It
+  compiled neither package. xezim ran this without a diagnostic and the
+  nets did not sum, so the model came out 651.5 mV off the exact
+  response; its own race.log said so. race_w.py now makes the bench,
+  the terminations and the model from one Style, in spice2rnm's net
+  mode, and compiles s2r_nets_pkg.sv first. It stops with INVALID RACE
+  (exit 2) in either case below:
+  - the three are not on the same declared nets as the published
+    bus6.sv;
+  - any run is more than 30 mV off the exact response.
 
 LLM note: this refresh ran with spice2rnm's model options REACHABLE (the
   Claude API); earlier stamps before 2026-12-10 had no model. It changes what
