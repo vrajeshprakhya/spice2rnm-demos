@@ -20,6 +20,31 @@ Timing note: each timing.txt / timing.json says which machine and when.
   pll_cosim_udn's included. No other simulation ran on the machine
   meanwhile. lpf2_house is not raced; it points to lpf2's. The demo wall
   times in the run summary below are the M4's.
+Race note (2026-12-24, demos branch long-races): every case's timing.txt /
+  timing.json was RE-RACED, on the same runs (copies of the 2026-12-21
+  run directories, models byte-identical to the ones published here) and
+  the same xezim (d9d09b14 + struct fix; the files name the copies,
+  ~/demos-longrace-runs/s2r_runs), with two changes to
+  harness/sim_race.py:
+  - The ratio and the verdict are simulation time only, for every race
+    (compile first, then time the run): each side's setup run (SPICE: the
+    deck stopped after its first step; model: the design stopped at time
+    0) is subtracted from its total, and setup and total stay in their own
+    columns and in timing.json.
+  - The PLL's loop filter and the co-simulated inverters race on the
+    signal the transistor PLL recorded at them over the whole 2.9 us
+    co-simulated lock, sampled at events, instead of their equivalence
+    check's own stimulus (one current step, 8 ms of SPICE; 11-14 ns).
+    pll_nocosim's filter uses pll_cosim's recording (same circuit, same
+    model). harness/sim_race.py --stimulus own races the old ones.
+  CORRECTION: the 2026-12-21 lpfilt rows (model 0.0131 s, "1.62x SLOWER";
+  0.0128 s and 0.0133 s in pll_cosim_udn and pll_nocosim) came from a broken
+  race: the model was compiled without s2r_nets_pkg.sv (fixed by demos
+  #60) and its output was all zeros. Raced correctly on that stimulus the
+  model takes about 22 ms (11 ms of it setup) against SPICE's 8 ms: 0.37x
+  on totals, about 0.3x on simulation time. The machine was shared with
+  other work during this re-race (load 5-9), so small times carry a few
+  ms of noise; each file's notes give every run.
 
 LLM note: this refresh ran with spice2rnm's model options REACHABLE (the
   Claude API); earlier stamps before 2026-12-10 had no model. It changes what

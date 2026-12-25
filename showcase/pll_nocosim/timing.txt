@@ -6,30 +6,67 @@ ngspice solving the transistor circuit, or xezim running the
 generated model. Each side gets one CPU core: ngspice is limited to
 1 thread, and the model uses one core as it is.
 
-  what                SPICE           model           simulated time          model is
-  inverter inv1       0.195 s         0.0811 s        14.11 ns each           2.4x faster
-  inverter inv2       0.194 s         0.179 s         21.12 ns each           too close to call (1.09x)
-  loop filter lpfilt  0.00819 s       0.0133 s        3.556 us each           1.62x SLOWER
+                      ------- SPICE (ngspice) --------  -------- model (xezim) ---------
+  what                setup      sim        total       compile    sim        total       simulated time    model is (sim only)
+  inverter inv1       0.0108 s   0.221 s    0.232 s     0.0366 s   0.0638 s   0.101 s     14.11 ns each     3.47x faster
+  inverter inv2       0.0123 s   0.214 s    0.226 s     0.0372 s   0.172 s    0.21 s      21.12 ns each     1.24x faster
+  loop filter lpfilt  0.00944 s  0.0682 s   0.078 s     0.0168 s   0.433 s    0.45 s      2.9 us each       6.36x SLOWER
+
+  The ratio is SIMULATION time only (SPICE sim over model sim). Setup is
+  excluded from it and shown in its own columns: SPICE setup is the same
+  deck stopped after one output step (start ngspice, read the deck, set
+  up, operating point); model compile is the same xezim command stopped at
+  time 0 (start xezim, parse, elaborate, time-0 initialisation). sim =
+  total - setup, per run; each column is the median over the runs.
 
 Notes:
-  - inverter inv1: over 3 runs SPICE took 0.192 s to 0.211 s and the model 0.0808 s to 0.0815 s; the table shows the median of each.
-  - inverter inv2: over 3 runs SPICE took 0.192 s to 0.197 s and the model 0.178 s to 0.181 s; the table shows the median of each.
-  - loop filter lpfilt: over 3 runs SPICE took 0.00797 s to 0.00853 s and the model 0.0129 s to 0.0133 s; the table shows the median of each.
-  - too close to call: the two medians are within 10%, or the two sides' times overlap, so neither side is shown to be faster. The ratio in brackets is SPICE time over model time.
+  - inverter inv1: over 3 runs, SPICE took 0.232 s to 0.236 s (setup 0.00963 s to 0.0114 s, sim 0.221 s to 0.226 s) and the model 0.1 s to 0.101 s (compile 0.0356 s to 0.0372 s, sim 0.0635 s to 0.0653 s); the table shows the median of each. Ratio of the totals, SPICE over model: 2.31.
+  - inverter inv1: records, last run: ngspice 40318 data rows (setup run 59); model wrote sv_out.txt 5760 lines, xezim_cov.json 13 lines (setup run: sv_out.txt 1 lines, xezim_cov.json 13 lines).
+  - inverter inv1: xezim's own --profile split, from one extra untimed run (profiling adds overhead, so this is a cross-check of the setup run, not a time in the table): compilation 6.6 ms, simulation 93.7 ms, total 100.2 ms.
+  - inverter inv2: over 3 runs, SPICE took 0.224 s to 0.226 s (setup 0.0115 s to 0.0123 s, sim 0.211 s to 0.215 s) and the model 0.209 s to 0.211 s (compile 0.0372 s to 0.038 s, sim 0.172 s to 0.173 s); the table shows the median of each. Ratio of the totals, SPICE over model: 1.08.
+  - inverter inv2: records, last run: ngspice 40318 data rows (setup run 59); model wrote sv_out.txt 5760 lines, xezim_cov.json 12 lines (setup run: sv_out.txt 1 lines, xezim_cov.json 12 lines).
+  - inverter inv2: xezim's own --profile split, from one extra untimed run (profiling adds overhead, so this is a cross-check of the setup run, not a time in the table): compilation 7.8 ms, simulation 266.5 ms, total 274.3 ms.
+  - loop filter lpfilt: over 3 runs, SPICE took 0.0743 s to 0.0798 s (setup 0.00891 s to 0.00981 s, sim 0.0654 s to 0.0704 s) and the model 0.449 s to 0.45 s (compile 0.0148 s to 0.017 s, sim 0.433 s to 0.434 s); the table shows the median of each. Ratio of the totals, SPICE over model: 0.173.
+  - loop filter lpfilt: stimulus recorded in the transistor PLL, (v(dra) - v(xlf.int1)) / 300 ohm over 2.9 us (demo4_pll/cosim/golden/golden_analog.raw, 667170 recorded points), sampled at events: 1043, one each time it moved by more than 7.84e-05 A (1% of its range); both sides get the same events; SPICE takes them as a PWL current source, each step a 0.2 ps ramp centred on the bench's instant (its breakpoints make ngspice land on every step). Why this one: the filter's job in the PLL: the charge pump's output current into it over the whole lock. Demo 4b runs no transistor PLL; its filter is the same circuit and the same generated model as demo 4a's, so this is demo 4a's recording (the transistor half of its co-simulation).
+  - loop filter lpfilt: records, last run: ngspice 16033 data rows (setup run 58); model wrote rc_model.txt 1044 lines (setup run: rc_model.txt 1 lines).
+  - loop filter lpfilt: xezim's own --profile split, from one extra untimed run (profiling adds overhead, so this is a cross-check of the setup run, not a time in the table): compilation 7.8 ms, simulation 428.2 ms, total 436.0 ms.
   - ro_vco: not raced, oscillator: its SPICE side is the characterisation sweep, not a deck kept beside the model's run.
   - cpump: not raced, charge pump: the same.
 
+Commands (each run from a scratch copy, $SCRATCH; the setup
+runs differ only in the file shown):
+  inverter inv1:
+    SPICE  (in $SCRATCH/spice) $NGSPICE -b transient.cir
+           setup: setup_transient.cir
+    model  (in $SCRATCH) $XEZIM s2r_nets_pkg.sv inv1.sv tb_equiv.sv
+           setup: tb_equiv_t0.sv
+  inverter inv2:
+    SPICE  (in $SCRATCH/spice) $NGSPICE -b transient.cir
+           setup: setup_transient.cir
+    model  (in $SCRATCH) $XEZIM s2r_nets_pkg.sv inv2.sv tb_equiv.sv
+           setup: tb_equiv_t0.sv
+  loop filter lpfilt:
+    SPICE  (in $SCRATCH/spice) $NGSPICE -b rc_tran.cir
+           setup: setup_rc_tran.cir
+    model  (in $SCRATCH) $XEZIM s2r_nets_pkg.sv lpfilt.sv tb_rc.sv
+           setup: tb_rc_t0.sv
+
 How it was measured: wall clock on this machine, start to finish
 as a user would run each side (start the program, read the input,
-simulate, write the result), the two sides taking turns. Median
+simulate, write the result), the two sides taking turns. Each run
+of a side is followed by its setup run (SPICE: the deck stopped
+after one output step; model: the bench stopped at time 0), and
+simulation is total minus setup within that run. Median
 of 3 runs when both finish in under 120 s, otherwise one run.
 Both read the pair the equivalence
-check left in the run directory, from a scratch copy.
+check left in the run directory, from a scratch copy; a race on
+a recorded stimulus changes only the input (and stop time) of
+both, as its note says.
 
 ngspice threads: 1, set in a .spiceinit beside each deck.
-Most cores used in any run (CPU time over wall time): SPICE 1.00, model 0.99.
-Measured 2026-12-21T22:48Z on Apple M4 Max (16 hardware threads).
-Run directory ~/s2r_runs/demo4b_pll (finished 2026-12-21T22:23Z).
+Most cores used in any run (CPU time over wall time): SPICE 0.99, model 1.00.
+Measured 2026-12-25T00:16Z on Apple M4 Max (16 hardware threads).
+Run directory ~/demos-longrace-runs/s2r_runs/demo4b_pll (finished 2026-12-21T22:23Z).
 Simulators: ngspice-46; xezim built as d9d09b14-dirty (its checkout is at d9d09b14).
 The model raced is the one in that run directory; STAMP says
 which spice2rnm revision made the run.
