@@ -7,10 +7,8 @@ module rc_lpf2_rnm #(
   parameter real DT    = 5e-10,   // output publish refresh interval only (s) (see NOTE 2)
   parameter real VINIT = 0.0    // initial capacitor voltage (V)
 ) (
-  inout  s2r_nets_pkg::s2r_g in_val_g,
-  inout  s2r_nets_pkg::s2r_j in_val_j,
-  inout  s2r_nets_pkg::s2r_g out_val_g,
-  inout  s2r_nets_pkg::s2r_j out_val_j
+  inout  s2r_nets_pkg::s2r_ee in_val,  // electrical node at port vin (V, A, ohm)
+  inout  s2r_nets_pkg::s2r_ee out_val   // electrical node at port vout (V, A, ohm)
 );
 
   localparam int  NC = 2;
@@ -28,40 +26,40 @@ module rc_lpf2_rnm #(
   localparam real NP11 = 0.0;
 
   // Precomputed open-circuit modal constants (see NOTE 1)
-  localparam real P_LAM0_0 = -125786163.5;
-  localparam real P_CSQ_0 = 3.987480407e-06;
-  localparam real P_CISQ_0 = 250784.9313;
-  localparam real P_B0_0 = 6.289308176e+10;
+  localparam real P_LAM0_0 = -125786163.52201256;
+  localparam real P_CSQ_0 = 3.987480407475377e-06;
+  localparam real P_CISQ_0 = 250784.93128775957;
+  localparam real P_B0_0 = 62893081761.006287;
   localparam real P_B1_0 = 0.0;
   localparam real P_MP0_0 = 1.0;
   localparam real P_MP1_0 = 0.0;
-  localparam real P_UM0_0 = 250784.9313;
+  localparam real P_UM0_0 = 250784.93128775957;
   localparam real P_UM1_0 = 0.0;
-  localparam real P_A0_0_0 = -62893081.76;
-  localparam real P_V0_0_0 = 177331.7255;
-  localparam real P_VI0_0_0 = 2.819574436e-06;
-  localparam real P_S0_0_0 = -62893081.76;
-  localparam real P_A0_0_1 = 62893081.76;
-  localparam real P_V0_0_1 = 177331.7255;
-  localparam real P_VI0_0_1 = -2.819574436e-06;
-  localparam real P_S0_0_1 = 62893081.76;
+  localparam real P_A0_0_0 = -62893081.761006288;
+  localparam real P_V0_0_0 = 177331.72553297714;
+  localparam real P_VI0_0_0 = 2.8195744359743367e-06;
+  localparam real P_S0_0_0 = -62893081.761006281;
+  localparam real P_A0_0_1 = 62893081.761006288;
+  localparam real P_V0_0_1 = 177331.72553297714;
+  localparam real P_VI0_0_1 = -2.8195744359743367e-06;
+  localparam real P_S0_0_1 = 62893081.761006281;
   localparam real P_LAM0_1 = 0.0;
-  localparam real P_CSQ_1 = 3.987480407e-06;
-  localparam real P_CISQ_1 = 250784.9313;
+  localparam real P_CSQ_1 = 3.987480407475377e-06;
+  localparam real P_CISQ_1 = 250784.93128775957;
   localparam real P_B0_1 = 0.0;
-  localparam real P_B1_1 = 6.289308176e+10;
+  localparam real P_B1_1 = 62893081761.006287;
   localparam real P_MP0_1 = -0.0;
   localparam real P_MP1_1 = 1.0;
   localparam real P_UM0_1 = -0.0;
-  localparam real P_UM1_1 = 250784.9313;
-  localparam real P_A0_1_0 = 62893081.76;
-  localparam real P_V0_1_0 = -177331.7255;
-  localparam real P_VI0_1_0 = 2.819574436e-06;
-  localparam real P_S0_1_0 = 62893081.76;
-  localparam real P_A0_1_1 = -62893081.76;
-  localparam real P_V0_1_1 = 177331.7255;
-  localparam real P_VI0_1_1 = 2.819574436e-06;
-  localparam real P_S0_1_1 = -62893081.76;
+  localparam real P_UM1_1 = 250784.93128775957;
+  localparam real P_A0_1_0 = 62893081.761006288;
+  localparam real P_V0_1_0 = -177331.72553297714;
+  localparam real P_VI0_1_0 = 2.8195744359743367e-06;
+  localparam real P_S0_1_0 = 62893081.761006281;
+  localparam real P_A0_1_1 = -62893081.761006288;
+  localparam real P_V0_1_1 = 177331.72553297714;
+  localparam real P_VI0_1_1 = 2.8195744359743367e-06;
+  localparam real P_S0_1_1 = -62893081.761006281;
 
   real LAM0 [0:NC-1];
   real A0 [0:NC-1][0:NC-1];
@@ -359,7 +357,7 @@ module rc_lpf2_rnm #(
   bit pub_flush = 1'b0;
 
   // Unified event loop: external Norton changes and output refresh (see NOTE 3)
-  always @(in_val_g or in_val_j or out_val_g or out_val_j or init_tick or wake_seq) begin : rc2p_event
+  always @(in_val.V or in_val.I or in_val.R or out_val.V or out_val.I or out_val.R or init_tick or wake_seq) begin : rc2p_event
     int i;
     real t_now_s, g0_n, j0_n, g1_n, j1_n, dg0, dg1, dj0, dj1, js0, js1;
     real max_d, d_abs, dt_fs;
@@ -368,10 +366,10 @@ module rc_lpf2_rnm #(
     bit same_in;
     pub_flush <= ~pub_flush;
     t_now_s = $realtime * 1.0e-15;
-    g0_n = (in_val_g - G_SELF0 > 1.0e-14 * (G_SELF0 + 1.0)) ? (in_val_g - G_SELF0) : 0.0;
-    j0_n = in_val_j - j_self0_pub;
-    g1_n = (out_val_g - G_SELF1 > 1.0e-14 * (G_SELF1 + 1.0)) ? (out_val_g - G_SELF1) : 0.0;
-    j1_n = out_val_j - j_self1_pub;
+    g0_n = s2r_nets_pkg::s2r_ee_rest_g(in_val.R, 1.0 / G_SELF0);  // S, node in_val without this block
+    j0_n = s2r_nets_pkg::s2r_ee_rest_j(in_val.I, in_val.R, j_self0_pub / G_SELF0, 0.0, 1.0 / G_SELF0);  // A, its short-circuit current
+    g1_n = s2r_nets_pkg::s2r_ee_rest_g(out_val.R, 1.0 / G_SELF1);  // S, node out_val without this block
+    j1_n = s2r_nets_pkg::s2r_ee_rest_j(out_val.I, out_val.R, j_self1_pub / G_SELF1, 0.0, 1.0 / G_SELF1);  // A, its short-circuit current
     dg0 = g0_n - g0_h; if (dg0 < 0.0) dg0 = -dg0;
     dg1 = g1_n - g1_h; if (dg1 < 0.0) dg1 = -dg1;
     dj0 = j0_n - j0_h; if (dj0 < 0.0) dj0 = -dj0;
@@ -459,10 +457,9 @@ module rc_lpf2_rnm #(
     end
   end
 
-  assign in_val_g = G_SELF0;
-  assign in_val_j = j_self0_pub;
-  assign out_val_g = G_SELF1;
-  assign out_val_j = j_self1_pub;
+  // Each port's own drive: its Norton stamp as V (V) behind R (ohm)
+  assign in_val = s2r_nets_pkg::s2r_ee_drive(G_SELF0, j_self0_pub);
+  assign out_val = s2r_nets_pkg::s2r_ee_drive(G_SELF1, j_self1_pub);
 
   initial begin
     LAM0[0] = P_LAM0_0; C_SQRT[0] = P_CSQ_0; C_ISQRT[0] = P_CISQ_0;
@@ -508,7 +505,7 @@ endmodule : rc_lpf2_rnm
 // NOTES
 //
 // NOTE 1. Exact event-driven two-port modal integration on Norton ports
-//         (s2r_nets_pkg::s2r_g, s2r_nets_pkg::s2r_j). For any passive
+//         (s2r_nets_pkg::s2r_ee, s2r_nets_pkg::s2r_ee). For any passive
 //         external conductances (g0, g1) >= 0, the closed-loop state matrix
 //         A_eff(g0, g1) is real-symmetric in sqrt(C) coordinates (cond(V) = 1
 //         open-circuit), so all eigenvalues are real and non-positive and
@@ -520,9 +517,11 @@ endmodule : rc_lpf2_rnm
 //         integration error bound: 0 V (floating-point rounding <= 1e-13 V
 //         per interval, independent of DT).
 //
-// NOTE 3. Two-port Norton coupling. Port in_val (vin, resistive, G_SELF0 =
-//         0.001 S) and port out_val (vout, capacitive, G_SELF1 = 1.0 S) stamp
-//         their exact conductances and Norton currents onto
-//         s2r_nets_pkg::s2r_g / s2r_nets_pkg::s2r_j, so arbitrary source and
-//         load impedances couple without editing this model. Zero-delay re-
-//         publish is gated by EPS_J and capped at MAX_DELTA_EVALS = 16.
+// NOTE 3. Two-port coupling on electrical nets. Port in_val (vin, resistive,
+//         G_SELF0 = 0.001 S) and port out_val (vout, capacitive, G_SELF1 =
+//         1.0 S) each drive their exact conductance and Norton current as one
+//         s2r_nets_pkg::s2r_ee struct (V = j/G behind R = 1/G, s2r_ee_drive)
+//         and read the rest of the node with s2r_ee_rest_g and s2r_ee_rest_j,
+//         so arbitrary source and load impedances couple without editing this
+//         model. Zero-delay re-publish is gated by EPS_J and capped at
+//         MAX_DELTA_EVALS = 16.

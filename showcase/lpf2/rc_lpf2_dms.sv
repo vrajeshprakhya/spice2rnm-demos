@@ -20,37 +20,23 @@ module rc_lpf2_dms import s2r_nets_pkg::*; (
   localparam real G_TB_DRV = 1.0e4;
   real d0_r = 0.0;
   always @(d0) d0_r = d0;
-  s2r_nets_pkg::s2r_g d0_0_g;
-  s2r_nets_pkg::s2r_j d0_0_j;
-  assign d0_0_g = G_TB_DRV;
-  assign d0_0_j = G_TB_DRV * d0_r;
-  s2r_nets_pkg::s2r_g d0_1_g;
-  s2r_nets_pkg::s2r_j d0_1_j;
-  assign d0_1_g = G_TB_DRV;
-  assign d0_1_j = G_TB_DRV * d0_r;
+  s2r_nets_pkg::s2r_ee d0_0;  // the node the bench drives (V, A, ohm)
+  assign d0_0 = '{V: d0_r, I: 0.0, R: 1.0 / G_TB_DRV};  // V behind a stiff R
+  s2r_nets_pkg::s2r_ee d0_1;  // the node the bench drives (V, A, ohm)
+  assign d0_1 = '{V: d0_r, I: 0.0, R: 1.0 / G_TB_DRV};  // V behind a stiff R
   wreal s0_0, s0_1;
-  s2r_nets_pkg::s2r_g s0_0_g;
-  s2r_nets_pkg::s2r_j s0_0_j;
-  real s0_0_v = 0.0;
-  assign s0_0_g = 0.0;
-  assign s0_0_j = 0.0;
-  always @(s0_0_g or s0_0_j) begin
-    if (s0_0_g != 0.0 || $realtime > 0.0)
-      s0_0_v = s2r_nets_pkg::node_v(s0_0_g, s0_0_j, s0_0_v);
-  end
+  s2r_nets_pkg::s2r_ee s0_0_n;  // the node the DUT drives; nothing else on it (V, A, ohm)
+  real s0_0_v = 0.0;  // V
+  always @(s0_0_n.V or s0_0_n.I or s0_0_n.R)
+    if (!s2r_nets_pkg::s2r_ee_is_open(s0_0_n.R)) s0_0_v = s0_0_n.V;  // held while the node is open
   assign s0_0 = s0_0_v;
-  s2r_nets_pkg::s2r_g s0_1_g;
-  s2r_nets_pkg::s2r_j s0_1_j;
-  real s0_1_v = 0.0;
-  assign s0_1_g = 0.0;
-  assign s0_1_j = 0.0;
-  always @(s0_1_g or s0_1_j) begin
-    if (s0_1_g != 0.0 || $realtime > 0.0)
-      s0_1_v = s2r_nets_pkg::node_v(s0_1_g, s0_1_j, s0_1_v);
-  end
+  s2r_nets_pkg::s2r_ee s0_1_n;  // the node the DUT drives; nothing else on it (V, A, ohm)
+  real s0_1_v = 0.0;  // V
+  always @(s0_1_n.V or s0_1_n.I or s0_1_n.R)
+    if (!s2r_nets_pkg::s2r_ee_is_open(s0_1_n.R)) s0_1_v = s0_1_n.V;  // held while the node is open
   assign s0_1 = s0_1_v;
-  rc_lpf2_rnm u_rnm_0 (.in_val_g(d0_0_g), .in_val_j(d0_0_j), .out_val_g(s0_0_g), .out_val_j(s0_0_j));   // context instance
-  rc_lpf2_rnm #(.DT(5e-09)) u_rnm_1 (.in_val_g(d0_1_g), .in_val_j(d0_1_j), .out_val_g(s0_1_g), .out_val_j(s0_1_j));   // step-sensitivity companion (other publish step)
+  rc_lpf2_rnm u_rnm_0 (.in_val(d0_0), .out_val(s0_0_n));   // context instance
+  rc_lpf2_rnm #(.DT(5e-09)) u_rnm_1 (.in_val(d0_1), .out_val(s0_1_n));   // step-sensitivity companion (other publish step)
   assign s0 = (lsel < 0.5) ? s0_0 : s0_1;
   // The context instance, read beside the step-sensitivity companion
   // in the same run (it sees the same drives from t = 0).

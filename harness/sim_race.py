@@ -63,6 +63,7 @@ import re
 import resource
 import shutil
 import statistics
+import struct
 import subprocess
 import sys
 import tempfile
@@ -520,6 +521,88 @@ endmodule
 """
 
 
+# THE BENCHES spice2rnm WRITES SINCE ITS #163-#167, which the replays above
+# predate:
+#   - the waveform bench (#167, "cheaper generated benches") no longer reads
+#     its delays from in_dt.hex in a loop: equivalence._replay_lines writes
+#     them into the bench as `repeat` runs around literal delays, so a new
+#     stimulus means new replay lines, not a longer array;
+#   - the RC bench (#163, event-driven) logs its output ON CHANGE from an
+#     always block, "t v dv", and drives one current step from its initial
+#     block.
+# Each is rewritten here the way spice2rnm itself would write it for the
+# recorded stimulus: the replay lines come from spice2rnm's own
+# _replay_lines (the bench's own generator, as used for the published run),
+# and the RC bench keeps its on-change log and only replays the current.
+NEW_WAVE_REPLAY = "THE STIMULUS REPLAY (spice2rnm equivalence._replay_lines)"
+NEW_RC_LOG = re.compile(r"always @\(s2r_v or s2r_dv\)")
+
+RC_REPLAY_ON_CHANGE = """  integer k;
+  reg [63:0] I_DT [0:%(last)d];
+  reg [63:0] I_A  [0:%(last)d];
+  initial begin
+    $readmemh("i_dt.hex", I_DT);
+    $readmemh("i_a.hex", I_A);
+%(open)s    for (k = 0; k < %(n)d; k = k + 1) begin
+      if ($bitstoreal(I_DT[k]) >= 0.0) #($bitstoreal(I_DT[k]));
+      %(drv)s = $bitstoreal(I_A[k]);
+    end
+    $fclose(fd);
+    fd = 0;
+    $finish;
+  end
+endmodule
+"""
+
+
+def s2r_equivalence():
+    """spice2rnm's equivalence module, from the tree S2R names."""
+    if str(S2R) not in sys.path:
+        sys.path.insert(0, str(S2R))
+    from spice2rnm import equivalence
+    return equivalence
+
+
+def hex_doubles(text):
+    return [struct.unpack(">d", bytes.fromhex(h))[0] for h in text.split()]
+
+
+def rewrite_rc_on_change(tb, drv, n_events):
+    """The #163 RC bench, its single current step replaced by the recorded
+    events; its on-change logger (the always block) is left as it is."""
+    m = re.search(r'(?s)  initial begin\n(    fd = \$fopen\("[^"]+", "w"\);\n'
+                  r'    \$fwrite\(fd, [^\n]*\n)(.*?)\n  end\nendmodule\s*$', tb)
+    if not m:
+        raise ValueError("the on-change RC bench's initial block is not in "
+                         "the shape this rewrites")
+    return tb[:m.start()] + RC_REPLAY_ON_CHANGE % {
+        "last": n_events - 1, "n": n_events, "drv": drv, "open": m.group(1)}
+
+
+def rewrite_wave_replay(tb, cwd, dts_hex):
+    """The #167 waveform bench, its replay regenerated for the recorded
+    events by spice2rnm's own _replay_lines (which also writes in_run.hex
+    beside it when the runs are too many to write inline)."""
+    head = tb.find("  // " + NEW_WAVE_REPLAY)
+    m = re.search(r'(?s)  initial begin\n    logfile = \$fopen\("([^"]+)", "w"\);\n'
+                  r'(.*?)\n    \$fclose\(logfile\);\n    \$finish;\n  end\n', tb)
+    if head < 0 or not m or head > m.start() or re.search(
+            r"(?m)^\s*(initial|always)\b", tb[head:m.start()]):
+        raise ValueError("the replay bench is not in the shape this rewrites")
+    body = m.group(2)
+    target = re.search(r"(\w+) = \$bitstoreal\(S2R_IN_V\[s2r_in_k\]\);", body)
+    log_line = re.search(r"(\$fwrite\(logfile[^\n]*\);)", body)
+    if not target or not log_line:
+        raise ValueError("no replayed input or no log line in the replay bench")
+    eq = s2r_equivalence()
+    mod, ini, plan = eq._replay_lines(cwd, "in", hex_doubles(dts_hex),
+                                      target.group(1), log_line.group(1),
+                                      ["$fclose(logfile);", "$finish;"])
+    new = mod + ["  initial begin",
+                 '    logfile = $fopen("%s", "w");' % m.group(1)] + ini + ["  end"]
+    return tb[:head] + "\n".join(new) + "\n" + tb[m.end():], plan
+
+
 def stimulus_source(stim, rundir):
     """The recording a stimulus is read from, or None if it is absent."""
     run = rundir.parent / stim["run"] if stim.get("run") else rundir
@@ -561,16 +644,19 @@ def apply_recorded(pair, raw, spice_jobs, model_job):
         (cwd / "i_a.hex").write_text(vs)
         log = re.search(r'\$fopen\("([^"]+)"', tb)
         drv = re.search(r"(?m)^\s*real\s+(\w+)\s*=\s*0\.0\s*;", tb)
-        i0 = tb.index("initial begin")
         if not log or not drv or n != 1:
             raise ValueError("%s or %s is not in the shape this rewrites"
                              % (deck_name, tb_p.name))
-        out = re.search(r"\$realtime\s*\*\s*1\.0e-15\s*,\s*(\w+)\s*\)", tb)
-        if not out:
-            raise ValueError("no output logged in %s" % tb_p.name)
-        tb = tb[:i0] + RC_REPLAY % {
-            "log": log.group(1), "last": len(events) - 1, "n": len(events),
-            "drv": drv.group(1), "out": out.group(1)}
+        if NEW_RC_LOG.search(tb):
+            tb = rewrite_rc_on_change(tb, drv.group(1), len(events))
+        else:
+            i0 = tb.index("initial begin")
+            out = re.search(r"\$realtime\s*\*\s*1\.0e-15\s*,\s*(\w+)\s*\)", tb)
+            if not out:
+                raise ValueError("no output logged in %s" % tb_p.name)
+            tb = tb[:i0] + RC_REPLAY % {
+                "log": log.group(1), "last": len(events) - 1, "n": len(events),
+                "drv": drv.group(1), "out": out.group(1)}
         n_events = len(segs)
         spice_src = ("a PWL current source, each step a 0.2 ps ramp "
                      "centred on the bench's instant (its breakpoints make "
@@ -580,19 +666,26 @@ def apply_recorded(pair, raw, spice_jobs, model_job):
         tol = race_stim.tol_of(x)
         events = race_stim.level_events(t, x, tol)
         t_end = events[-1][0]
-        n_old = len((cwd / "in_v.hex").read_text().split())
-        new_tb, a = re.subn(r"\[0:%d\]" % (n_old - 1),
-                            "[0:%d]" % (len(events) - 1), tb)
-        new_tb, b = re.subn(r"\bk < %d\b" % n_old, "k < %d" % len(events),
-                            new_tb)
+        dts, vs = race_stim.replay_hex(events)
         pwl = [i for i, l in enumerate(deck.splitlines()) if "PWL(" in l]
         lines = deck.splitlines(keepends=True)
-        if a < 2 or b < 1 or len(pwl) != 1 or (
+        if len(pwl) != 1 or (
                 pwl[0] + 1 < len(lines) and lines[pwl[0] + 1].startswith("+")):
-            raise ValueError("%s or %s is not in the shape this rewrites"
-                             % (deck_name, tb_p.name))
-        tb = new_tb
-        dts, vs = race_stim.replay_hex(events)
+            raise ValueError("%s is not in the shape this rewrites" % deck_name)
+        if NEW_WAVE_REPLAY in tb:
+            (cwd / "in_run.hex").unlink(missing_ok=True)
+            tb, plan = rewrite_wave_replay(tb, cwd, dts)
+            (cwd / "in_replay.json").write_text(json.dumps(plan, indent=1) + "\n")
+        else:
+            n_old = len((cwd / "in_v.hex").read_text().split())
+            new_tb, a = re.subn(r"\[0:%d\]" % (n_old - 1),
+                                "[0:%d]" % (len(events) - 1), tb)
+            new_tb, b = re.subn(r"\bk < %d\b" % n_old, "k < %d" % len(events),
+                                new_tb)
+            if a < 2 or b < 1:
+                raise ValueError("%s or %s is not in the shape this rewrites"
+                                 % (deck_name, tb_p.name))
+            tb = new_tb
         (cwd / "in_dt.hex").write_text(dts)
         (cwd / "in_v.hex").write_text(vs)
         # NOT a PWL source at this length. ngspice finds a PWL's current

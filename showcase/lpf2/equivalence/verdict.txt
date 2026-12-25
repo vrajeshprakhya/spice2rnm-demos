@@ -1,1 +1,1 @@
-equivalence            PASS  metric=rms_voltage  rms=7.712902860886185e-05  max=0.00017459215737711882  threshold=0.15
+equivalence            PASS  metric=rms_voltage  rms=7.712921069835773e-05  max=0.0001746087430998288  threshold=0.15

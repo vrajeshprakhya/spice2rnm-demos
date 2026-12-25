@@ -1,27 +1,35 @@
   ngspice: ~/ngspice-install/bin/ngspice (--ngspice-bin)
-  xezim:   ~/xezim/target/release/xezim (a known install location)
-  nets: udn -- wrote ~/s2r_runs/dcc2/s2r_nets_pkg.sv; one-way analog ports and nets use s2r_nets_pkg::s2r_v
+  xezim:   ~/xezim_combo4/xezim ($SPICE2RNM_XEZIM)
+  nets: ee -- wrote ~/s2r_runs/dcc2/s2r_nets_pkg.sv; one-way analog ports and nets use s2r_nets_pkg::s2r_v; two-way nodes use s2r_nets_pkg::s2r_ee
 netlist: ~/demos_refresh/netlists/dcc.cir
-toolchain: ngspice=~/ngspice-install/bin/ngspice  xezim=~/xezim/target/release/xezim
+toolchain: ngspice=~/ngspice-install/bin/ngspice  xezim=~/xezim_combo4/xezim
 stage reached: equivalence
 input_node: clk  output_node: vout
 fitted AC TF: gain=-26.617  zeros_hz=[]  poles_hz=[59087756.12236261]  rms_error_db=0.02686
 input DC bias: 0.9
 fitted DC curve: tanh  domain=[0, 1.8]  rms_error=0.000586
 generated RNM: ~/s2r_runs/dcc2/dcc_rnm.sv
-equivalence check: checked=True  rms_error_norm=0.07577512552002387  max_error_norm=0.9987803769744827  threshold=0.15
-  normalization: composite_excursion  norm_value=1.8022  samples=40318
-  small signal at the bias: not judged: this model, or a block in it, is not meant to follow SPICE's small-signal response
+equivalence check: checked=True  rms_error_norm=0.06193386272698687  max_error_norm=0.9752657762637973  threshold=0.15
+  normalization: composite_excursion  norm_value=1.84565  samples=7165
+  timing: 8 reference edges, 8 model edges (threshold 0.9099 V on a 1.846 V swing; reference is square)
+    duty: spice 34.931%  model 35.170%  error +0.240 points
+    edge placement over 8 edges: skew +7.35 ps, jitter 3.39 ps, worst +13.25 ps
+      output rising: mean +5.75 ps, worst +8.69 ps
+      output falling: mean +8.95 ps, worst +13.25 ps
   aligned waveforms: ~/s2r_runs/dcc2/equivalence/waveform_compare.csv
 warning: input node 'clk' taken from the netlist: it is the node the one source carrying a transient function or an AC magnitude drives, where this deck's supplies carry neither. Override with --input-node
 warning: output node 'vout' GUESSED FROM ITS NAME. Connectivity does not say which node you care about, and this deck declares no .save/.print/.probe, so this is a naming convention rather than a measurement -- name it with --output-node if it is wrong
 warning: at input bias 0.45 V the in-band gain collapses to 1.09e-15 of its value at the bias point: no pole to fit there, and the collapse itself marks the block LEVEL-DEPENDENT
 warning: at input bias 1.35 V the in-band gain collapses to 4.36e-17 of its value at the bias point: no pole to fit there, and the collapse itself marks the block LEVEL-DEPENDENT
 warning: collapsed the fitted 3p2z to ONE POLE at 5.909e+07 Hz so the dynamics can be SCHEDULED: in band (<= 1.195e+08 Hz) it costs 0.0269 dB vs 0.0139 dB, and the poles it drops sit above anything the comparison can drive
-warning: rise/fall SKEW 9.466e-11 s measured from the two full-swing traversals (the output falls in 2.394e-10 s and rises in 3.341e-10 s, each to its own 50% crossing): emitted as a direction-dependent output delay. Without it the model is symmetric about its threshold and returns exactly 50.000% duty for a 50% input, whatever the circuit does.
-warning: rise/fall asymmetry 0.8005 measured from the two full-swing traversals (2.067e+09 rising vs 2.582e+09 falling, 1/t63): the scheduled rate is split by the direction the output travels, because a rate indexed by input alone is symmetric about the threshold and returns exactly 50.000% duty for a 50% input.
-warning: LARGE-SIGNAL schedule measured at 33 of 33 operating points by stepping the input and timing the output: rate spans 1.299e+10 .. 5.097e+10 rad/s. Used in place of the AC pole schedule, which reports a stage's small-signal pole where its incremental gain has collapsed.
-warning: not scored on edge timing: 100% of the DC sweep sits at a rail, but nothing measured how the circuit drives its input
+warning: LARGE-SIGNAL schedule measured at 33 of 33 operating points by stepping the input and timing the output: rate spans 2.067e+09 .. 8.112e+09 rad/s. Used in place of the AC pole schedule, which reports a stage's small-signal pole where its incremental gain has collapsed.
+warning: rise/fall SKEW 6.072e-11 s residual calibrated at 3.385e-09 s ramp (ngspice 3.818e-10 s fall / 4.703e-10 s rise, skew -8.855e-11 s vs base model -2.783e-11 s): emitted as a direction-dependent transport delay.
+warning: block function: duty_cycle_corrector (clock stimulus, timing metric, none environment) -- The DC transfer curve is 99.8% saturated at the rails, confirming this is a switching comparator/slicer, not a smooth analog block -- so the fitted AC pole (5.909e7 Hz) and its operating-point-dependent shift (3.29e8 to 1.291e9 Hz) reflect slew/threshold behavior, not a meaningful small-signal response. The netlist's own commentary establishes the function as duty-cycle correction via threshold placement on slow clock edges (400 ps edges, 2 ns period, deliberately 60% duty), which is exactly the kind of edge-placement behavior an rms voltage metric cannot see but a timing (duty/period/crossing) metric can. A clock stimulus is needed to actually produce edges to trade high-time against low-time; I picked 5e8 Hz, within the allowed 6.455e7-6.455e8 Hz band and close to the nominal 2 ns-period input clock (5e8 Hz literally matches the stated input period), so the block's duty-trading dynamics are exercised at the rate implied by the netlist rather than near either bound. No discrete control sweep exists (phase refused) and the circuit does not free-run oscillate (vco refused), so environment is none.
+warning: edge form timing: forked processes (run_edge, settle, predict_cross); 10 PWL segments per edge, settle after 292363 fs of quiet input; generated in 1.0 ms
+warning: emitted the EDGE form rather than wiener (the re-emit of the drafted scheduled_lag): the block's function is edge placement, so its model places edges by measured per-direction delay, indexed by input slew. Measured on 5 input ramps per direction (10-90 212.7..4251 ps, DEFAULT, no measured input edge: centred on the block's own full-swing output transition (10-90 1063 ps rising, 850.8 ps falling), 0.25x..4x): switching threshold 0.8971 V (where the static curve crosses its mid-swing 0.9 V); at 950.9 ps input slew the output rises in 353.8 ps and falls in 269 ps (skew 84.84 ps), with time constants 39.93 / 30.18 ps. Load: the characterized deck connects CL to the output node
+warning: stimulus: 5e+08 Hz clock at 60.0% duty across 0..1.8 V (4 cycles), in place of the chirp
+warning: waveform dump disabled for this clock run: at the model's 7.81e-12 s step a 8e-09 s window dumps every RK4 internal and reaches hundreds of MB. Pass dump_waveforms=True to force it.
+warning: verdict from TIMING: duty error 0.240 pp against 0.500 pp (rms voltage was 0.0619 against 0.1500, reported but not decisive)
 warning: replaced value spec of input source 'VCLK' with PWL stimulus
   spec: the phase environment needs a discrete control setting to sweep and this block has 0, so it was refused. A spec that rules out small-signal verification is saying NOT dc_ac, which is not the same as saying phase.
   SPEC CONFLICT: the spec says this block operates up to 4e+08 Hz, but the fitted model is only valid below 1.195e+08 Hz -- 3.3x lower. The duty check is held at the band: a model checked above the range it was fitted over fails for reasons that are nothing to do with the model. Either the spec's range is outside what this characterization covers, or the characterization needs to be run wider.
@@ -30,17 +38,19 @@ warning: replaced value spec of input source 'VCLK' with PWL stimulus
   read as: Document titles the block "DCC — Duty Cycle Corrector"; "Clock
     frequency | 50 | 200 | 400 | MHz" gives min/max; "Input duty cycle | 35
     | 50 | 65 | %"; "Input and output swing rail to rail, 0 V to VDD" with
-    typical VDD 1.80 V; "output duty cycle shall track the input duty cycle
-    to within 1 percentage point"; "What matters is where the edges land,
-    not the waveform shape" and "No AC specification" imply timing metric
-    and the phase (edge-placement) environment.
+    typ VDD 1.80 V; "output duty cycle shall track the input duty cycle to
+    within 1 percentage point"; "What matters is where the edges land, not
+    the waveform shape" and "Do not verify against a small-signal frequency
+    response" imply timing metric and a phase/edge-based environment.
 generated UVM-MS testbench from a verification plan: 13 files in ~/s2r_runs/dcc2
   spec: the phase environment needs a discrete control setting to sweep and this block has 0, so it was refused. A spec that rules out small-signal verification is saying NOT dc_ac, which is not the same as saying phase.
   spec conflict: the spec says this block operates up to 4e+08 Hz, but the fitted model is only valid below 1.195e+08 Hz -- 3.3x lower. The duty check is held at the band: a model checked above the range it was fitted over fails for reasons that are nothing to do with the model. Either the spec's range is outside what this characterization covers, or the characterization needs to be run wider.
   spec assertions: the document states no operating limit narrower than the characterized range; nothing to add beyond the measured checks
   spec: accepted kind, metric, clock_max_hz, clock_min_hz, input_duty_min, input_duty_max, duty_tolerance_pp, swing_lo, swing_hi
-  read as: Document titles the block "DCC — Duty Cycle Corrector"; "Clock frequency | 50 | 200 | 400 | MHz" gives min/max; "Input duty cycle | 35 | 50 | 65 | %"; "Input and output swing rail to rail, 0 V to VDD" with typical VDD 1.80 V; "output duty cycle shall track the input duty cycle to within 1 percentage point"; "What matters is where the edges land, not the waveform shape" and "No AC specification" imply timing metric and the phase (edge-placement) environment.
-  goldens: 20 ngspice runs
+  read as: Document titles the block "DCC — Duty Cycle Corrector"; "Clock frequency | 50 | 200 | 400 | MHz" gives min/max; "Input duty cycle | 35 | 50 | 65 | %"; "Input and output swing rail to rail, 0 V to VDD" with typ VDD 1.80 V; "output duty cycle shall track the input duty cycle to within 1 percentage point"; "What matters is where the edges land, not the waveform shape" and "Do not verify against a small-signal frequency response" imply timing metric and a phase/edge-based environment.
+  check pulse (high pulse): ngspice passes pulses wider than 297.8 ps at the threshold, output delay 269.0 ps; widths between the two are not checked
+  check pulse (low pulse): ngspice passes pulses wider than 370.9 ps at the threshold, output delay 353.8 ps; widths between the two are not checked
+  goldens: 58 ngspice runs
   nets: udn -- environment nets use s2r_v from s2r_nets_pkg; dcc_ms_types_pkg.sv not emitted
 nets: port clk (in, node clk): two-way -- G=75.9 uS; against 1000 ohm 7.05%, against the deck's own counterpart 0%. draws 75.9 uS from a 1000 ohm source
 nets: port vout (out, node vout): two-way -- G=4.44 mS; against 1000 ohm 18.4%, against the deck's own counterpart 0%. a 1000 ohm load moves it

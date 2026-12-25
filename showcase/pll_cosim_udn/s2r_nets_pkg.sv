@@ -7,11 +7,12 @@ package s2r_nets_pkg;
 
   // Value of an undriven one-way net (V) (see NOTE 1)
   localparam real UNDRIVEN_V = 0.0;
+  // A one-way PWL net with more than one driver reads X: NaN (V) (see NOTE 4)
+  localparam real PWL_X = $bitstoreal(64'h7FF8000000000000);
   // Sentinel bound for unbounded Norton segment limits (V) (see NOTE 5)
   localparam real V_UNBOUNDED = 1e+30;
 
   // Report-once flags
-  bit multi_driver_reported = 1'b0;
   bit open_node_reported = 1'b0;
 
   // Piecewise-linear one-way voltage payload (see NOTE 4)
@@ -31,7 +32,7 @@ package s2r_nets_pkg;
     real v_hi;  // upper segment validity bound (V)
   } s2r_norton_t;
 
-  // Load capacitance payload (see NOTE 6)
+  // Load capacitance payload (see NOTE 7)
   typedef struct {
     real c_f;   // summed capacitance (F)
     int  n_pub; // pin publishers in the sum
@@ -46,17 +47,17 @@ package s2r_nets_pkg;
     return total;
   endfunction
 
-  // One driver's PWL voltage; a second driver is an error (see NOTE 4)
+  // One driver's PWL voltage; two or more read X (pure) (see NOTE 4)
   function automatic s2r_pwl_v_t resolve_pwl_v(input s2r_pwl_v_t drivers[]);
     s2r_pwl_v_t res;
     res.v = UNDRIVEN_V;
     res.dv = 0.0;
     res.t_ev = 0.0;
     if (drivers.size() == 0) return res;
-    if (drivers.size() > 1 && !multi_driver_reported) begin
-      multi_driver_reported = 1'b1;
-      $error("s2r_nets_pkg: %0d drivers on a one-way PWL net; it takes one",
-             drivers.size());
+    if (drivers.size() > 1) begin  // X; s2r_pwl_v_monitor reports it
+      res.v = PWL_X;
+      res.t_ev = drivers[0].t_ev;
+      return res;
     end
     res.v = drivers[0].v;
     res.dv = drivers[0].dv;
@@ -94,7 +95,7 @@ package s2r_nets_pkg;
     return tot;
   endfunction
 
-  // Sum of the load publishers (see NOTE 6)
+  // Sum of the load publishers (see NOTE 7)
   function automatic s2r_cload_t resolve_cload(input s2r_cload_t drivers[]);
     s2r_cload_t tot;
     tot.c_f = 0.0;
@@ -112,7 +113,8 @@ package s2r_nets_pkg;
   nettype real s2r_dv; // one-way voltage slope (V/s), one driver
   nettype real s2r_g with resolve_sum;     // two-way node conductance (S)
   nettype real s2r_j with resolve_sum;     // two-way node Norton current (A)
-  nettype real s2r_dj with resolve_sum;    // two-way node current slope (A/s)
+  nettype real s2r_dj with resolve_sum;    // two-way node current slope (A/s) (see NOTE 6)
+  nettype real s2r_tj with resolve_sum;    // two-way node sum of dj_k * t_pub_k (A) (see NOTE 6)
   nettype s2r_pwl_v_t s2r_pwl_v with resolve_pwl_v;   // one-way PWL voltage
   nettype s2r_norton_t s2r_norton with resolve_norton; // two-way PWL Norton node
   nettype s2r_cload_t s2r_c with resolve_cload;       // load capacitance (F, pins)
@@ -135,6 +137,13 @@ package s2r_nets_pkg;
   function automatic real node_dv(input real g, input real dj);
     if (g == 0.0) return 0.0;
     return dj / g;
+  endfunction
+
+  // A, a two-way node's current at time t_s (s) from its current sum j (A)
+  // and its drive-slope companions dj (A/s) and tj (A) (see NOTE 6)
+  function automatic real s2r_line_j(input real j, input real dj,
+                                     input real tj, input real t_s);
+    return j + dj * t_s - tj;
   endfunction
 
   // Evaluate one-way PWL voltage at time t_s (s) (see NOTE 4)
@@ -196,7 +205,12 @@ endpackage
 //         dV/dt (V/s) held until the next event. Setting dv = 0 represents a
 //         piecewise-constant signal identical to s2r_v, so consumers ignoring
 //         dv behave identically to legacy models when every producer drives
-//         dv = 0.
+//         dv = 0. It takes one driver: with more than one, the net resolves
+//         to PWL_X (v = NaN, dv = 0), the way a wreal with conflicting
+//         drivers reads X, and s2r_pwl_v_monitor (its own file,
+//         s2r_pwl_v_monitor.sv) placed on the net reports it once. The
+//         resolver itself stays pure (no flag, no message), so a simulator
+//         may call it as often or as rarely as it likes.
 //
 // NOTE 5. Piecewise-linear two-way Norton node (s2r_norton_t). Each driver
 //         supplies conductance g (S), short-circuit current j (A) at its
@@ -213,7 +227,32 @@ endpackage
 //         = 0, the sum reduces identically to (sum g_k, sum j_k) regardless
 //         of t_ev.
 //
-// NOTE 6. Load capacitance (s2r_cload_t). Every model that loads a net drives
+// NOTE 6. Drive slope: a two-way node's current as a line. Beside the node's
+//         existing current sum J_pub (n_j under udn, the resolved I of the
+//         s2r_ee net under ee), which keeps its meaning, two summing
+//         companions carry each driver's slope: n_dj (s2r_dj, A/s) sums dj_k,
+//         the slope of driver k's Norton current since its last publish, and
+//         n_tj (s2r_tj, A) sums dj_k * t_pub_k, t_pub_k (s) being when driver
+//         k published. Driver k's current at time t is j_k(t_pub_k) + dj_k*(t
+//         - t_pub_k), so the node's total is J(t) = J_pub + DJ*t - TJ
+//         (s2r_line_j) and its voltage J(t)/G, the conductance G being held
+//         piecewise constant per event as before.
+//
+//         Compatibility. A driver that drives neither companion contributes 0
+//         to both, which is exactly a held line (dj = 0); a reader that
+//         ignores them reads J_pub, the sum at each driver's last publish, as
+//         before. Undriven companions read 0.0, so a composition that leaves
+//         them out degrades to held behaviour, never to a wrong value. Both
+//         are scalar resolve_sum nets, which xezim compiles, rather than a
+//         struct with a time-aligning resolver (s2r_norton), which it
+//         resolves member by member.
+//
+//         Precision. TJ and DJ*t cancel, so J(t) carries a rounding error of
+//         about 1e-16 * |DJ| * t: for a 2e3 A/s slope at t = 1 s that is
+//         about 2e-13 A, far below any publish tolerance (test_nets_pkg
+//         checks it at t = 1 s).
+//
+// NOTE 7. Load capacitance (s2r_cload_t). Every model that loads a net drives
 //         c_f, its own input-pin capacitance in F, measured in ngspice, with
 //         n_pub = 1. The parent composition drives the part of the node no
 //         model publishes (explicit capacitors, wire, the channel-off

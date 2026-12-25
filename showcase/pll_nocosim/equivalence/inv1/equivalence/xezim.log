@@ -1,13 +1,12 @@
-# command : ~/xezim_fix/target/release/xezim ~/s2r_runs/demo4b_pll/s2r_nets_pkg.sv ~/s2r_runs/demo4b_pll/inv1/inv1.sv ~/s2r_runs/demo4b_pll/inv1/equivalence/tb_equiv.sv
-# started : 2026-12-21T22:22:41.542989+00:00
-# finished: 2026-12-21T22:22:41.542995+00:00
+# command : ~/xezim_combo4/xezim ~/s2r_runs/demo4b_pll/s2r_nets_pkg.sv ~/s2r_runs/demo4b_pll/inv1/inv1.sv ~/s2r_runs/demo4b_pll/inv1/equivalence/tb_equiv.sv
+# started : 2026-12-25T17:43:22.374255+00:00
+# finished: 2026-12-25T17:43:22.374263+00:00
 # exit    : 0
 
 --- stdout ---
-=== xezim 0.11.6 ===
-git d9d09b14-dirty (2026-11-15T18:08:51-08:00)
-Simulation finished at time 14109550 ($finish called)
+=== xezim 0.11.8 ===
+git c09ec79d (2026-12-25T08:56:38-08:00)
+Simulation finished at time 10488819 ($finish called)
 
 --- stderr ---
-Note: $dumpfile ignored — this run has no waveform support. Re-run with `--wave` to dump VCD/FST.
-Note: $dumpvars ignored — this run has no waveform support. Re-run with `--wave` to dump VCD/FST.
+[xezim][warning] unconnected port: module 'inv1' port 'out_c' is not in the connection list of instance 'dut' (at ~/s2r_runs/demo4b_pll/inv1/equivalence/tb_equiv.sv:14:26), so it is unconnected (IEEE 1800-2023 §23.3.2). Connect it, or write `.out_c()` to leave it open on purpose. Further instances of this (module, port) pair are not reported.

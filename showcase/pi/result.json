@@ -1,12 +1,12 @@
 {
   "meta": {
     "schema_version": 1,
-    "timestamp_utc": "2026-12-21T22:29:49.934836+00:00",
+    "timestamp_utc": "2026-12-25T18:04:28.260473+00:00",
     "python": "3.14.3",
     "numpy": "2.5.5",
     "platform": "macOS-15.6-arm64-arm-64bit-Mach-O",
     "argv": [
-      "~/s2r_6be88b8/spice2rnm/__main__.py",
+      "~/s2r_89c6921/spice2rnm/__main__.py",
       "~/demos_refresh/netlists/pi_therm.cir",
       "--out-dir",
       "~/s2r_runs/demo3_pi",
@@ -21,9 +21,10 @@
       "--emit-uvm-ms",
       "--uvm-ms-lib",
       "~/uvm_ms_demo/ms",
-      "--emit-assertions"
+      "--emit-assertions",
+      "--llm-block-function"
     ],
-    "cwd": "~/s2r_6be88b8",
+    "cwd": "~/s2r_89c6921",
     "license": ""
   },
   "result_type": "CodePhasePipelineResult",
@@ -238,6 +239,23 @@
       "uvm-ms: nets: udn -- environment nets use s2r_v from s2r_nets_pkg; pi_therm_ms_types_pkg.sv not emitted"
     ],
     "errors": []
+  },
+  "llm_calls": {
+    "scope": "every Claude call this process made up to writing this file",
+    "summary": {
+      "calls": 0,
+      "ok": 0,
+      "blocked": 0,
+      "error": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "seconds": 0.0,
+      "by_model": {},
+      "by_step": {}
+    },
+    "calls": []
   },
   "nets": {
     "notes": [

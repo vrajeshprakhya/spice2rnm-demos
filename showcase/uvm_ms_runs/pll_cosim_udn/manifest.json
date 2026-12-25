@@ -1,12 +1,13 @@
 {
   "demo": "pll_cosim_udn",
-  "written_utc": "2026-12-21T23:20:48.095302+00:00",
+  "written_utc": "2026-12-25T18:21:55.191015+00:00",
   "out_dir": "~/demos_refresh/showcase/pll_cosim_udn",
-  "spice2rnm_commit": "6be88b83c1af16ea1f21ebd7fc68cfcba1a98ae8",
+  "spice2rnm_commit": "89c6921a9965135e8f54050c0f1e46eb7b3d7d1f",
   "spice2rnm_dirty": false,
-  "demos_commit": "3c18cc8c35b8ac001cdb0634f7448a6cdb706938",
+  "demos_commit": "f306633e7c893916b60eb656653b6105636fc2bb",
+  "commits_from": "HEAD when written",
   "argv": [
-    "~/s2r_6be88b8/spice2rnm/__main__.py",
+    "~/s2r_89c6921/spice2rnm/__main__.py",
     "~/s2r_runs/demo4_pll_udn_deck/pll_analog.cir",
     "~/s2r_runs/demo4_pll_udn_deck/pfd.sv",
     "~/s2r_runs/demo4_pll_udn_deck/divn.sv",
@@ -24,7 +25,7 @@
     "--ngspice-bin",
     "~/ngspice-install/bin/ngspice",
     "--xezim-bin",
-    "~/xezim_fix/target/release/xezim",
+    "~/xezim_combo4/xezim",
     "--ngspice-lib",
     "~/ngspice-46-shared/src/.libs",
     "--ams-bridge",
@@ -48,38 +49,47 @@
     "inv1": {
       "module": "inv1",
       "model_form": "edge",
+      "model_desc": null,
       "success": true,
-      "why": [],
-      "timing_clock_hz": 359652362.82604825,
+      "why": [
+        "clock from MEASUREMENT not proposal: the golden run switches this block's input at 3.997e+08 Hz; the advisor proposed 2e+09 Hz. The measured rate is where the block works, so it is what the timing verdict uses",
+        "clock reduced from 3.997e+08 Hz to 3.602e+08 Hz for the edge form: its slowest full-swing output edge takes 2.776e-10 s (10-90), and the shortest phase (30% of the period) must hold 3 of them for the circuit to reach its rail -- faster than"
+      ],
+      "timing_clock_hz": 360175070.5254935,
       "equivalence": {
         "success": true,
         "checked": true,
         "metric": "timing",
-        "rms_error_norm": 0.055551430949913265,
+        "rms_error_norm": 0.05662559740728563,
         "threshold": 0.15,
         "timing_threshold_pp": 0.5,
-        "max_error_norm": 0.977267809158212
+        "max_error_norm": 0.97718480185706
       }
     },
     "inv2": {
       "module": "inv2",
       "model_form": "edge",
+      "model_desc": null,
       "success": true,
-      "why": [],
-      "timing_clock_hz": 275804053.87517524,
+      "why": [
+        "clock from MEASUREMENT not proposal: the golden run switches this block's input at 3.998e+08 Hz; the advisor proposed 1.2e+09 Hz. The measured rate is where the block works, so it is what the timing verdict uses",
+        "clock reduced from 3.998e+08 Hz to 2.762e+08 Hz for the edge form: its slowest full-swing output edge takes 3.621e-10 s (10-90), and the shortest phase (30% of the period) must hold 3 of them for the circuit to reach its rail -- faster than"
+      ],
+      "timing_clock_hz": 276202980.86909854,
       "equivalence": {
         "success": true,
         "checked": true,
         "metric": "timing",
-        "rms_error_norm": 0.0567190869235485,
+        "rms_error_norm": 0.05614920038122245,
         "threshold": 0.15,
         "timing_threshold_pp": 0.5,
-        "max_error_norm": 0.9831446729869757
+        "max_error_norm": 0.9830962420392864
       }
     },
     "cpump": {
       "module": "cpump",
       "model_form": "charge_pump",
+      "model_desc": null,
       "success": true,
       "why": [],
       "timing_clock_hz": null,
@@ -92,6 +102,7 @@
     "lpfilt": {
       "module": "lpfilt",
       "model_form": "rc_network",
+      "model_desc": null,
       "success": true,
       "why": [],
       "timing_clock_hz": null,
@@ -104,6 +115,7 @@
     "ro_vco": {
       "module": "ro_vco",
       "model_form": "vco",
+      "model_desc": null,
       "success": true,
       "why": [],
       "timing_clock_hz": null,
@@ -124,7 +136,7 @@
           "inconclusive": 1
         }
       },
-      "coverage": null,
+      "coverage": "12 of 12",
       "coverage_missing": [],
       "uvm_error": null,
       "uvm_fatal": null

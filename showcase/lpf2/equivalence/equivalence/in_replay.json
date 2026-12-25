@@ -1,0 +1,19 @@
+{
+ "rows": 39479,
+ "lead_rows": 1,
+ "groups": 39478,
+ "runs": [
+  {
+   "delay": "198755 fs",
+   "rows_per_wait": 1,
+   "count": 39478
+  }
+ ],
+ "max_group": 1,
+ "tie_delays": 0,
+ "inline_runs": true,
+ "runs_total": 1,
+ "ref_rows": 276355,
+ "ref_replay": "dynamic arrays, allocated only under +with_ref",
+ "generate_ms": 305.64
+}

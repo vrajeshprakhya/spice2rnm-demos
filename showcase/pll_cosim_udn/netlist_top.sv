@@ -16,7 +16,10 @@ module analog_top #(
   parameter real DD_RTS_AMP = 0.0,
   parameter real DD_RTS_CAPT_S = 1e-09,
   parameter real DD_RTS_EMIT_S = 1e-09,
-  parameter int  DD_SEED = 1
+  parameter int  DD_SEED = 1,
+  // V, how far this file's <net>_v may lag a node whose drives are lines
+  // (0: no refresh, exact only at the node's events)
+  parameter real V_HOLD_TOL = 0.0033
 ) (
   input  logic  pdn,
   input  logic  pupb,
@@ -24,7 +27,7 @@ module analog_top #(
   input  s2r_nets_pkg::s2r_v dd_v_ext,
   // aout: read back by the digital side; one-way (inject 0%, load 0%)
   output s2r_nets_pkg::s2r_v aout_v,
-  // vout: read back by the digital side; measured two-way (inject 2.36e-15%, load 2.77%), carried as a voltage (see NOTE 3)
+  // vout: read back by the digital side; measured two-way (inject 2.36e-15%, load 2.77%), carried as a voltage (see NOTE 4)
   output real   vout_v
 );
 
@@ -32,16 +35,36 @@ module analog_top #(
   real  dra_v;   // dra: node voltage node_v(dra_g, dra_j), the value every block on it reads
   s2r_nets_pkg::s2r_g dra_g;   // dra: two-way, Norton pair dra_g/dra_j (inject 37.4%, load 42.3%)
   s2r_nets_pkg::s2r_j dra_j;
-  // A procedure cannot assign a net: the logic writes dra_v__d and this assign drives dra_v.
+  s2r_nets_pkg::s2r_dj dra_dj;  // dra: drive slope, drives are lines (slope-aware: xcp, xlf) (see NOTE 3)
+  s2r_nets_pkg::s2r_tj dra_tj;
+  // dra_v: the node's line at t for readers outside the models (see NOTE 3)
   real  dra_v__d;
   initial dra_v__d = 0.0;
-  always @(dra_g or dra_j) begin
-    if (dra_g != 0.0 || $realtime > 0.0)
-      dra_v__d = s2r_nets_pkg::node_v(dra_g, dra_j, dra_v__d);
+  int   dra_v__tick = 0;      // the refresh (a fresh value per wake armed)
+  int   dra_v__seq = 0;
+  real  dra_v__due = -1.0;    // s, the refresh armed last
+  int   dra_v__n = 0;         // refreshes armed, reported at the end
+  bit   dra_v__flush = 1'b0;  // xezim: a woken block's writes reach the net this step (sv_style.nba_published)
+  always @(dra_g or dra_j or dra_dj or dra_tj or dra_v__tick) begin : dra_v_line
+    real dv_s, due_s;  // V/s, the node's slope; s, when it could have moved V_HOLD_TOL
+    dra_v__flush <= ~dra_v__flush;
+    if (dra_g != 0.0 || $realtime > 0.0) dra_v__d = s2r_nets_pkg::node_v(dra_g, s2r_nets_pkg::s2r_line_j(dra_j, dra_dj, dra_tj, $realtime * 1.0e-15), dra_v__d);
+    dv_s = s2r_nets_pkg::node_dv(dra_g, dra_dj); if (dv_s < 0.0) dv_s = -dv_s;
+    if (V_HOLD_TOL > 0.0 && dv_s > 0.0 && V_HOLD_TOL / dv_s < 1.0) begin
+      due_s = $realtime * 1.0e-15 + V_HOLD_TOL / dv_s;
+      // One live refresh: arm only when none is pending or this one is sooner.
+      if (dra_v__due <= $realtime * 1.0e-15 + 0.5e-15 || due_s < dra_v__due - 1.0e-15) begin
+        dra_v__due = due_s;
+        dra_v__seq = dra_v__seq + 1;
+        dra_v__tick <= #(V_HOLD_TOL / dv_s * 1.0e15) dra_v__seq;
+        dra_v__n = dra_v__n + 1;
+      end
+    end
   end
+  final $display("[spice2rnm] %m: dra_v refreshes=%0d V_HOLD_TOL=%g", dra_v__n, V_HOLD_TOL);
   assign dra_v = dra_v__d;
 
-  // The deck's declared supply noise, carried rather than dropped (see NOTE 4).
+  // The deck's declared supply noise, carried rather than dropped (see NOTE 5).
   localparam real TWO_PI   = 6.283185307179586;
   localparam real U32_SPAN = 4294967296.0;   // 2^32, the LCG's range
   function automatic real u01_draw(ref int unsigned st);
@@ -77,12 +100,18 @@ module analog_top #(
     .pdn(pdn),
     .dra_g(dra_g),
     .dra_j(dra_j),
-    .dd_v(dd_v)
+    .dd_v(dd_v),
+    .dra_dj(dra_dj),
+    .dra_tj(dra_tj)
   );
-  lpfilt u_xlf (
+  // PWL_DRV(1): every block on dra reads it as a line (see NOTE 3)
+  lpfilt #(.PWL_DRV(1)) u_xlf (
     .dra_g(dra_g),
     .dra_j(dra_j),
-    .vout_v(vout_v)
+    .vout_v(vout_v),
+    .vout_dv(),
+    .dra_dj(dra_dj),
+    .dra_tj(dra_tj)
   );
   ro_vco u_xvco (
     .aout_v(aout_v),
@@ -121,17 +150,37 @@ endmodule : analog_top
 //         struct: a resolved struct costs about 370x more per update on
 //         xezim.
 //
-// NOTE 3. A net measured two-way where no block has a Norton pin on it stays
+// NOTE 3. Drive slope (DRIVE_SLOPE_DESIGN). A two-way node whose models
+//         declare its companions carries <net>_dj (s2r_dj, A/s, the sum of
+//         every driver's current slope) and <net>_tj (s2r_tj, A, the sum of
+//         dj_k * t_pub_k) beside it, so the node's current at any t is J +
+//         DJ*t - TJ and its voltage that over G. A model that does not
+//         declare them drives neither (a held line) and is a holding reader.
+//
+//         PWL_DRV = 1 is passed to an instance only when every block on each
+//         two-way node it drives reads that node as a line (declares the
+//         companions); with any holding reader on the node its drive stays
+//         held (PWL_DRV = 0), today's contract. Each node's line below lists
+//         its slope-aware and holding blocks.
+//
+//         This file's own <net>_v is the node's voltage for readers outside
+//         the models (the co-simulation harness, probes), which hold it: on a
+//         node whose drives are lines it is re-evaluated on the line whenever
+//         it could have moved by V_HOLD_TOL (0.0033 V, TOL_HOLD of the supply
+//         span; 0 turns the refresh off), so a holding reader still sees the
+//         node within the tolerance it saw before.
+//
+// NOTE 4. A net measured two-way where no block has a Norton pin on it stays
 //         a voltage: its one driver publishes the voltage and the readers
 //         take it, as in legacy. The measured loading is reported in the run
 //         log and result.json (`nets`), not modelled; a model with a Norton
 //         pin on the net is what would carry it.
 //
-// NOTE 4. THE DECK'S DECLARED SUPPLY NOISE, carried rather than dropped. A
+// NOTE 5. THE DECK'S DECLARED SUPPLY NOISE, carried rather than dropped. A
 //         source written `DC 3.3 trnoise(...)` is a noisy rail; a composition
 //         that made it a constant would remove a disturbance the design asked
 //         for, and every check downstream would agree about a circuit nobody
-//         ships. A transient of this deck put that source at 12.01 ps rms of
+//         ships. A transient of this deck put that source at 10.91 ps rms of
 //         period jitter.
 //
 //         White noise is a sample-and-hold at the source's own interval,

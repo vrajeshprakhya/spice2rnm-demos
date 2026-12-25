@@ -7,11 +7,12 @@ package s2r_nets_pkg;
 
   // Value of an undriven one-way net (V) (see NOTE 1)
   localparam real UNDRIVEN_V = 0.0;
+  // A one-way PWL net with more than one driver reads X: NaN (V) (see NOTE 4)
+  localparam real PWL_X = $bitstoreal(64'h7FF8000000000000);
   // Sentinel bound for unbounded Norton segment limits (V) (see NOTE 5)
   localparam real V_UNBOUNDED = 1e+30;
 
   // Report-once flags
-  bit multi_driver_reported = 1'b0;
   bit open_node_reported = 1'b0;
 
   // Piecewise-linear one-way voltage payload (see NOTE 4)
@@ -31,7 +32,7 @@ package s2r_nets_pkg;
     real v_hi;  // upper segment validity bound (V)
   } s2r_norton_t;
 
-  // Load capacitance payload (see NOTE 6)
+  // Load capacitance payload (see NOTE 7)
   typedef struct {
     real c_f;   // summed capacitance (F)
     int  n_pub; // pin publishers in the sum
@@ -46,17 +47,17 @@ package s2r_nets_pkg;
     return total;
   endfunction
 
-  // One driver's PWL voltage; a second driver is an error (see NOTE 4)
+  // One driver's PWL voltage; two or more read X (pure) (see NOTE 4)
   function automatic s2r_pwl_v_t resolve_pwl_v(input s2r_pwl_v_t drivers[]);
     s2r_pwl_v_t res;
     res.v = UNDRIVEN_V;
     res.dv = 0.0;
     res.t_ev = 0.0;
     if (drivers.size() == 0) return res;
-    if (drivers.size() > 1 && !multi_driver_reported) begin
-      multi_driver_reported = 1'b1;
-      $error("s2r_nets_pkg: %0d drivers on a one-way PWL net; it takes one",
-             drivers.size());
+    if (drivers.size() > 1) begin  // X; s2r_pwl_v_monitor reports it
+      res.v = PWL_X;
+      res.t_ev = drivers[0].t_ev;
+      return res;
     end
     res.v = drivers[0].v;
     res.dv = drivers[0].dv;
@@ -94,7 +95,7 @@ package s2r_nets_pkg;
     return tot;
   endfunction
 
-  // Sum of the load publishers (see NOTE 6)
+  // Sum of the load publishers (see NOTE 7)
   function automatic s2r_cload_t resolve_cload(input s2r_cload_t drivers[]);
     s2r_cload_t tot;
     tot.c_f = 0.0;
@@ -112,7 +113,8 @@ package s2r_nets_pkg;
   nettype real s2r_dv; // one-way voltage slope (V/s), one driver
   nettype real s2r_g with resolve_sum;     // two-way node conductance (S)
   nettype real s2r_j with resolve_sum;     // two-way node Norton current (A)
-  nettype real s2r_dj with resolve_sum;    // two-way node current slope (A/s)
+  nettype real s2r_dj with resolve_sum;    // two-way node current slope (A/s) (see NOTE 6)
+  nettype real s2r_tj with resolve_sum;    // two-way node sum of dj_k * t_pub_k (A) (see NOTE 6)
   nettype s2r_pwl_v_t s2r_pwl_v with resolve_pwl_v;   // one-way PWL voltage
   nettype s2r_norton_t s2r_norton with resolve_norton; // two-way PWL Norton node
   nettype s2r_cload_t s2r_c with resolve_cload;       // load capacitance (F, pins)
@@ -137,6 +139,13 @@ package s2r_nets_pkg;
     return dj / g;
   endfunction
 
+  // A, a two-way node's current at time t_s (s) from its current sum j (A)
+  // and its drive-slope companions dj (A/s) and tj (A) (see NOTE 6)
+  function automatic real s2r_line_j(input real j, input real dj,
+                                     input real tj, input real t_s);
+    return j + dj * t_s - tj;
+  endfunction
+
   // Evaluate one-way PWL voltage at time t_s (s) (see NOTE 4)
   function automatic real pwl_v_at(input s2r_pwl_v_t s, input real t_s);
     return s.v + s.dv * (t_s - s.t_ev);
@@ -158,7 +167,134 @@ package s2r_nets_pkg;
     return node_dv(n.g, n.dj);
   endfunction
 
+
+  // Electrical node payload: voltage, current, series resistance (see NOTE 8) (see NOTE 12)
+  typedef struct {
+    real V;  // V, voltage of the source, or of the node when resolved
+    real I;  // A, current into the node
+    real R;  // ohm, series resistance; R_OPEN for an open driver
+  } s2r_ee_t;
+
+  // ohm, resistance of an open driver (see NOTE 9)
+`ifdef S2R_EE_WREALZSTATE
+  localparam real R_OPEN = `wrealZState;
+`else
+  localparam real R_OPEN = $bitstoreal(64'h7FF0000000000000);  // +infinity
+`endif
+  // ohm, resolved R of a node on which ideal voltage sources disagree (see NOTE 10)
+  localparam real R_CONFLICT = -1.0;
+  // relative tolerance within which ideal voltage sources agree
+  localparam real V_IDEAL_REL = 1e-09;
+
+  // An open driver's resistance (see NOTE 9)
+  function automatic bit s2r_ee_is_open(input real r);
+`ifdef S2R_EE_WREALZSTATE
+    return r === `wrealZState;
+`else
+    return r == R_OPEN;
+`endif
+  endfunction
+
+  // Kirchhoff sum of the drivers' Norton equivalents (see NOTE 10)
+  function automatic s2r_ee_t res_s2r_ee(input s2r_ee_t d[]);
+    s2r_ee_t n;
+    real g, j, v_id, v_lo, v_hi, scale;
+    int  n_id;
+    g = 0.0;
+    j = 0.0;
+    n_id = 0;
+    v_id = 0.0;
+    v_lo = 0.0;
+    v_hi = 0.0;
+    foreach (d[k]) begin
+      if (s2r_ee_is_open(d[k].R)) j += d[k].I;           // ideal current source, A
+      else if (d[k].R == 0.0) begin                      // ideal voltage source, V
+        if (n_id == 0 || d[k].V < v_lo) v_lo = d[k].V;
+        if (n_id == 0 || d[k].V > v_hi) v_hi = d[k].V;
+        v_id += d[k].V;
+        n_id = n_id + 1;  // not n_id++: xezim compiles the function only without it
+      end else begin                                     // V behind R, I across R
+        g += 1.0 / d[k].R;
+        j += d[k].V / d[k].R + d[k].I;
+      end
+    end
+    if (n_id > 0) begin
+      n.V = v_id / n_id;
+      scale = (v_hi > -v_lo) ? v_hi : -v_lo;               // V, the larger magnitude
+      if (scale < 1.0) scale = 1.0;
+      n.R = (v_hi - v_lo > V_IDEAL_REL * scale) ? R_CONFLICT : 0.0;
+      n.I = j - g * n.V;
+    end else if (g > 0.0) begin
+      n.V = j / g;
+      n.R = 1.0 / g;
+      n.I = j;
+    end else begin
+      n.V = 0.0;
+      n.R = R_OPEN;
+      n.I = j;
+    end
+    return n;
+  endfunction
+
+  nettype s2r_ee_t s2r_ee with res_s2r_ee;  // electrical node (V, A, ohm) (see NOTE 8)
+
+  // The driver for a local linearization: g (S), j (A) (see NOTE 11)
+  function automatic s2r_ee_t s2r_ee_drive(input real g, input real j);
+    s2r_ee_t s;
+    if (g > 0.0) begin s.V = j / g; s.I = 0.0; s.R = 1.0 / g; end
+    else begin s.V = 0.0; s.I = j; s.R = R_OPEN; end
+    return s;
+  endfunction
+
+  // S, Norton conductance of a resistance r (ohm): 0 for R_OPEN or r <= 0
+  function automatic real s2r_ee_g(input real r);
+    if (s2r_ee_is_open(r) || r <= 0.0) return 0.0;
+    return 1.0 / r;
+  endfunction
+
+  // A, Norton short-circuit current of a driver {v, i, r}: v/r + i, or i for R_OPEN
+  function automatic real s2r_ee_j(input real v, input real i, input real r);
+    if (s2r_ee_is_open(r) || r <= 0.0) return i;
+    return v / r + i;
+  endfunction
+
+  // S, conductance of the node of resistance r without one block's own drive of resistance own_r (see NOTE 11)
+  function automatic real s2r_ee_rest_g(input real r, input real own_r);
+    real g, g_node;
+    if (r == 0.0 || r == R_CONFLICT) return 0.0;          // held by an ideal source
+    g_node = s2r_ee_g(r);
+    g = g_node - s2r_ee_g(own_r);
+    if (g <= 1.0e-14 * (g_node + 1.0e-300)) g = 0.0;     // rounding of the sum
+    return g;
+  endfunction
+
+  // A, short-circuit current of the node {i, r} without one block's own drive {own_v, own_i, own_r}
+  function automatic real s2r_ee_rest_j(input real i, input real r,
+                                        input real own_v, input real own_i, input real own_r);
+    if (r == 0.0 || r == R_CONFLICT) return (own_r != 0.0) ? i : 0.0;  // held by an ideal source
+    return i - s2r_ee_j(own_v, own_i, own_r);
+  endfunction
+
+  // Drive slope beside the node (s2r_nets_pkg's drive_line NOTE): the companions
+  // dj (A/s) and tj (A) apply only while no ideal source holds the node.
+  // A, the node's short-circuit current {i, r} at time t_s (s)
+  function automatic real s2r_ee_line_j(input real i, input real r, input real dj,
+                                        input real tj, input real t_s);
+    if (r == 0.0 || r == R_CONFLICT) return i;            // held by an ideal source
+    return i + dj * t_s - tj;
+  endfunction
+  // V, the node's voltage {v, i, r} at time t_s (s): v where an ideal source holds
+  // it or every driver is open (the caller holds its last value), else J(t) * R
+  function automatic real s2r_ee_line_v(input real v, input real i, input real r,
+                                        input real dj, input real tj, input real t_s);
+    if (r == 0.0 || r == R_CONFLICT || s2r_ee_is_open(r)) return v;
+    return (i + dj * t_s - tj) * r;
+  endfunction
+
 endpackage
+
+// xezim compiles the s2r_ee resolver only when the package is imported (see NOTE 13)
+import s2r_nets_pkg::*;
 
 // NOTES
 //
@@ -196,7 +332,12 @@ endpackage
 //         dV/dt (V/s) held until the next event. Setting dv = 0 represents a
 //         piecewise-constant signal identical to s2r_v, so consumers ignoring
 //         dv behave identically to legacy models when every producer drives
-//         dv = 0.
+//         dv = 0. It takes one driver: with more than one, the net resolves
+//         to PWL_X (v = NaN, dv = 0), the way a wreal with conflicting
+//         drivers reads X, and s2r_pwl_v_monitor (its own file,
+//         s2r_pwl_v_monitor.sv) placed on the net reports it once. The
+//         resolver itself stays pure (no flag, no message), so a simulator
+//         may call it as often or as rarely as it likes.
 //
 // NOTE 5. Piecewise-linear two-way Norton node (s2r_norton_t). Each driver
 //         supplies conductance g (S), short-circuit current j (A) at its
@@ -213,7 +354,32 @@ endpackage
 //         = 0, the sum reduces identically to (sum g_k, sum j_k) regardless
 //         of t_ev.
 //
-// NOTE 6. Load capacitance (s2r_cload_t). Every model that loads a net drives
+// NOTE 6. Drive slope: a two-way node's current as a line. Beside the node's
+//         existing current sum J_pub (n_j under udn, the resolved I of the
+//         s2r_ee net under ee), which keeps its meaning, two summing
+//         companions carry each driver's slope: n_dj (s2r_dj, A/s) sums dj_k,
+//         the slope of driver k's Norton current since its last publish, and
+//         n_tj (s2r_tj, A) sums dj_k * t_pub_k, t_pub_k (s) being when driver
+//         k published. Driver k's current at time t is j_k(t_pub_k) + dj_k*(t
+//         - t_pub_k), so the node's total is J(t) = J_pub + DJ*t - TJ
+//         (s2r_line_j) and its voltage J(t)/G, the conductance G being held
+//         piecewise constant per event as before.
+//
+//         Compatibility. A driver that drives neither companion contributes 0
+//         to both, which is exactly a held line (dj = 0); a reader that
+//         ignores them reads J_pub, the sum at each driver's last publish, as
+//         before. Undriven companions read 0.0, so a composition that leaves
+//         them out degrades to held behaviour, never to a wrong value. Both
+//         are scalar resolve_sum nets, which xezim compiles, rather than a
+//         struct with a time-aligning resolver (s2r_norton), which it
+//         resolves member by member.
+//
+//         Precision. TJ and DJ*t cancel, so J(t) carries a rounding error of
+//         about 1e-16 * |DJ| * t: for a 2e3 A/s slope at t = 1 s that is
+//         about 2e-13 A, far below any publish tolerance (test_nets_pkg
+//         checks it at t = 1 s).
+//
+// NOTE 7. Load capacitance (s2r_cload_t). Every model that loads a net drives
 //         c_f, its own input-pin capacitance in F, measured in ngspice, with
 //         n_pub = 1. The parent composition drives the part of the node no
 //         model publishes (explicit capacitors, wire, the channel-off
@@ -233,3 +399,124 @@ endpackage
 //         at time zero and on a change of fan-out, so the struct's cost is
 //         paid about once per net, and one net keeps the count and the sum
 //         from ever being read out of step.
+//
+// NOTE 8. Electrical node, one net per node (s2r_ee). It follows the
+//         conventions Cadence publishes for its EEnet package: a struct of
+//         three reals in the order V (V), I (A), R (ohm), driven with a
+//         continuous assignment and resolved by summing each driver's Norton
+//         equivalent. A reader reads net.V. The struct, the resolution and
+//         every helper here are written from that public description only (A.
+//         Caicedo, S. Fritz, "Enabling Digital Mixed-Signal Verification of
+//         Loading Effects in Power Regulation using SystemVerilog User-
+//         Defined Nettype", DVCon Europe 2019; J. Brennan, T. Ziller, K.
+//         Fotouhi, A. Osman, "The How To's of Advanced Mixed-Signal
+//         Verification", DVCon), so no Cadence file or license is needed.
+//
+//         Driving. V and R with I = 0: a voltage source behind a series
+//         resistance. I and R with V = 0: a current source with a parallel
+//         resistance (into the node is positive). V with R = 0: an ideal
+//         voltage source. I with R = R_OPEN: an ideal current source. A block
+//         that is off drives {0, 0, R_OPEN}. Both V and I with a finite R
+//         drive their sum, V/R + I.
+//
+//         Units: V in volts, I in amperes into the node, R in ohms.
+//
+// NOTE 9. R_OPEN, an open driver's resistance, is real +infinity, made with
+//         $bitstoreal because the standard does not define a real division by
+//         zero. Measured on xezim: +infinity passes a real parameter, a port
+//         and the resolution function bit for bit, compares equal to itself,
+//         and 1.0 / R_OPEN is 0. EEnet marks an open driver with Cadence's
+//         wrealZState instead; compiled with +define+S2R_EE_WREALZSTATE,
+//         R_OPEN is `wrealZState and s2r_ee_is_open compares with ===, so a
+//         generated model drives an EEnet node correctly.
+//
+// NOTE 10. res_s2r_ee. Each driver becomes its Norton equivalent: G = 1/R and
+//          J = V/R + I for a finite R > 0; G = 0 and J = I for R = R_OPEN; an
+//          ideal voltage source V for R = 0, whose I is not used. The node's
+//          G and J are the sums.
+//
+//          The resolved struct is the node's own equivalent, which the public
+//          description of EEnet does not define; the choice made here: with
+//          no ideal source, V = J/G, R = 1/G and I = J, the node's short-
+//          circuit current, so V = I * R and a block can take its own share
+//          back out exactly (s2r_ee_rest_g, s2r_ee_rest_j). With every driver
+//          open (G = 0, no ideal source) the voltage is undefined: V = 0, R =
+//          R_OPEN, I = J (the sum of any ideal currents). With ideal sources
+//          that agree, V is theirs, R = 0, and I = J - G*V, the current the
+//          rest of the node pushes into them.
+//
+//          Ideal voltage sources V1..Vn conflict when max(V) - min(V) > 1e-09
+//          * max(|max(V)|, |min(V)|, 1 V): 1 nV near 0 V, 3.3 nV at 3.3 V. A
+//          conflict is a short between two voltages: V is their mean and R =
+//          R_CONFLICT (-1 ohm), which no driver can drive, so the node's
+//          monitor can report it.
+//
+//          The function is pure: no message, no package state. A resolution
+//          function sees only its drivers, so it cannot name the node;
+//          s2r_ee_monitor, placed beside each node by the composition, does
+//          (an error on a conflict, a warning once when every driver is
+//          open), and each reader holds its own last voltage while the node
+//          is open.
+//
+// NOTE 11. Helpers. s2r_ee_drive(g, j) is the struct a block drives for its
+//          local linearization: g (S) its output conductance and j (A) its
+//          short-circuit current; V = j/g behind R = 1/g, or I = j with R =
+//          R_OPEN where g = 0. s2r_ee_g(r) is the conductance of a resistance
+//          and s2r_ee_j(v, i, r) a driver's Norton current.
+//          s2r_ee_rest_g(node R, own R) and s2r_ee_rest_j(node I, R, own V,
+//          I, R) are the node seen without one block's own drive: the node's
+//          G (S) and J (A) less the block's. They are exact while no ideal
+//          source is on the node; on a node held by an ideal source they give
+//          G = 0 and J = the node's I when the block is not that source, and
+//          G = 0, J = 0 when it is. EEnet models get this from Cadence's
+//          $cged, which xezim and the standard do not have.
+//
+//          Every helper takes the struct's fields as reals rather than the
+//          struct, and none has an inout argument: measured on xezim, a
+//          function with a struct or inout argument runs in the interpreter
+//          (about 5 us a call against 0.1 us), and a model calls these on
+//          every event. They also return reals, not the struct: a model that
+//          assigns a returned struct to a variable runs that statement in
+//          xezim's interpreter (42 us a call in lpf2's UVM-MS run). For the
+//          same reason a reader holds the node's voltage itself while the
+//          node is open: `if (!s2r_ee_is_open(n.R)) v_held = n.V;`.
+//
+// NOTE 12. Where this net differs from EEnet as Cadence describes it in
+//          public.
+//
+//          1. Names: s2r_ee_t, s2r_ee and res_s2r_ee, not EEstruct, EEnet and
+//          res_EE; the field names and their order (V, I, R) are EEnet's.
+//
+//          2. Open driver: R_OPEN is real +infinity, a value of the
+//          standard's 64-bit real (IEEE 754); EEnet uses Cadence's
+//          wrealZState, which R_OPEN becomes under
+//          +define+S2R_EE_WREALZSTATE.
+//
+//          3. Diagnostics: res_s2r_ee is pure and reports nothing; a per-node
+//          s2r_ee_monitor, placed by the composition, reports a short between
+//          ideal sources and a node with every driver open. The public
+//          sources do not say where EEnet reports either.
+//
+//          4. Open node: each reader holds its own last voltage while every
+//          driver is open; the public sources do not describe EEnet's open
+//          node.
+//
+//          5. This node without me: s2r_ee_rest_g and s2r_ee_rest_j, given
+//          the block's own drive, in place of Cadence's $cged, which xezim
+//          and the standard do not have.
+//
+//          6. The resolved I and R: the node's Norton equivalent (I = its
+//          short-circuit current, R = 1/G, so V = I * R); the public sources
+//          do not define them. Conflicting ideal sources resolve to their
+//          mean with R = R_CONFLICT.
+//
+//          7. No connect modules to an electrical (Verilog-AMS) net: the
+//          generated designs are digital-simulator only.
+//
+// NOTE 13. The package is imported into the compilation unit. xezim compiles
+//          res_s2r_ee to bytecode only when some scope imports s2r_nets_pkg;
+//          without the import it runs every resolution of an s2r_ee net in
+//          its interpreter (measured: 731 us against 3.6 us per update on a
+//          two-driver node). The import adds no declaration: a name declared
+//          in a module still takes precedence, and a simulator that compiles
+//          each file as its own unit ignores it.

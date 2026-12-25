@@ -1,5 +1,5 @@
-inv1                   PASS  metric=rms_voltage  rms=0.01615511099788958  max=0.9985281067553593  threshold=0.15
-inv2                   PASS  metric=rms_voltage  rms=0.025855296159348052  max=0.9990090974358179  threshold=0.15
+inv1                   PASS  metric=timing  duty_error=0.007pp  threshold=0.500pp  rise_mean=+4.77ps worst=+8.53ps  fall_mean=+5.57ps worst=+9.44ps  (rms 0.05749 against 0.15, reported not judged)
+inv2                   PASS  metric=timing  duty_error=0.088pp  threshold=0.500pp  rise_mean=+8.25ps worst=+13.76ps  fall_mean=+6.50ps worst=+11.99ps  (rms 0.05677 against 0.15, reported not judged)
 ro_vco                 PASS  metric=frequency_at_control  worst_in_band=0.02286%  threshold=2.0%  (whole range 4.987%, reported not judged)
 cpump                  PASS  metric=current_at_state_and_voltage  worst=0.5487%  threshold=2.0%  at state 00
-lpfilt                 PASS  metric=voltage_from_injected_current  worst=0.09582%  threshold=2.0%
+lpfilt                 PASS  metric=voltage_from_injected_current  worst=0.0007276%  threshold=2.0%

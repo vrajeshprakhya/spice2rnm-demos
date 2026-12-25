@@ -78,5 +78,27 @@ check("in_val and out_val stay plain reals for the testbench",
 check("instance wires the pairs",
       ".in_val_g(in_val_g), .in_val_j(in_val_j), .out_val_g(out_val_g), .out_val_j(out_val_j)" in txt, txt)
 
+# --nets ee (spice2rnm's default since #153): one electrical net per port,
+# wired as spice2rnm's own tb_equiv.sv wires it.
+EE = """module rc_lpf2_rnm #(
+  parameter real DT    = 5e-10
+) (
+  inout  s2r_nets_pkg::s2r_ee in_val,  // electrical node at port vin (V, A, ohm)
+  inout  s2r_nets_pkg::s2r_ee out_val   // electrical node at port vout (V, A, ohm)
+);
+endmodule
+"""
+print("ee electrical-net model")
+check("ee", mc.is_ee(EE) and not mc.is_norton(EE) and not mc.is_ee(NORTON) and not mc.is_ee(TF))
+check("DT in seconds", mc.tstep_seconds(EE) == 5e-10)
+txt = "\n".join(mc.dut_lines("rc_lpf2_rnm", EE))
+check("input: a source behind 1/G_TB_IN",
+      "assign in_val_n = '{V: in_val, I: 0.0, R: 1.0 / G_TB_IN};" in txt, txt)
+check("output: V read while the node is not open",
+      "if (!s2r_nets_pkg::s2r_ee_is_open(out_val_n.R)) out_val = out_val_n.V;" in txt, txt)
+check("in_val and out_val stay plain reals for the testbench",
+      "  real in_val = 0.0;" in txt and "  real out_val = 0.0;" in txt, txt)
+check("instance wires the nets", "rc_lpf2_rnm dut(.in_val(in_val_n), .out_val(out_val_n));" in txt, txt)
+
 print("RESULT: %s" % ("PASS" if not FAILS else "FAIL (%d)" % len(FAILS)))
 sys.exit(1 if FAILS else 0)

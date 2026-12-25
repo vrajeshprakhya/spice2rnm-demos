@@ -7,8 +7,7 @@
 module inv1_bridge import s2r_nets_pkg::*; (
   inout interconnect lsel,     // DUT instance sensed
   inout interconnect d0,
-  inout interconnect s0,
-  inout interconnect s1
+  inout interconnect s0
 );
 
   import uvm_pkg::*;
@@ -34,7 +33,9 @@ module inv1_bridge import s2r_nets_pkg::*; (
     virtual function real get_result(input int k); return core.result(k); endfunction
     virtual function bit  get_flag(input int k);
       case (k)
-        0: return top.u_dut.u_rnm_0.domain_reported;
+        0: return top.u_dut.u_rnm_2.domain_reported;
+        1: return top.u_dut.u_rnm_2.slew_reported;
+        2: return top.u_dut.u_rnm_5.load_clamp_reported;
         default: return 1'b0;
       endcase
     endfunction
@@ -50,8 +51,7 @@ module inv1_bridge import s2r_nets_pkg::*; (
   inv1_bridge_core core (
     .lsel (lsel),
     .d0 (d0),
-    .s0 (s0),
-    .s1 (s1)
+    .s0 (s0)
   );
 
   always begin

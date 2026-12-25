@@ -1,5 +1,5 @@
 `timescale 1ps/1fs
-// bus6: 12-port S-parameter model (exact PWL recursive convolution on pole-residue form (see NOTE 2); nets s2r_nets_pkg::s2r_g/s2r_j).
+// bus6: 12-port S-parameter model (exact PWL recursive convolution on pole-residue form (see NOTE 2); nets s2r_nets_pkg::s2r_ee).
 // Time: Norton relaxation coupling step TSTEP = 5 ps (coupling choice) (see NOTE 1).
 // source: bus6.s12p (sha256 1ea1d69405bb4032c33e30309cdf2a4337f642b42051e45eba9fe969f6a2ed98)
 // model p1 = file port 1
@@ -16,47 +16,35 @@
 // model p12 = file port 12
 // verdict, rules 1-4: PASS
 // through delay 0.154 ns; 0 Hz point from physics
-// nets: s2r_nets_pkg::s2r_g/s2r_j, from ~/s2r_runs/bus12_sparams/fit/touchstone/s2r_nets_pkg.sv; compile that file first, then s2r_nport_terms.sv for the terminations
+// nets: s2r_nets_pkg::s2r_ee, from ~/s2r_runs/bus12_sparams/fit/touchstone/s2r_nets_pkg.sv; compile that file first, then s2r_nport_terms.sv for the terminations
 module bus6 #(
   parameter real Z = 50.0,       // ohm, reference port impedance
   parameter real TSTEP = 5     // ps, Norton relaxation coupling step (see NOTE 1)
-) (inout s2r_nets_pkg::s2r_g p1_g, inout s2r_nets_pkg::s2r_j p1_j, inout s2r_nets_pkg::s2r_g p2_g, inout s2r_nets_pkg::s2r_j p2_j, inout s2r_nets_pkg::s2r_g p3_g, inout s2r_nets_pkg::s2r_j p3_j, inout s2r_nets_pkg::s2r_g p4_g, inout s2r_nets_pkg::s2r_j p4_j, inout s2r_nets_pkg::s2r_g p5_g, inout s2r_nets_pkg::s2r_j p5_j, inout s2r_nets_pkg::s2r_g p6_g, inout s2r_nets_pkg::s2r_j p6_j, inout s2r_nets_pkg::s2r_g p7_g, inout s2r_nets_pkg::s2r_j p7_j, inout s2r_nets_pkg::s2r_g p8_g, inout s2r_nets_pkg::s2r_j p8_j, inout s2r_nets_pkg::s2r_g p9_g, inout s2r_nets_pkg::s2r_j p9_j, inout s2r_nets_pkg::s2r_g p10_g, inout s2r_nets_pkg::s2r_j p10_j, inout s2r_nets_pkg::s2r_g p11_g, inout s2r_nets_pkg::s2r_j p11_j, inout s2r_nets_pkg::s2r_g p12_g, inout s2r_nets_pkg::s2r_j p12_j);
-  real p1_dg, p1_dj;
-  assign p1_g = p1_dg;
-  assign p1_j = p1_dj;
-  real p2_dg, p2_dj;
-  assign p2_g = p2_dg;
-  assign p2_j = p2_dj;
-  real p3_dg, p3_dj;
-  assign p3_g = p3_dg;
-  assign p3_j = p3_dj;
-  real p4_dg, p4_dj;
-  assign p4_g = p4_dg;
-  assign p4_j = p4_dj;
-  real p5_dg, p5_dj;
-  assign p5_g = p5_dg;
-  assign p5_j = p5_dj;
-  real p6_dg, p6_dj;
-  assign p6_g = p6_dg;
-  assign p6_j = p6_dj;
-  real p7_dg, p7_dj;
-  assign p7_g = p7_dg;
-  assign p7_j = p7_dj;
-  real p8_dg, p8_dj;
-  assign p8_g = p8_dg;
-  assign p8_j = p8_dj;
-  real p9_dg, p9_dj;
-  assign p9_g = p9_dg;
-  assign p9_j = p9_dj;
-  real p10_dg, p10_dj;
-  assign p10_g = p10_dg;
-  assign p10_j = p10_dj;
-  real p11_dg, p11_dj;
-  assign p11_g = p11_dg;
-  assign p11_j = p11_dj;
-  real p12_dg, p12_dj;
-  assign p12_g = p12_dg;
-  assign p12_j = p12_dj;
+) (inout s2r_nets_pkg::s2r_ee p1, inout s2r_nets_pkg::s2r_ee p2, inout s2r_nets_pkg::s2r_ee p3, inout s2r_nets_pkg::s2r_ee p4, inout s2r_nets_pkg::s2r_ee p5, inout s2r_nets_pkg::s2r_ee p6, inout s2r_nets_pkg::s2r_ee p7, inout s2r_nets_pkg::s2r_ee p8, inout s2r_nets_pkg::s2r_ee p9, inout s2r_nets_pkg::s2r_ee p10, inout s2r_nets_pkg::s2r_ee p11, inout s2r_nets_pkg::s2r_ee p12);
+  real p1_dg, p1_dj;  // S, A: this part's own Norton drive
+  assign p1 = s2r_nets_pkg::s2r_ee_drive(p1_dg, p1_dj);  // V behind R, or I with R open
+  real p2_dg, p2_dj;  // S, A: this part's own Norton drive
+  assign p2 = s2r_nets_pkg::s2r_ee_drive(p2_dg, p2_dj);  // V behind R, or I with R open
+  real p3_dg, p3_dj;  // S, A: this part's own Norton drive
+  assign p3 = s2r_nets_pkg::s2r_ee_drive(p3_dg, p3_dj);  // V behind R, or I with R open
+  real p4_dg, p4_dj;  // S, A: this part's own Norton drive
+  assign p4 = s2r_nets_pkg::s2r_ee_drive(p4_dg, p4_dj);  // V behind R, or I with R open
+  real p5_dg, p5_dj;  // S, A: this part's own Norton drive
+  assign p5 = s2r_nets_pkg::s2r_ee_drive(p5_dg, p5_dj);  // V behind R, or I with R open
+  real p6_dg, p6_dj;  // S, A: this part's own Norton drive
+  assign p6 = s2r_nets_pkg::s2r_ee_drive(p6_dg, p6_dj);  // V behind R, or I with R open
+  real p7_dg, p7_dj;  // S, A: this part's own Norton drive
+  assign p7 = s2r_nets_pkg::s2r_ee_drive(p7_dg, p7_dj);  // V behind R, or I with R open
+  real p8_dg, p8_dj;  // S, A: this part's own Norton drive
+  assign p8 = s2r_nets_pkg::s2r_ee_drive(p8_dg, p8_dj);  // V behind R, or I with R open
+  real p9_dg, p9_dj;  // S, A: this part's own Norton drive
+  assign p9 = s2r_nets_pkg::s2r_ee_drive(p9_dg, p9_dj);  // V behind R, or I with R open
+  real p10_dg, p10_dj;  // S, A: this part's own Norton drive
+  assign p10 = s2r_nets_pkg::s2r_ee_drive(p10_dg, p10_dj);  // V behind R, or I with R open
+  real p11_dg, p11_dj;  // S, A: this part's own Norton drive
+  assign p11 = s2r_nets_pkg::s2r_ee_drive(p11_dg, p11_dj);  // V behind R, or I with R open
+  real p12_dg, p12_dj;  // S, A: this part's own Norton drive
+  assign p12 = s2r_nets_pkg::s2r_ee_drive(p12_dg, p12_dj);  // V behind R, or I with R open
   integer n, k, quiet_n;
   real h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, ap0, ap1, ap2, ap3, ap4, ap5, ap6, ap7, ap8, ap9, ap10, ap11, hp0, hp1, hp2, hp3, hp4, hp5, hp6, hp7, hp8, hp9, hp10, hp11, tmp, dw;
   bit step_quiet;
@@ -553,7 +541,7 @@ module bus6 #(
     ph = 1'b0;
     step_tick <= #(TSTEP/2.0) ~step_tick;
   end
-  always @(p1_j or p2_j or p3_j or p4_j or p5_j or p6_j or p7_j or p8_j or p9_j or p10_j or p11_j or p12_j or p1_g or p2_g or p3_g or p4_g or p5_g or p6_g or p7_g or p8_g or p9_g or p10_g or p11_g or p12_g) begin
+  always @(p1.V or p1.I or p1.R or p2.V or p2.I or p2.R or p3.V or p3.I or p3.R or p4.V or p4.I or p4.R or p5.V or p5.I or p5.R or p6.V or p6.I or p6.R or p7.V or p7.I or p7.R or p8.V or p8.I or p8.R or p9.V or p9.I or p9.R or p10.V or p10.I or p10.R or p11.V or p11.I or p11.R or p12.V or p12.I or p12.R) begin
     if (!step_active) begin
       step_active = 1'b1;
       quiet_n = 0;
@@ -605,40 +593,40 @@ module bus6 #(
       step_tick <= #(TSTEP/2.0) ~step_tick;
     end else begin
       step_quiet = 1'b1;
-      a0 = ((p1_j/p1_g) - h0)/(1.0+dR0_0);
+      a0 = (p1.V - h0)/(1.0+dR0_0);
       dw = a0 - ap0; if (dw > 1.0e-11 || dw < -1.0e-11) step_quiet = 1'b0; ap0 = a0;
       dw = h0 - hp0; if (dw > 1.0e-11 || dw < -1.0e-11) step_quiet = 1'b0; hp0 = h0;
-      a1 = ((p2_j/p2_g) - h1)/(1.0+dR1_1);
+      a1 = (p2.V - h1)/(1.0+dR1_1);
       dw = a1 - ap1; if (dw > 1.0e-11 || dw < -1.0e-11) step_quiet = 1'b0; ap1 = a1;
       dw = h1 - hp1; if (dw > 1.0e-11 || dw < -1.0e-11) step_quiet = 1'b0; hp1 = h1;
-      a2 = ((p3_j/p3_g) - h2)/(1.0+dR2_2);
+      a2 = (p3.V - h2)/(1.0+dR2_2);
       dw = a2 - ap2; if (dw > 1.0e-11 || dw < -1.0e-11) step_quiet = 1'b0; ap2 = a2;
       dw = h2 - hp2; if (dw > 1.0e-11 || dw < -1.0e-11) step_quiet = 1'b0; hp2 = h2;
-      a3 = ((p4_j/p4_g) - h3)/(1.0+dR3_3);
+      a3 = (p4.V - h3)/(1.0+dR3_3);
       dw = a3 - ap3; if (dw > 1.0e-11 || dw < -1.0e-11) step_quiet = 1'b0; ap3 = a3;
       dw = h3 - hp3; if (dw > 1.0e-11 || dw < -1.0e-11) step_quiet = 1'b0; hp3 = h3;
-      a4 = ((p5_j/p5_g) - h4)/(1.0+dR4_4);
+      a4 = (p5.V - h4)/(1.0+dR4_4);
       dw = a4 - ap4; if (dw > 1.0e-11 || dw < -1.0e-11) step_quiet = 1'b0; ap4 = a4;
       dw = h4 - hp4; if (dw > 1.0e-11 || dw < -1.0e-11) step_quiet = 1'b0; hp4 = h4;
-      a5 = ((p6_j/p6_g) - h5)/(1.0+dR5_5);
+      a5 = (p6.V - h5)/(1.0+dR5_5);
       dw = a5 - ap5; if (dw > 1.0e-11 || dw < -1.0e-11) step_quiet = 1'b0; ap5 = a5;
       dw = h5 - hp5; if (dw > 1.0e-11 || dw < -1.0e-11) step_quiet = 1'b0; hp5 = h5;
-      a6 = ((p7_j/p7_g) - h6)/(1.0+dR6_6);
+      a6 = (p7.V - h6)/(1.0+dR6_6);
       dw = a6 - ap6; if (dw > 1.0e-11 || dw < -1.0e-11) step_quiet = 1'b0; ap6 = a6;
       dw = h6 - hp6; if (dw > 1.0e-11 || dw < -1.0e-11) step_quiet = 1'b0; hp6 = h6;
-      a7 = ((p8_j/p8_g) - h7)/(1.0+dR7_7);
+      a7 = (p8.V - h7)/(1.0+dR7_7);
       dw = a7 - ap7; if (dw > 1.0e-11 || dw < -1.0e-11) step_quiet = 1'b0; ap7 = a7;
       dw = h7 - hp7; if (dw > 1.0e-11 || dw < -1.0e-11) step_quiet = 1'b0; hp7 = h7;
-      a8 = ((p9_j/p9_g) - h8)/(1.0+dR8_8);
+      a8 = (p9.V - h8)/(1.0+dR8_8);
       dw = a8 - ap8; if (dw > 1.0e-11 || dw < -1.0e-11) step_quiet = 1'b0; ap8 = a8;
       dw = h8 - hp8; if (dw > 1.0e-11 || dw < -1.0e-11) step_quiet = 1'b0; hp8 = h8;
-      a9 = ((p10_j/p10_g) - h9)/(1.0+dR9_9);
+      a9 = (p10.V - h9)/(1.0+dR9_9);
       dw = a9 - ap9; if (dw > 1.0e-11 || dw < -1.0e-11) step_quiet = 1'b0; ap9 = a9;
       dw = h9 - hp9; if (dw > 1.0e-11 || dw < -1.0e-11) step_quiet = 1'b0; hp9 = h9;
-      a10 = ((p11_j/p11_g) - h10)/(1.0+dR10_10);
+      a10 = (p11.V - h10)/(1.0+dR10_10);
       dw = a10 - ap10; if (dw > 1.0e-11 || dw < -1.0e-11) step_quiet = 1'b0; ap10 = a10;
       dw = h10 - hp10; if (dw > 1.0e-11 || dw < -1.0e-11) step_quiet = 1'b0; hp10 = h10;
-      a11 = ((p12_j/p12_g) - h11)/(1.0+dR11_11);
+      a11 = (p12.V - h11)/(1.0+dR11_11);
       dw = a11 - ap11; if (dw > 1.0e-11 || dw < -1.0e-11) step_quiet = 1'b0; ap11 = a11;
       dw = h11 - hp11; if (dw > 1.0e-11 || dw < -1.0e-11) step_quiet = 1'b0; hp11 = h11;
       s0_1 = dX0_1*a1;  s1_0 = dX0_1*a0;

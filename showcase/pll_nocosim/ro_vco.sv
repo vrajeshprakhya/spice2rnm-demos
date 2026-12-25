@@ -315,11 +315,13 @@ module ro_vco #(
   bit domain_reported = 1'b0;
 
   always @(cont_v) begin : domain_check
-    a_input_domain: assert (cont_v >= DOMAIN_LO - DOMAIN_EPS && cont_v <= DOMAIN_HI + DOMAIN_EPS)
-    else if (!domain_reported) begin
-      domain_reported = 1'b1;
-      $warning("%m: input %0.6g V is outside the characterized range %0.6g..%0.6g V. the table clamps at its measured end points, so this model keeps running and returns the endpoint value -- it is not extrapolating, and it is no longer evidence. Reported once.",
-               cont_v, DOMAIN_LO, DOMAIN_HI);
+    if (!domain_reported && ((cont_v >= DOMAIN_LO - DOMAIN_EPS && cont_v <= DOMAIN_HI + DOMAIN_EPS) !== 1'b1)) begin
+      a_input_domain: assert (cont_v >= DOMAIN_LO - DOMAIN_EPS && cont_v <= DOMAIN_HI + DOMAIN_EPS)
+      else begin
+        domain_reported = 1'b1;
+        $warning("%m: input %0.6g V is outside the characterized range %0.6g..%0.6g V. the table clamps at its measured end points, so this model keeps running and returns the endpoint value -- it is not extrapolating, and it is no longer evidence. Reported once.",
+                 cont_v, DOMAIN_LO, DOMAIN_HI);
+      end
     end
   end
 
@@ -327,10 +329,12 @@ module ro_vco #(
 
   always @(cont_v) begin : input_health
     // NaN is the one value that is not equal to itself.
-    a_input_finite: assert (cont_v == cont_v)
-    else if (!in_nan_reported) begin
-      in_nan_reported = 1'b1;
-      $error("%m: control input is NaN -- whatever drives this model diverged. Reported once.");
+    if (!in_nan_reported && ((cont_v == cont_v) !== 1'b1)) begin
+      a_input_finite: assert (cont_v == cont_v)
+      else begin
+        in_nan_reported = 1'b1;
+        $error("%m: control input is NaN -- whatever drives this model diverged. Reported once.");
+      end
     end
   end
 `endif

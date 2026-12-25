@@ -35,8 +35,9 @@
 module cpump (
   input  logic  pupb,
   input  logic  pdn,
-  inout  s2r_nets_pkg::s2r_g   dra_g,
-  inout  s2r_nets_pkg::s2r_j   dra_j,
+  inout  s2r_nets_pkg::s2r_ee   dra,
+  inout  s2r_nets_pkg::s2r_dj  dra_dj,  // A/s, sum of the drivers' current slopes
+  inout  s2r_nets_pkg::s2r_tj  dra_tj,  // A, sum of dj_k * t_pub_k
   input  s2r_nets_pkg::s2r_v   dd_v   // unused: the measured characteristic is one I(V) table per control state; no dependence on this pin was characterised
 );
 
@@ -47,21 +48,36 @@ module cpump (
   logic [1:0] ctl;
   assign ctl = {pupb, pdn};
 
-  // Norton two-way port drivers: this cell stamps its local
-  // linearization (g, j = i + g*v) onto the resolved summing nets.
-  localparam real EPS_G = 1.0e-12;
-  localparam real EPS_J = 1.0e-12;
-  localparam int  MAX_DELTA_EVALS = 16;
-  real dra_g__d = 0.0;
-  real dra_j__d = 0.0;
-  real v_held = 0.0;
-  real i_cur = 0.0;
-  real t_pub_s = -1.0;
+  // Drive on the electrical node dra: the straight line of the measured
+  // curve at the node's present voltage, as a voltage behind a resistance.
+  localparam real EPS_G = 1.0e-12;      // relative change of the slope that redraws
+  localparam real EPS_J = 1.0e-12;      // relative change of the current that redraws
+  localparam int  MAX_DELTA_EVALS = 16; // redraws allowed in one time step
+  s2r_nets_pkg::s2r_ee_t dra__d = '{V: 0.0, I: 0.0, R: s2r_nets_pkg::R_OPEN};  // V, A, ohm driven
+  real g_line = 0.0;   // S, slope of the line last driven
+  real j_line = 0.0;   // A, its short-circuit current
+  real v_held = 0.0;   // V, node voltage last read
+  real i_cur = 0.0;    // A, current into the node at v_held
+  real t_pub_s = -1.0; // s, time of the last redraw
   int  delta_evals = 0;
   bit  primed = 1'b0;
   bit  pub_flush = 1'b0;
-  assign dra_g = dra_g__d;
-  assign dra_j = dra_j__d;
+  assign dra = dra__d;
+
+  // DRIVE SLOPE, phase 1 (DRIVE_SLOPE_DESIGN section 4). The node is read as
+  // the line V(t) = (J + DJ*t - TJ) / G through its companions dra_dj (A/s)
+  // and dra_tj (A), so a neighbour publishing its drive as a line need not
+  // wake this block on every move. This block drives no slope (a held
+  // line). Its table is piecewise linear, so its tangent is exact inside a
+  // segment: it wakes itself 1 fs after V(t) leaves the segment (relin_tick).
+  bit  relin_tick = 1'b0;   // wakes the block where the node leaves its segment
+  real t_relin_due = -1.0;  // s, the wake armed last
+  int  n_cp_wakes = 0;      // drive-block wakes
+  int  n_cp_pubs = 0;       // line redraws
+  int  n_relin = 0;         // segment-exit wakes armed
+  int  max_delta = 0;       // most redraws at one instant
+  final $display("[spice2rnm] %m: cp_wakes=%0d cp_pubs=%0d relin_arms=%0d max_delta=%0d",
+                 n_cp_wakes, n_cp_pubs, n_relin, max_delta);
 
   localparam int NST = 4;   // 2**2 states
   localparam int NPT = 12;   // points per characteristic
@@ -200,34 +216,62 @@ module cpump (
     return VT[s][seg_of(s, v) + 1];
   endfunction
 
-  always @(ctl or dra_g or dra_j) begin : cp_norton
+  always @(ctl or dra.V or dra.I or dra.R or dra_dj or dra_tj or relin_tick) begin : cp_drive
     real v_now, i_now, g_now, j_now, dg, dj, t_now_s;
-    if (dra_g != 0.0 || $realtime > 0.0) begin
-      v_now = s2r_nets_pkg::node_v(dra_g, dra_j, v_held);
-      i_now = iv_of(int'(ctl), v_now);
-      g_now = gv_of(int'(ctl), v_now);
-      j_now = i_now + g_now * v_now;
+    real dv_now, vb, h_rl, t_new;  // the segment-exit wake
+    n_cp_wakes = n_cp_wakes + 1;
+    if (!s2r_nets_pkg::s2r_ee_is_open(dra.R) || $realtime > 0.0) begin
+      t_now_s = $realtime * 1.0e-15;
+      v_now = s2r_nets_pkg::s2r_ee_is_open(dra.R) ? v_held
+              : s2r_nets_pkg::s2r_ee_line_v(dra.V, dra.I, dra.R, dra_dj, dra_tj, t_now_s);  // V, the node at t (held while open)
+      dv_now = (dra.R == 0.0 || dra.R == s2r_nets_pkg::R_CONFLICT || s2r_nets_pkg::s2r_ee_is_open(dra.R)) ? 0.0
+               : dra_dj * dra.R;  // V/s, the node's slope DJ / G
+      i_now = iv_of(int'(ctl), v_now);    // A into the node at v_now
+      g_now = gv_of(int'(ctl), v_now);    // S, -dI/dV of the curve there
+      j_now = i_now + g_now * v_now;     // A, the line's short-circuit current
       v_held = v_now;
       i_cur = i_now;
-      dg = g_now - dra_g__d; if (dg < 0.0) dg = -dg;
-      dj = j_now - dra_j__d; if (dj < 0.0) dj = -dj;
+      dg = g_now - g_line; if (dg < 0.0) dg = -dg;
+      dj = j_now - j_line; if (dj < 0.0) dj = -dj;
       if (!primed
           || dg > EPS_G * ((g_now < 0.0 ? -g_now : g_now) + 1.0)
           || dj > EPS_J * ((j_now < 0.0 ? -j_now : j_now) + 1.0e-9)) begin
-        t_now_s = $realtime * 1.0e-15;
         if (primed && t_now_s == t_pub_s) begin
           delta_evals = delta_evals + 1;
+          if (delta_evals > max_delta) max_delta = delta_evals;
           if (delta_evals > MAX_DELTA_EVALS)
-            $error("cpump: zero-delay Norton loop exceeded %0d deltas at t=%g (v=%g, g=%g, j=%g)",
-                   MAX_DELTA_EVALS, t_now_s, v_now, g_now, j_now);
+            $error("cpump: zero-delay redraw loop exceeded %0d deltas at t=%g s (v=%g V, slope=%g S, i=%g A)",
+                   MAX_DELTA_EVALS, t_now_s, v_now, g_now, i_now);
         end else begin
           delta_evals = 0;
         end
-        dra_g__d = g_now;
-        dra_j__d = j_now;
+        if (g_now > 0.0)   // the line as V (V) behind R (ohm)
+          dra__d = '{V: j_now / g_now, I: 0.0, R: 1.0 / g_now};
+        else               // a flat segment: I (A) into the node, R open
+          dra__d = '{V: 0.0, I: i_now, R: s2r_nets_pkg::R_OPEN};
+        g_line = g_now;
+        j_line = j_now;
         t_pub_s = t_now_s;
         primed = 1'b1;
         pub_flush <= ~pub_flush;
+        n_cp_pubs = n_cp_pubs + 1;
+      end
+      // Wake 1 fs after V(t) leaves this segment of the table (the tangent is exact inside it)
+      h_rl = 1.0;
+      if (dv_now > 0.0) begin
+        vb = vhi_of(int'(ctl), v_now);
+        if (vb < 1.0e29) h_rl = (vb - v_now) / dv_now;
+      end else if (dv_now < 0.0) begin
+        vb = vlo_of(int'(ctl), v_now);
+        if (vb > -1.0e29) h_rl = (vb - v_now) / dv_now;
+      end
+      if (h_rl < 1.0) begin
+        t_new = t_now_s + h_rl;
+        if (t_new != t_relin_due) begin
+          t_relin_due = t_new;
+          relin_tick <= #(h_rl * 1.0e15 + 1.0) ~relin_tick;
+          n_relin = n_relin + 1;
+        end
       end
     end
   end
@@ -250,11 +294,13 @@ module cpump (
   bit domain_reported = 1'b0;
 
   always @(v_held) begin : domain_check
-    a_input_domain: assert (v_held >= DOMAIN_LO - DOMAIN_EPS && v_held <= DOMAIN_HI + DOMAIN_EPS)
-    else if (!domain_reported) begin
-      domain_reported = 1'b1;
-      $warning("%m: input %0.6g V is outside the characterized range %0.6g..%0.6g V. the table clamps at its measured end points, so this model keeps running and returns the endpoint value -- it is not extrapolating, and it is no longer evidence. Reported once.",
-               v_held, DOMAIN_LO, DOMAIN_HI);
+    if (!domain_reported && ((v_held >= DOMAIN_LO - DOMAIN_EPS && v_held <= DOMAIN_HI + DOMAIN_EPS) !== 1'b1)) begin
+      a_input_domain: assert (v_held >= DOMAIN_LO - DOMAIN_EPS && v_held <= DOMAIN_HI + DOMAIN_EPS)
+      else begin
+        domain_reported = 1'b1;
+        $warning("%m: input %0.6g V is outside the characterized range %0.6g..%0.6g V. the table clamps at its measured end points, so this model keeps running and returns the endpoint value -- it is not extrapolating, and it is no longer evidence. Reported once.",
+                 v_held, DOMAIN_LO, DOMAIN_HI);
+      end
     end
   end
 
@@ -262,10 +308,12 @@ module cpump (
 
   always @(i_cur) begin : output_health
     // NaN is the one value that is not equal to itself.
-    a_output_finite: assert (i_cur == i_cur)
-    else if (!nan_reported) begin
-      nan_reported = 1'b1;
-      $error("%m: output current is NaN -- the voltage on the driven node is not a number, so whatever integrates that node has diverged. Reported once.");
+    if (!nan_reported && ((i_cur == i_cur) !== 1'b1)) begin
+      a_output_finite: assert (i_cur == i_cur)
+      else begin
+        nan_reported = 1'b1;
+        $error("%m: output current is NaN -- the voltage on the driven node is not a number, so whatever integrates that node has diverged. Reported once.");
+      end
     end
   end
 `endif

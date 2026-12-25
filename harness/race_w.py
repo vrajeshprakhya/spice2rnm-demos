@@ -23,10 +23,11 @@ anything is timed, and stops (exit 2, "INVALID RACE") when it is not:
     model (model.sv) must all be on the same nettypes, every package they
     name must be declared by a file the race compiles, and the model must
     be on the same nets as the published model beside MODEL.json. One
-    Style makes all three, from spice2rnm's own net mode (udn by default
-    since spice2rnm #149: s2r_nets_pkg::s2r_g/s2r_j, with s2r_nets_pkg.sv
-    written and compiled first; legacy: s2r_nport_pkg::sum_net, which
-    pkg.sv declares). The 2026-12-21 race wired a legacy bench (sum_net,
+    Style makes all three, from spice2rnm's own net mode (ee by default
+    since spice2rnm #153: one s2r_nets_pkg::s2r_ee net per port; udn, the
+    default from #149 to #153: s2r_nets_pkg::s2r_g/s2r_j; both with
+    s2r_nets_pkg.sv written and compiled first; legacy:
+    s2r_nport_pkg::sum_net, which pkg.sv declares). The 2026-12-21 race wired a legacy bench (sum_net,
     s2r_nport_pkg never compiled) to udn terminations and model
     (s2r_nets_pkg never compiled either); xezim ran it without a word and
     the model came out 651 mV off, so its 34x was not a timing;
@@ -61,7 +62,7 @@ from spice2rnm.nport_waveforms import circuits, drive, reference_n  # noqa: E402
 from spice2rnm.nport_fit import H, GRID, NModel  # noqa: E402
 from spice2rnm.nport_sv import PKG_NAME, Style, model_sv, package  # noqa: E402
 from spice2rnm.sparams import read_touchstone  # noqa: E402
-try:    # spice2rnm with --nets (udn the default since #149)
+try:    # spice2rnm with --nets (udn the default from #149, ee from #153)
     from spice2rnm import nets_pkg  # noqa: E402
     from spice2rnm.nport_sv import nets_style  # noqa: E402
 except ImportError:    # older spice2rnm: legacy nets only
@@ -76,7 +77,8 @@ NG = os.environ.get("NGSPICE") or shutil.which("ngspice")
 assert XZ and NG, "set XEZIM and NGSPICE (or put both on PATH)"
 MODEL = NModel.load(MODEL_PATH)
 PORTS, QUIET = circuits(2 * W)["B"]
-# The model's net mode is spice2rnm's own (demo 7 fits with its default),
+# The model's net mode is spice2rnm's own (demo 7 fits with its default, ee
+# since spice2rnm #153),
 # so the race runs the nets the published model is on.
 NETS = getattr(nets_pkg, "MODE", "legacy") if nets_pkg else "legacy"
 MAX_GAP_MV = float(os.environ.get("RACE_MAX_GAP_MV", "30"))
@@ -155,6 +157,12 @@ def timed(cmd, cwd):
 
 QUAL = re.compile(r"\b([A-Za-z_]\w*)::([A-Za-z_]\w*)")
 PORT_NT = re.compile(r"\b(?:input|output|inout)\s+([A-Za-z_]\w*::[A-Za-z_]\w*)")
+# A qualified name that is not called: a nettype or a type, not a function.
+# The "same nets" test compares these alone. Under --nets ee the model and
+# the terminations also CALL s2r_nets_pkg::s2r_ee_drive() to drive their
+# nets, which the bench has no reason to, so comparing every qualified name
+# refused a correctly paired ee race.
+NET_QUAL = re.compile(r"\b([A-Za-z_]\w*)::([A-Za-z_]\w*)\b(?!\s*\()")
 
 
 def code(text):
@@ -165,7 +173,10 @@ def code(text):
 def race_style(d):
     """ONE Style for the bench, the terminations and the model, and the
     package file that declares its nets (compiled first), or none."""
-    if NETS == "udn":
+    # udn and ee both take their nets from s2r_nets_pkg; nets_style() gives
+    # the ee Style under ee. Testing for udn alone sent an ee model down the
+    # legacy branch, and the pairing check refused the race.
+    if NETS in ("udn", "ee"):
         pkg = nets_pkg.write_package(d)
         return nets_style(pkg.name), "s2r_nets_pkg.sv (written by spice2rnm)"
     return Style(PKG_NAME), "pkg.sv (spice2rnm's legacy package)"
@@ -186,18 +197,19 @@ def check_pairing(d, files):
     are on the same nets, every package they name is declared by a file
     the race compiles, and the model is on the published model's nets.
     Returns a one-line description of what was checked."""
-    declared, used = set(), {}
+    declared, used, nets = set(), {}, {}
     for f in files:
         t = code((d / f).read_text())
         declared |= set(re.findall(r"(?m)^\s*package\s+(\w+)\s*;", t))
         used[f] = {"%s::%s" % q for q in QUAL.findall(t)}
+        nets[f] = {"%s::%s" % q for q in NET_QUAL.findall(t)}
     bad = []
     for f in files:
         for q in sorted(used[f]):
             if q.split("::")[0] not in declared:
                 bad.append("%s uses %s, but no file the race compiles declares "
                            "package %s" % (f, q, q.split("::")[0]))
-    trio = {f: used[f] for f in ("tb.sv", "pkg.sv", "model.sv")}
+    trio = {f: nets[f] for f in ("tb.sv", "pkg.sv", "model.sv")}
     if len({frozenset(u) for u in trio.values()}) != 1:
         bad.append("the bench, the terminations and the model are not on the "
                    "same nets: " + "; ".join("%s on %s" % (f, ", ".join(sorted(u)) or "none")
@@ -241,9 +253,10 @@ def run_spice(d):
 def run_sv(d):
     d.mkdir(parents=True, exist_ok=True)
     s, declared_by = race_style(d)
-    # Legacy: package() declares s2r_nport_pkg and its terminations. udn: the
-    # terminations alone, on the Style's nets; s2r_nets_pkg.sv declares them.
-    (d / "pkg.sv").write_text(package(PKG_NAME, s if NETS == "udn" else None))
+    # Legacy: package() declares s2r_nport_pkg and its terminations. udn and
+    # ee: the terminations alone, on the Style's nets; s2r_nets_pkg.sv
+    # declares them.
+    (d / "pkg.sv").write_text(package(PKG_NAME, s if NETS in ("udn", "ee") else None))
     (d / "model.sv").write_text(model_sv(MODEL, module="nport_dut", style=s))
     nw.NSTEP = NSTEP
     tb = nw._tb_sv_n(PORTS, "nport_dut", s)

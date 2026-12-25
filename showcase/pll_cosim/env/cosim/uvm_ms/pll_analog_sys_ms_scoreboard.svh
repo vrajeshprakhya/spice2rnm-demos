@@ -68,18 +68,19 @@ class pll_analog_sys_scoreboard extends uvm_scoreboard;
   // quantity that was already steady in the golden run, so the model's
   // had better be steady at the same value. See system_invariants.py --
   // and note that nothing here names a PLL, a DLL or anything else.
-  localparam int N_INV   = 1;
-  localparam int LATE_W  = 3;   // windows at the end that must agree
-  string inv_kind  [N_INV];
-  string inv_node  [N_INV];
-  real   inv_value [N_INV];
-  real   inv_tol   [N_INV];
-  string inv_units [N_INV];
+  localparam int N_INV     = 1;
+  localparam int N_INV_ARR = (N_INV > 0) ? N_INV : 1;
+  localparam int LATE_W    = 3;   // windows at the end that must agree
+  string inv_kind  [N_INV_ARR];
+  string inv_node  [N_INV_ARR];
+  real   inv_value [N_INV_ARR];
+  real   inv_tol   [N_INV_ARR];
+  string inv_units [N_INV_ARR];
   // When the transistor run settled, and the band it settled into. A
   // model that reaches the right value far too slowly passes every
   // steady-state check ever written; this is the one that notices.
-  real   inv_tset  [N_INV];
-  real   inv_sbnd  [N_INV];
+  real   inv_tset  [N_INV_ARR];
+  real   inv_sbnd  [N_INV_ARR];
   real   m_tout    [N_NODE];   // last instant this node was outside the band
   string g_node  [N_GOLD];
   int    g_win   [N_GOLD];
@@ -149,8 +150,8 @@ class pll_analog_sys_scoreboard extends uvm_scoreboard;
 
   function real golden_span(string node);
     case (node)
-      "aout": return 3.36474894;
-      "vout": return 0.011149603;
+      "aout": return 3.3660461;
+      "vout": return 0.0114222693;
       "vpdn": return 3.3;
       "vpupb": return 3.3;
       default: return 1.0;
@@ -170,36 +171,96 @@ class pll_analog_sys_scoreboard extends uvm_scoreboard;
   // the phases and called from both. The guard makes the second call a
   // no-op for a run that does reach its phases.
   static pll_analog_sys_scoreboard inst;
+  bit checked;
   bit reported;
+
+  // Functional coverage: boundary nodes, time windows, judgement modes,
+  // and (when discovered) system invariants. Hit counters mirror the
+  // covergroup bins so do_report() can list every bin and fail on holes.
+  int cv_node;
+  int cv_win;
+  int cv_mode;
+  int hit_node[N_NODE];
+  int hit_win[N_WIN];
+  int hit_mode[2];
+
+  covergroup cg_boundary;
+    cp_node: coverpoint cv_node {
+      bins aout = {0};
+      bins vout = {1};
+      bins vpdn = {2};
+      bins vpupb = {3};
+    }
+    cp_win: coverpoint cv_win {
+      bins w0 = {0};
+      bins w1 = {1};
+      bins w2 = {2};
+      bins w3 = {3};
+      bins w4 = {4};
+    }
+    cp_mode: coverpoint cv_mode {
+      bins mean = {0};
+      bins crossings = {1};
+    }
+  endgroup
+
+  int cv_inv;
+  int hit_inv[1];
+
+  covergroup cg_invariants;
+    cp_inv: coverpoint cv_inv {
+      bins constant_rate_aout = {0};
+    }
+  endgroup
 
   function new(string name, uvm_component parent);
     super.new(name, parent);
     ap = new("ap", this);
+    cg_boundary = new;
+    cg_invariants = new;
+  endfunction
+
+  function void sample_inv_val(int i);
+    case (i)
+      0: cv_inv = 0;
+      default: return;
+    endcase
+    hit_inv[cv_inv]++;
+    cg_invariants.sample();
+  endfunction
+
+  function void sample_inv_set(int i);
+    case (i)
+      // no settling-time invariants
+      default: return;
+    endcase
+    hit_inv[cv_inv]++;
+    cg_invariants.sample();
   endfunction
 
   function void build_phase(uvm_phase phase);
     inst = this;
     // ---- GOLDEN: reduced from the ngspice run of this same testbench ----
-    g_node[ 0] = "aout"; g_win[ 0] = 0; g_mean[ 0] = 1.7376374; g_rises[ 0] = 231;
-    g_node[ 1] = "aout"; g_win[ 1] = 1; g_mean[ 1] = 1.73447809; g_rises[ 1] = 231;
-    g_node[ 2] = "aout"; g_win[ 2] = 2; g_mean[ 2] = 1.73731438; g_rises[ 2] = 232;
-    g_node[ 3] = "aout"; g_win[ 3] = 3; g_mean[ 3] = 1.73761888; g_rises[ 3] = 233;
-    g_node[ 4] = "aout"; g_win[ 4] = 4; g_mean[ 4] = 1.73904158; g_rises[ 4] = 232;
-    g_node[ 5] = "vout"; g_win[ 5] = 0; g_mean[ 5] = 1.8555521; g_rises[ 5] = 0;
-    g_node[ 6] = "vout"; g_win[ 6] = 1; g_mean[ 6] = 1.85593179; g_rises[ 6] = 0;
-    g_node[ 7] = "vout"; g_win[ 7] = 2; g_mean[ 7] = 1.84929327; g_rises[ 7] = 0;
-    g_node[ 8] = "vout"; g_win[ 8] = 3; g_mean[ 8] = 1.84478219; g_rises[ 8] = 0;
-    g_node[ 9] = "vout"; g_win[ 9] = 4; g_mean[ 9] = 1.84825543; g_rises[ 9] = 0;
+    g_node[ 0] = "aout"; g_win[ 0] = 0; g_mean[ 0] = 1.73892904; g_rises[ 0] = 231;
+    g_node[ 1] = "aout"; g_win[ 1] = 1; g_mean[ 1] = 1.73495337; g_rises[ 1] = 231;
+    g_node[ 2] = "aout"; g_win[ 2] = 2; g_mean[ 2] = 1.73649661; g_rises[ 2] = 232;
+    g_node[ 3] = "aout"; g_win[ 3] = 3; g_mean[ 3] = 1.73626136; g_rises[ 3] = 233;
+    g_node[ 4] = "aout"; g_win[ 4] = 4; g_mean[ 4] = 1.73951841; g_rises[ 4] = 232;
+    g_node[ 5] = "vout"; g_win[ 5] = 0; g_mean[ 5] = 1.85594925; g_rises[ 5] = 0;
+    g_node[ 6] = "vout"; g_win[ 6] = 1; g_mean[ 6] = 1.85658036; g_rises[ 6] = 0;
+    g_node[ 7] = "vout"; g_win[ 7] = 2; g_mean[ 7] = 1.8498586; g_rises[ 7] = 0;
+    g_node[ 8] = "vout"; g_win[ 8] = 3; g_mean[ 8] = 1.84515809; g_rises[ 8] = 0;
+    g_node[ 9] = "vout"; g_win[ 9] = 4; g_mean[ 9] = 1.8476243; g_rises[ 9] = 0;
     g_node[10] = "vpdn"; g_win[10] = 0; g_mean[10] = 0.0102422623; g_rises[10] = 6;
-    g_node[11] = "vpdn"; g_win[11] = 1; g_mean[11] = 0.0460941542; g_rises[11] = 6;
-    g_node[12] = "vpdn"; g_win[12] = 2; g_mean[12] = 0.0830832902; g_rises[12] = 5;
-    g_node[13] = "vpdn"; g_win[13] = 3; g_mean[13] = 0.0398344542; g_rises[13] = 6;
+    g_node[11] = "vpdn"; g_win[11] = 1; g_mean[11] = 0.0449560269; g_rises[11] = 6;
+    g_node[12] = "vpdn"; g_win[12] = 2; g_mean[12] = 0.0813760993; g_rises[12] = 5;
+    g_node[13] = "vpdn"; g_win[13] = 3; g_mean[13] = 0.0460941542; g_rises[13] = 6;
     g_node[14] = "vpdn"; g_win[14] = 4; g_mean[14] = 0.010244912; g_rises[14] = 6;
-    g_node[15] = "vpupb"; g_win[15] = 0; g_mean[15] = 3.20497457; g_rises[15] = 6;
-    g_node[16] = "vpupb"; g_win[16] = 1; g_mean[16] = 3.28691154; g_rises[16] = 6;
+    g_node[15] = "vpupb"; g_win[15] = 0; g_mean[15] = 3.19757738; g_rises[15] = 6;
+    g_node[16] = "vpupb"; g_win[16] = 1; g_mean[16] = 3.28634247; g_rises[16] = 6;
     g_node[17] = "vpupb"; g_win[17] = 2; g_mean[17] = 3.29146405; g_rises[17] = 5;
-    g_node[18] = "vpupb"; g_win[18] = 3; g_mean[18] = 3.28861873; g_rises[18] = 6;
-    g_node[19] = "vpupb"; g_win[19] = 4; g_mean[19] = 3.2538979; g_rises[19] = 6;
+    g_node[18] = "vpupb"; g_win[18] = 3; g_mean[18] = 3.28975685; g_rises[18] = 6;
+    g_node[19] = "vpupb"; g_win[19] = 4; g_mean[19] = 3.26641945; g_rises[19] = 6;
     inv_kind[ 0] = "constant_rate"; inv_node[ 0] = "aout"; inv_value[ 0] = 400581619; inv_tol[ 0] = 8011632.38; inv_units[ 0] = "Hz"; inv_tset[ 0] = -1; inv_sbnd[ 0] = 0;
   endfunction
 
@@ -223,8 +284,8 @@ class pll_analog_sys_scoreboard extends uvm_scoreboard;
 
   function real scale_of(string node);
     case (node)
-      "aout": return 3.36474894;
-      "vout": return 0.0371186359;
+      "aout": return 3.3660461;
+      "vout": return 0.0371316072;
       "vpdn": return 3.3;
       "vpupb": return 3.3;
       default: return 1.0;
@@ -236,7 +297,7 @@ class pll_analog_sys_scoreboard extends uvm_scoreboard;
   function real mid_of(string node);
     case (node)
       "aout": return 1.65;
-      "vout": return 1.85035699;
+      "vout": return 1.85086923;
       "vpdn": return 1.65;
       "vpupb": return 1.65;
       default: return 0.0;
@@ -297,6 +358,8 @@ class pll_analog_sys_scoreboard extends uvm_scoreboard;
     // After the declarations: a block's declarations must precede its
     // statements (IEEE 1800-2023 9.3.1), and a strict simulator rejects
     // the scoreboard otherwise.
+    if (checked) return;
+    checked = 1;
     check_invariants();
     if (n_dropped > 0) begin
       `uvm_error("SYS_SB", $sformatf(
@@ -326,6 +389,13 @@ class pll_analog_sys_scoreboard extends uvm_scoreboard;
         // read is not evidence of disagreement.
         if (gi < 0 || n == 0) continue;
         n_win_cmp++;
+        cv_node = k;
+        cv_win  = w;
+        cv_mode = is_thr ? 1 : 0;
+        hit_node[k]++;
+        hit_win[w]++;
+        hit_mode[cv_mode]++;
+        cg_boundary.sample();
         mm = m_sum[k][w] / real'(n);
         da = mm - g_mean[gi];
         if (da < 0.0) da = -da;
@@ -424,6 +494,7 @@ class pll_analog_sys_scoreboard extends uvm_scoreboard;
       d = got - inv_value[i];
       if (d < 0.0) d = -d;
       n_checks++;
+      sample_inv_val(i);
       if (d > inv_tol[i]) begin
         `uvm_error("SYS_INV", $sformatf(
           "%s on %s FAIL: model %0.6g %s, transistors %0.6g %s (differ by %0.4g, tolerance %0.4g)",
@@ -446,6 +517,7 @@ class pll_analog_sys_scoreboard extends uvm_scoreboard;
       if (inv_kind[i] == "settled_value" && inv_tset[i] >= 0.0) begin
         real t_model = m_tout[k];
         n_checks++;
+        sample_inv_set(i);
         if (t_model > inv_tset[i] + SPAN) begin
           `uvm_error("SYS_INV", $sformatf(
             "%s settles LATE: model settled by %0.4g s, transistors by %0.4g s (later by %0.4g s, more than the %0.4g s window)",
@@ -472,7 +544,18 @@ class pll_analog_sys_scoreboard extends uvm_scoreboard;
     do_report();
   endfunction
 
+  function void cov_bin(input string name, input int hits,
+                        inout int holes, inout int n_exp);
+    n_exp++;
+    if (hits == 0) begin
+      holes++;
+      `uvm_info("COV_SUMMARY", $sformatf("%-32s HOLE", name), UVM_LOW)
+    end else
+      `uvm_info("COV_SUMMARY", $sformatf("%-32s hit %0d", name, hits), UVM_LOW)
+  endfunction
+
   function void do_report();
+    int holes, n_exp;
     if (reported) return;
     reported = 1;
     `uvm_info("SB_SUMMARY", $sformatf(
@@ -481,6 +564,26 @@ class pll_analog_sys_scoreboard extends uvm_scoreboard;
     if (n_checks == 0)
       `uvm_error("SB_SUMMARY",
                  "no system check ran -- the goldens were never reached")
+    holes = 0;
+    n_exp = 0;
+    `uvm_info("COV_SUMMARY", $sformatf("cg_boundary %0.2f%% (simulator's figure)", cg_boundary.get_inst_coverage()), UVM_LOW)
+    `uvm_info("COV_SUMMARY", $sformatf("cg_invariants %0.2f%% (simulator's figure)", cg_invariants.get_inst_coverage()), UVM_LOW)
+    cov_bin("boundary.node.aout", hit_node[0], holes, n_exp);
+    cov_bin("boundary.node.vout", hit_node[1], holes, n_exp);
+    cov_bin("boundary.node.vpdn", hit_node[2], holes, n_exp);
+    cov_bin("boundary.node.vpupb", hit_node[3], holes, n_exp);
+    cov_bin("boundary.win.w0", hit_win[0], holes, n_exp);
+    cov_bin("boundary.win.w1", hit_win[1], holes, n_exp);
+    cov_bin("boundary.win.w2", hit_win[2], holes, n_exp);
+    cov_bin("boundary.win.w3", hit_win[3], holes, n_exp);
+    cov_bin("boundary.win.w4", hit_win[4], holes, n_exp);
+    cov_bin("boundary.mode.mean", hit_mode[0], holes, n_exp);
+    cov_bin("boundary.mode.crossings", hit_mode[1], holes, n_exp);
+    cov_bin("invariant.constant_rate.aout", hit_inv[0], holes, n_exp);
+    if (holes > 0)
+      `uvm_error("COV_SUMMARY", $sformatf("%0d of %0d expected coverage bins never hit", holes, n_exp))
+    else
+      `uvm_info("COV_SUMMARY", $sformatf("every expected bin hit (%0d of %0d)", n_exp, n_exp), UVM_LOW)
   endfunction
 
 endclass : pll_analog_sys_scoreboard
