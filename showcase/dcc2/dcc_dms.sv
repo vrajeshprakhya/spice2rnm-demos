@@ -13,16 +13,11 @@
 module dcc_dms import s2r_nets_pkg::*; (
   input  s2r_v lsel,   // DUT instance whose outputs drive the sense nets
   input  s2r_v d0,   // in_val
-  output s2r_v s0,   // out_val
-  output s2r_v s1   // out_val of the context instance (step_sens reference)
+  output s2r_v s0   // out_val
 );
 
-  wreal s0_0, s0_1;
+  wreal s0_0;
   dcc_rnm u_rnm_0 (.in_val(d0), .out_val(s0_0));   // context instance
-  dcc_rnm #(.TSTEP(351.077)) u_rnm_1 (.in_val(d0), .out_val(s0_1));   // step-sensitivity companion (other publish step)
-  assign s0 = (lsel < 0.5) ? s0_0 : s0_1;
-  // The context instance, read beside the step-sensitivity companion
-  // in the same run (it sees the same drives from t = 0).
-  assign s1 = s0_0;
+  assign s0 = s0_0;
 
 endmodule : dcc_dms

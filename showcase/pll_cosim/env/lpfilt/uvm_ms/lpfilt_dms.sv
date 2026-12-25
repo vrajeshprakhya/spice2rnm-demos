@@ -19,32 +19,28 @@ module lpfilt_dms import s2r_nets_pkg::*; (
   output s2r_v s3   // vout_v of the context instance (step_sens reference)
 );
 
+  s2r_nets_pkg::s2r_dj c_dra_0_dj;  // A/s, dra's drive-slope companions (instance 0)
+  s2r_nets_pkg::s2r_tj c_dra_0_tj;  // A
+  s2r_nets_pkg::s2r_dj c_dra_1_dj;  // A/s, dra's drive-slope companions (instance 1)
+  s2r_nets_pkg::s2r_tj c_dra_1_tj;  // A
   real d0_r = 0.0;
   always @(d0) d0_r = d0;
-  s2r_nets_pkg::s2r_g d0_0_g;
-  s2r_nets_pkg::s2r_j d0_0_j;
-  assign d0_0_g = 0.0;
-  assign d0_0_j = d0_r;
-  s2r_nets_pkg::s2r_g d0_1_g;
-  s2r_nets_pkg::s2r_j d0_1_j;
-  assign d0_1_g = 0.0;
-  assign d0_1_j = d0_r;
+  s2r_nets_pkg::s2r_ee d0_0;  // the node the bench drives (V, A, ohm)
+  assign d0_0 = '{V: 0.0, I: d0_r, R: s2r_nets_pkg::R_OPEN};  // A into the node
+  s2r_nets_pkg::s2r_ee d0_1;  // the node the bench drives (V, A, ohm)
+  assign d0_1 = '{V: 0.0, I: d0_r, R: s2r_nets_pkg::R_OPEN};  // A into the node
   wreal s0_0, s0_1;
-  real s0_0_v = 0.0;
-  always @(d0_0_g or d0_0_j) begin
-    if (d0_0_g != 0.0 || $realtime > 0.0)
-      s0_0_v = s2r_nets_pkg::node_v(d0_0_g, d0_0_j, s0_0_v);
-  end
+  real s0_0_v = 0.0;  // V
+  always @(d0_0.V or d0_0.I or d0_0.R or c_dra_0_dj or c_dra_0_tj)
+    if (!s2r_nets_pkg::s2r_ee_is_open(d0_0.R)) s0_0_v = s2r_nets_pkg::s2r_ee_line_v(d0_0.V, d0_0.I, d0_0.R, c_dra_0_dj, c_dra_0_tj, $realtime * 1.0e-15);  // held while the node is open
   assign s0_0 = s0_0_v;
-  real s0_1_v = 0.0;
-  always @(d0_1_g or d0_1_j) begin
-    if (d0_1_g != 0.0 || $realtime > 0.0)
-      s0_1_v = s2r_nets_pkg::node_v(d0_1_g, d0_1_j, s0_1_v);
-  end
+  real s0_1_v = 0.0;  // V
+  always @(d0_1.V or d0_1.I or d0_1.R or c_dra_1_dj or c_dra_1_tj)
+    if (!s2r_nets_pkg::s2r_ee_is_open(d0_1.R)) s0_1_v = s2r_nets_pkg::s2r_ee_line_v(d0_1.V, d0_1.I, d0_1.R, c_dra_1_dj, c_dra_1_tj, $realtime * 1.0e-15);  // held while the node is open
   assign s0_1 = s0_1_v;
   wreal s1_0, s1_1;
-  lpfilt u_rnm_0 (.dra_g(d0_0_g), .dra_j(d0_0_j), .vout_v(s1_0));   // context instance
-  lpfilt #(.DT(2e-08)) u_rnm_1 (.dra_g(d0_1_g), .dra_j(d0_1_j), .vout_v(s1_1));   // step-sensitivity companion (other publish step)
+  lpfilt u_rnm_0 (.dra(d0_0), .vout_v(s1_0), .dra_dj(c_dra_0_dj), .dra_tj(c_dra_0_tj));   // context instance
+  lpfilt #(.DT(2e-08)) u_rnm_1 (.dra(d0_1), .vout_v(s1_1), .dra_dj(c_dra_1_dj), .dra_tj(c_dra_1_tj));   // step-sensitivity companion (other publish step)
   assign s0 = (lsel < 0.5) ? s0_0 : s0_1;
   assign s1 = (lsel < 0.5) ? s1_0 : s1_1;
   // The context instance, read beside the step-sensitivity companion

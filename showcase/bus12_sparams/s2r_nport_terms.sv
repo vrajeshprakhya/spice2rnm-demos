@@ -1,13 +1,12 @@
 `timescale 1ps/1fs
-// Terminations for the spice2rnm full S-parameter models, on s2r_nets_pkg::s2r_g/s2r_j
+// Terminations for the spice2rnm full S-parameter models, on s2r_nets_pkg::s2r_ee
 // (declared by the package s2r_nets_pkg).
 
 // A voltage source vs behind R.
 module s2r_nport_pkg_src #(parameter real R=25.0, parameter real TSTEP=5.0)
-  (inout s2r_nets_pkg::s2r_g p_g, inout s2r_nets_pkg::s2r_j p_j, input real vs);
-  real p_dg, p_dj;
-  assign p_g = p_dg;
-  assign p_j = p_dj;
+  (inout s2r_nets_pkg::s2r_ee p, input real vs);
+  real p_dg, p_dj;  // S, A: this part's own Norton drive
+  assign p = s2r_nets_pkg::s2r_ee_drive(p_dg, p_dj);  // V behind R, or I with R open
   real vs_prev;
   bit vs_init;
   initial vs_init = 1'b0;
@@ -24,9 +23,8 @@ module s2r_nport_pkg_src #(parameter real R=25.0, parameter real TSTEP=5.0)
 endmodule
 
 // A resistor R to ground.
-module s2r_nport_pkg_res #(parameter real R=50.0)(inout s2r_nets_pkg::s2r_g p_g, inout s2r_nets_pkg::s2r_j p_j);
-  real p_dg, p_dj;
-  assign p_g = p_dg;
-  assign p_j = p_dj;
+module s2r_nport_pkg_res #(parameter real R=50.0)(inout s2r_nets_pkg::s2r_ee p);
+  real p_dg, p_dj;  // S, A: this part's own Norton drive
+  assign p = s2r_nets_pkg::s2r_ee_drive(p_dg, p_dj);  // V behind R, or I with R open
   initial begin p_dg = 1.0/R; p_dj = 0.0; end
 endmodule

@@ -16,7 +16,9 @@ time step is `parameter real DT = 5e-10` (seconds, a publish interval), and
 its modes are solved at run time, so the source names no pole at all. For
 that model the pole comes from the run's result.json (tf.poles_hz), and a
 testbench drives and reads it the way spice2rnm's own tb_equiv.sv does:
-see dut_lines() and compile_first().
+see dut_lines() and compile_first(). Under --nets ee (the default since
+spice2rnm #153) each port is one s2r_ee electrical net {V, I, R} instead,
+with the same DT and the same pole lookup; dut_lines() wires that too.
 
 Matching only the first form of each is what broke prbs_vcd.py once
 DT_SECONDS became an expression.
@@ -74,12 +76,35 @@ def is_norton(src, port="in_val"):
     return re.search(r"\bs2r_g\s+%s_g\b" % re.escape(port), src) is not None
 
 
+def is_ee(src, port="in_val"):
+    """True when `port` is one s2r_ee electrical net (spice2rnm --nets ee,
+    the default since its #153)."""
+    return re.search(r"\bs2r_ee\s+%s\b" % re.escape(port), src) is not None
+
+
 def dut_lines(module, src, ins=("in_val",), outs=("out_val",), inst="dut"):
     """Declarations and the instance for a testbench that sets `ins` and
     reads `outs` as plain reals, whichever port form the model has. For the
     Norton form this is tb_equiv.sv's own wiring: each input a stiff source
     (g = G_TB_IN, j = g*v), each output an open node read back with
-    s2r_nets_pkg::node_v."""
+    s2r_nets_pkg::node_v. For the ee form it is tb_equiv.sv's ee wiring:
+    each input a source {V: v, I: 0, R: 1/G_TB_IN} on an s2r_ee net, each
+    output an s2r_ee net the model alone drives, its V read while the node
+    is not open."""
+    if is_ee(src, ins[0]):
+        out = ["  localparam real G_TB_IN = %.1e;" % G_TB_IN]
+        for p in ins:
+            out += ["  real %s = 0.0;" % p,
+                    "  s2r_nets_pkg::s2r_ee %s_n;" % p,
+                    "  assign %s_n = '{V: %s, I: 0.0, R: 1.0 / G_TB_IN};" % (p, p)]
+        for p in outs:
+            out += ["  real %s = 0.0;" % p,
+                    "  s2r_nets_pkg::s2r_ee %s_n;" % p,
+                    "  always @(%s_n.V or %s_n.I or %s_n.R) begin" % (p, p, p),
+                    "    if (!s2r_nets_pkg::s2r_ee_is_open(%s_n.R)) %s = %s_n.V;" % (p, p, p),
+                    "  end"]
+        conns = ", ".join(".%s(%s_n)" % (p, p) for p in list(ins) + list(outs))
+        return out + ["  %s %s(%s);" % (module, inst, conns)]
     if not is_norton(src, ins[0]):
         conns = ", ".join(".%s(%s)" % (p, p) for p in list(ins) + list(outs))
         return ["  real %s;" % ", ".join(list(ins) + list(outs)),
@@ -103,7 +128,7 @@ def dut_lines(module, src, ins=("in_val",), outs=("out_val",), inst="dut"):
 
 def compile_first(model_path):
     """Sources to compile before the model: s2r_nets_pkg.sv when the model
-    uses it (any --nets udn model), from beside the model."""
+    uses it (any --nets udn or ee model), from beside the model."""
     model_path = Path(model_path)
     pkg = model_path.parent / "s2r_nets_pkg.sv"
     if "s2r_nets_pkg::" in model_path.read_text() and pkg.is_file():

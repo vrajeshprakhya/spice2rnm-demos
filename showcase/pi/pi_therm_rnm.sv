@@ -123,11 +123,13 @@ module pi_therm_rnm #(
   bit code_reported = 1'b0;
 
   always @(code) begin : code_check
-    a_code_range: assert (code >= 0 && code <= CODE_MAX)
-    else if (!code_reported) begin
-      code_reported = 1'b1;
-      $warning("%m: code %0d is outside the measured 0..%0d. Only those settings were characterized; the model clamps. Reported once.",
-               code, CODE_MAX);
+    if (!code_reported && ((code >= 0 && code <= CODE_MAX) !== 1'b1)) begin
+      a_code_range: assert (code >= 0 && code <= CODE_MAX)
+      else begin
+        code_reported = 1'b1;
+        $warning("%m: code %0d is outside the measured 0..%0d. Only those settings were characterized; the model clamps. Reported once.",
+                 code, CODE_MAX);
+      end
     end
   end
 
@@ -135,10 +137,12 @@ module pi_therm_rnm #(
 
   always @(out_val) begin : output_health
     // NaN is the one value that is not equal to itself.
-    a_output_finite: assert (out_val == out_val)
-    else if (!nan_reported) begin
-      nan_reported = 1'b1;
-      $error("%m: output is NaN -- the integration diverged. Reported once.");
+    if (!nan_reported && ((out_val == out_val) !== 1'b1)) begin
+      a_output_finite: assert (out_val == out_val)
+      else begin
+        nan_reported = 1'b1;
+        $error("%m: output is NaN -- the integration diverged. Reported once.");
+      end
     end
   end
 `endif

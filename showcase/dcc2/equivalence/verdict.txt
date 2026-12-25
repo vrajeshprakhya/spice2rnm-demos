@@ -1,1 +1,1 @@
-equivalence            PASS  metric=rms_voltage  rms=0.07577512552002387  max=0.9987803769744827  threshold=0.15
+equivalence            PASS  metric=timing  duty_error=0.240pp  threshold=0.500pp  rise_mean=+5.75ps worst=+8.69ps  fall_mean=+8.95ps worst=+13.25ps  (rms 0.06193 against 0.15, reported not judged)

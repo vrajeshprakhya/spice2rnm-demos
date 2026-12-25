@@ -2,111 +2,111 @@ Not published for bus12_sparams, with sizes in bytes:
 
     28083970  bus6.s12p  (python3 harness/make_bus.py 6 bus6.s12p writes it again)
       144548  fit/touchstone/waveforms/caseA/drive.txt
-      210524  fit/touchstone/waveforms/caseA/model.sv
+      211113  fit/touchstone/waveforms/caseA/model.sv
      1446886  fit/touchstone/waveforms/caseA/out.txt
-         974  fit/touchstone/waveforms/caseA/pkg.sv
-        2443  fit/touchstone/waveforms/caseA/tb.sv
-         130  fit/touchstone/waveforms/caseA/xezim.log
+        1071  fit/touchstone/waveforms/caseA/pkg.sv
+        1600  fit/touchstone/waveforms/caseA/tb.sv
+         124  fit/touchstone/waveforms/caseA/xezim.log
       144548  fit/touchstone/waveforms/caseB/drive.txt
-      210524  fit/touchstone/waveforms/caseB/model.sv
+      211113  fit/touchstone/waveforms/caseB/model.sv
      1439565  fit/touchstone/waveforms/caseB/out.txt
-         974  fit/touchstone/waveforms/caseB/pkg.sv
-        2447  fit/touchstone/waveforms/caseB/tb.sv
-         130  fit/touchstone/waveforms/caseB/xezim.log
+        1071  fit/touchstone/waveforms/caseB/pkg.sv
+        1604  fit/touchstone/waveforms/caseB/tb.sv
+         124  fit/touchstone/waveforms/caseB/xezim.log
       144548  fit/touchstone/waveforms/faultF1_A/drive.txt
-      210291  fit/touchstone/waveforms/faultF1_A/model.sv
+      210880  fit/touchstone/waveforms/faultF1_A/model.sv
      1430395  fit/touchstone/waveforms/faultF1_A/out.txt
-         974  fit/touchstone/waveforms/faultF1_A/pkg.sv
-        2443  fit/touchstone/waveforms/faultF1_A/tb.sv
-         130  fit/touchstone/waveforms/faultF1_A/xezim.log
+        1071  fit/touchstone/waveforms/faultF1_A/pkg.sv
+        1600  fit/touchstone/waveforms/faultF1_A/tb.sv
+         124  fit/touchstone/waveforms/faultF1_A/xezim.log
       144548  fit/touchstone/waveforms/faultF1_B/drive.txt
-      210291  fit/touchstone/waveforms/faultF1_B/model.sv
+      210880  fit/touchstone/waveforms/faultF1_B/model.sv
      1438960  fit/touchstone/waveforms/faultF1_B/out.txt
-         974  fit/touchstone/waveforms/faultF1_B/pkg.sv
-        2447  fit/touchstone/waveforms/faultF1_B/tb.sv
-         130  fit/touchstone/waveforms/faultF1_B/xezim.log
+        1071  fit/touchstone/waveforms/faultF1_B/pkg.sv
+        1604  fit/touchstone/waveforms/faultF1_B/tb.sv
+         124  fit/touchstone/waveforms/faultF1_B/xezim.log
       144548  fit/touchstone/waveforms/faultF2_A/drive.txt
-      209091  fit/touchstone/waveforms/faultF2_A/model.sv
+      209680  fit/touchstone/waveforms/faultF2_A/model.sv
      1416429  fit/touchstone/waveforms/faultF2_A/out.txt
-         974  fit/touchstone/waveforms/faultF2_A/pkg.sv
-        2443  fit/touchstone/waveforms/faultF2_A/tb.sv
-         130  fit/touchstone/waveforms/faultF2_A/xezim.log
+        1071  fit/touchstone/waveforms/faultF2_A/pkg.sv
+        1600  fit/touchstone/waveforms/faultF2_A/tb.sv
+         124  fit/touchstone/waveforms/faultF2_A/xezim.log
       144548  fit/touchstone/waveforms/faultF2_B/drive.txt
-      209091  fit/touchstone/waveforms/faultF2_B/model.sv
+      209680  fit/touchstone/waveforms/faultF2_B/model.sv
      1410441  fit/touchstone/waveforms/faultF2_B/out.txt
-         974  fit/touchstone/waveforms/faultF2_B/pkg.sv
-        2447  fit/touchstone/waveforms/faultF2_B/tb.sv
-         130  fit/touchstone/waveforms/faultF2_B/xezim.log
+        1071  fit/touchstone/waveforms/faultF2_B/pkg.sv
+        1604  fit/touchstone/waveforms/faultF2_B/tb.sv
+         124  fit/touchstone/waveforms/faultF2_B/xezim.log
       144548  fit/touchstone/waveforms/faultF3_A/drive.txt
-      210524  fit/touchstone/waveforms/faultF3_A/model.sv
+      211113  fit/touchstone/waveforms/faultF3_A/model.sv
      1447084  fit/touchstone/waveforms/faultF3_A/out.txt
-         974  fit/touchstone/waveforms/faultF3_A/pkg.sv
-        2443  fit/touchstone/waveforms/faultF3_A/tb.sv
-         130  fit/touchstone/waveforms/faultF3_A/xezim.log
+        1071  fit/touchstone/waveforms/faultF3_A/pkg.sv
+        1600  fit/touchstone/waveforms/faultF3_A/tb.sv
+         124  fit/touchstone/waveforms/faultF3_A/xezim.log
       144548  fit/touchstone/waveforms/faultF3_B/drive.txt
-      210524  fit/touchstone/waveforms/faultF3_B/model.sv
+      211113  fit/touchstone/waveforms/faultF3_B/model.sv
      1439610  fit/touchstone/waveforms/faultF3_B/out.txt
-         974  fit/touchstone/waveforms/faultF3_B/pkg.sv
-        2447  fit/touchstone/waveforms/faultF3_B/tb.sv
-         130  fit/touchstone/waveforms/faultF3_B/xezim.log
+        1071  fit/touchstone/waveforms/faultF3_B/pkg.sv
+        1604  fit/touchstone/waveforms/faultF3_B/tb.sv
+         124  fit/touchstone/waveforms/faultF3_B/xezim.log
       144548  fit/touchstone/waveforms/faultF4_A/drive.txt
-      210524  fit/touchstone/waveforms/faultF4_A/model.sv
+      211113  fit/touchstone/waveforms/faultF4_A/model.sv
      1444905  fit/touchstone/waveforms/faultF4_A/out.txt
-         974  fit/touchstone/waveforms/faultF4_A/pkg.sv
-        2443  fit/touchstone/waveforms/faultF4_A/tb.sv
-         130  fit/touchstone/waveforms/faultF4_A/xezim.log
+        1071  fit/touchstone/waveforms/faultF4_A/pkg.sv
+        1600  fit/touchstone/waveforms/faultF4_A/tb.sv
+         124  fit/touchstone/waveforms/faultF4_A/xezim.log
       144548  fit/touchstone/waveforms/faultF4_B/drive.txt
-      210524  fit/touchstone/waveforms/faultF4_B/model.sv
+      211113  fit/touchstone/waveforms/faultF4_B/model.sv
      1439589  fit/touchstone/waveforms/faultF4_B/out.txt
-         974  fit/touchstone/waveforms/faultF4_B/pkg.sv
-        2447  fit/touchstone/waveforms/faultF4_B/tb.sv
-         130  fit/touchstone/waveforms/faultF4_B/xezim.log
-        2944  race/race.json
+        1071  fit/touchstone/waveforms/faultF4_B/pkg.sv
+        1604  fit/touchstone/waveforms/faultF4_B/tb.sv
+         124  fit/touchstone/waveforms/faultF4_B/xezim.log
+        2863  race/race.json
           18  race/spice_0/.spiceinit
       260047  race/spice_0/deck.cir
-       44834  race/spice_0/ngspice.log
+       44706  race/spice_0/ngspice.log
     11556746  race/spice_0/out.txt
       260049  race/spice_0/setup_deck.cir
        43936  race/spice_0/setup_ngspice.log
        23413  race/spice_0/setup_out.txt
           18  race/spice_1/.spiceinit
       260047  race/spice_1/deck.cir
-       44834  race/spice_1/ngspice.log
+       44738  race/spice_1/ngspice.log
     11556746  race/spice_1/out.txt
       260049  race/spice_1/setup_deck.cir
        43936  race/spice_1/setup_ngspice.log
        23413  race/spice_1/setup_out.txt
           18  race/spice_2/.spiceinit
       260047  race/spice_2/deck.cir
-       44834  race/spice_2/ngspice.log
+       44706  race/spice_2/ngspice.log
     11556746  race/spice_2/out.txt
       260049  race/spice_2/setup_deck.cir
        43936  race/spice_2/setup_ngspice.log
        23413  race/spice_2/setup_out.txt
       144549  race/sv_0/drive.txt
-      210524  race/sv_0/model.sv
+      211113  race/sv_0/model.sv
      1439565  race/sv_0/out.txt
-         974  race/sv_0/pkg.sv
-       10148  race/sv_0/s2r_nets_pkg.sv
-         892  race/sv_0/setup_xezim.log
-        2469  race/sv_0/tb_t0.sv
-        2447  race/sv_0/tb.sv
-         907  race/sv_0/xezim.log
+        1071  race/sv_0/pkg.sv
+       24935  race/sv_0/s2r_nets_pkg.sv
+         886  race/sv_0/setup_xezim.log
+        1626  race/sv_0/tb_t0.sv
+        1604  race/sv_0/tb.sv
+         901  race/sv_0/xezim.log
       144549  race/sv_1/drive.txt
-      210524  race/sv_1/model.sv
+      211113  race/sv_1/model.sv
      1439565  race/sv_1/out.txt
-         974  race/sv_1/pkg.sv
-       10148  race/sv_1/s2r_nets_pkg.sv
-         892  race/sv_1/setup_xezim.log
-        2469  race/sv_1/tb_t0.sv
-        2447  race/sv_1/tb.sv
-         907  race/sv_1/xezim.log
+        1071  race/sv_1/pkg.sv
+       24935  race/sv_1/s2r_nets_pkg.sv
+         886  race/sv_1/setup_xezim.log
+        1626  race/sv_1/tb_t0.sv
+        1604  race/sv_1/tb.sv
+         901  race/sv_1/xezim.log
       144549  race/sv_2/drive.txt
-      210524  race/sv_2/model.sv
+      211113  race/sv_2/model.sv
      1439565  race/sv_2/out.txt
-         974  race/sv_2/pkg.sv
-       10148  race/sv_2/s2r_nets_pkg.sv
-         892  race/sv_2/setup_xezim.log
-        2469  race/sv_2/tb_t0.sv
-        2447  race/sv_2/tb.sv
-         907  race/sv_2/xezim.log
+        1071  race/sv_2/pkg.sv
+       24935  race/sv_2/s2r_nets_pkg.sv
+         886  race/sv_2/setup_xezim.log
+        1626  race/sv_2/tb_t0.sv
+        1604  race/sv_2/tb.sv
+         901  race/sv_2/xezim.log

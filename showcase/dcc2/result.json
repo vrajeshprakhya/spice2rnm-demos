@@ -1,12 +1,12 @@
 {
   "meta": {
     "schema_version": 1,
-    "timestamp_utc": "2026-12-21T22:29:19.309688+00:00",
+    "timestamp_utc": "2026-12-25T18:04:01.538298+00:00",
     "python": "3.14.3",
     "numpy": "2.5.5",
     "platform": "macOS-15.6-arm64-arm-64bit-Mach-O",
     "argv": [
-      "~/s2r_6be88b8/spice2rnm/__main__.py",
+      "~/s2r_89c6921/spice2rnm/__main__.py",
       "~/demos_refresh/netlists/dcc.cir",
       "--out-dir",
       "~/s2r_runs/dcc2",
@@ -14,14 +14,15 @@
       "~/ngspice-install/bin/ngspice",
       "--spec",
       "~/demos_refresh/specs/dcc_spec.md",
+      "--llm-block-function",
       "--emit-uvm-ms",
       "--emit-assertions"
     ],
-    "cwd": "~/s2r_6be88b8",
+    "cwd": "~/s2r_89c6921",
     "license": "",
     "netlist": "~/demos_refresh/netlists/dcc.cir",
     "ngspice_bin": "~/ngspice-install/bin/ngspice",
-    "xezim_bin": "~/xezim/target/release/xezim"
+    "xezim_bin": "~/xezim_combo4/xezim"
   },
   "result_type": "PipelineResult",
   "result": {
@@ -69,20 +70,20 @@
       },
       "netlist_used": {
         "__omitted__": "bulk field; written to its own file",
-        "chars": 2934
+        "chars": 2936
       }
     },
     "cost": {
       "pipeline": {
         "what": "the whole pipeline for this block",
-        "wall_s": 2.7563,
-        "cpu_s": 0.9133,
+        "wall_s": 9.4287,
+        "cpu_s": 0.8433,
         "scale": {}
       },
       "ac_sweep": {
         "what": "the .ac characterization sweep alone",
-        "wall_s": 0.0093,
-        "cpu_s": 0.0044,
+        "wall_s": 0.0075,
+        "cpu_s": 0.0045,
         "scale": {}
       }
     },
@@ -133,7 +134,7 @@
       },
       "netlist_used": {
         "__omitted__": "bulk field; written to its own file",
-        "chars": 2827
+        "chars": 2828
       }
     },
     "dc_fit": {
@@ -155,242 +156,382 @@
     "pole_schedule": [
       [
         0.0,
-        16226102717.774397
+        2067324095.2475824
       ],
       [
-        0.05625,
-        16533229684.295652
+        0.05624999999999991,
+        2094805896.1068115
       ],
       [
-        0.1125,
-        16801615404.546944
+        0.11250000000000004,
+        2156291493.96933
       ],
       [
-        0.16875,
-        17096672482.681807
+        0.16874999999999996,
+        2159272065.022228
       ],
       [
-        0.225,
-        17487762790.0575
+        0.2250000000000001,
+        2177822457.512601
       ],
       [
         0.28125,
-        17673713656.520023
+        2187853686.7460814
       ],
       [
-        0.3375,
-        17907805897.861706
+        0.3374999999999999,
+        2216533488.5607266
       ],
       [
-        0.39375,
-        18025815134.01546
+        0.39375000000000004,
+        2239219755.5660133
       ],
       [
-        0.45,
-        18081640173.44526
+        0.44999999999999996,
+        2253948149.309794
       ],
       [
-        0.50625,
-        19301065079.659702
+        0.5062500000000001,
+        2297828589.6053805
       ],
       [
         0.5625,
-        21257193533.151146
+        2417065329.400206
       ],
       [
-        0.61875,
-        21731007399.59542
+        0.6187499999999999,
+        2427818365.0214295
       ],
       [
         0.675,
-        22516376716.116047
+        2459553351.7038283
       ],
       [
-        0.7312500000000001,
-        22834258099.13408
+        0.73125,
+        2523885520.105112
       ],
       [
-        0.7875,
-        23579318663.89072
+        0.7875000000000001,
+        2693016124.9693074
       ],
       [
         0.84375,
-        25556872035.89043
+        2967517298.36322
       ],
       [
         0.9,
-        50970007999.85483
+        8112128722.610346
       ],
       [
         0.95625,
-        18645461087.877045
+        4067502514.478993
       ],
       [
-        1.0125,
-        16920719348.404858
+        1.0125000000000002,
+        3752765120.0971932
       ],
       [
         1.06875,
-        15858040416.927748
+        3634185048.3133345
       ],
       [
         1.125,
-        15453829481.6498
+        3583592654.889127
       ],
       [
-        1.1812500000000001,
-        15254432679.60341
+        1.18125,
+        3458597246.0121655
       ],
       [
         1.2375,
-        15186869364.180561
+        3383187427.062076
       ],
       [
-        1.29375,
-        14437682832.62572
+        1.2937500000000002,
+        3071859914.366208
       ],
       [
         1.35,
-        14161973894.887918
+        2877782412.812809
       ],
       [
         1.40625,
-        14069432667.71864
+        2868897581.8392563
       ],
       [
-        1.4625000000000001,
-        13926890648.19627
+        1.4625,
+        2850115828.5748878
       ],
       [
         1.51875,
-        13746690138.821667
+        2812858891.225898
       ],
       [
         1.575,
-        13683662066.688913
+        2783263891.656166
       ],
       [
         1.63125,
-        13567106513.150986
+        2721019936.041996
       ],
       [
         1.6875,
-        13548379032.904413
+        2674060143.562581
       ],
       [
         1.7437500000000001,
-        13162053627.811485
+        2631345229.5293093
       ],
       [
         1.8,
-        12989380380.43794
+        2582464454.6506324
       ]
     ],
-    "model_form": "scheduled_lag",
-    "edge_output_s": null,
+    "model_form": "edge",
+    "edge_output_s": [
+      8.772461591118985e-11,
+      6.630424247680365e-11
+    ],
     "edge_load_f": null,
-    "edge_char": null,
-    "timing_clock_hz": null,
+    "edge_char": {
+      "success": true,
+      "point": {
+        "v_threshold": 0.8971316756449063,
+        "v_high": 1.7999413662265233,
+        "v_low": -1.5150949274067571e-06,
+        "v_in_lo": 0.0,
+        "v_in_hi": 1.8,
+        "inverting": true
+      },
+      "slews_s": [
+        2.1270617814113052e-10,
+        4.497452099307503e-10,
+        9.509397217482243e-10,
+        2.0106636700762737e-09,
+        4.251340333888152e-09
+      ],
+      "t_pd_rise_s": [
+        3.267509487355339e-10,
+        3.300244504574398e-10,
+        3.538251824743142e-10,
+        4.2124895258789746e-10,
+        5.418621260201274e-10
+      ],
+      "t_pd_fall_s": [
+        2.3431712576646265e-10,
+        2.316135952245301e-10,
+        2.689900769686505e-10,
+        3.475021536223961e-10,
+        4.6553738232553303e-10
+      ],
+      "tau_rise_s": [
+        4.0090634511152497e-11,
+        4.058613890294232e-11,
+        3.99251932715689e-11,
+        4.21674988008155e-11,
+        5.410446856475048e-11
+      ],
+      "tau_fall_s": [
+        2.925830239099157e-11,
+        2.8400087424451206e-11,
+        3.017636119708203e-11,
+        3.743712321295081e-11,
+        5.127715952625879e-11
+      ],
+      "slew_source": "DEFAULT, no measured input edge: centred on the block's own full-swing output transition (10-90 1063 ps rising, 850.8 ps falling), 0.25x..4x",
+      "load": "the characterized deck connects CL to the output node",
+      "warnings": [],
+      "errors": [],
+      "loads_f": [
+        0.0
+      ],
+      "tab_t_pd_rise_s": [
+        [
+          3.267509487355339e-10,
+          3.300244504574398e-10,
+          3.538251824743142e-10,
+          4.2124895258789746e-10,
+          5.418621260201274e-10
+        ]
+      ],
+      "tab_t_pd_fall_s": [
+        [
+          2.3431712576646265e-10,
+          2.316135952245301e-10,
+          2.689900769686505e-10,
+          3.475021536223961e-10,
+          4.6553738232553303e-10
+        ]
+      ],
+      "tab_tau_rise_s": [
+        [
+          4.0090634511152497e-11,
+          4.058613890294232e-11,
+          3.99251932715689e-11,
+          4.21674988008155e-11,
+          5.410446856475048e-11
+        ]
+      ],
+      "tab_tau_fall_s": [
+        [
+          2.925830239099157e-11,
+          2.8400087424451206e-11,
+          3.017636119708203e-11,
+          3.743712321295081e-11,
+          5.127715952625879e-11
+        ]
+      ],
+      "c_load_default_f": 0.0,
+      "load_context": null,
+      "load_log_interp": false,
+      "load_fit": {}
+    },
+    "timing_clock_hz": 500000000.0,
     "model_ports": null,
     "band_hz": 119488212.82557976,
-    "uvm_ms_environment": null,
+    "uvm_ms_environment": "none",
     "uvm_ms_files": [],
     "uvm_plan": null,
     "dc_bias": 0.9,
     "sv_path": "~/s2r_runs/dcc2/dcc_rnm.sv",
     "sv_text": {
       "__omitted__": "bulk field; written to its own file",
-      "chars": 16323
+      "chars": 44594
     },
     "equivalence": {
       "success": true,
       "checked": true,
-      "rms_error_norm": 0.07577512552002387,
-      "max_error_norm": 0.9987803769744827,
+      "rms_error_norm": 0.06193386272698687,
+      "max_error_norm": 0.9752657762637973,
       "threshold": 0.15,
       "small_signal_error": null,
       "small_signal_limit": null,
-      "small_signal_note": "not judged: this model, or a block in it, is not meant to follow SPICE's small-signal response",
-      "timing": null,
+      "small_signal_note": null,
+      "timing": {
+        "threshold_v": 0.90988741085,
+        "ref_swing_v": 1.8456507383,
+        "ref_edges": 8,
+        "model_edges": 8,
+        "ref_near_rail_frac": 0.9162595952547103,
+        "model_edges_before_window": 1,
+        "model_first_edge_s": 3.9530840678699445e-12,
+        "ref_duty": 0.3493067626023632,
+        "model_duty": 0.3517030054664984,
+        "duty_error_pp": 0.23962428641352007,
+        "duty_cycles_compared": 3,
+        "edge_skew_s": 7.350675172239497e-12,
+        "edge_jitter_s": 3.3943507873988344e-12,
+        "edge_worst_s": 1.3251471602678426e-11,
+        "edges_compared": 8,
+        "edges_unmatched": 0,
+        "edge_mean_rise_s": 5.746355421143243e-12,
+        "edge_worst_rise_s": 8.693866109822075e-12,
+        "edges_rise": 4,
+        "edge_mean_fall_s": 8.95499492333575e-12,
+        "edge_worst_fall_s": 1.3251471602678426e-11,
+        "edges_fall": 4
+      },
       "spice_t": {
         "kind": "array",
-        "len": 40318,
+        "len": 7166,
         "shape": [
-          40318
+          7166
         ],
         "n_nonfinite": 0,
         "min": 0.0,
-        "max": 5.07719e-07,
+        "max": 8e-09,
         "first": 0.0,
-        "last": 5.07719e-07
+        "last": 8e-09
       },
       "spice_out": {
         "kind": "array",
-        "len": 40318,
+        "len": 7166,
         "shape": [
-          40318
+          7166
         ],
         "n_nonfinite": 0,
-        "min": -0.00112566218,
-        "max": 1.80107234,
+        "min": -0.0129379583,
+        "max": 1.83271278,
         "first": 1.8,
-        "last": 1.80000003
+        "last": 1.7993965
       },
       "sv_t": {
         "kind": "array",
-        "len": 5760,
+        "len": 1024,
         "shape": [
-          5760
+          1024
         ],
         "n_nonfinite": 0,
         "min": 0.0,
-        "max": 5.07719199e-07,
+        "max": 7.99986e-09,
         "first": 0.0,
-        "last": 5.07719199e-07
+        "last": 7.99986e-09
       },
       "sv_out": {
         "kind": "array",
-        "len": 5760,
+        "len": 1024,
         "shape": [
-          5760
+          1024
         ],
         "n_nonfinite": 0,
-        "min": -1.5151e-06,
+        "min": -1.51509493e-06,
         "max": 1.79994137,
         "first": 0.0,
         "last": 1.79994137
       },
-      "metric": "rms_voltage",
+      "metric": "timing",
       "cost": {
         "spice": {
           "what": "ngspice transient, the reference",
-          "wall_s": 0.2223,
-          "cpu_s": 0.2143,
+          "wall_s": 0.0349,
+          "cpu_s": 0.0324,
           "scale": {
-            "span_s": 5.077193985480533e-07,
-            "points": 5760,
-            "step_s": 2.2036432228648144e-11
+            "span_s": 8e-09,
+            "points": 1024,
+            "step_s": 1.953125e-12
           }
         },
         "model": {
           "what": "xezim, the generated model",
-          "wall_s": 0.0827,
-          "cpu_s": 0.0802,
+          "wall_s": 0.0147,
+          "cpu_s": 0.013,
           "scale": {
-            "span_s": 5.077193985480533e-07,
+            "span_s": 8e-09,
             "elaborates": 1
           }
         }
       },
-      "timing_threshold_pp": null,
+      "timing_threshold_pp": 0.5,
       "norm_mode": "composite_excursion",
-      "norm_value": 1.80219800218,
-      "n_compared": 40318,
-      "stim_min": -0.008310442992155095,
-      "stim_max": 1.8060698605589152,
+      "norm_value": 1.8456507383,
+      "n_compared": 7165,
+      "stim_min": 0.0,
+      "stim_max": 1.8,
       "compare_csv_path": "~/s2r_runs/dcc2/equivalence/waveform_compare.csv",
       "vcd_path": null,
+      "tb_replay": {
+        "rows": 1024,
+        "lead_rows": 1,
+        "groups": 1023,
+        "runs": [
+          {
+            "delay": "7820 fs",
+            "rows_per_wait": 1,
+            "count": 1023
+          }
+        ],
+        "max_group": 1,
+        "tie_delays": 0,
+        "inline_runs": true,
+        "runs_total": 1,
+        "ref_rows": null,
+        "ref_replay": null,
+        "generate_ms": 1.301
+      },
       "warnings": [
+        "stimulus: 5e+08 Hz clock at 60.0% duty across 0..1.8 V (4 cycles), in place of the chirp",
+        "waveform dump disabled for this clock run: at the model's 7.81e-12 s step a 8e-09 s window dumps every RK4 internal and reaches hundreds of MB. Pass dump_waveforms=True to force it.",
+        "verdict from TIMING: duty error 0.240 pp against 0.500 pp (rms voltage was 0.0619 against 0.1500, reported but not decisive)",
         "replaced value spec of input source 'VCLK' with PWL stimulus"
       ],
       "errors": []
@@ -401,13 +542,168 @@
       "at input bias 0.45 V the in-band gain collapses to 1.09e-15 of its value at the bias point: no pole to fit there, and the collapse itself marks the block LEVEL-DEPENDENT",
       "at input bias 1.35 V the in-band gain collapses to 4.36e-17 of its value at the bias point: no pole to fit there, and the collapse itself marks the block LEVEL-DEPENDENT",
       "collapsed the fitted 3p2z to ONE POLE at 5.909e+07 Hz so the dynamics can be SCHEDULED: in band (<= 1.195e+08 Hz) it costs 0.0269 dB vs 0.0139 dB, and the poles it drops sit above anything the comparison can drive",
-      "rise/fall SKEW 9.466e-11 s measured from the two full-swing traversals (the output falls in 2.394e-10 s and rises in 3.341e-10 s, each to its own 50% crossing): emitted as a direction-dependent output delay. Without it the model is symmetric about its threshold and returns exactly 50.000% duty for a 50% input, whatever the circuit does.",
-      "rise/fall asymmetry 0.8005 measured from the two full-swing traversals (2.067e+09 rising vs 2.582e+09 falling, 1/t63): the scheduled rate is split by the direction the output travels, because a rate indexed by input alone is symmetric about the threshold and returns exactly 50.000% duty for a 50% input.",
-      "LARGE-SIGNAL schedule measured at 33 of 33 operating points by stepping the input and timing the output: rate spans 1.299e+10 .. 5.097e+10 rad/s. Used in place of the AC pole schedule, which reports a stage's small-signal pole where its incremental gain has collapsed.",
-      "not scored on edge timing: 100% of the DC sweep sits at a rail, but nothing measured how the circuit drives its input",
+      "LARGE-SIGNAL schedule measured at 33 of 33 operating points by stepping the input and timing the output: rate spans 2.067e+09 .. 8.112e+09 rad/s. Used in place of the AC pole schedule, which reports a stage's small-signal pole where its incremental gain has collapsed.",
+      "rise/fall SKEW 6.072e-11 s residual calibrated at 3.385e-09 s ramp (ngspice 3.818e-10 s fall / 4.703e-10 s rise, skew -8.855e-11 s vs base model -2.783e-11 s): emitted as a direction-dependent transport delay.",
+      "block function: duty_cycle_corrector (clock stimulus, timing metric, none environment) -- The DC transfer curve is 99.8% saturated at the rails, confirming this is a switching comparator/slicer, not a smooth analog block -- so the fitted AC pole (5.909e7 Hz) and its operating-point-dependent shift (3.29e8 to 1.291e9 Hz) reflect slew/threshold behavior, not a meaningful small-signal response. The netlist's own commentary establishes the function as duty-cycle correction via threshold placement on slow clock edges (400 ps edges, 2 ns period, deliberately 60% duty), which is exactly the kind of edge-placement behavior an rms voltage metric cannot see but a timing (duty/period/crossing) metric can. A clock stimulus is needed to actually produce edges to trade high-time against low-time; I picked 5e8 Hz, within the allowed 6.455e7-6.455e8 Hz band and close to the nominal 2 ns-period input clock (5e8 Hz literally matches the stated input period), so the block's duty-trading dynamics are exercised at the rate implied by the netlist rather than near either bound. No discrete control sweep exists (phase refused) and the circuit does not free-run oscillate (vco refused), so environment is none.",
+      "edge form timing: forked processes (run_edge, settle, predict_cross); 10 PWL segments per edge, settle after 292363 fs of quiet input; generated in 1.0 ms",
+      "emitted the EDGE form rather than wiener (the re-emit of the drafted scheduled_lag): the block's function is edge placement, so its model places edges by measured per-direction delay, indexed by input slew. Measured on 5 input ramps per direction (10-90 212.7..4251 ps, DEFAULT, no measured input edge: centred on the block's own full-swing output transition (10-90 1063 ps rising, 850.8 ps falling), 0.25x..4x): switching threshold 0.8971 V (where the static curve crosses its mid-swing 0.9 V); at 950.9 ps input slew the output rises in 353.8 ps and falls in 269 ps (skew 84.84 ps), with time constants 39.93 / 30.18 ps. Load: the characterized deck connects CL to the output node",
+      "stimulus: 5e+08 Hz clock at 60.0% duty across 0..1.8 V (4 cycles), in place of the chirp",
+      "waveform dump disabled for this clock run: at the model's 7.81e-12 s step a 8e-09 s window dumps every RK4 internal and reaches hundreds of MB. Pass dump_waveforms=True to force it.",
+      "verdict from TIMING: duty error 0.240 pp against 0.500 pp (rms voltage was 0.0619 against 0.1500, reported but not decisive)",
       "replaced value spec of input source 'VCLK' with PWL stimulus"
     ],
     "errors": []
+  },
+  "llm_calls": {
+    "scope": "every Claude call this process made up to writing this file",
+    "summary": {
+      "calls": 3,
+      "ok": 3,
+      "blocked": 0,
+      "error": 0,
+      "input_tokens": 7588,
+      "output_tokens": 1284,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "seconds": 15.343,
+      "by_model": {
+        "claude-sonnet-5": {
+          "calls": 1,
+          "input_tokens": 3502,
+          "output_tokens": 593
+        },
+        "claude-opus-5": {
+          "calls": 2,
+          "input_tokens": 4086,
+          "output_tokens": 691
+        }
+      },
+      "by_step": {
+        "llm_block_function.advise_block_function": {
+          "calls": 1,
+          "input_tokens": 3502,
+          "output_tokens": 593
+        },
+        "llm_spec.parse_spec": {
+          "calls": 1,
+          "input_tokens": 2606,
+          "output_tokens": 503
+        },
+        "llm_spec.advise_spec_assertions": {
+          "calls": 1,
+          "input_tokens": 1480,
+          "output_tokens": 188
+        }
+      }
+    },
+    "calls": [
+      {
+        "step": "llm_block_function.advise_block_function",
+        "model": "claude-sonnet-5",
+        "max_tokens": 1024,
+        "tool_choice": "classify_block_function",
+        "t_start_unix": 1798221834.597,
+        "seconds": 6.738,
+        "status": "ok",
+        "request_id": "msg_011CiNtHxAcYFtBdhJ52CAYK",
+        "model_answered": "claude-sonnet-5",
+        "stop_reason": "tool_use",
+        "usage": {
+          "input_tokens": 3502,
+          "output_tokens": 593,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 0
+        },
+        "decision": {
+          "tool_use": [
+            {
+              "tool": "classify_block_function",
+              "fields": {
+                "kind": "duty_cycle_corrector",
+                "stimulus": "clock",
+                "metric": "timing",
+                "clock_hz": 500000000.0,
+                "duty": 0.6,
+                "environment": "none",
+                "reasoning": "The DC transfer curve is 99.8% saturated at the rails, confirming this is a swit..."
+              },
+              "n_fields": 7
+            }
+          ]
+        },
+        "n": 1
+      },
+      {
+        "step": "llm_spec.parse_spec",
+        "model": "claude-opus-5",
+        "max_tokens": 1024,
+        "tool_choice": "read_functional_spec",
+        "t_start_unix": 1798221841.545,
+        "seconds": 5.734,
+        "status": "ok",
+        "request_id": "msg_011CiNtJTk6znGqxYCZU65tx",
+        "model_answered": "claude-opus-5",
+        "stop_reason": "tool_use",
+        "usage": {
+          "input_tokens": 2606,
+          "output_tokens": 503,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 0
+        },
+        "decision": {
+          "tool_use": [
+            {
+              "tool": "read_functional_spec",
+              "fields": {
+                "reasoning": "Document titles the block \"DCC \u2014 Duty Cycle Corrector\"; \"Clock frequency | 50 | ...",
+                "kind": "duty_cycle_corrector",
+                "metric": "timing",
+                "environment": "phase",
+                "clock_min_hz": 50000000,
+                "clock_max_hz": 400000000,
+                "input_duty_min": 0.35,
+                "input_duty_max": 0.65,
+                "duty_tolerance_pp": 1,
+                "swing_lo": 0,
+                "swing_hi": 1.8
+              },
+              "n_fields": 11
+            }
+          ]
+        },
+        "n": 2
+      },
+      {
+        "step": "llm_spec.advise_spec_assertions",
+        "model": "claude-opus-5",
+        "max_tokens": 1024,
+        "tool_choice": "propose_operating_assertions",
+        "t_start_unix": 1798221847.281,
+        "seconds": 2.871,
+        "status": "ok",
+        "request_id": "msg_011CiNtJtNSPrDrSp6SvdiVk",
+        "model_answered": "claude-opus-5",
+        "stop_reason": "tool_use",
+        "usage": {
+          "input_tokens": 1480,
+          "output_tokens": 188,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 0
+        },
+        "decision": {
+          "tool_use": [
+            {
+              "tool": "propose_operating_assertions",
+              "fields": {
+                "rationale": "The document states \"Input and output swing rail to rail, 0 V to VDD\" with suppl..."
+              },
+              "n_fields": 1
+            }
+          ]
+        },
+        "n": 3
+      }
+    ]
   },
   "spec": {
     "notes": [
@@ -415,7 +711,7 @@
       "spec conflict: the spec says this block operates up to 4e+08 Hz, but the fitted model is only valid below 1.195e+08 Hz -- 3.3x lower. The duty check is held at the band: a model checked above the range it was fitted over fails for reasons that are nothing to do with the model. Either the spec's range is outside what this characterization covers, or the characterization needs to be run wider.",
       "spec assertions: the document states no operating limit narrower than the characterized range; nothing to add beyond the measured checks",
       "accepted kind, metric, clock_max_hz, clock_min_hz, input_duty_min, input_duty_max, duty_tolerance_pp, swing_lo, swing_hi",
-      "read as: Document titles the block \"DCC \u2014 Duty Cycle Corrector\"; \"Clock frequency | 50 | 200 | 400 | MHz\" gives min/max; \"Input duty cycle | 35 | 50 | 65 | %\"; \"Input and output swing rail to rail, 0 V to VDD\" with typical VDD 1.80 V; \"output duty cycle shall track the input duty cycle to within 1 percentage point\"; \"What matters is where the edges land, not the waveform shape\" and \"No AC specification\" imply timing metric and the phase (edge-placement) environment."
+      "read as: Document titles the block \"DCC \u2014 Duty Cycle Corrector\"; \"Clock frequency | 50 | 200 | 400 | MHz\" gives min/max; \"Input duty cycle | 35 | 50 | 65 | %\"; \"Input and output swing rail to rail, 0 V to VDD\" with typ VDD 1.80 V; \"output duty cycle shall track the input duty cycle to within 1 percentage point\"; \"What matters is where the edges land, not the waveform shape\" and \"Do not verify against a small-signal frequency response\" imply timing metric and a phase/edge-based environment."
     ]
   },
   "uvm_ms": {
@@ -424,8 +720,10 @@
       "spec conflict: the spec says this block operates up to 4e+08 Hz, but the fitted model is only valid below 1.195e+08 Hz -- 3.3x lower. The duty check is held at the band: a model checked above the range it was fitted over fails for reasons that are nothing to do with the model. Either the spec's range is outside what this characterization covers, or the characterization needs to be run wider.",
       "spec assertions: the document states no operating limit narrower than the characterized range; nothing to add beyond the measured checks",
       "spec: accepted kind, metric, clock_max_hz, clock_min_hz, input_duty_min, input_duty_max, duty_tolerance_pp, swing_lo, swing_hi",
-      "read as: Document titles the block \"DCC \u2014 Duty Cycle Corrector\"; \"Clock frequency | 50 | 200 | 400 | MHz\" gives min/max; \"Input duty cycle | 35 | 50 | 65 | %\"; \"Input and output swing rail to rail, 0 V to VDD\" with typical VDD 1.80 V; \"output duty cycle shall track the input duty cycle to within 1 percentage point\"; \"What matters is where the edges land, not the waveform shape\" and \"No AC specification\" imply timing metric and the phase (edge-placement) environment.",
-      "goldens: 20 ngspice runs",
+      "read as: Document titles the block \"DCC \u2014 Duty Cycle Corrector\"; \"Clock frequency | 50 | 200 | 400 | MHz\" gives min/max; \"Input duty cycle | 35 | 50 | 65 | %\"; \"Input and output swing rail to rail, 0 V to VDD\" with typ VDD 1.80 V; \"output duty cycle shall track the input duty cycle to within 1 percentage point\"; \"What matters is where the edges land, not the waveform shape\" and \"Do not verify against a small-signal frequency response\" imply timing metric and a phase/edge-based environment.",
+      "check pulse (high pulse): ngspice passes pulses wider than 297.8 ps at the threshold, output delay 269.0 ps; widths between the two are not checked",
+      "check pulse (low pulse): ngspice passes pulses wider than 370.9 ps at the threshold, output delay 353.8 ps; widths between the two are not checked",
+      "goldens: 58 ngspice runs",
       "nets: udn -- environment nets use s2r_v from s2r_nets_pkg; dcc_ms_types_pkg.sv not emitted"
     ],
     "files": [
@@ -443,7 +741,7 @@
       "~/s2r_runs/dcc2/top_dcc_ms.sv",
       "~/s2r_runs/dcc2/uvm_plan.json"
     ],
-    "model_form": "scheduled_lag",
+    "model_form": "edge",
     "plan": {
       "module": "dcc_rnm",
       "ports": [
@@ -516,25 +814,129 @@
           ]
         },
         {
-          "id": "off_grid",
-          "stimulus": "clock",
-          "generator": "clock_duty_off_grid",
+          "id": "edge",
+          "stimulus": "step",
+          "generator": "step_rise_times",
           "drive": "in_val",
           "sense": "out_val",
           "observe": [
-            "duty"
+            "delay",
+            "delay",
+            "interval",
+            "interval"
           ],
           "tolerance": [
             {
-              "abs": 0.01
+              "bound": "delay_s"
+            },
+            {
+              "bound": "delay_s"
+            },
+            {
+              "bound": "transition_s"
+            },
+            {
+              "bound": "transition_s"
             }
           ],
-          "params": {
-            "freqs_hz": [
-              50000000.0,
-              119488212.82557976
-            ]
-          },
+          "params": {},
+          "regions": [
+            "direction",
+            "rise_time"
+          ]
+        },
+        {
+          "id": "clamp",
+          "stimulus": "step",
+          "generator": "step_outside_table",
+          "drive": "in_val",
+          "sense": "out_val",
+          "observe": [
+            "delay",
+            "delay",
+            "interval",
+            "interval"
+          ],
+          "tolerance": [
+            {
+              "bound": "delay_s"
+            },
+            {
+              "bound": "delay_s"
+            },
+            {
+              "bound": "transition_s"
+            },
+            {
+              "bound": "transition_s"
+            }
+          ],
+          "params": {},
+          "regions": [
+            "direction",
+            "rise_time"
+          ]
+        },
+        {
+          "id": "pulse",
+          "stimulus": "step",
+          "generator": "step_pulse",
+          "drive": "in_val",
+          "sense": "out_val",
+          "observe": [
+            "count"
+          ],
+          "tolerance": [
+            {
+              "rule": "exact"
+            }
+          ],
+          "params": {},
+          "regions": [
+            "outcome"
+          ]
+        },
+        {
+          "id": "wiggle",
+          "stimulus": "step",
+          "generator": "step_wiggle",
+          "drive": "in_val",
+          "sense": "out_val",
+          "observe": [
+            "settled",
+            "count"
+          ],
+          "tolerance": [
+            {
+              "frac": 0.002,
+              "floor": 0.0001,
+              "fit": "settled_fit_rms",
+              "mult": 3.0,
+              "cap": 0.05,
+              "bound": "table_interp"
+            },
+            {
+              "rule": "exact"
+            }
+          ],
+          "params": {},
+          "regions": []
+        },
+        {
+          "id": "off_grid",
+          "stimulus": "step",
+          "generator": "step_delay_off_grid",
+          "drive": "in_val",
+          "sense": "out_val",
+          "observe": [
+            "delay"
+          ],
+          "tolerance": [
+            {
+              "bound": "delay_s"
+            }
+          ],
+          "params": {},
           "regions": [
             "offset"
           ]

@@ -23,10 +23,9 @@ module top;
   s2r_v lsel_net;   // DUT instance sensed
   s2r_v d0_net;   // drives in_val
   s2r_v s0_net;   // senses out_val
-  s2r_v s1_net;   // senses out_val of the context instance
 
-  dcc_bridge u_bridge (.lsel(lsel_net), .d0(d0_net), .s0(s0_net), .s1(s1_net));
-  dcc_dms    u_dut    (.lsel(lsel_net), .d0(d0_net), .s0(s0_net), .s1(s1_net));
+  dcc_bridge u_bridge (.lsel(lsel_net), .d0(d0_net), .s0(s0_net));
+  dcc_dms    u_dut    (.lsel(lsel_net), .d0(d0_net), .s0(s0_net));
 
   initial begin
     `uvm_ms_info("TOP_MS", "UVM-MS testbench for dcc_rnm from plan default", UVM_LOW)

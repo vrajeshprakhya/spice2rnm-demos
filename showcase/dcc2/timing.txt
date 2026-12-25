@@ -8,7 +8,7 @@ generated model. Each side gets one CPU core: ngspice is limited to
 
                               ------- SPICE (ngspice) --------  -------- model (xezim) ---------
   what                        setup      sim        total       compile    sim        total       simulated time    model is (sim only)
-  duty-cycle corrector (dcc)  0.0205 s   0.242 s    0.264 s     0.0293 s   0.0771 s   0.104 s     507.7 ns each     3.14x faster
+  duty-cycle corrector (dcc)  0.0246 s   3.21 s     3.24 s      0.0404 s   0.616 s    0.657 s     2.001 us each     5.21x faster
 
   The ratio is SIMULATION time only (SPICE sim over model sim). Setup is
   excluded from it and shown in its own columns: SPICE setup is the same
@@ -18,9 +18,12 @@ generated model. Each side gets one CPU core: ngspice is limited to
   total - setup, per run; each column is the median over the runs.
 
 Notes:
-  - duty-cycle corrector (dcc): over 3 runs, SPICE took 0.252 s to 0.277 s (setup 0.0102 s to 0.0321 s, sim 0.232 s to 0.256 s) and the model 0.0991 s to 0.114 s (compile 0.0273 s to 0.0305 s, sim 0.0686 s to 0.085 s); the table shows the median of each. Ratio of the totals, SPICE over model: 2.53.
-  - duty-cycle corrector (dcc): records, last run: ngspice 40318 data rows (setup run 59); model wrote sv_out.txt 5760 lines, xezim_cov.json 12 lines (setup run: sv_out.txt 1 lines, xezim_cov.json 12 lines).
-  - duty-cycle corrector (dcc): xezim's own --profile split, from one extra untimed run (profiling adds overhead, so this is a cross-check of the setup run, not a time in the table): compilation 3.6 ms, simulation 104.9 ms, total 108.6 ms.
+  - duty-cycle corrector (dcc): over 3 runs, SPICE took 3.21 s to 3.24 s (setup 0.0236 s to 0.0271 s, sim 3.19 s to 3.22 s) and the model 0.654 s to 0.661 s (compile 0.0398 s to 0.0406 s, sim 0.614 s to 0.621 s); the table shows the median of each. Ratio of the totals, SPICE over model: 4.93.
+  - duty-cycle corrector (dcc): instructions retired (/usr/bin/time -l), median: SPICE setup 358 M, sim 56.7 G; model compile 642 M, sim 11.4 G; simulation ratio, SPICE over model, 4.96x.
+  - duty-cycle corrector (dcc): stimulus is the equivalence check's own clock (2 ns period, 200 ps edges 0-100%, 0-1.8 V, 60% duty), made longer: 1000 cycles (2.001 us), the duty swept from 35% to 65% and back, each edge jittered 2 ps rms (seed 1); 202002 events, its 4002 corners and a step each time a ramp moves 0.018 V (1% of its swing), the same on both sides; SPICE takes them as XSPICE filesource reading the events in order, linear between them like a PWL (a PWL this long costs ngspice a scan from its first point at every evaluation: 48.9 s against 2.07 s on inv1); step: spice2rnm's rule for this deck, a quarter of the events' mean spacing: 2.47646e-12 s. Why this one: the DCC's job (specs/dcc_spec.md): a clock arriving with its duty degraded upstream, anywhere in the stated 35-65% input range, behind a PLL whose edges jitter. So the check's own clock (its period, edges and rail-to-rail swing) over 1,000 cycles, its duty swept slowly from 35% to 65% and back, each edge jittered 2 ps rms; the spec's verification notes ask for clocks at several input duties across that range, with the output duty measured.
+  - duty-cycle corrector (dcc): accuracy on this stimulus (one more, untimed, run of each side; the model's bench logging its output at every change; spice2rnm's own timing comparison): 2000 SPICE output edges, 2000 model (2000 paired, 0 unmatched); duty error -0.080 pp (SPICE 44.98%, model 44.90%, mean over 999 cycles), worst single cycle 0.266 pp; edge timing skew +8.2 ps, worst 10.3 ps.
+  - duty-cycle corrector (dcc): records, last run: ngspice 808016 data rows (setup run 59); model wrote sv_out.txt 202002 lines (setup run: sv_out.txt 1 lines).
+  - duty-cycle corrector (dcc): xezim's own --profile split, from one extra untimed run (profiling adds overhead, so this is a cross-check of the setup run, not a time in the table): compilation 10.6 ms, simulation 802.6 ms, total 813.2 ms.
 
 Commands (each run from a scratch copy, $SCRATCH; the setup
 runs differ only in the file shown):
@@ -43,9 +46,9 @@ a recorded stimulus changes only the input (and stop time) of
 both, as its note says.
 
 ngspice threads: 1, set in a .spiceinit beside each deck.
-Most cores used in any run (CPU time over wall time): SPICE 0.99, model 0.97.
-Measured 2026-12-25T00:11Z on Apple M4 Max (16 hardware threads).
-Run directory ~/demos-longrace-runs/s2r_runs/dcc2 (finished 2026-12-21T22:29Z).
-Simulators: ngspice-46; xezim built as d9d09b14-dirty (its checkout is at d9d09b14).
+Most cores used in any run (CPU time over wall time): SPICE 1.00, model 1.00.
+Measured 2026-12-25T20:34Z on Apple M4 Max (16 hardware threads).
+Run directory ~/s2r_runs/dcc2 (finished 2026-12-25T18:04Z).
+Simulators: ngspice-46; xezim built as c09ec79d (its checkout is at unknown).
 The model raced is the one in that run directory; STAMP says
 which spice2rnm revision made the run.

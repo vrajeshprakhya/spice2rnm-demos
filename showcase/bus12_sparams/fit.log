@@ -1,11 +1,11 @@
   ngspice: /opt/homebrew/bin/ngspice (PATH)
-  xezim:   ~/xezim_fix/target/release/xezim (--xezim-bin)
-  nets: udn -- wrote ~/s2r_runs/bus12_sparams/fit/s2r_nets_pkg.sv; one-way analog ports and nets use s2r_nets_pkg::s2r_v
+  xezim:   ~/xezim_combo4/xezim ($SPICE2RNM_XEZIM)
+  nets: ee -- wrote ~/s2r_runs/bus12_sparams/fit/s2r_nets_pkg.sv; one-way analog ports and nets use s2r_nets_pkg::s2r_v; two-way nodes use s2r_nets_pkg::s2r_ee
 model: the 12-PORT model (passive, reciprocal 12-port, 10 MHz-50 GHz)
 nets: every port of the n-port model is two-way: it is written as a Norton pair (conductance and current per port), so the port's admittance is the fitted Y matrix and whatever is connected to it moves it
 A full S-parameter model from bus6.s12p, with no netlist
   sha256 1ea1d69405bb4032c33e30309cdf2a4337f642b42051e45eba9fe969f6a2ed98
-  nets: udn -- using s2r_nets_pkg::s2r_g/s2r_j from ~/s2r_runs/bus12_sparams/fit/touchstone/s2r_nets_pkg.sv
+  nets: ee -- using s2r_nets_pkg::s2r_ee from ~/s2r_runs/bus12_sparams/fit/touchstone/s2r_nets_pkg.sv
 
 [1/4] the measurement
   12-port, 0.01 to 50 GHz, 5000 points, 50 ohm reference
@@ -291,7 +291,7 @@ A full S-parameter model from bus6.s12p, with no netlist
 
 rules 5-8: the model in circuits, in xezim
   circuit A: p1 src 25, p2 src 25, p3 300, p4 40, p5 75, p6 120, p7 33, p8 60, p9 200, p10 47, p11 150, p12 27
-    xezim: 2.5 s for 6000 steps
+    xezim: 1.0 s for 6000 steps
     model against the file, port 1: signal -309 to 308 mV, largest gap 0.631 mV at 2.030 ns, rms 0.158 mV  within
     model against the file, port 2: signal -317 to 350 mV, largest gap 0.578 mV at 3.960 ns, rms 0.136 mV  within
     model against the file, port 3: signal -214 to 212 mV, largest gap 1.733 mV at 2.985 ns, rms 0.355 mV  within
@@ -304,9 +304,9 @@ rules 5-8: the model in circuits, in xezim
     model against the file, port 10: signal -42 to 35 mV, largest gap 0.690 mV at 4.660 ns, rms 0.142 mV  within
     model against the file, port 11: signal -12 to 13 mV, largest gap 0.859 mV at 2.720 ns, rms 0.127 mV  within
     model against the file, port 12: signal -7 to 7 mV, largest gap 0.246 mV at 2.435 ns, rms 0.032 mV  within
-    SystemVerilog against Python: 1.00e-14 V  PASS
+    SystemVerilog against Python: 8.74e-15 V  PASS
   circuit B: p1 src 10, p2 10000, p3 50, p4 10000, p5 50, p6 10000, p7 50, p8 10000, p9 50, p10 10000, p11 50, p12 10000
-    xezim: 2.5 s for 6000 steps
+    xezim: 1.0 s for 6000 steps
     model against the file, port 1: signal -412 to 415 mV, largest gap 0.493 mV at 5.340 ns, rms 0.089 mV  within
     model against the file, port 2: signal -590 to 486 mV, largest gap 6.640 mV at 4.950 ns, rms 1.537 mV  within | quiet line: rms gap 1.5% of its 105.66 mV rms signal  within
     model against the file, port 3: signal -81 to 73 mV, largest gap 1.706 mV at 1.940 ns, rms 0.384 mV  within | quiet line: rms gap 2.6% of its 14.76 mV rms signal  within
@@ -319,7 +319,7 @@ rules 5-8: the model in circuits, in xezim
     model against the file, port 10: signal -162 to 233 mV, largest gap 4.875 mV at 5.610 ns, rms 1.056 mV  within | quiet line: rms gap 2.1% of its 50.50 mV rms signal  within
     model against the file, port 11: signal -34 to 29 mV, largest gap 0.908 mV at 4.870 ns, rms 0.187 mV  within | quiet line: rms gap 2.3% of its 8.20 mV rms signal  within
     model against the file, port 12: signal -85 to 64 mV, largest gap 4.142 mV at 6.890 ns, rms 0.840 mV  within | quiet line: rms gap 3.9% of its 21.62 mV rms signal  within
-    SystemVerilog against Python: 1.37e-14 V  PASS
+    SystemVerilog against Python: 1.19e-14 V  PASS
   planted faults (each must break rule 5 or rule 7)
     F1 A port 1: signal -309 to 308 mV, largest gap 44.912 mV at 1.985 ns, rms 8.657 mV  OUTSIDE
     F1 A port 2: signal -317 to 350 mV, largest gap 57.239 mV at 3.160 ns, rms 11.038 mV  OUTSIDE
@@ -423,5 +423,5 @@ rules 5-8: the model in circuits, in xezim
     F4 caught
   RULES 5-8: PASS  (5A PASS, 6A PASS, 5B PASS, 7 PASS, 6B PASS, 8F1 PASS, 8F2 PASS, 8F3 PASS, 8F4 PASS)
 
-94 s
+74 s
 PASS: rules 1-4 and 5-8

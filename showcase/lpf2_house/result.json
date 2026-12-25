@@ -1,12 +1,12 @@
 {
   "meta": {
     "schema_version": 1,
-    "timestamp_utc": "2026-12-21T22:36:38.926553+00:00",
+    "timestamp_utc": "2026-12-25T18:11:02.452821+00:00",
     "python": "3.14.3",
     "numpy": "2.5.5",
     "platform": "macOS-15.6-arm64-arm-64bit-Mach-O",
     "argv": [
-      "~/s2r_6be88b8/spice2rnm/__main__.py",
+      "~/s2r_89c6921/spice2rnm/__main__.py",
       "work/rc_lpf2.cir",
       "--out-dir",
       "~/demos_refresh/showcase/lpf2_house",
@@ -21,13 +21,14 @@
       "--style-from",
       "~/demos_refresh/showcase/house_lib",
       "--model-ports",
-      "house"
+      "house",
+      "--llm-block-function"
     ],
-    "cwd": "~/s2r_6be88b8",
+    "cwd": "~/s2r_89c6921",
     "license": "",
     "netlist": "work/rc_lpf2.cir",
     "ngspice_bin": "~/ngspice-install/bin/ngspice",
-    "xezim_bin": "~/xezim/target/release/xezim"
+    "xezim_bin": "~/xezim_combo4/xezim"
   },
   "result_type": "PipelineResult",
   "result": {
@@ -75,20 +76,20 @@
       },
       "netlist_used": {
         "__omitted__": "bulk field; written to its own file",
-        "chars": 974
+        "chars": 976
       }
     },
     "cost": {
       "pipeline": {
         "what": "the whole pipeline for this block",
-        "wall_s": 11.2553,
-        "cpu_s": 7.6715,
+        "wall_s": 10.7044,
+        "cpu_s": 3.6739,
         "scale": {}
       },
       "ac_sweep": {
         "what": "the .ac characterization sweep alone",
-        "wall_s": 0.0251,
-        "cpu_s": 0.0088,
+        "wall_s": 0.0128,
+        "cpu_s": 0.0073,
         "scale": {}
       }
     },
@@ -140,7 +141,7 @@
       },
       "netlist_used": {
         "__omitted__": "bulk field; written to its own file",
-        "chars": 846
+        "chars": 847
       }
     },
     "dc_fit": {
@@ -165,22 +166,22 @@
     "timing_clock_hz": null,
     "model_ports": null,
     "band_hz": null,
-    "uvm_ms_environment": null,
+    "uvm_ms_environment": "dc_ac",
     "uvm_ms_files": [],
     "uvm_plan": null,
     "dc_bias": 0.9,
     "sv_path": "~/demos_refresh/showcase/lpf2_house/rc_lpf2_rnm.sv",
     "sv_text": {
       "__omitted__": "bulk field; written to its own file",
-      "chars": 19976
+      "chars": 20616
     },
     "equivalence": {
       "success": true,
       "checked": true,
-      "rms_error_norm": 7.712902860886185e-05,
-      "max_error_norm": 0.00017459215737711882,
+      "rms_error_norm": 7.712921069835773e-05,
+      "max_error_norm": 0.0001746087430998288,
       "threshold": 0.15,
-      "small_signal_error": 0.005095446025667393,
+      "small_signal_error": 0.005095310205289699,
       "small_signal_limit": 0.1,
       "small_signal_note": null,
       "timing": null,
@@ -228,16 +229,16 @@
         ],
         "n_nonfinite": 0,
         "min": 0.0,
-        "max": 1.80878457,
+        "max": 1.80878461,
         "first": 0.0,
-        "last": 0.000899241585
+        "last": 0.000899241658
       },
       "metric": "rms_voltage",
       "cost": {
         "spice": {
           "what": "ngspice transient, the reference",
-          "wall_s": 3.3124,
-          "cpu_s": 3.2739,
+          "wall_s": 3.3289,
+          "cpu_s": 3.2798,
           "scale": {
             "span_s": 7.846455721513268e-06,
             "points": 39479,
@@ -246,8 +247,8 @@
         },
         "model": {
           "what": "xezim, the generated model",
-          "wall_s": 4.2065,
-          "cpu_s": 4.2026,
+          "wall_s": 0.2879,
+          "cpu_s": 0.2858,
           "scale": {
             "span_s": 7.846455721513268e-06,
             "elaborates": 1
@@ -262,15 +263,138 @@
       "stim_max": 1.8146546792023766,
       "compare_csv_path": "~/demos_refresh/showcase/lpf2_house/equivalence/waveform_compare.csv",
       "vcd_path": null,
+      "tb_replay": {
+        "rows": 39479,
+        "lead_rows": 1,
+        "groups": 39478,
+        "runs": [
+          {
+            "delay": "198755 fs",
+            "rows_per_wait": 1,
+            "count": 39478
+          }
+        ],
+        "max_group": 1,
+        "tie_delays": 0,
+        "inline_runs": true,
+        "runs_total": 1,
+        "ref_rows": 276355,
+        "ref_replay": "dynamic arrays, allocated only under +with_ref",
+        "generate_ms": 309.479
+      },
       "warnings": [
         "replaced value spec of input source 'VIN' with PWL stimulus"
       ],
       "errors": []
     },
     "warnings": [
+      "block function: filter (chirp stimulus, rms_voltage metric, dc_ac environment) -- This is a passive, linear, smoothly-responding 2-pole RC low-pass (two loaded RC sections, corners at 3.823e6 and 2.621e7 Hz, no transistors/switching elements). The DC sweep shows only 10.2% of points saturated near the rails, confirming a smooth, non-switching transfer curve rather than edge-based behavior. Since the function is purely a frequency response, a logarithmic chirp stimulus scored by normalized rms voltage error (comparing the two output waveforms directly) is the correct equivalence check; timing/duty metrics are irrelevant since there's no clock or edge-placement function here.",
       "replaced value spec of input source 'VIN' with PWL stimulus"
     ],
     "errors": []
+  },
+  "llm_calls": {
+    "scope": "every Claude call this process made up to writing this file",
+    "summary": {
+      "calls": 2,
+      "ok": 2,
+      "blocked": 0,
+      "error": 0,
+      "input_tokens": 3924,
+      "output_tokens": 783,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "seconds": 8.09,
+      "by_model": {
+        "claude-sonnet-5": {
+          "calls": 2,
+          "input_tokens": 3924,
+          "output_tokens": 783
+        }
+      },
+      "by_step": {
+        "house_style.advise_house_style": {
+          "calls": 1,
+          "input_tokens": 1485,
+          "output_tokens": 435
+        },
+        "llm_block_function.advise_block_function": {
+          "calls": 1,
+          "input_tokens": 2439,
+          "output_tokens": 348
+        }
+      }
+    },
+    "calls": [
+      {
+        "step": "house_style.advise_house_style",
+        "model": "claude-sonnet-5",
+        "max_tokens": 1024,
+        "tool_choice": "read_house_style",
+        "t_start_unix": 1798222247.049,
+        "seconds": 4.698,
+        "status": "ok",
+        "request_id": "msg_011CiNtpMk2pR1wJMgsPtCb2",
+        "model_answered": "claude-sonnet-5",
+        "stop_reason": "tool_use",
+        "usage": {
+          "input_tokens": 1485,
+          "output_tokens": 435,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 0
+        },
+        "decision": {
+          "tool_use": [
+            {
+              "tool": "read_house_style",
+              "fields": {
+                "nettype": "ng_anet",
+                "package": "ng_ams_pkg",
+                "package_file": "ng_ams_pkg.sv",
+                "port_discipline": "real",
+                "reasoning": "ng_ams_pkg.sv line 20 declares the only user-defined nettype in the library, \"ne..."
+              },
+              "n_fields": 5
+            }
+          ]
+        },
+        "n": 1
+      },
+      {
+        "step": "llm_block_function.advise_block_function",
+        "model": "claude-sonnet-5",
+        "max_tokens": 1024,
+        "tool_choice": "classify_block_function",
+        "t_start_unix": 1798222254.683,
+        "seconds": 3.392,
+        "status": "ok",
+        "request_id": "msg_011CiNtpv3jePGua3srK9jqT",
+        "model_answered": "claude-sonnet-5",
+        "stop_reason": "tool_use",
+        "usage": {
+          "input_tokens": 2439,
+          "output_tokens": 348,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 0
+        },
+        "decision": {
+          "tool_use": [
+            {
+              "tool": "classify_block_function",
+              "fields": {
+                "kind": "filter",
+                "stimulus": "chirp",
+                "metric": "rms_voltage",
+                "environment": "dc_ac",
+                "reasoning": "This is a passive, linear, smoothly-responding 2-pole RC low-pass (two loaded RC..."
+              },
+              "n_fields": 5
+            }
+          ]
+        },
+        "n": 2
+      }
+    ]
   },
   "style": {
     "notes": [

@@ -7,11 +7,18 @@
 // Note: no DC path to ground: a constant injected current ramps the output without settling. That is what a charge pump into a capacitive filter does, and it is why this is modelled as a state space rather than a DC gain
 module lpfilt #(
   parameter real DT    = 2e-09,     // output publish refresh interval only (s) (see NOTE 2)
-  parameter real VINIT = 1.8495      // initial capacitor voltage (V)
+  parameter real VINIT = 1.8495,      // initial capacitor voltage (V)
+  parameter real TOL_PWL  = 1e-05,   // V, an extrapolating reader stays within this (see NOTE 5)
+  parameter real TOL_HOLD = 0.0033,   // V, a holding reader and the drive stay within this (see NOTE 5)
+  parameter int  PWL_OUT  = 0,      // 1: every reader extrapolates v + dv*(t - t_pub)
+  parameter int  PWL_DRV  = 0      // 1: the drive is published as a line on dra_dj/dra_tj (see NOTE 7)
 ) (
   inout  s2r_nets_pkg::s2r_g   dra_g,
   inout  s2r_nets_pkg::s2r_j   dra_j,
-  output wreal   vout_v
+  inout  s2r_nets_pkg::s2r_dj  dra_dj,  // A/s, sum of the drivers' current slopes
+  inout  s2r_nets_pkg::s2r_tj  dra_tj,  // A, sum of dj_k * t_pub_k
+  output wreal   vout_v,
+  output wreal vout_dv  // V/s, vout slope at the last publish
 );
 
   localparam int  NC = 3;
@@ -84,6 +91,45 @@ module lpfilt #(
   bit  has_wake;
   bit  primed;
 
+  // Each mode's weight on the output and on the drive (see NOTE 5)
+  real COUT [0:NC-1];
+  real ACOUT [0:NC-1], ACINJ [0:NC-1], ALAM [0:NC-1];  // their magnitudes, and the rates'
+  real CINJ [0:NC-1];
+  int  n_wakes = 0;       // rc_event entries
+  int  n_pubs = 0;        // output publishes
+  int  n_drv_pubs = 0;    // drive publishes
+  int  n_dt_wakes = 0;    // wakes scheduled on DT (input with a slope or a segment bound)
+  real t_out_due = 0.0;   // s, the outputs' published line is valid until then
+  bit  pub_force = 1'b1;  // an output publish is due at this wake
+  bit  did_pub = 1'b0;    // the outputs were published at this wake
+  int  n_ramp_wakes = 0;  // wakes that stepped a ramp input (see NOTE 6)
+  real h_next_b = 0.0;    // s, the next wake slope_bound found
+  // The drive published as a line (PWL_DRV) (see NOTE 7)
+  real dj_self_pub = 0.0;  // A/s, the published drive's slope (0 under PWL_DRV = 0)
+  real tj_self_pub = 0.0;  // A, dj_self_pub * t_drv_pub, this block's share of dra_tj
+  real t_drv_pub = 0.0;    // s, when the drive line was published
+  real t_drv_due = 0.0;    // s, the drive line stays within TOL_PWL until then
+  real t_drv_last = -1.0;  // s, the last drive publish of either kind
+  bit  drv_did = 1'b0;     // the drive was published at this wake
+  bit  drv_force = 1'b0;   // an input changed at this wake: the drive line is checked tightly
+  int  drv_deltas = 0;     // drive republishes at the current instant
+  int  max_drv_deltas = 0; // most drive republishes at one instant
+  int  n_echo_wakes = 0;   // wakes at this block's own publish instant with inputs held
+  real h_drv_min = 1.0;    // s, the drive deadline's range over the run
+  real h_drv_max = 0.0;
+  real b2d_max = 0.0;      // V/s^2, the largest B2_d a deadline was set from
+  int  n_slow_wakes = 0;   // wakes on an input change (the slow path)
+  int  n_due_wakes = 0;    // wakes at which the outputs' line was due
+  int  n_drv_due = 0;      // PWL_DRV drive publishes: at the deadline,
+  int  n_drv_err = 0;      //   on a line error past TOL_PWL,
+  int  n_drv_in = 0;       //   and on an input change
+  int  n_drv_kept = 0;     // input changes after which the line was kept (within TOL_PWL)
+  int  n_coalesced = 0;    // drive-due wakes that also republished the outputs early
+  int  n_drv_early = 0;    // drive republished early, sharing an output-due wake
+  // The drive as the last check found it, for the slow path's keep-or-republish
+  real drv_jn = 0.0, drv_djn = 0.0;  // A, A/s: its value and slope now
+  real drv_e0 = 0.0, drv_ds = 0.0;   // A, A/s: the published line's errors in them
+
   // Math-free refresh: exact affine step over FH while inputs are held
   bit  fast_ok;
   real t_last_fs;
@@ -121,6 +167,23 @@ module lpfilt #(
       return (1.0 / 6.0) + z * ((1.0 / 24.0) + z * ((1.0 / 120.0) + z / 720.0));
     return (phi2(z) - 0.5) / z;
   endfunction
+
+  // Output and drive weights of each mode, for the next-publish bound (see NOTE 5)
+  task automatic couple_modes();
+    int i, k;
+    for (k = 0; k < NC; k = k + 1) begin
+      COUT[k] = 0.0;
+      CINJ[k] = 0.0;
+      for (i = 0; i < NC; i = i + 1) begin
+        COUT[k] = COUT[k] + M_OUT[i] * Vm[i][k];
+        CINJ[k] = CINJ[k] + M_INJ[i] * Vm[i][k];
+      end
+      COUT[k] = COUT[k] - N_OUT * g_h / (1.0 + N_INJ * g_h) * CINJ[k];  // a resistive output's i_solved term
+      ACOUT[k] = (COUT[k] < 0.0) ? -COUT[k] : COUT[k];  // the bound's magnitudes (ramp NOTE)
+      ACINJ[k] = (CINJ[k] < 0.0) ? -CINJ[k] : CINJ[k];
+      ALAM[k] = (lam[k] < 0.0) ? -lam[k] : lam[k];
+    end
+  endtask
 
   // Update modal decomposition for driver conductance g (exact Jacobi when g > 0)
   task automatic update_modes(input real g);
@@ -393,7 +456,7 @@ module lpfilt #(
   task automatic publish_outputs(input real t_now_s);
     real denom, i_solved, di_sol_c, v_inj_n, dv_inj_n, v_out_n, dv_out_n;
     real m_dv, m_out_dv, dv1, dv2, ds1, ds2;
-    real j_self_n, dj_self;
+    real j_self_n, dj_self, djs_n, ddj_s;
     int i;
     compute_derivs(j_h, g_h);
     denom = 1.0 + N_INJ * g_h;
@@ -407,12 +470,13 @@ module lpfilt #(
     v_out_n = vc_vout;
     dv_out_n = d_vout;
     j_self_n = (1.0 * vc_int1) * G_SELF;
-    dj_self = j_self_n - j_self_pub; if (dj_self < 0.0) dj_self = -dj_self;
+    dj_self = j_self_n - j_self_pub - dj_self_pub * (t_now_s - t_drv_pub); if (dj_self < 0.0) dj_self = -dj_self;
+    djs_n = (1.0 * d_int1) * G_SELF;  // A/s, d(j_self)/dt now
     dv1 = v_inj_n - v_inj_pub; if (dv1 < 0.0) dv1 = -dv1;
     dv2 = v_out_n - v_out_pub; if (dv2 < 0.0) dv2 = -dv2;
     ds1 = dv_inj_n - dv_inj_pub; if (ds1 < 0.0) ds1 = -ds1;
     ds2 = dv_out_n - dv_out_pub; if (ds2 < 0.0) ds2 = -ds2;
-    if (!primed || dv1 > EPS_V || dv2 > EPS_V || ds1 > EPS_DV || ds2 > EPS_DV || dj_self > 1.0e-12 * ((j_self_n < 0.0 ? -j_self_n : j_self_n) + 1.0e-9)) begin
+    if (!primed || (pub_force && (dv1 > EPS_V || dv2 > EPS_V || ds1 > EPS_DV || ds2 > EPS_DV))) begin
       if (primed && t_now_s == t_pub_s) begin
         delta_evals = delta_evals + 1;
         if (delta_evals > MAX_DELTA_EVALS)
@@ -424,9 +488,126 @@ module lpfilt #(
       dv_inj_pub = dv_inj_n;
       v_out_pub = v_out_n;
       dv_out_pub = dv_out_n;
-      j_self_pub = j_self_n;
       t_pub_s = t_now_s;
+      n_pubs = n_pubs + 1;
+      did_pub = 1'b1;
     end
+    ddj_s = djs_n - dj_self_pub; if (ddj_s < 0.0) ddj_s = -ddj_s;
+    drv_jn = j_self_n; drv_djn = djs_n; drv_e0 = dj_self; drv_ds = ddj_s;
+    if (!primed || ((PWL_DRV != 0)
+        ? (!drv_force && (t_now_s >= t_drv_due - 1.0e-15 || dj_self > TOL_PWL * G_SELF
+                          || (pub_force && t_now_s - t_drv_pub >= 0.5 * (t_drv_due - t_drv_pub))))
+        : dj_self > TOL_HOLD * G_SELF)) begin  // (see NOTE 7)
+      if (primed && t_now_s == t_drv_last) begin
+        drv_deltas = drv_deltas + 1;
+        if (drv_deltas > max_drv_deltas) max_drv_deltas = drv_deltas;
+        if (drv_deltas > MAX_DELTA_EVALS)
+          $error("lpfilt: zero-delay drive loop exceeded %0d republishes at t=%g (j_self=%g, dj_self=%g)", MAX_DELTA_EVALS, t_now_s, j_self_n, djs_n);
+      end else begin
+        drv_deltas = 0;
+      end
+      t_drv_last = t_now_s;
+      j_self_pub = j_self_n;
+      if (PWL_DRV != 0) begin
+        if (drv_force) n_drv_in = n_drv_in + 1;
+        else if (t_now_s >= t_drv_due - 1.0e-15) n_drv_due = n_drv_due + 1;
+        else if (dj_self > TOL_PWL * G_SELF) n_drv_err = n_drv_err + 1;
+        else n_drv_early = n_drv_early + 1;
+        dj_self_pub = djs_n;
+        t_drv_pub = t_now_s;
+        tj_self_pub = djs_n * t_now_s;
+      end
+      drv_did = 1'b1;
+      n_drv_pubs = n_drv_pubs + 1;
+    end
+  endtask
+
+  // The publish bound for both paths: the next wake (h_next_b) and, after an
+  // input change under PWL_DRV, whether the drive's line is kept (see NOTE 6)
+  task automatic slope_bound(input real t_now_s);
+    real q_s, qv_s, qd_s, u_s, rr_s, du_s, mn_s, a_s, b_s, b_c, b_d, b_e, h_next;
+    real a_o, a_c, a_d, a_e, fd_s, h_out_s, h_drv, tn_s, eb_s, dsv_s, tk_s;
+    b_s = 0.0;
+    b_c = 0.0;
+    b_d = 0.0;
+    b_e = 0.0;
+    a_o = 0.0;
+    a_c = 0.0;
+    a_d = 0.0;
+    a_e = 0.0;
+    q_s = Vinvm[0][0] * vc_c1 + Vinvm[0][1] * vc_int1 + Vinvm[0][2] * vc_vout;
+    qv_s = lam[0] * q_s + r0_vec[0]; qd_s = (qv_s < 0.0) ? -qv_s : qv_s;
+    u_s = lam[0] * qv_s + r1_vec[0]; if (u_s < 0.0) u_s = -u_s;  // |q''|, for all later t
+    rr_s = (r1_vec[0] < 0.0) ? -r1_vec[0] : r1_vec[0];
+    du_s = u_s - ALAM[0] * qd_s; mn_s = (rr_s < u_s) ? rr_s : u_s;  // 0.0 / 0.0 held
+    a_s = ACOUT[0] * qd_s; b_s = b_s + a_s; b_c = b_c + a_s * ALAM[0]; a_c = a_c + ACOUT[0] * du_s; a_o = a_o + ACOUT[0] * mn_s;
+    a_s = ACINJ[0] * qd_s; b_d = b_d + a_s; b_e = b_e + a_s * ALAM[0]; a_e = a_e + ACINJ[0] * du_s; a_d = a_d + ACINJ[0] * mn_s;
+    q_s = Vinvm[1][0] * vc_c1 + Vinvm[1][1] * vc_int1 + Vinvm[1][2] * vc_vout;
+    qv_s = lam[1] * q_s + r0_vec[1]; qd_s = (qv_s < 0.0) ? -qv_s : qv_s;
+    u_s = lam[1] * qv_s + r1_vec[1]; if (u_s < 0.0) u_s = -u_s;  // |q''|, for all later t
+    rr_s = (r1_vec[1] < 0.0) ? -r1_vec[1] : r1_vec[1];
+    du_s = u_s - ALAM[1] * qd_s; mn_s = (rr_s < u_s) ? rr_s : u_s;  // 0.0 / 0.0 held
+    a_s = ACOUT[1] * qd_s; b_s = b_s + a_s; b_c = b_c + a_s * ALAM[1]; a_c = a_c + ACOUT[1] * du_s; a_o = a_o + ACOUT[1] * mn_s;
+    a_s = ACINJ[1] * qd_s; b_d = b_d + a_s; b_e = b_e + a_s * ALAM[1]; a_e = a_e + ACINJ[1] * du_s; a_d = a_d + ACINJ[1] * mn_s;
+    q_s = Vinvm[2][0] * vc_c1 + Vinvm[2][1] * vc_int1 + Vinvm[2][2] * vc_vout;
+    qv_s = lam[2] * q_s + r0_vec[2]; qd_s = (qv_s < 0.0) ? -qv_s : qv_s;
+    u_s = lam[2] * qv_s + r1_vec[2]; if (u_s < 0.0) u_s = -u_s;  // |q''|, for all later t
+    rr_s = (r1_vec[2] < 0.0) ? -r1_vec[2] : r1_vec[2];
+    du_s = u_s - ALAM[2] * qd_s; mn_s = (rr_s < u_s) ? rr_s : u_s;  // 0.0 / 0.0 held
+    a_s = ACOUT[2] * qd_s; b_s = b_s + a_s; b_c = b_c + a_s * ALAM[2]; a_c = a_c + ACOUT[2] * du_s; a_o = a_o + ACOUT[2] * mn_s;
+    a_s = ACINJ[2] * qd_s; b_d = b_d + a_s; b_e = b_e + a_s * ALAM[2]; a_e = a_e + ACINJ[2] * du_s; a_d = a_d + ACINJ[2] * mn_s;
+    fd_s = 0.0;
+    if (PWL_OUT != 0) h_out_s = (b_c + a_c > 0.0) ? $sqrt(2.0 * TOL_PWL / (b_c + a_c)) : 1.0;
+    else if (a_o > 0.0 || fd_s > 0.0) h_out_s = 2.0 * TOL_HOLD / ((b_s + fd_s) + $sqrt((b_s + fd_s) * (b_s + fd_s) + 2.0 * a_o * TOL_HOLD));
+    else h_out_s = (b_s > 0.0) ? TOL_HOLD / b_s : 1.0;
+    if (did_pub || pub_force) t_out_due = t_now_s + h_out_s;
+    h_next = t_out_due - t_now_s;
+    b_e = b_e + a_e;
+    if (PWL_DRV != 0) begin
+      if (b_e > b2d_max) b2d_max = b_e;
+      tn_s = (b_e > 0.0) ? $sqrt(2.0 * TOL_PWL / b_e) : 1.0;  // s, a fresh line's deadline
+      if (drv_force && !drv_did) begin
+        // An input changed: keep the line while e0 + ds*tau + B2_d*tau^2/2 <= TOL_PWL
+        eb_s = TOL_PWL - drv_e0 / G_SELF;  // V, the budget left
+        dsv_s = drv_ds / G_SELF;           // V/s, the slope the line is off by
+        tk_s = (eb_s <= 0.0) ? 0.0 : ((b_e > 0.0 || dsv_s > 0.0)
+               ? 2.0 * eb_s / (dsv_s + $sqrt(dsv_s * dsv_s + 2.0 * b_e * eb_s)) : 1.0);
+        if (tk_s >= 0.5 * tn_s) begin
+          t_drv_due = t_now_s + tk_s;
+          n_drv_kept = n_drv_kept + 1;
+          drv_force = 1'b0;  // resolved: kept
+        end else begin
+          if (primed && t_now_s == t_drv_last) begin
+            drv_deltas = drv_deltas + 1;
+            if (drv_deltas > max_drv_deltas) max_drv_deltas = drv_deltas;
+            if (drv_deltas > MAX_DELTA_EVALS)
+              $error("lpfilt: zero-delay drive loop exceeded %0d republishes at t=%g (j_self=%g, dj_self=%g)", MAX_DELTA_EVALS, t_now_s, drv_jn, drv_djn);
+          end else begin
+            drv_deltas = 0;
+          end
+          t_drv_last = t_now_s;
+          j_self_pub = drv_jn;
+          if (PWL_DRV != 0) begin
+            if (drv_force) n_drv_in = n_drv_in + 1;
+            else if (t_now_s >= t_drv_due - 1.0e-15) n_drv_due = n_drv_due + 1;
+            else if (drv_e0 > TOL_PWL * G_SELF) n_drv_err = n_drv_err + 1;
+            else n_drv_early = n_drv_early + 1;
+            dj_self_pub = drv_djn;
+            t_drv_pub = t_now_s;
+            tj_self_pub = drv_djn * t_now_s;
+          end
+          drv_did = 1'b1;
+          n_drv_pubs = n_drv_pubs + 1;
+        end
+      end
+      if (drv_did) t_drv_due = t_now_s + tn_s;
+      h_drv = t_drv_due - t_now_s;
+    end else h_drv = (a_d > 0.0) ? 2.0 * TOL_HOLD / (b_d + $sqrt(b_d * b_d + 2.0 * a_d * TOL_HOLD)) : ((b_d > 0.0) ? TOL_HOLD / b_d : 1.0);
+    if (h_drv < h_drv_min) h_drv_min = h_drv;
+    if (h_drv > h_drv_max) h_drv_max = h_drv;
+    if (h_drv < h_next) h_next = h_drv;
+    if (h_next < 1.0e-15) h_next = 1.0e-15;
+    h_next_b = h_next;
   endtask
 
   // Build the exact affine refresh map over FH for the held segment.
@@ -446,7 +627,7 @@ module lpfilt #(
     real ev [0:NC-1];
     real b_scale, qcu;
     int hit;
-    fast_ok = (dj_h == 0.0 && v_lo_h >= v_hi_h && DT > 0.0);
+    fast_ok = (v_lo_h >= v_hi_h && DT > 0.0);
     if (fast_ok) begin
       denom = 1.0 + N_INJ * g_h;
       hit = -1;
@@ -522,7 +703,7 @@ module lpfilt #(
   endtask
 
   // Precomputed g = 0 modal constants (see NOTE 1)
-  localparam real P_LAM0_0 = -44093910.14;
+  localparam real P_LAM0_0 = -44093910.138491496;
   localparam real P_CSQ_0 = 0.0001;
   localparam real P_CISQ_0 = 10000.0;
   localparam real P_B0_0 = 0.0;
@@ -530,48 +711,48 @@ module lpfilt #(
   localparam real P_UM_0 = 0.0;
   localparam real P_MINJ_0 = 0.0;
   localparam real P_MOUT_0 = 0.0;
-  localparam real P_V0_0_0 = 49.94591188;
-  localparam real P_VI0_0_0 = 4.994591188e-07;
+  localparam real P_V0_0_0 = 49.945911879974929;
+  localparam real P_VI0_0_0 = 4.9945911879974932e-07;
   localparam real P_S0_0_0 = -500000.0;
-  localparam real P_V0_0_1 = 5956.624579;
-  localparam real P_VI0_0_1 = -2.177337594e-05;
-  localparam real P_S0_0_1 = 707106.7812;
-  localparam real P_V0_0_2 = 8032.193289;
-  localparam real P_VI0_0_2 = 2.127391682e-05;
+  localparam real P_V0_0_1 = 5956.6245788725382;
+  localparam real P_VI0_0_1 = -2.1773375942806426e-05;
+  localparam real P_S0_0_1 = 707106.7811865476;
+  localparam real P_V0_0_2 = 8032.1932890249855;
+  localparam real P_VI0_0_2 = 2.1273916824006675e-05;
   localparam real P_S0_0_2 = -0.0;
-  localparam real P_LAM0_1 = -1406089.862;
-  localparam real P_CSQ_1 = 7.071067812e-05;
-  localparam real P_CISQ_1 = 14142.13562;
+  localparam real P_LAM0_1 = -1406089.8615085057;
+  localparam real P_CSQ_1 = 7.0710678118654754e-05;
+  localparam real P_CISQ_1 = 14142.13562373095;
   localparam real P_B0_1 = 200000000.0;
-  localparam real P_UB_1 = 14142.13562;
-  localparam real P_UM_1 = 14142.13562;
+  localparam real P_UB_1 = 14142.13562373095;
+  localparam real P_UM_1 = 14142.13562373095;
   localparam real P_MINJ_1 = 1.0;
   localparam real P_MOUT_1 = 0.0;
-  localparam real P_V0_1_0 = -4354.675189;
-  localparam real P_VI0_1_0 = 5.956624579e-05;
-  localparam real P_S0_1_0 = 707106.7812;
-  localparam real P_V0_1_1 = -10794.47428;
-  localparam real P_VI0_1_1 = -5.39723714e-05;
+  localparam real P_V0_1_0 = -4354.6751885612848;
+  localparam real P_VI0_1_0 = 5.9566245788725383e-05;
+  localparam real P_S0_1_0 = 707106.7811865476;
+  localparam real P_V0_1_1 = -10794.474279457549;
+  localparam real P_VI0_1_1 = -5.3972371397287752e-05;
   localparam real P_S0_1_1 = -5000000.0;
-  localparam real P_V0_1_2 = 8032.193289;
-  localparam real P_VI0_1_2 = -5.593874391e-06;
-  localparam real P_S0_1_2 = 12649110.64;
+  localparam real P_V0_1_2 = 8032.19328902499;
+  localparam real P_VI0_1_2 = -5.5938743914375881e-06;
+  localparam real P_S0_1_2 = 12649110.640673518;
   localparam real P_LAM0_2 = 0.0;
-  localparam real P_CSQ_2 = 2.236067977e-05;
-  localparam real P_CISQ_2 = 44721.35955;
+  localparam real P_CSQ_2 = 2.2360679774997898e-05;
+  localparam real P_CISQ_2 = 44721.359549995796;
   localparam real P_B0_2 = 0.0;
   localparam real P_UB_2 = 0.0;
   localparam real P_UM_2 = 0.0;
   localparam real P_MINJ_2 = 0.0;
   localparam real P_MOUT_2 = 1.0;
-  localparam real P_V0_2_0 = 42547.83365;
-  localparam real P_VI0_2_0 = 8.032193289e-05;
+  localparam real P_V0_2_0 = 42547.833648013351;
+  localparam real P_VI0_2_0 = 8.0321932890249864e-05;
   localparam real P_S0_2_0 = -0.0;
-  localparam real P_V0_2_1 = -11187.74878;
-  localparam real P_VI0_2_1 = 4.016096645e-05;
-  localparam real P_S0_2_1 = 12649110.64;
-  localparam real P_V0_2_2 = 8032.193289;
-  localparam real P_VI0_2_2 = 4.016096645e-06;
+  localparam real P_V0_2_1 = -11187.748782875176;
+  localparam real P_VI0_2_1 = 4.0160966445124952e-05;
+  localparam real P_S0_2_1 = 12649110.640673518;
+  localparam real P_V0_2_2 = 8032.1932890249918;
+  localparam real P_VI0_2_2 = 4.0160966445124961e-06;
   localparam real P_S0_2_2 = -40000000.0;
   localparam real P_NOUT = 0.0;
 
@@ -580,35 +761,103 @@ module lpfilt #(
   bit pub_flush = 1'b0;
 
   // Unified event loop: input changes, segment crossings, noise draws, output refresh
-  always @(dra_j or dra_g or init_tick or wake_seq) begin : rc_event
+  always @(dra_j or dra_g or dra_dj or dra_tj or init_tick or wake_seq) begin : rc_event
     real t_now_s, g_new, j_new, dj_new, max_d, d_abs, h_next, dt_fs;
     bit active_now, in_changed, held;
+    real h_s, z_s, e_s, p1_s, p2_s, q_s, qd_s, lm_s, a_s, b_s, b_c, b_d, h_drv, h_out_s, int_mv_s;
+    real qs_0, qs_1, qs_2;
+    real p3_s, qv_s, u_s, rr_s, du_s, mn_s, cw_s, a_o, a_c, a_d, a_e, b_e, fd_s;  // the ramp terms (see NOTE 6)
+    real ddj_abs, djs_n, ddj_s;  // the rest of the node's slope change; the drive's slope
+    real tn_s, eb_s, dsv_s, tk_s;  // the drive line's deadline, kept or fresh
     real j_cur, g_cur, denom, v_inj_c, i_solved, di_sol_c, v_inj_n, dv_inj_n, v_out_n, dv_out_n;
     real m_dv, m_out_dv, dv1, dv2, ds1, ds2, dq;
     real x_0, x_1, x_2;
     real j_self_n, dj_self, dg_abs, j_scale;
     pub_flush <= ~pub_flush;
     t_now_s = $realtime * 1.0e-15;
+    n_wakes = n_wakes + 1;
+    did_pub = 1'b0;
+    pub_force = (t_now_s >= t_out_due - 1.0e-15);
+    drv_did = 1'b0;
+    drv_force = 1'b0;
+    if (PWL_DRV != 0 && !pub_force && t_now_s >= t_drv_due - 1.0e-15 && t_now_s - t_pub_s >= 0.5 * (t_out_due - t_pub_s)) begin
+      pub_force = 1'b1;
+      n_coalesced = n_coalesced + 1;
+    end
+    if (pub_force) n_due_wakes = n_due_wakes + 1;
     g_new = (dra_g - G_SELF > 1.0e-14 * (G_SELF + 1.0)) ? (dra_g - G_SELF) : 0.0;
-    j_new = dra_j - j_self_pub;
-    d_abs = j_new - j_h; if (d_abs < 0.0) d_abs = -d_abs;
+    j_new = (dra_j + dra_dj * t_now_s - dra_tj) - (j_self_pub + dj_self_pub * (t_now_s - t_drv_pub));  // A, the rest of the node at t (see NOTE 7)
+    dj_new = dra_dj - dj_self_pub;  // A/s, its slope
+    d_abs = j_new - (j_h + dj_h * (t_now_s - t_last_s)); if (d_abs < 0.0) d_abs = -d_abs;
+    ddj_abs = dj_new - dj_h; if (ddj_abs < 0.0) ddj_abs = -ddj_abs;
     dg_abs = g_new - g_seen; if (dg_abs < 0.0) dg_abs = -dg_abs;
-    j_scale = ((j_h < 0.0) ? -j_h : j_h) + ((j_self_pub < 0.0) ? -j_self_pub : j_self_pub);
-    held = fast_ok && primed && dg_abs <= 1.0e-12 * (G_SELF + g_seen + 1.0) && 0.0 == di_seen && 0.0 == v_lo_h && 0.0 == v_hi_h
+    j_scale = ((j_h < 0.0) ? -j_h : j_h) + ((j_self_pub < 0.0) ? -j_self_pub : j_self_pub) + ((dra_tj < 0.0) ? -dra_tj : dra_tj);
+    held = fast_ok && primed && dg_abs <= 1.0e-12 * (G_SELF + g_seen + 1.0) && 0.0 == v_lo_h && 0.0 == v_hi_h
+           && ddj_abs <= 1.0e-12 * (((dj_h < 0.0) ? -dj_h : dj_h) + ((dj_self_pub < 0.0) ? -dj_self_pub : dj_self_pub))
            && d_abs <= 1.0e-12 * j_scale + 1.0e-18;
     if (held && $realtime == t_last_fs) begin
       // Same instant, inputs held: a driver's echo of this refresh.
       i_seen = j_new;
-    end else if (held && $realtime - t_last_fs == fh_fs) begin
-      // rc_step: one exact refresh over FH with held inputs; no calls, no arrays
+      n_echo_wakes = n_echo_wakes + 1;
+    end else if (held && $realtime > t_last_fs) begin
+      // rc_step: one exact refresh over any interval with held inputs; no calls
       i_seen = j_new;
-      x_0 = vc_c1;
-      x_1 = vc_int1;
-      x_2 = vc_vout;
-      vc_c1 = fm_0_0 * x_0 + fm_0_1 * x_1 + fm_0_2 * x_2 + fc_0;
-      vc_int1 = fm_1_0 * x_0 + fm_1_1 * x_1 + fm_1_2 * x_2 + fc_1;
-      vc_vout = fm_2_0 * x_0 + fm_2_1 * x_1 + fm_2_2 * x_2 + fc_2;
-      dq = fq_0 * x_0 + fq_1 * x_1 + fq_2 * x_2 + fqc;
+      // exact step over any h with a held or ramping input: modes in line
+      h_s = ($realtime - t_last_fs) * 1.0e-15;
+      int_mv_s = 0.0;
+      if (dj_h != 0.0) n_ramp_wakes = n_ramp_wakes + 1;
+      q_s = Vinvm[0][0] * vc_c1 + Vinvm[0][1] * vc_int1 + Vinvm[0][2] * vc_vout;
+      z_s = lam[0] * h_s;
+      e_s = $exp(z_s);
+      if (z_s > -1.0e-5 && z_s < 1.0e-5) begin
+        p1_s = 1.0 + z_s * (0.5 + z_s * ((1.0 / 6.0) + z_s / 24.0));
+        p2_s = 0.5 + z_s * ((1.0 / 6.0) + z_s * ((1.0 / 24.0) + z_s / 120.0));
+        p3_s = (1.0 / 6.0) + z_s * ((1.0 / 24.0) + z_s * ((1.0 / 120.0) + z_s / 720.0));
+      end else begin
+        p1_s = (e_s - 1.0) / z_s;
+        p2_s = (p1_s - 1.0) / z_s;
+        p3_s = (p2_s - 0.5) / z_s;
+      end
+      int_mv_s = int_mv_s + CINJ[0] * (h_s * p1_s * q_s + h_s * h_s * p2_s * r0_vec[0] + h_s * h_s * h_s * p3_s * r1_vec[0]);
+      qs_0 = e_s * q_s + h_s * p1_s * r0_vec[0] + h_s * h_s * p2_s * r1_vec[0];
+      q_s = Vinvm[1][0] * vc_c1 + Vinvm[1][1] * vc_int1 + Vinvm[1][2] * vc_vout;
+      z_s = lam[1] * h_s;
+      e_s = $exp(z_s);
+      if (z_s > -1.0e-5 && z_s < 1.0e-5) begin
+        p1_s = 1.0 + z_s * (0.5 + z_s * ((1.0 / 6.0) + z_s / 24.0));
+        p2_s = 0.5 + z_s * ((1.0 / 6.0) + z_s * ((1.0 / 24.0) + z_s / 120.0));
+        p3_s = (1.0 / 6.0) + z_s * ((1.0 / 24.0) + z_s * ((1.0 / 120.0) + z_s / 720.0));
+      end else begin
+        p1_s = (e_s - 1.0) / z_s;
+        p2_s = (p1_s - 1.0) / z_s;
+        p3_s = (p2_s - 0.5) / z_s;
+      end
+      int_mv_s = int_mv_s + CINJ[1] * (h_s * p1_s * q_s + h_s * h_s * p2_s * r0_vec[1] + h_s * h_s * h_s * p3_s * r1_vec[1]);
+      qs_1 = e_s * q_s + h_s * p1_s * r0_vec[1] + h_s * h_s * p2_s * r1_vec[1];
+      q_s = Vinvm[2][0] * vc_c1 + Vinvm[2][1] * vc_int1 + Vinvm[2][2] * vc_vout;
+      z_s = lam[2] * h_s;
+      e_s = $exp(z_s);
+      if (z_s > -1.0e-5 && z_s < 1.0e-5) begin
+        p1_s = 1.0 + z_s * (0.5 + z_s * ((1.0 / 6.0) + z_s / 24.0));
+        p2_s = 0.5 + z_s * ((1.0 / 6.0) + z_s * ((1.0 / 24.0) + z_s / 120.0));
+        p3_s = (1.0 / 6.0) + z_s * ((1.0 / 24.0) + z_s * ((1.0 / 120.0) + z_s / 720.0));
+      end else begin
+        p1_s = (e_s - 1.0) / z_s;
+        p2_s = (p1_s - 1.0) / z_s;
+        p3_s = (p2_s - 0.5) / z_s;
+      end
+      int_mv_s = int_mv_s + CINJ[2] * (h_s * p1_s * q_s + h_s * h_s * p2_s * r0_vec[2] + h_s * h_s * h_s * p3_s * r1_vec[2]);
+      qs_2 = e_s * q_s + h_s * p1_s * r0_vec[2] + h_s * h_s * p2_s * r1_vec[2];
+      vc_c1 = Vm[0][0] * qs_0 + Vm[0][1] * qs_1 + Vm[0][2] * qs_2;
+      vc_int1 = Vm[1][0] * qs_0 + Vm[1][1] * qs_1 + Vm[1][2] * qs_2;
+      vc_vout = Vm[2][0] * qs_0 + Vm[2][1] * qs_1 + Vm[2][2] * qs_2;
+      dq = (g_h <= 0.0) ? h_s * j_h + 0.5 * h_s * h_s * dj_h : (h_s * j_h + 0.5 * h_s * h_s * dj_h - g_h * int_mv_s) / (1.0 + N_INJ * g_h);
+      if (dj_h != 0.0) begin
+        j_h = j_h + dj_h * h_s;
+        r0_vec[0] += h_s * r1_vec[0];
+        r0_vec[1] += h_s * r1_vec[1];
+        r0_vec[2] += h_s * r1_vec[2];
+      end
       q_total_c = q_total_c + dq;
       if (in_pulse) q_pulse_c = q_pulse_c + dq;
       t_last_s = t_now_s;
@@ -632,12 +881,13 @@ module lpfilt #(
       v_out_n = vc_vout;
       dv_out_n = d_vout;
       j_self_n = (1.0 * vc_int1) * G_SELF;
-      dj_self = j_self_n - j_self_pub; if (dj_self < 0.0) dj_self = -dj_self;
+      dj_self = j_self_n - j_self_pub - dj_self_pub * (t_now_s - t_drv_pub); if (dj_self < 0.0) dj_self = -dj_self;
+      djs_n = (1.0 * d_int1) * G_SELF;  // A/s, d(j_self)/dt now
       dv1 = v_inj_n - v_inj_pub; if (dv1 < 0.0) dv1 = -dv1;
       dv2 = v_out_n - v_out_pub; if (dv2 < 0.0) dv2 = -dv2;
       ds1 = dv_inj_n - dv_inj_pub; if (ds1 < 0.0) ds1 = -ds1;
       ds2 = dv_out_n - dv_out_pub; if (ds2 < 0.0) ds2 = -ds2;
-      if (!primed || dv1 > EPS_V || dv2 > EPS_V || ds1 > EPS_DV || ds2 > EPS_DV || dj_self > 1.0e-12 * ((j_self_n < 0.0 ? -j_self_n : j_self_n) + 1.0e-9)) begin
+      if (!primed || (pub_force && (dv1 > EPS_V || dv2 > EPS_V || ds1 > EPS_DV || ds2 > EPS_DV))) begin
         if (primed && t_now_s == t_pub_s) begin
           delta_evals = delta_evals + 1;
           if (delta_evals > MAX_DELTA_EVALS)
@@ -649,8 +899,37 @@ module lpfilt #(
         dv_inj_pub = dv_inj_n;
         v_out_pub = v_out_n;
         dv_out_pub = dv_out_n;
-        j_self_pub = j_self_n;
         t_pub_s = t_now_s;
+        n_pubs = n_pubs + 1;
+        did_pub = 1'b1;
+      end
+      ddj_s = djs_n - dj_self_pub; if (ddj_s < 0.0) ddj_s = -ddj_s;
+      drv_jn = j_self_n; drv_djn = djs_n; drv_e0 = dj_self; drv_ds = ddj_s;
+      if (!primed || ((PWL_DRV != 0)
+          ? (!drv_force && (t_now_s >= t_drv_due - 1.0e-15 || dj_self > TOL_PWL * G_SELF
+                            || (pub_force && t_now_s - t_drv_pub >= 0.5 * (t_drv_due - t_drv_pub))))
+          : dj_self > TOL_HOLD * G_SELF)) begin  // (see NOTE 7)
+        if (primed && t_now_s == t_drv_last) begin
+          drv_deltas = drv_deltas + 1;
+          if (drv_deltas > max_drv_deltas) max_drv_deltas = drv_deltas;
+          if (drv_deltas > MAX_DELTA_EVALS)
+            $error("lpfilt: zero-delay drive loop exceeded %0d republishes at t=%g (j_self=%g, dj_self=%g)", MAX_DELTA_EVALS, t_now_s, j_self_n, djs_n);
+        end else begin
+          drv_deltas = 0;
+        end
+        t_drv_last = t_now_s;
+        j_self_pub = j_self_n;
+        if (PWL_DRV != 0) begin
+          if (drv_force) n_drv_in = n_drv_in + 1;
+          else if (t_now_s >= t_drv_due - 1.0e-15) n_drv_due = n_drv_due + 1;
+          else if (dj_self > TOL_PWL * G_SELF) n_drv_err = n_drv_err + 1;
+          else n_drv_early = n_drv_early + 1;
+          dj_self_pub = djs_n;
+          t_drv_pub = t_now_s;
+          tj_self_pub = djs_n * t_now_s;
+        end
+        drv_did = 1'b1;
+        n_drv_pubs = n_drv_pubs + 1;
       end
       max_d = 0.0;
       d_abs = (d_c1 < 0.0) ? -d_c1 : d_c1; if (d_abs > max_d) max_d = d_abs;
@@ -658,9 +937,11 @@ module lpfilt #(
       d_abs = (d_vout < 0.0) ? -d_vout : d_vout; if (d_abs > max_d) max_d = d_abs;
       wake_gen = wake_gen + 1;
       if (max_d > EPS_QUIET) begin
-        next_wake_s = t_now_s + fh_s;
+        slope_bound(t_now_s); h_next = h_next_b;  // the next wake (slope_bound)
+        next_wake_s = t_now_s + h_next;
         has_wake = 1'b1;
-        wake_seq <= #(fh_fs) wake_gen;
+        dt_fs = h_next * 1.0e15;
+        wake_seq <= #(dt_fs) wake_gen;
       end else begin
         has_wake = 1'b0;
       end
@@ -672,12 +953,13 @@ module lpfilt #(
       t_last_s = t_now_s;
     end
     g_new = (dra_g - G_SELF > 1.0e-14 * (G_SELF + 1.0)) ? (dra_g - G_SELF) : 0.0;
-    j_new = dra_j - j_self_pub;
-    dj_new = 0.0;
+    j_new = (dra_j + dra_dj * t_now_s - dra_tj) - (j_self_pub + dj_self_pub * (t_now_s - t_drv_pub));  // A, the rest of the node at t (see NOTE 7)
+    dj_new = dra_dj - dj_self_pub;  // A/s, its slope
     d_abs = j_new - j_h; if (d_abs < 0.0) d_abs = -d_abs;
     dg_abs = g_new - g_seen; if (dg_abs < 0.0) dg_abs = -dg_abs;
-    j_scale = ((j_h < 0.0) ? -j_h : j_h) + ((j_self_pub < 0.0) ? -j_self_pub : j_self_pub);
-    in_changed = (!in_latched || d_abs > 1.0e-12 * j_scale + 1.0e-18 || dj_new != di_seen || dg_abs > 1.0e-12 * (G_SELF + g_seen + 1.0));
+    ddj_abs = dj_new - di_seen; if (ddj_abs < 0.0) ddj_abs = -ddj_abs;
+    j_scale = ((j_h < 0.0) ? -j_h : j_h) + ((j_self_pub < 0.0) ? -j_self_pub : j_self_pub) + ((dra_tj < 0.0) ? -dra_tj : dra_tj);
+    in_changed = (!in_latched || d_abs > 1.0e-12 * j_scale + 1.0e-18 || ddj_abs > 1.0e-12 * (((di_seen < 0.0) ? -di_seen : di_seen) + ((dj_self_pub < 0.0) ? -dj_self_pub : dj_self_pub)) || dg_abs > 1.0e-12 * (G_SELF + g_seen + 1.0));
     if (in_changed) begin
       i_seen = j_new;
       di_seen = dj_new;
@@ -685,6 +967,7 @@ module lpfilt #(
       in_latched = 1'b1;
     end else begin
       j_new = j_h;
+      dj_new = dj_h;
     end
     // Per-pulse charge tracking (see NOTE 4)
     active_now = ((j_new > 1.0e-12 || j_new < -1.0e-12) || (dj_new > 1.0e-6 || dj_new < -1.0e-6));
@@ -701,7 +984,10 @@ module lpfilt #(
     dj_h = dj_new;
     v_lo_h = 0.0;
     v_hi_h = 0.0;
-    if (g_h != g_cached) update_modes(g_h);
+    if (g_h != g_cached) begin update_modes(g_h); couple_modes(); end
+    pub_force = 1'b1;
+    drv_force = 1'b1;
+    n_slow_wakes = n_slow_wakes + 1;
     publish_outputs(t_now_s);
     build_modal_rhs();
     t_last_fs = $realtime;
@@ -714,7 +1000,8 @@ module lpfilt #(
     // Schedule next refresh or exact segment crossing (sleep when settled)
     if (has_wake && t_now_s >= next_wake_s - 1.0e-15) has_wake = 1'b0;
     if (max_d > EPS_QUIET && DT > 0.0) begin
-      h_next = DT;
+      if (fast_ok) begin slope_bound(t_now_s); h_next = h_next_b; end
+      else begin h_next = DT; n_dt_wakes = n_dt_wakes + 1; end
       if (find_seg_crossing(h_next) && seg_t_hit > 1.0e-15 && seg_t_hit < h_next)
         h_next = seg_t_hit;
       if (h_next < 1.0e-15) h_next = 1.0e-15;
@@ -729,12 +1016,43 @@ module lpfilt #(
       wake_gen = wake_gen + 1;
       has_wake = 1'b0;
     end
+    if (PWL_DRV != 0 && drv_force && !drv_did) begin
+    if (primed && t_now_s == t_drv_last) begin
+      drv_deltas = drv_deltas + 1;
+      if (drv_deltas > max_drv_deltas) max_drv_deltas = drv_deltas;
+      if (drv_deltas > MAX_DELTA_EVALS)
+        $error("lpfilt: zero-delay drive loop exceeded %0d republishes at t=%g (j_self=%g, dj_self=%g)", MAX_DELTA_EVALS, t_now_s, drv_jn, drv_djn);
+    end else begin
+      drv_deltas = 0;
+    end
+    t_drv_last = t_now_s;
+    j_self_pub = drv_jn;
+    if (PWL_DRV != 0) begin
+      if (drv_force) n_drv_in = n_drv_in + 1;
+      else if (t_now_s >= t_drv_due - 1.0e-15) n_drv_due = n_drv_due + 1;
+      else if (drv_e0 > TOL_PWL * G_SELF) n_drv_err = n_drv_err + 1;
+      else n_drv_early = n_drv_early + 1;
+      dj_self_pub = drv_djn;
+      t_drv_pub = t_now_s;
+      tj_self_pub = drv_djn * t_now_s;
+    end
+    drv_did = 1'b1;
+    n_drv_pubs = n_drv_pubs + 1;
+      t_drv_due = t_now_s + DT;
+    end
     end
   end
 
   assign dra_g = G_SELF;
   assign dra_j = j_self_pub;
+  // This block's drive slope on the node's companions (0 under PWL_DRV = 0) (see NOTE 7)
+  assign dra_dj = dj_self_pub;  // A/s
+  assign dra_tj = tj_self_pub;  // A, dj_self_pub * t_drv_pub
   assign vout_v = v_out_pub;
+  assign vout_dv = dv_out_pub;  // V/s, the output's slope (see NOTE 5)
+
+  // End-of-run record (see NOTE 5)
+  final $display("[spice2rnm] %m: wakes=%0d publishes=%0d drive_publishes=%0d dt_wakes=%0d TOL_PWL=%g TOL_HOLD=%g PWL_OUT=%0d ramp_wakes=%0d PWL_DRV=%0d echo_wakes=%0d slow_wakes=%0d due_wakes=%0d drv_due=%0d drv_err=%0d drv_early=%0d drv_input=%0d drv_kept=%0d coalesced=%0d h_drv_min=%g h_drv_max=%g b2d_max=%g max_drv_deltas=%0d", n_wakes, n_pubs, n_drv_pubs, n_dt_wakes, TOL_PWL, TOL_HOLD, PWL_OUT, n_ramp_wakes, PWL_DRV, n_echo_wakes, n_slow_wakes, n_due_wakes, n_drv_due, n_drv_err, n_drv_early, n_drv_in, n_drv_kept, n_coalesced, h_drv_min, h_drv_max, b2d_max, max_drv_deltas);
 
   // Initialize modal arrays and state variables (see NOTE 1)
   initial begin
@@ -773,6 +1091,7 @@ module lpfilt #(
     has_wake = 1'b0; next_wake_s = 0.0; primed = 1'b0; wake_gen = 0;
     g_cached = -1.0;
     update_modes(0.0);
+    couple_modes();
     build_modal_rhs();
     fast_ok = 1'b0; t_last_fs = 0.0;
     gm_n = 0; gm_next = 0; gf_n = 0; gf_next = 0;
@@ -818,3 +1137,74 @@ endmodule : lpfilt
 //         analytically across every interval using the modal phi1/phi2/phi3
 //         basis; q_pulse_c and q_last_pulse_c record exact per-pulse charge
 //         for pulses of any width, including sub-step off-grid pulses.
+//
+// NOTE 5. Slope publishing. Every output carries its slope (v_out_slope, or
+//         the <pin>_dv port) and the model republishes only when a reader
+//         could see the output drift past a tolerance, never on a fixed step:
+//         with PWL_OUT = 1 (every reader extrapolates v + dv*(t - t_pub))
+//         when the straight line could leave the exact waveform by TOL_PWL, h
+//         = sqrt(2*TOL_PWL / B2); with PWL_OUT = 0 (readers hold v) when the
+//         held value could move by TOL_HOLD, h = TOL_HOLD / B1. B1 and B2
+//         bound |dv/dt| and |d2v/dt2| for all later time: with the inputs
+//         held each mode k moves as exp(lam_k t) with lam_k <= 0, so B1 =
+//         sum_k |c_k||q_k'| and B2 = sum_k |c_k||lam_k||q_k'|, c_k the
+//         output's weight on mode k (COUT). The drive on the injection node
+//         is republished when its open-circuit voltage could move by TOL_HOLD
+//         (CINJ): neighbours read the node within TOL_HOLD while this block's
+//         own state stays exact, because it integrates the node it actually
+//         drives. TOL_PWL is a tenth of the UVM-MS waveform check's 0.1 mV
+//         floor; TOL_HOLD is half its 0.2% span fraction over the supply
+//         span. An input with a slope or a segment bound keeps the DT
+//         refresh. A final-block line reports wakes, publishes and drive
+//         publishes.
+//
+// NOTE 6. Ramp inputs. An input with a slope (dj = the rest of the two-way
+//         node's slope, read through its companions, A/s) is taken exactly by
+//         the any-step update, every mode in line: q_k(h) = exp(lam_k h) q_k
+//         + h phi1 r0_k + h^2 phi2 r1_k, the charge integral gaining h^3 phi3
+//         r1_k and h^2 dj / 2, with r1 the modal image of dj; the held
+//         current and r0 then move to the end of the step (r0 is linear in
+//         it). The publish bound holds for a ramp over all later time:
+//         q_k'(t) = exp(lam_k t) q_k'(0) + t phi1(lam_k t) r1_k, so |q_k'(t)|
+//         <= |q_k'(0)| + |r1_k| t and |q_k''(t)| <= |lam_k||q_k'(0)| +
+//         |r1_k|. B2 therefore gains sum_k |c_k||r1_k|, and the held value's
+//         drift b h + a h^2 / 2 <= TOL is solved for h (a = sum_k
+//         |c_k||r1_k|, b = B1 plus a resistive output's direct feedthrough of
+//         the ramp). A ramp no longer forces the DT refresh; only a segment
+//         bound does. With dj = 0 every added term is an exact 0.0, so a held
+//         input steps and publishes bit for bit as before. A final-block line
+//         counts the wakes that stepped a ramp (ramp_wakes).
+//
+//         The bound is one task (slope_bound) called from both paths, rather
+//         than an inline copy in each: on xezim each inline copy cost 65-100
+//         M instructions of compile time on lpfilt (about 4-6 ms), the call
+//         about 3 percent of the run. It returns the next wake through
+//         h_next_b rather than an output argument, which makes xezim
+//         interpret the whole calling block (4x the instructions).
+//
+// NOTE 7. Drive slope (DRIVE_SLOPE_DESIGN). The injection node's two drive-
+//         slope companions sit beside it: dra_dj sums every driver's current
+//         slope dj_k (A/s) and dra_tj sums dj_k * t_pub_k (A), so the node's
+//         current at any t is J(t) = J_pub + DJ*t - TJ (s2r_nets_pkg's
+//         drive_line NOTE). This block reads the rest of the node as a line,
+//         j_rest(t) = J(t) - (j_self_pub + dj_self_pub*(t - t_drv_pub)),
+//         slope DJ - dj_self_pub, and steps it exactly (the ramp NOTE). Its
+//         own state stays exact: it integrates against the rest of the node
+//         and the line it actually published.
+//
+//         PWL_DRV = 1 (set by the composer when every reader on the node is
+//         slope-aware): the drive is published as a line, its Norton current
+//         j_self and slope dj_self = G_SELF * dv_oc/dt at the publish, and
+//         republished when that line could leave the true open-circuit
+//         current by TOL_PWL * G_SELF: at the deadline t_pub + sqrt(2*TOL_PWL
+//         / B2_d), B2_d = sum_k |CINJ_k| (|lam_k| |q_k'| + |r1_k|), or
+//         earlier if a wake finds it past that. On an input change (the slow
+//         path) it is republished only if its value moved past 1e-3 * TOL_PWL
+//         or its slope moved, so a zero-delay loop between two blocks
+//         converges on both quantities; MAX_DELTA_EVALS caps the drive's
+//         republishes at one instant too. PWL_DRV = 0 (the default,
+//         standalone): today's held drive (TOL_HOLD), dj_self published as 0,
+//         both companions 0. A final-block line reports PWL_DRV, the echo
+//         wakes (this block's own writes coming back), the drive deadline's
+//         range and largest B2_d, and the most drive republishes at one
+//         instant.

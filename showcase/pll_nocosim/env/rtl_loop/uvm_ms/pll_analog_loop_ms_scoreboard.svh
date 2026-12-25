@@ -39,9 +39,70 @@ class pll_analog_loop_ms_scoreboard extends uvm_scoreboard;
   real worst_rate_pct = 0.0;
   real worst_tune_mv  = 0.0;
 
+  // Functional coverage: one covergroup per active check family over the
+  // three stimulus phases (nominal, stepped, returned). Hit counters mirror
+  // the covergroup bins so report_phase can list each bin and fail on holes.
+  int  cv_phase;
+  int  hit_rate[3];
+  int  hit_band[3];
+  int  hit_tune[3];
+  int  hit_fin[3];
+
+  covergroup cg_rate;
+    cp_phase: coverpoint cv_phase {
+      bins nominal = {0};
+      bins stepped = {1};
+      bins returned = {2};
+    }
+  endgroup
+  covergroup cg_band;
+    cp_phase: coverpoint cv_phase {
+      bins nominal = {0};
+      bins stepped = {1};
+      bins returned = {2};
+    }
+  endgroup
+  covergroup cg_tune;
+    cp_phase: coverpoint cv_phase {
+      bins nominal = {0};
+      bins stepped = {1};
+      bins returned = {2};
+    }
+  endgroup
+  covergroup cg_finite;
+    cp_phase: coverpoint cv_phase {
+      bins nominal = {0};
+      bins stepped = {1};
+      bins returned = {2};
+    }
+  endgroup
+
   function new(string name, uvm_component parent);
     super.new(name, parent);
     sb_imp = new("sb_imp", this);
+    cg_rate = new;
+    cg_band = new;
+    cg_tune = new;
+    cg_finite = new;
+  endfunction
+
+  function automatic int phase_of(input string lbl);
+    case (lbl)
+      "nominal":  return 0;
+      "stepped":  return 1;
+      "returned": return 2;
+      default:    return -1;
+    endcase
+  endfunction
+
+  function void cov_bin(input string name, input int hits,
+                        inout int holes, inout int n_exp);
+    n_exp++;
+    if (hits == 0) begin
+      holes++;
+      `uvm_info("COV_SUMMARY", $sformatf("%-32s HOLE", name), UVM_LOW)
+    end else
+      `uvm_info("COV_SUMMARY", $sformatf("%-32s hit %0d", name, hits), UVM_LOW)
   endfunction
 
   // The measured tuning curve, as it came out of ngspice.
@@ -108,9 +169,16 @@ class pll_analog_loop_ms_scoreboard extends uvm_scoreboard;
 
   function void write(pll_analog_loop_ms_result r);
     real want_hz, err, v_want, v_lo, v_hi, dv;
+    int  ph;
 
+    ph = phase_of(r.label);
     want_hz = r.ref_hz;
     rate_checks++;
+    if (ph >= 0) begin
+      cv_phase = ph;
+      hit_rate[ph]++;
+      cg_rate.sample();
+    end
     err = (want_hz == 0.0) ? 1.0 : (r.rate_hz - want_hz) / want_hz;
     if (err * 100.0 > worst_rate_pct)  worst_rate_pct = err * 100.0;
     if (-err * 100.0 > worst_rate_pct) worst_rate_pct = -err * 100.0;
@@ -123,6 +191,11 @@ class pll_analog_loop_ms_scoreboard extends uvm_scoreboard;
 
     band_checks++;
     if (BAND_STATED) begin
+      if (ph >= 0) begin
+        cv_phase = ph;
+        hit_band[ph]++;
+        cg_band.sample();
+      end
       if (r.ctrl_end < BAND_LO || r.ctrl_end > BAND_HI) begin
         band_fail++;
         `uvm_error("SYS_BAND", $sformatf(
@@ -143,6 +216,11 @@ class pll_analog_loop_ms_scoreboard extends uvm_scoreboard;
         r.label, want_hz * NDIV / 1.0e6), UVM_LOW)
     end else begin
       tune_checks++;
+      if (ph >= 0) begin
+        cv_phase = ph;
+        hit_tune[ph]++;
+        cg_tune.sample();
+      end
       dv = r.ctrl_end - v_want;
       if (dv < 0.0) dv = -dv;
       if (dv * 1000.0 > worst_tune_mv) worst_tune_mv = dv * 1000.0;
@@ -156,6 +234,11 @@ class pll_analog_loop_ms_scoreboard extends uvm_scoreboard;
     end
 
     fin_checks++;
+    if (ph >= 0) begin
+      cv_phase = ph;
+      hit_fin[ph]++;
+      cg_finite.sample();
+    end
     if (!r.all_finite) begin
       fin_fail++;
       `uvm_error("SYS_FINITE", $sformatf(
@@ -171,6 +254,7 @@ class pll_analog_loop_ms_scoreboard extends uvm_scoreboard;
   endfunction
 
   function void report_phase(uvm_phase phase);
+    int holes, n_exp;
     // A run in which nothing reached this scoreboard is not a pass. The
     // ways to get here -- a config_db key that did not match, a monitor
     // that never published -- all leave the simulator exiting 0 with a
@@ -200,6 +284,28 @@ class pll_analog_loop_ms_scoreboard extends uvm_scoreboard;
     `uvm_info("SB_SUMMARY",
       "no transistors were simulated here: a loop settling somewhere plausible and wrong passes all of the above",
       UVM_LOW)
+    holes = 0;
+    n_exp = 0;
+    `uvm_info("COV_SUMMARY", $sformatf("cg_rate %0.2f%% (simulator's figure)", cg_rate.get_inst_coverage()), UVM_LOW)
+    `uvm_info("COV_SUMMARY", $sformatf("cg_band %0.2f%% (simulator's figure)", cg_band.get_inst_coverage()), UVM_LOW)
+    `uvm_info("COV_SUMMARY", $sformatf("cg_tune %0.2f%% (simulator's figure)", cg_tune.get_inst_coverage()), UVM_LOW)
+    `uvm_info("COV_SUMMARY", $sformatf("cg_finite %0.2f%% (simulator's figure)", cg_finite.get_inst_coverage()), UVM_LOW)
+    cov_bin("rate.nominal", hit_rate[0], holes, n_exp);
+    cov_bin("rate.stepped", hit_rate[1], holes, n_exp);
+    cov_bin("rate.returned", hit_rate[2], holes, n_exp);
+    cov_bin("band.nominal", hit_band[0], holes, n_exp);
+    cov_bin("band.stepped", hit_band[1], holes, n_exp);
+    cov_bin("band.returned", hit_band[2], holes, n_exp);
+    cov_bin("tune.nominal", hit_tune[0], holes, n_exp);
+    cov_bin("tune.stepped", hit_tune[1], holes, n_exp);
+    cov_bin("tune.returned", hit_tune[2], holes, n_exp);
+    cov_bin("finite.nominal", hit_fin[0], holes, n_exp);
+    cov_bin("finite.stepped", hit_fin[1], holes, n_exp);
+    cov_bin("finite.returned", hit_fin[2], holes, n_exp);
+    if (holes > 0)
+      `uvm_error("COV_SUMMARY", $sformatf("%0d of %0d expected coverage bins never hit", holes, n_exp))
+    else
+      `uvm_info("COV_SUMMARY", $sformatf("every expected bin hit (%0d of %0d)", n_exp, n_exp), UVM_LOW)
   endfunction
 
 endclass : pll_analog_loop_ms_scoreboard

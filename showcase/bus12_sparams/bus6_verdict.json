@@ -77,7 +77,7 @@
    "8F4": true
   }
  },
- "nettype": "s2r_nets_pkg::s2r_g/s2r_j",
+ "nettype": "s2r_nets_pkg::s2r_ee",
  "crosstalk": [],
  "verdict": "PASS"
 }

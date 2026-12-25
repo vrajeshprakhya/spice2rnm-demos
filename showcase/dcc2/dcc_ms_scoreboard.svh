@@ -37,8 +37,11 @@ class dcc_ms_scoreboard extends uvm_scoreboard;
   // region axis and their cross, and one for the model's range flags.
   int cv_dc_gain_region;
   int cv_duty_freq, cv_duty_duty;
+  int cv_edge_direction, cv_edge_rise_time;
+  int cv_clamp_direction, cv_clamp_rise_time;
+  int cv_pulse_outcome;
+  int cv_wiggle_seen;
   int cv_off_grid_offset;
-  int cv_step_sens_offset;
   int cv_range;
 
   covergroup cg_dc;
@@ -64,15 +67,49 @@ class dcc_ms_scoreboard extends uvm_scoreboard;
     }
     x_all: cross cp_freq, cp_duty;
   endgroup
-  covergroup cg_off_grid;
-    cp_offset: coverpoint cv_off_grid_offset {
-      bins off_0pct = {0};
-      bins off_30pct = {1};
-      bins off_70pct = {2};
+  covergroup cg_edge;
+    cp_direction: coverpoint cv_edge_direction {
+      bins rise = {0};
+      bins fall = {1};
+    }
+    cp_rise_time: coverpoint cv_edge_rise_time {
+      ignore_bins below = {0};
+      bins r0 = {1};
+      bins r1 = {2};
+      bins r2 = {3};
+      bins r3 = {4};
+      ignore_bins above = {5};
+    }
+    x_all: cross cp_direction, cp_rise_time;
+  endgroup
+  covergroup cg_clamp;
+    cp_direction: coverpoint cv_clamp_direction {
+      bins rise = {0};
+      bins fall = {1};
+    }
+    cp_rise_time: coverpoint cv_clamp_rise_time {
+      bins below = {0};
+      ignore_bins r0 = {1};
+      ignore_bins r1 = {2};
+      ignore_bins r2 = {3};
+      ignore_bins r3 = {4};
+      bins above = {5};
+    }
+    x_all: cross cp_direction, cp_rise_time;
+  endgroup
+  covergroup cg_pulse;
+    cp_outcome: coverpoint cv_pulse_outcome {
+      bins swallowed = {0};
+      bins passed = {1};
     }
   endgroup
-  covergroup cg_step_sens;
-    cp_offset: coverpoint cv_step_sens_offset {
+  covergroup cg_wiggle;
+    cp_seen: coverpoint cv_wiggle_seen {
+      bins seen = {0};
+    }
+  endgroup
+  covergroup cg_off_grid;
+    cp_offset: coverpoint cv_off_grid_offset {
       bins off_0pct = {0};
       bins off_30pct = {1};
       bins off_70pct = {2};
@@ -81,6 +118,7 @@ class dcc_ms_scoreboard extends uvm_scoreboard;
   covergroup cg_range;
     cp_range: coverpoint cv_range {
       bins input_out_of_range = {0};
+      bins slew_out_of_table = {1};
     }
   endgroup
 
@@ -91,8 +129,11 @@ class dcc_ms_scoreboard extends uvm_scoreboard;
     sb_imp = new("sb_imp", this);
     cg_dc = new;
     cg_duty = new;
+    cg_edge = new;
+    cg_clamp = new;
+    cg_pulse = new;
+    cg_wiggle = new;
     cg_off_grid = new;
-    cg_step_sens = new;
     cg_range = new;
     for (int j = 0; j < N_CHECK * MAX_RES; j++) worst_at[j] = -1;
     open_sb_log();
@@ -134,8 +175,11 @@ class dcc_ms_scoreboard extends uvm_scoreboard;
     case (cell_check(n))
       0: begin cv_dc_gain_region = cell_axis(n * 4 + 0); cg_dc.sample(); end
       1: begin cv_duty_freq = cell_axis(n * 4 + 0); cv_duty_duty = cell_axis(n * 4 + 1); cg_duty.sample(); end
-      2: begin cv_off_grid_offset = cell_axis(n * 4 + 0); cg_off_grid.sample(); end
-      3: begin cv_step_sens_offset = cell_axis(n * 4 + 0); cg_step_sens.sample(); end
+      2: begin cv_edge_direction = cell_axis(n * 4 + 0); cv_edge_rise_time = cell_axis(n * 4 + 1); cg_edge.sample(); end
+      3: begin cv_clamp_direction = cell_axis(n * 4 + 0); cv_clamp_rise_time = cell_axis(n * 4 + 1); cg_clamp.sample(); end
+      4: begin cv_pulse_outcome = cell_axis(n * 4 + 0); cg_pulse.sample(); end
+      5: begin cv_wiggle_seen = cell_axis(n * 4 + 0); cg_wiggle.sample(); end
+      6: begin cv_off_grid_offset = cell_axis(n * 4 + 0); cg_off_grid.sample(); end
       -1: begin cv_range = cell_axis(n * 4); cg_range.sample(); end
       default: ;
     endcase
@@ -188,10 +232,9 @@ class dcc_ms_scoreboard extends uvm_scoreboard;
     for (int k = 0; k < nres; k++) begin
       j   = c * MAX_RES + k;
       got = txn.r[k];
-      exp = pt_same(i) ? txn.r[nres + k]
-          : (k_pair >= 0 && has_r[k_pair]) ? last_r[k_pair * MAX_RES + k]
+      exp = (k_pair >= 0 && has_r[k_pair]) ? last_r[k_pair * MAX_RES + k]
                                            : pt_gold(i * MAX_RES + k);
-      ref_src = pt_same(i) ? "same_run" : (k_pair >= 0 && has_r[k_pair]) ? "paired_point" : "ngspice";
+      ref_src = (k_pair >= 0 && has_r[k_pair]) ? "paired_point" : "ngspice";
       bad_before = bad;   // this result's own verdict, for the log
       bad = 0;
       tol = (pt_tol(i * MAX_RES + k) >= 0.0) ? pt_tol(i * MAX_RES + k) : chk_tol(j);
@@ -298,8 +341,11 @@ class dcc_ms_scoreboard extends uvm_scoreboard;
       $fwrite(sb_fd, "{\"type\":\"range\",\"checks\":%0d,\"failed\":%0d}\n", range_checks, range_failures);
     `uvm_info("COV_SUMMARY", $sformatf("cg_dc %0.2f%% (simulator's figure)", cg_dc.get_inst_coverage()), UVM_LOW)
     `uvm_info("COV_SUMMARY", $sformatf("cg_duty %0.2f%% (simulator's figure)", cg_duty.get_inst_coverage()), UVM_LOW)
+    `uvm_info("COV_SUMMARY", $sformatf("cg_edge %0.2f%% (simulator's figure)", cg_edge.get_inst_coverage()), UVM_LOW)
+    `uvm_info("COV_SUMMARY", $sformatf("cg_clamp %0.2f%% (simulator's figure)", cg_clamp.get_inst_coverage()), UVM_LOW)
+    `uvm_info("COV_SUMMARY", $sformatf("cg_pulse %0.2f%% (simulator's figure)", cg_pulse.get_inst_coverage()), UVM_LOW)
+    `uvm_info("COV_SUMMARY", $sformatf("cg_wiggle %0.2f%% (simulator's figure)", cg_wiggle.get_inst_coverage()), UVM_LOW)
     `uvm_info("COV_SUMMARY", $sformatf("cg_off_grid %0.2f%% (simulator's figure)", cg_off_grid.get_inst_coverage()), UVM_LOW)
-    `uvm_info("COV_SUMMARY", $sformatf("cg_step_sens %0.2f%% (simulator's figure)", cg_step_sens.get_inst_coverage()), UVM_LOW)
     `uvm_info("COV_SUMMARY", $sformatf("cg_range %0.2f%% (simulator's figure)", cg_range.get_inst_coverage()), UVM_LOW)
     holes = 0;
     n_exp = 0;

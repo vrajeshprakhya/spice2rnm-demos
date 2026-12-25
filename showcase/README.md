@@ -69,19 +69,22 @@ Both carry `equivalence/` with the per-block evidence, and
 
 The environments above were published as sources with no run of them
 beside the sources, which left every figure the documents quote from one
-uncheckable here. [`run_uvm_ms.sh`](run_uvm_ms.sh) runs all eight and
-saves each one's output under [`uvm_ms_runs/`](uvm_ms_runs/), with a
-`SUMMARY.txt` per case. All eight reached the simulator's own `$finish`
-with **no UVM errors**:
+uncheckable here. [`run_uvm_ms.sh`](run_uvm_ms.sh) runs every published
+environment of the three PLL cases -- sixteen: six each in `pll_cosim` and
+`pll_cosim_udn`, four in `pll_nocosim` -- and saves each one's output under
+[`uvm_ms_runs/`](uvm_ms_runs/), with a `SUMMARY.txt` per case. The eight
+below are the ones this page quotes. At the 2026-12-25 refresh (see [`STAMP`](STAMP)) fifteen of the
+sixteen reached the simulator's own `$finish` with **no UVM errors**, and
+one did not compile:
 
 | environment | simulator time | what its own scoreboard said |
 |---|--:|---|
-| [`pll_cosim/cosim`](uvm_ms_runs/pll_cosim/cosim.log) | 124.5 s | system checks 5, 0 failed, 1 inconclusive, over 116,012 boundary crossings; and 12.7022 ps rms period jitter over 1151 periods, mean 2.500770 ns |
-| [`pll_cosim/ro_vco`](uvm_ms_runs/pll_cosim/ro_vco.log) | 325.4 s | 16 breakpoint and 4 held-out checks, 0 failed, worst 0.003%; 10 points outside the measured band reported, worst 5.348% |
-| [`pll_cosim/inv1`](uvm_ms_runs/pll_cosim/inv1.log), [`inv2`](uvm_ms_runs/pll_cosim/inv2.log) | 8.7 s, 8.4 s | 54 DC checks each, 0 failed, worst error 1 uV against a 6.6 mV tolerance |
-| [`pll_nocosim/rtl_loop`](uvm_ms_runs/pll_nocosim/rtl_loop.log) | 251.8 s | rate, control-window, tuning-curve and finite checks, 3 each, 0 failed -- and its own closing line that no transistors were simulated, so a loop settling plausibly and wrongly passes all of them |
-| [`pll_nocosim/ro_vco`](uvm_ms_runs/pll_nocosim/ro_vco.log) | 161.1 s | 15 breakpoint and 5 held-out checks, 0 failed, worst 0.024% |
-| [`pll_nocosim/inv1`](uvm_ms_runs/pll_nocosim/inv1.log), [`inv2`](uvm_ms_runs/pll_nocosim/inv2.log) | 4.0 s, 87.1 s | 54 DC checks each, 0 failed |
+| [`pll_cosim/cosim`](uvm_ms_runs/pll_cosim/cosim.log) | 25.8 s | system checks 5, 0 failed, 1 inconclusive, over 116,012 boundary crossings; and 12.2979 ps rms period jitter over 1151 periods, mean 2.500481 ns |
+| [`pll_cosim/ro_vco`](uvm_ms_runs/pll_cosim/ro_vco.log) | 0.84 s | rate 29, off-grid 5, step-sensitivity 4 and range 3 checks, 0 failed; worst frequency error 0.414 MHz against 0.516 MHz |
+| [`pll_cosim/inv1`](uvm_ms_runs/pll_cosim/inv1.log), [`inv2`](uvm_ms_runs/pll_cosim/inv2.log) | 1.53 s, 1.48 s | DC 48 and 51, duty, edge, clamp, load-sum, pulse, wiggle, off-grid and range checks, 0 failed; worst DC error 0.4 mV against a 6.6 mV tolerance |
+| [`pll_nocosim/rtl_loop`](uvm_ms_runs/pll_nocosim/rtl_loop.log) | -- | **did not compile**: its generated scoreboard has a bare `return;` inside `function automatic real ctrl_for_freq`, which IEEE 1800 does not allow in a function returning a value, and xezim now rejects it (the log has the line). A spice2rnm generator defect (`uvm_ms_rtl_loop_codegen.py`), not a demos one; with that one statement written `return ctrl_for_freq;` the same environment passes its rate, control-window, tuning-curve and finite checks, 3 each, 0 failed, in 14 s |
+| [`pll_nocosim/ro_vco`](uvm_ms_runs/pll_nocosim/ro_vco.log) | 0.83 s | rate 25, off-grid 7, step-sensitivity 5 and range 3 checks, 0 failed; worst frequency error 0.468 MHz against 0.525 MHz |
+| [`pll_nocosim/inv1`](uvm_ms_runs/pll_nocosim/inv1.log), [`inv2`](uvm_ms_runs/pll_nocosim/inv2.log) | 1.54 s, 1.48 s | DC 48 and 51, then the same edge-form checks as above, 0 failed |
 
 The times are the simulator's own `[PHASE] total` read back out of each
 log, not a wall clock, so `--summary-only` reproduces them and a reader
@@ -254,15 +257,28 @@ verdict are simulation time only, for every race. `timing.json` keeps
 every run behind each figure: setup, simulation and total for each side.
 
 A race also has to be long enough to mean something. Most pairs race on
-the stimulus their equivalence check used; two would not: the PLL's loop
+the stimulus their equivalence check used; three would not: the PLL's loop
 filter (one constant current step, about 8 ms of SPICE, less than xezim
-takes to start) and the co-simulated PLL's inverters (11-14 ns). Those
-race on what the demo itself put through them instead: the signal the
-transistor PLL recorded at that block over the whole co-simulated lock
-(2.9 us) — the charge pump's output current into the filter, and each
-inverter's input node inside the ring oscillator — sampled at events, the
-same events on both sides. The file's notes say which stimulus each race
-used and why; `harness/race_stim.py` says how it is read. The file says when the result is too close to call, says when the two
+takes to start), the PLL's inverters (10-15 ns) and the duty-cycle
+corrector (four clock cycles, 8 ns). The PLL's blocks race on what the
+demo itself put through them instead: the signal the transistor PLL
+recorded at that block over the whole co-simulated lock (2.9 us) — the
+charge pump's output current into the filter, and each inverter's input
+node inside the ring oscillator — sampled at events, the same events on
+both sides. `pll_nocosim` runs no transistor PLL, so its blocks race on
+`pll_cosim`'s recording: the same circuits. `dcc2`'s demo runs no larger
+system to record from, so it races on its check's own clock made longer
+(1,000 cycles, 2 us), its duty swept across the spec's 35-65% input range
+and its edges jittered, as the spec's verification notes ask. (`dcc2`'s
+model is regenerated, without LLM calls, by a later spice2rnm, 06bba32,
+whose slope-port edge form compiles its input handling; its race is on
+that model. Everything else is from the stamped revision: see
+[`STAMP`](STAMP).) Each file's
+notes say which stimulus each race used and why, and for those races how
+closely the model's output edges matched SPICE's on it (edge counts, duty
+error, edge timing); `harness/race_stim.py` says how each stimulus is read
+or built. Each run also records the instructions each side retired
+(`/usr/bin/time -l`), beside the wall times. The file says when the result is too close to call, says when the two
 sides did not simulate the same length of time, and names every block it
 could not race and why. The figures are measured on every
 refresh, on the machine and at the revisions named at the bottom of the

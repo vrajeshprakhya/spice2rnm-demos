@@ -8,10 +8,10 @@ generated model. Each side gets one CPU core: ngspice is limited to
 
                            ------- SPICE (ngspice) --------  -------- model (xezim) ---------
   what                     setup      sim        total       compile    sim        total       simulated time    model is (sim only)
-  inverter inv1            0.0175 s   2.05 s     2.07 s      0.152 s    2.29 s     2.44 s      2.9 us each       1.12x SLOWER
-  inverter inv2            0.0169 s   1.77 s     1.79 s      0.141 s    2.01 s     2.15 s      2.9 us each       1.14x SLOWER
-  loop filter lpfilt       0.00784 s  0.0669 s   0.0746 s    0.015 s    0.419 s    0.436 s     2.9 us each       6.26x SLOWER
-  whole PLL, co-simulated  0.0115 s   28.8 s     28.8 s      0.0237 s   2.1 s      2.13 s      2.9 us each       13.7x faster
+  inverter inv1            0.0154 s   1.84 s     1.86 s      0.049 s    0.243 s    0.29 s      2.9 us each       7.6x faster
+  inverter inv2            0.0144 s   1.6 s      1.62 s      0.0439 s   0.205 s    0.249 s     2.9 us each       7.81x faster
+  loop filter lpfilt       0.00658 s  0.0547 s   0.061 s     0.0524 s   0.0159 s   0.0679 s    2.9 us each       3.44x faster
+  whole PLL, co-simulated  0.0107 s   25.9 s     25.9 s      0.0676 s   0.976 s    1.04 s      2.9 us each       26.5x faster
 
   The ratio is SIMULATION time only (SPICE sim over model sim). Setup is
   excluded from it and shown in its own columns: SPICE setup is the same
@@ -21,24 +21,24 @@ generated model. Each side gets one CPU core: ngspice is limited to
   total - setup, per run; each column is the median over the runs.
 
 Notes:
-  - inverter inv1: over 3 runs, SPICE took 2.05 s to 2.1 s (setup 0.0167 s to 0.0181 s, sim 2.03 s to 2.08 s) and the model 2.4 s to 2.45 s (compile 0.149 s to 0.158 s, sim 2.24 s to 2.29 s); the table shows the median of each. Ratio of the totals, SPICE over model: 0.849.
-  - inverter inv1: stimulus recorded in the transistor PLL, v(xvco.outm1) over 2.9 us (demo4_pll/cosim/golden/golden_analog.raw, 667170 recorded points), sampled at events: 149218, one each time it moved by more than 0.0316 V (1% of its range); both sides get the same events; SPICE takes them as XSPICE filesource reading the events in order, linear between them like a PWL (a PWL this long costs ngspice a scan from its first point at every evaluation: 48.9 s against 2.07 s on inv1). Why this one: what this inverter sees in the PLL: its input node inside the ring oscillator (v(xvco.outm1)) over the whole co-simulated lock, about 1,150 oscillator cycles, as the transistor PLL recorded it.
-  - inverter inv1: records, last run: ngspice 596880 data rows (setup run 59); model wrote sv_out.txt 149218 lines, xezim_cov.json 13 lines (setup run: sv_out.txt 1 lines, xezim_cov.json 13 lines).
-  - inverter inv1: xezim's own --profile split, from one extra untimed run (profiling adds overhead, so this is a cross-check of the setup run, not a time in the table): compilation 5.2 ms, simulation 2603.7 ms, total 2608.9 ms.
-  - inverter inv2: over 3 runs, SPICE took 1.78 s to 1.82 s (setup 0.0157 s to 0.0178 s, sim 1.77 s to 1.8 s) and the model 2.14 s to 2.21 s (compile 0.141 s to 0.142 s, sim 2 s to 2.07 s); the table shows the median of each. Ratio of the totals, SPICE over model: 0.831.
-  - inverter inv2: stimulus recorded in the transistor PLL, v(xvco.outm2) over 2.9 us (demo4_pll/cosim/golden/golden_analog.raw, 667170 recorded points), sampled at events: 128348, one each time it moved by more than 0.0324 V (1% of its range); both sides get the same events; SPICE takes them as XSPICE filesource reading the events in order, linear between them like a PWL (a PWL this long costs ngspice a scan from its first point at every evaluation: 48.9 s against 2.07 s on inv1). Why this one: what this inverter sees in the PLL: its input node inside the ring oscillator (v(xvco.outm2)) over the whole co-simulated lock, about 1,150 oscillator cycles, as the transistor PLL recorded it.
-  - inverter inv2: records, last run: ngspice 513400 data rows (setup run 59); model wrote sv_out.txt 128348 lines, xezim_cov.json 13 lines (setup run: sv_out.txt 1 lines, xezim_cov.json 13 lines).
-  - inverter inv2: xezim's own --profile split, from one extra untimed run (profiling adds overhead, so this is a cross-check of the setup run, not a time in the table): compilation 5.4 ms, simulation 2274.3 ms, total 2279.8 ms.
-  - loop filter lpfilt: over 3 runs, SPICE took 0.0744 s to 0.0757 s (setup 0.00757 s to 0.00849 s, sim 0.0668 s to 0.0672 s) and the model 0.432 s to 0.436 s (compile 0.015 s to 0.0169 s, sim 0.417 s to 0.421 s); the table shows the median of each. Ratio of the totals, SPICE over model: 0.171.
-  - loop filter lpfilt: stimulus recorded in the transistor PLL, (v(dra) - v(xlf.int1)) / 300 ohm over 2.9 us (demo4_pll/cosim/golden/golden_analog.raw, 667170 recorded points), sampled at events: 1043, one each time it moved by more than 7.84e-05 A (1% of its range); both sides get the same events; SPICE takes them as a PWL current source, each step a 0.2 ps ramp centred on the bench's instant (its breakpoints make ngspice land on every step). Why this one: the filter's job in the PLL: the charge pump's output current into it over the whole co-simulated lock, one up or down pulse per 100 ns reference cycle, as the transistor PLL recorded it.
-  - loop filter lpfilt: records, last run: ngspice 16033 data rows (setup run 58); model wrote rc_model.txt 1044 lines (setup run: rc_model.txt 1 lines).
-  - loop filter lpfilt: xezim's own --profile split, from one extra untimed run (profiling adds overhead, so this is a cross-check of the setup run, not a time in the table): compilation 7.8 ms, simulation 436.1 ms, total 443.9 ms.
-  - whole PLL, co-simulated: over 3 runs, SPICE took 27.4 s to 31.1 s (setup 0.011 s to 0.0225 s, sim 27.4 s to 31.1 s) and the model 2.11 s to 2.55 s (compile 0.0235 s to 0.032 s, sim 2.09 s to 2.52 s); the table shows the median of each. Ratio of the totals, SPICE over model: 13.5.
-  - whole PLL, co-simulated: records, last run: SPICE half 87010 boundary samples (saved run 87010); model half 116018 boundary samples (saved run 116018); model wrote boundary.log 116018 lines, xezim_cov.json 14 lines (setup run: boundary.log 2 lines, xezim_cov.json 14 lines).
-  - whole PLL, co-simulated: xezim's own --profile split, from one extra untimed run (profiling adds overhead, so this is a cross-check of the setup run, not a time in the table): compilation 17.6 ms, simulation 3335.1 ms, total 3352.7 ms.
+  - inverter inv1: over 3 runs, SPICE took 1.83 s to 1.86 s (setup 0.0153 s to 0.0158 s, sim 1.82 s to 1.85 s) and the model 0.29 s to 0.293 s (compile 0.0473 s to 0.0495 s, sim 0.241 s to 0.244 s); the table shows the median of each. Ratio of the totals, SPICE over model: 6.41.
+  - inverter inv1: stimulus recorded in the transistor PLL, v(xvco.outm1) over 2.9 us (demo4_pll/cosim/golden/golden_analog.raw, 667170 recorded points), sampled at events: 149503, one each time it moved by more than 0.0315 V (1% of its range); both sides get the same events; SPICE takes them as XSPICE filesource reading the events in order, linear between them like a PWL (a PWL this long costs ngspice a scan from its first point at every evaluation: 48.9 s against 2.07 s on inv1). Why this one: what this inverter sees in the PLL: its input node inside the ring oscillator (v(xvco.outm1)) over the whole co-simulated lock, about 1,150 oscillator cycles, as the transistor PLL recorded it.
+  - inverter inv1: records, last run: ngspice 598020 data rows (setup run 59); model wrote sv_out.txt 149503 lines (setup run: sv_out.txt 1 lines).
+  - inverter inv1: xezim's own --profile split, from one extra untimed run (profiling adds overhead, so this is a cross-check of the setup run, not a time in the table): compilation 15.9 ms, simulation 439.2 ms, total 455.2 ms.
+  - inverter inv2: over 3 runs, SPICE took 1.6 s to 1.65 s (setup 0.0141 s to 0.0151 s, sim 1.58 s to 1.63 s) and the model 0.247 s to 0.25 s (compile 0.0438 s to 0.0452 s, sim 0.201 s to 0.206 s); the table shows the median of each. Ratio of the totals, SPICE over model: 6.49.
+  - inverter inv2: stimulus recorded in the transistor PLL, v(xvco.outm2) over 2.9 us (demo4_pll/cosim/golden/golden_analog.raw, 667170 recorded points), sampled at events: 128436, one each time it moved by more than 0.0324 V (1% of its range); both sides get the same events; SPICE takes them as XSPICE filesource reading the events in order, linear between them like a PWL (a PWL this long costs ngspice a scan from its first point at every evaluation: 48.9 s against 2.07 s on inv1). Why this one: what this inverter sees in the PLL: its input node inside the ring oscillator (v(xvco.outm2)) over the whole co-simulated lock, about 1,150 oscillator cycles, as the transistor PLL recorded it.
+  - inverter inv2: records, last run: ngspice 513752 data rows (setup run 59); model wrote sv_out.txt 128436 lines (setup run: sv_out.txt 1 lines).
+  - inverter inv2: xezim's own --profile split, from one extra untimed run (profiling adds overhead, so this is a cross-check of the setup run, not a time in the table): compilation 15.8 ms, simulation 405.5 ms, total 421.3 ms.
+  - loop filter lpfilt: over 3 runs, SPICE took 0.0607 s to 0.0662 s (setup 0.00624 s to 0.00686 s, sim 0.0541 s to 0.0594 s) and the model 0.0677 s to 0.0686 s (compile 0.0516 s to 0.0527 s, sim 0.0155 s to 0.0161 s); the table shows the median of each. Ratio of the totals, SPICE over model: 0.898.
+  - loop filter lpfilt: stimulus recorded in the transistor PLL, (v(dra) - v(xlf.int1)) / 300 ohm over 2.9 us (demo4_pll/cosim/golden/golden_analog.raw, 667170 recorded points), sampled at events: 1024, one each time it moved by more than 7.89e-05 A (1% of its range); both sides get the same events; SPICE takes them as a PWL current source, each step a 0.2 ps ramp centred on the bench's instant (its breakpoints make ngspice land on every step). Why this one: the filter's job in the PLL: the charge pump's output current into it over the whole co-simulated lock, one up or down pulse per 100 ns reference cycle, as the transistor PLL recorded it.
+  - loop filter lpfilt: records, last run: ngspice 15695 data rows (setup run 58); model wrote rc_model.txt 1385 lines (setup run: rc_model.txt 1 lines).
+  - loop filter lpfilt: xezim's own --profile split, from one extra untimed run (profiling adds overhead, so this is a cross-check of the setup run, not a time in the table): compilation 35.8 ms, simulation 30.7 ms, total 66.5 ms.
+  - whole PLL, co-simulated: over 3 runs, SPICE took 25.9 s to 26.1 s (setup 0.0105 s to 0.011 s, sim 25.9 s to 26.1 s) and the model 1.04 s to 1.05 s (compile 0.0663 s to 0.0686 s, sim 0.968 s to 0.98 s); the table shows the median of each. Ratio of the totals, SPICE over model: 24.8.
+  - whole PLL, co-simulated: records, last run: SPICE half 87010 boundary samples (saved run 87010); model half 116018 boundary samples (saved run 116018); model wrote boundary.log 116018 lines (setup run: boundary.log 2 lines).
+  - whole PLL, co-simulated: xezim's own --profile split, from one extra untimed run (profiling adds overhead, so this is a cross-check of the setup run, not a time in the table): compilation 47.1 ms, simulation 1142.4 ms, total 1189.5 ms.
   - whole PLL, co-simulated: both halves run the design's own testbench and RTL, one with the transistors in ngspice and one with the generated models. Each half writes its own log files as part of the job. Every timed run locked, and logged as many boundary samples as the saved run, within 1%.
   - whole PLL, co-simulated: setup is split the same way, each half's own command with the bench stopped at time 0. Both halves compile the same RTL and bench, so SPICE setup here is that compile plus loading ngspice and reading the deck; ngspice takes its operating point on its own thread once started, and the setup run may stop before that is done, so that part can land in SPICE sim.
-  - whole PLL, co-simulated: result.json also holds the times spice2rnm recorded during the original run, 25.7 s for SPICE and 1.85 s for the model. That was one run with no limit on ngspice's threads, so those two times are not this race and their ratio should not be quoted.
+  - whole PLL, co-simulated: result.json also holds the times spice2rnm recorded during the original run, 26 s for SPICE and 1.07 s for the model. That was one run with no limit on ngspice's threads, so those two times are not this race and their ratio should not be quoted.
   - ro_vco: not raced, oscillator: its SPICE side is the characterisation sweep, not a deck kept beside the model's run.
   - cpump: not raced, charge pump: the same, its SPICE side is the characterisation sweep.
 
@@ -79,9 +79,9 @@ a recorded stimulus changes only the input (and stop time) of
 both, as its note says.
 
 ngspice threads: 1, set in a .spiceinit beside each deck.
-Most cores used in any run (CPU time over wall time): SPICE 1.07, model 1.00.
-Measured 2026-12-25T00:14Z on Apple M4 Max (16 hardware threads).
-Run directory ~/demos-longrace-runs/s2r_runs/demo4_pll (finished 2026-12-21T22:34Z).
-Simulators: ngspice-46; xezim built as d9d09b14-dirty (its checkout is at d9d09b14).
+Most cores used in any run (CPU time over wall time): SPICE 1.06, model 1.00.
+Measured 2026-12-25T18:17Z on Apple M4 Max (16 hardware threads).
+Run directory ~/s2r_runs/demo4_pll (finished 2026-12-25T18:08Z).
+Simulators: ngspice-46; xezim built as c09ec79d (its checkout is at unknown).
 The model raced is the one in that run directory; STAMP says
 which spice2rnm revision made the run.

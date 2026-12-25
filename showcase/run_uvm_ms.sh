@@ -82,6 +82,9 @@ xezim_id() {
   v=$("$XEZIM" -V 2>&1 | head -1)
   repo=${XEZIM%/target/release/xezim}
   rev=$(git -C "$repo" rev-parse --short HEAD 2>/dev/null)
+  # A binary outside a checkout still names its build: xezim 0.11.8 prints
+  # "git <sha> (<date>)" on the line after the version.
+  [ -n "$rev" ] || rev=$("$XEZIM" -V 2>&1 | sed -n 's/^git \([0-9a-f][0-9a-f]*\).*/\1/p' | head -1)
   [ -n "$rev" ] && echo "$v (git $rev)" || echo "$v"
 }
 
@@ -157,7 +160,10 @@ for case_dir in "$HERE"/*/; do
       echo "Written by showcase/run_uvm_ms.sh at $(date -u +%Y-%m-%dT%H:%M:%SZ)."
     fi
     echo "xezim: $(xezim_id)"
-    echo "UVM:   ${UVM_SRC/#"$HOME"/\~}"
+    # The replacement from a variable: a literal \~ there is kept as
+    # "\~" by bash 3.2 (macOS /bin/bash), which is what SUMMARY.txt showed.
+    tilde="~"
+    echo "UVM:   ${UVM_SRC/#"$HOME"/$tilde}"
     echo
     echo "The time is the simulator's own [PHASE] total from each log, not wall clock."
     echo

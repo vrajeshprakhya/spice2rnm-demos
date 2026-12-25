@@ -1,0 +1,19 @@
+{
+ "rows": 1023,
+ "lead_rows": 1,
+ "groups": 1022,
+ "runs": [
+  {
+   "delay": "10867 fs",
+   "rows_per_wait": 1,
+   "count": 1022
+  }
+ ],
+ "max_group": 1,
+ "tie_delays": 0,
+ "inline_runs": true,
+ "runs_total": 1,
+ "ref_rows": null,
+ "ref_replay": null,
+ "generate_ms": 1.304
+}
