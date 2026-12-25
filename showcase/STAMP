@@ -1,6 +1,6 @@
 Last curated: 2026-12-25T18:14:34Z  (every case)
 Whole showcase: 2026-12-25T18:14:34Z  (last full refresh)
-spice2rnm:  89c6921
+spice2rnm:  89c6921  (dcc2's model: 06bba32, regenerated; see the dcc2 model note)
 demos:      f306633
 xezim:      c09ec79d  (combined build of fork drafts, not upstream main: see the xezim note)
 xezim-core: 4794f5d  (the build's Cargo.lock)
@@ -37,7 +37,35 @@ Timing note (2026-12-25): each timing.txt / timing.json says which machine
   18:09Z. Load average 1.3-2.3 throughout; other agents shared the
   machine. lpf2_house is not raced; it points to lpf2's. dcc2 and
   pll_nocosim were raced again at 19:15Z and 19:17Z on longer stimuli
-  (load 2.5-3.1; see the race note below), so their files are from then.
+  (load 2.5-3.1; see the race note below), so their files are from then;
+  dcc2 once more at 20:34Z on its regenerated model (dcc2 model note).
+dcc2 model note (2026-12-25, 20:34Z): dcc2's model, dcc2/dcc_rnm.sv, is
+  now from spice2rnm 06bba32 = 89c6921 + #169 (rtl_loop UVM-MS fix, not
+  used by dcc2) + #170 (the slope-port edge form's on_input compiled; a
+  settle booked as one wake instead of a process per input event).
+  Everything else in the showcase, dcc2's other files included, is from
+  89c6921 as stamped above. The model was REGENERATED WITHOUT LLM CALLS
+  (no paid call of any kind): the run's saved model was read back into
+  its own inputs (switching point, slew tables, DC curve, header strings),
+  89c6921's generator rebuilt the published model from them byte for
+  byte, and 06bba32's generator then wrote the new one; it is the same
+  file #170 was measured on. The staged run directory ~/s2r_runs/dcc2
+  holds the same file. What did not change, checked: the equivalence
+  bench's output (sv_out.txt) is byte-identical, so the 0.240 pp duty
+  check stands and dcc2/equivalence/ is unchanged; the UVM-MS
+  environment's log is identical (every scoreboard summary failed=0, as
+  published); and on the race stimulus every output change of the model
+  (20,001) is byte-identical to the 89c6921 model's. pipeline.txt and
+  result.json are the 89c6921 run's record: their "edge form timing"
+  line ("forked processes (run_edge, settle, predict_cross)") describes
+  the model the run wrote, not this one. dcc2 was raced again at 20:34Z
+  (load 2.9-3.8), harness/sim_race.py on the same stimulus and xezim
+  c09ec79d, median of 3: SPICE sim 3.21 s, model sim 0.616 s, 5.21x
+  (instructions 56.7 G / 11.4 G, 4.96x; was 1.55x (1.44x)); model compile
+  0.0404 s (642 M instructions, was 515 M). Accuracy unchanged: 2,000 of
+  2,000 output edges, duty error -0.080 pp (worst single cycle 0.27 pp),
+  edges within 10.3 ps. The figures below for dcc2 are the 89c6921
+  model's.
 Race note (2026-12-25, longer dcc2 and pll_nocosim races): on 89c6921
   their equivalence checks' own stimulus is only 8 ns (dcc2, four clock
   cycles) and 10-15 ns (pll_nocosim's inv1/inv2), 3-5 ms of model
@@ -64,6 +92,7 @@ Race note (2026-12-25, longer dcc2 and pll_nocosim races): on 89c6921
   SPICE over model, wall (instructions retired, /usr/bin/time -l, which
   sim_race.py now records for every race):
     dcc2       1.55x (1.44x)   was 6.28x; on the 8 ns clock now 6.14x (7.86x)
+               [5.21x (4.96x) on the 06bba32 model: see the dcc2 model note]
     inv1       7.72x (5.77x)   was 9.45x; on 10.5 ns now 8.19x (7.59x)
     inv2       7.93x (5.89x)   was 9.27x; on 15.0 ns now 8.49x (7.61x)
     lpfilt     4.09x (5.31x)   re-measured, same recorded stimulus (4.01x)
@@ -81,7 +110,11 @@ Race note (2026-12-25, longer dcc2 and pll_nocosim races): on 89c6921
   195k instructions per input event, the PLL inverters' about 41k: most
   likely because dcc2's edge model is not #168's compiled cell and forks a
   settle process on most input changes that do not cross its threshold
-  (not profiled further). The figure depends on how finely the ramps are
+  (not profiled further). [Profiled since, for spice2rnm #170: the settle
+  forks were real (99,000) but the main cost was on_input itself, an
+  interpreted process at every input event (block-local declarations and
+  forks inside it); the 06bba32 model costs about 48k per event, model
+  alone. See the dcc2 model note.] The figure depends on how finely the ramps are
   sampled: at 4% of the swing (single runs, totals) SPICE, whose step
   follows the events, gains 3.5x and the model 2.4x, so the ratio falls
   to about 1.0, and the model's duty error grows to +0.22 pp (worst cycle
@@ -228,7 +261,8 @@ Refresh note (2026-12-25, 89c6921): full refresh of every case and of
     environment is now the edge form, which has no step_sens check (its
     edge, clamp, pulse, wiggle, off-grid and range checks all pass).
   - Speed (simulation time, SPICE over model): no race is slower than SPICE.
-    lpf2 12.3x (0.79x at #62), dcc2 1.55x (3.14x), pi 2,570x, pll_cosim
+    lpf2 12.3x (0.79x at #62), dcc2 1.55x (3.14x; 5.21x on its 06bba32
+    model, see the dcc2 model note), pi 2,570x, pll_cosim
     inv1/inv2 7.60x/7.81x (0.90x/0.88x), lpfilt 3.44x (0.16x), whole PLL
     26.5x (13.7x); pll_cosim_udn 7.71x/7.83x, 4.30x, 26.4x; pll_nocosim
     inv1/inv2 7.72x/7.93x (3.47x/1.24x), lpfilt 4.09x (0.16x);

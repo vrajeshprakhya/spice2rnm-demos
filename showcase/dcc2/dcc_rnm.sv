@@ -50,16 +50,37 @@ module dcc_rnm(input wreal in_val, output wreal out_val, input wreal in_val_slop
   real TAU_FALL_S  [0:N_SLEW-1] = '{2.925830239e-11, 2.840008742e-11, 3.01763612e-11, 3.743712321e-11, 5.127715953e-11};  // s, falling output time constant
 
   // State
-  real         in_prev;        // V, input at the previous input event
-  real         t_prev_s;       // s, time of the previous input event
-  bit          in_above;       // input side of V_THRESHOLD
-  bit          edge_active;    // an edge process is running
-  bit          slew_reported;  // clamp warning already given
-  int unsigned plan_id;        // a running process stops when this moves on (see NOTE 9)
-  int unsigned cross_gen;      // cancels stale PWL threshold-crossing predictions
-  real CURVE_IN_V  [0:400];    // V, DC sweep input points, uniform (see NOTE 10)
-  real CURVE_OUT_V [0:400];    // V, output at each point
-  bit  curve_loaded = 1'b0;    // set once load_curve() has filled the table
+  real         in_prev;               // V, input at the previous input event
+  real         t_prev_s;              // s, time of the previous input event
+  bit          in_above;              // input side of V_THRESHOLD
+  bit          edge_active;           // an edge process is running
+  bit          slew_reported;         // clamp warning already given
+  int unsigned plan_id;               // a running process stops when this moves on (see NOTE 9)
+  int unsigned cross_gen;             // cancels stale PWL threshold-crossing predictions
+  int unsigned edge_req;              // edges on_input has asked edge_start for
+  int unsigned edge_seen;             // edges edge_start has forked
+  int unsigned ed_plan;               // the asked edge's plan
+  bit          ed_rising;             // its output direction
+  real         ed_t0_s;               // s, start of its exponential
+  real         ed_tau_s;              // s, its time constant
+  int unsigned cross_req;             // crossing predictions on_input has asked cross_start for
+  int unsigned cross_seen;            // crossing predictions cross_start has forked
+  int unsigned cr_gen;                // the asked prediction's cross_gen
+  bit          cr_above;              // the input side it predicts
+  real         cr_t_s;                // s, the crossing time it predicts
+  real         cr_slope;              // V/s, the input slope it was predicted from
+  real         settle_due_fs = -1.0;  // fs, the pending settle; negative: none (see NOTE 7)
+  int unsigned settle_plan;           // plan_id when the settle was booked; it is void once plan_id moves on
+  real         arm_fs = -1.0;         // fs, when the latest booked tick lands
+  int unsigned tick_seq;              // value of the latest booked tick
+  int unsigned tick;                  // a delayed nonblocking update moves it at each settle wake
+  real CURVE_IN_V  [0:400];           // V, DC sweep input points, uniform (see NOTE 10)
+  real CURVE_OUT_V [0:400];           // V, output at each point
+  bit  curve_loaded = 1'b0;           // set once load_curve() has filled the table
+
+  // on_input's and settle_wake's working values, at module scope: xezim takes a slow path for block locals.
+  real t_now_s, t_now_fs, slope, in_sl, t_cross_s, slew_s, t_pd_s, tau_s, t_wake_fs;
+  bit  above, rising, at_thr_cross;
 
   // DC transfer curve: linear interpolation on the uniform table, input clamped to it.
   function automatic real static_curve(input real v_in);
@@ -173,14 +194,6 @@ module dcc_rnm(input wreal in_val, output wreal out_val, input wreal in_val_slop
     fork run_edge(plan_id, rising, t_cross_s + t_pd_s - tau_s * LN2, tau_s); join_none
   endtask
 
-  // A change that does not cross V_THRESHOLD: settle on the static curve once the input is quiet.
-  task automatic settle(input int unsigned plan);
-    #(T_QUIET_S * FS_PER_S);
-    if (plan != plan_id) return;
-    out_val__d = static_curve(in_val);
-    out_val_slope__d = 0.0;
-  endtask
-
   // Rest at the operating point: the static curve's value at the present input.
   function automatic void rest_at_operating_point();
     in_above = (in_val > V_THRESHOLD);
@@ -188,9 +201,57 @@ module dcc_rnm(input wreal in_val, output wreal out_val, input wreal in_val_slop
     out_val_slope__d = 0.0;
   endfunction
 
+  localparam real T_QUIET_FS = real'(longint'(T_QUIET_S * FS_PER_S));  // fs, T_QUIET_S on the time grid
+
+  // Edges and crossing predictions run as forked processes, asked for by on_input, which
+  // has no fork of its own so that it compiles (see NOTE 13).
+  always begin : edge_start
+    wait (edge_req != edge_seen);
+    edge_seen = edge_req;
+    fork run_edge(ed_plan, ed_rising, ed_t0_s, ed_tau_s); join_none
+  end
+
+  always begin : cross_start
+    wait (cross_req != cross_seen);
+    cross_seen = cross_req;
+    fork predict_cross(cr_gen, cr_t_s, cr_above, cr_slope); join_none
+  end
+
+  // A nonblocking update in each block a delayed update wakes: xezim then moves
+  // that block's writes to the ports in the same time step (sv_style.nba_published).
+  bit pub_flush = 1'b0;
+
+  // A change that does not cross V_THRESHOLD: settle on the static curve once the input
+  // is quiet. A tick lands at the settle's femtosecond, or earlier and books the next (see NOTE 7).
+  always @(tick) begin : settle_wake
+    pub_flush <= ~pub_flush;
+    t_wake_fs = $realtime;
+    if (settle_due_fs == t_wake_fs) begin
+      settle_due_fs = -1.0;
+      if (settle_plan == plan_id) begin
+        out_val__d = static_curve(in_val);
+        out_val_slope__d = 0.0;
+      end
+    end else if (settle_due_fs > t_wake_fs && !(arm_fs > t_wake_fs && arm_fs <= settle_due_fs)) begin
+      tick_seq++;
+      arm_fs = settle_due_fs;
+      tick <= #(longint'(settle_due_fs - t_wake_fs)) tick_seq;
+    end
+  end
+
   always @(in_val or in_val_slope) begin : on_input
-    real t_now_s, slope, in_sl, t_cross_s, slew_s, t_pd_s, tau_s;
-    bit  above, rising, at_thr_cross;
+    // The flush (sv_style.nba_published): without it xezim can drop a second change of
+    // this output within one time step from a downstream compiled block's event list.
+    pub_flush <= ~pub_flush;
+    t_now_fs = $realtime;
+    // A settle due now runs before this event is taken, as its process did.
+    if (settle_due_fs == t_now_fs) begin
+      settle_due_fs = -1.0;
+      if (settle_plan == plan_id) begin
+        out_val__d = static_curve(in_val);
+        out_val_slope__d = 0.0;
+      end
+    end
     t_now_s = $realtime / FS_PER_S;
     in_sl = in_val_slope;
     above = (in_val > V_THRESHOLD);
@@ -200,7 +261,11 @@ module dcc_rnm(input wreal in_val, output wreal out_val, input wreal in_val_slop
       rest_at_operating_point();
       if ((!in_above && in_sl > EPS_SLOPE) || (in_above && in_sl < -EPS_SLOPE)) begin
         t_cross_s = t_now_s + (V_THRESHOLD - in_val) / in_sl;
-        fork predict_cross(cross_gen, t_cross_s, !in_above, in_sl); join_none
+        cr_gen = cross_gen;
+        cr_t_s = t_cross_s;
+        cr_above = !in_above;
+        cr_slope = in_sl;
+        cross_req++;
       end
     end else begin
       at_thr_cross = (in_val == V_THRESHOLD) && ((!in_above && in_sl > EPS_SLOPE) || (in_above && in_sl < -EPS_SLOPE));
@@ -223,13 +288,27 @@ module dcc_rnm(input wreal in_val, output wreal out_val, input wreal in_val_slop
         edge_active = 1'b1;
         out_val_slope__d = 0.0;
         // The exponential may start before the crossing (see NOTE 11).
-        fork run_edge(plan_id, rising, t_cross_s + t_pd_s - tau_s * LN2, tau_s); join_none
+        ed_plan = plan_id;
+        ed_rising = rising;
+        ed_t0_s = t_cross_s + t_pd_s - tau_s * LN2;
+        ed_tau_s = tau_s;
+        edge_req++;
       end else if ((!in_above && in_sl > EPS_SLOPE) || (in_above && in_sl < -EPS_SLOPE)) begin
         t_cross_s = t_now_s + (V_THRESHOLD - in_val) / in_sl;
-        fork predict_cross(cross_gen, t_cross_s, !in_above, in_sl); join_none
+        cr_gen = cross_gen;
+        cr_t_s = t_cross_s;
+        cr_above = !in_above;
+        cr_slope = in_sl;
+        cross_req++;
       end else if (!edge_active) begin
         plan_id++;
-        fork settle(plan_id); join_none
+        settle_plan = plan_id;
+        settle_due_fs = t_now_fs + T_QUIET_FS;
+        if (!(arm_fs > t_now_fs && arm_fs <= settle_due_fs)) begin
+          tick_seq++;
+          arm_fs = settle_due_fs;
+          tick <= #(longint'(T_QUIET_FS)) tick_seq;
+        end
       end
     end
     in_prev = in_val;
@@ -734,7 +813,15 @@ endmodule
 //         (292.4 ps, the longest edge in the table). The DC transfer is
 //         therefore the measured one, while an input ramping toward the
 //         threshold keeps postponing the update and the output does not move
-//         ahead of its delay.
+//         ahead of its delay. The settle is one booked time, settle_due_fs,
+//         woken by a delayed nonblocking update of tick for the femtosecond a
+//         settle process would have woken at (longint' rounds as a real delay
+//         does), and void once a later input event or crossing moves plan_id
+//         on. A settle due when an input event arrives runs before that event
+//         is taken. Being nonblocking, a settle in a femtosecond with no
+//         input event runs after every process due then: a testbench sampling
+//         the output in exactly that femtosecond reads the value from before
+//         it.
 //
 // NOTE 8. Table storage. The tables are variables set by their initializers
 //         and never written, rather than localparam arrays, because some
@@ -759,7 +846,10 @@ endmodule
 //          edge's target is skipped, so an edge that starts from a partly
 //          moved output continues from where the output is.
 //
-// NOTE 13. Event-driven. Nothing runs between input events except a sleeping
-//          edge, crossing predictor, or settle process; an edge wakes 11
-//          times. Time zero is the operating point, where the output rests on
-//          the static curve with zero slope.
+// NOTE 13. Event-driven. on_input runs at each input event; it has no fork,
+//          so it compiles, and hands each edge and crossing prediction to
+//          edge_start and cross_start, which fork them as processes
+//          (run_edge, predict_cross). Nothing runs between input events
+//          except a sleeping edge or crossing predictor, or a booked settle;
+//          an edge wakes 11 times. Time zero is the operating point, where
+//          the output rests on the static curve with zero slope.
