@@ -67,18 +67,18 @@ module analog_top #(
   // The deck's declared supply noise, carried rather than dropped (see NOTE 5).
   localparam real TWO_PI   = 6.283185307179586;
   localparam real U32_SPAN = 4294967296.0;   // 2^32, the LCG's range
-  function automatic real u01_draw(ref int unsigned st);
+  function automatic real u01_draw(inout int unsigned st);
     st = st * 32'd1664525 + 32'd1013904223;
     return (real'(st) + 0.5) / U32_SPAN;
   endfunction
-  function automatic real gauss_draw(ref int unsigned st);
+  function automatic real gauss_draw(inout int unsigned st);
     real u1, u2;
     u1 = u01_draw(st);
     u2 = u01_draw(st);
     return $sqrt(-2.0 * $ln(u1)) * $cos(TWO_PI * u2);
   endfunction
   // An exponential dwell time for the random-telegraph process.
-  function automatic real expo_draw(ref int unsigned st,
+  function automatic real expo_draw(inout int unsigned st,
                                     input real mean_s);
     return -mean_s * $ln(u01_draw(st));
   endfunction
