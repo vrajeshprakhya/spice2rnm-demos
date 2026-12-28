@@ -297,8 +297,8 @@ module ro_vco #(
     if (edge_due || in_changed || !edge_armed) begin
       if (flat) t_hit_s = (thr - phase_clk > 0.0) ? (thr - phase_clk) / (2.0 * f_h) : 0.0;
       else      t_hit_s = solve_next_edge(thr - phase_clk);
-      t_hit_fs = $rtoi(t_hit_s * FS_PER_S + 0.5);
-      if (t_hit_fs < 1.0) t_hit_fs = 1.0;
+      t_hit_fs = $floor(t_hit_s * FS_PER_S + 0.5);
+      if (!(t_hit_fs >= 1.0)) t_hit_fs = 1.0;
       edge_gen = edge_gen + 1;
       edge_armed = 1'b1;
       t_edge_fs = $realtime + t_hit_fs;
