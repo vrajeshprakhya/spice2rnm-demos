@@ -94,6 +94,9 @@ module analog_top #(
     end
   end
   assign dd_v = ((dd_v_ext > 0.0) ? dd_v_ext : DD_NOM) + dd_nw;   // the deck's own source, with its noise
+  // dd's DC level, for the blocks that integrate its white noise themselves (see NOTE 5): xvco
+  s2r_nets_pkg::s2r_v dd_dc_v;
+  assign dd_dc_v = (dd_v_ext > 0.0) ? dd_v_ext : DD_NOM;
 
   cpump u_xcp (
     .pupb(pupb),
@@ -113,10 +116,12 @@ module analog_top #(
     .dra_dj(dra_dj),
     .dra_tj(dra_tj)
   );
-  ro_vco u_xvco (
+  // xvco integrates dd's white noise itself: its frequency reads dd_dc_v, its output swing dd_v (see NOTE 5)
+  ro_vco #(.SUP_NZ_RMS(DD_NOISE_RMS), .SUP_NZ_DT_S(DD_NOISE_DT_S), .SUP_NZ_SEED(DD_SEED)) u_xvco (
     .aout_v(aout_v),
     .cont_v(vout_v),
-    .dd_v(dd_v)
+    .dd_v(dd_v),
+    .dd_dc_v(dd_dc_v)
   );
 
 endmodule : analog_top
@@ -195,3 +200,11 @@ endmodule : analog_top
 //         last (it produces alpha = 1, and the run says so where the deck
 //         asks for another exponent); random-telegraph noise is a two-state
 //         Markov process with exponential dwell times.
+//
+//         A block that declares it integrates a rail's white noise itself (an
+//         exact-mode VCO: SUP_NZ_RMS and <pin>_dc_v) is passed the rail's
+//         noise parameters and <net>_dc_v, the rail without its noise, where
+//         that noise is white alone: it regenerates the same draws, so its
+//         edges are the ones the noisy rail gave, and it no longer wakes once
+//         per sample. <net>_v stays the noisy rail for every other reader.
+//         Here: xvco on dd.

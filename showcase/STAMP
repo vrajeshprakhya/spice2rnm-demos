@@ -1,8 +1,8 @@
 Last curated: 2026-12-25T18:14:34Z  (every case)
 Whole showcase: 2026-12-25T18:14:34Z  (last full refresh)
-spice2rnm:  89c6921  (dcc2's model: 06bba32, regenerated; see the dcc2 model note; the three PLL cases' netlist_top.sv and ro_vco.sv: 8cfc33a, regenerated; see the PLL noise-helper note)
+spice2rnm:  89c6921  (dcc2's model: 06bba32, regenerated; see the dcc2 model note; the three PLL cases' netlist_top.sv and ro_vco.sv: ca0e210, regenerated; see the PLL in-block noise note)
 demos:      f306633
-xezim:      c09ec79d  (combined build of fork drafts, not upstream main: see the xezim note; the three PLL cases' timing files: upstream main 56caba9b, see the PLL noise-helper note)
+xezim:      c09ec79d  (combined build of fork drafts, not upstream main: see the xezim note; the three PLL cases' timing files: upstream main 56caba9b, see the PLL in-block noise note)
 xezim-core: 4794f5d  (the build's Cargo.lock)
 
 xezim note (2026-12-25, 89c6921 refresh): the binary is a COMBINED BUILD of
@@ -41,8 +41,60 @@ Timing note (2026-12-25): each timing.txt / timing.json says which machine
   dcc2 once more at 20:34Z on its regenerated model (dcc2 model note).
   pll_cosim, pll_cosim_udn and pll_nocosim were raced once more on
   2026-12-28 at 01:18-01:22Z, on their regenerated models and xezim
-  56caba9b (PLL noise-helper note), so their files are from then.
-PLL noise-helper note (2026-12-28, 01:18-01:22Z): in pll_cosim,
+  56caba9b (PLL noise-helper note), and again at 18:18-18:22Z on their
+  ca0e210 models (PLL in-block noise note), so their files are from then.
+PLL in-block noise note (2026-12-28, 18:18-18:22Z): in pll_cosim,
+  pll_cosim_udn and pll_nocosim, netlist_top.sv and ro_vco.sv (and
+  env/ro_vco/ro_vco.sv, the same file) are now from spice2rnm master
+  ca0e210 = 8cfc33a + #172: the exact VCO integrates the dd rail's
+  declared white supply noise in-block. ro_vco gains the parameters
+  SUP_NZ_RMS (default 0.0: off, the arithmetic as before), SUP_NZ_DT_S
+  and SUP_NZ_SEED and an optional last input dd_dc_v, the rail without
+  its noise; with SUP_NZ_RMS != 0 its frequency follows dd_dc_v, its
+  event block replays the held noise segments itself from the same seed,
+  and it no longer wakes once per noise sample on dd_v (its output swing
+  still reads dd_v). netlist_top.sv emits dd_dc_v and passes the rail's
+  DD_NOISE_RMS, DD_NOISE_DT_S and DD_SEED and dd_dc_v to xvco (13 lines
+  added and 2 changed, NOTE 5 included); dd_v stays the noisy rail for
+  every other reader. s2r_nets_pkg.sv is byte-identical. ro_vco's own
+  UVM-MS environment leaves dd_dc_v open, so its model runs as before;
+  the environments built on netlist_top get the in-block form. The
+  files were REGENERATED WITHOUT LLM CALLS (no paid call of any kind),
+  as in the noise-helper note below, from a detached checkout of
+  ca0e210; they are byte-identical to those #172's branch produced.
+  What did not change, checked on the model halves with xezim 56caba9b
+  and every VCO output edge logged, against the 8cfc33a models published
+  before: the edges (2,320 in each co-simulated PLL, 19,999 in
+  pll_nocosim's RTL loop) are identical to the femtosecond, every
+  boundary.log record (116,018) is byte-identical, and so is the saved
+  run's model-half boundary.log; PLL-OK (the RTL loop: VERDICT PASS) in
+  every run. The simulator's output is identical but for one line the
+  model now prints at the end (draws 29,005 in each co-simulated PLL and
+  249,968 in the RTL loop, all but 12-13 of their boundaries crossed
+  without a wake). The three
+  cases were raced again by harness/sim_race.py as refresh.sh runs it,
+  with xezim 56caba9b, from a scratch mirror of the staged runs placed at
+  ~/s2r_runs (the same files, the regenerated ones copied in; the staged
+  directories themselves still hold the 8cfc33a files). The race waited
+  until no cargo/rustc process ran and the 1-minute load was below 3
+  (2.79 at the 11th check, a minute apart); during it the load was
+  2.8-5.8 at 10 s samples, with no compile running.
+  Simulation time, median of 3, SPICE over model, wall (instructions):
+    whole PLL, pll_cosim      46.7x (33.2x)   was 38.6x (28.7x)
+    whole PLL, pll_cosim_udn  50.2x (33.6x)   was 38.9x (29.0x)
+  The model half simulates in 0.556 s and 0.561 s (was 0.665 s and 0.663
+  s), 11.0 G and 10.9 G instructions (12.8 G and 12.7 G). The wall
+  ratios move with the SPICE half under load (26.0 s and 28.1 s here,
+  25.7 s and 25.8 s before); the instruction ratio is the stable
+  comparison. The inverter and filter rows were re-measured on unchanged
+  models: pll_cosim inv1/inv2 7.70x/7.92x, lpfilt 4.24x; pll_cosim_udn
+  7.58x/7.84x, 4.19x; pll_nocosim 7.71x/7.79x, 3.78x (instructions
+  5.79-5.93x, 5.27-5.55x); their accuracy lines are unchanged.
+  sim_race.py does not race pll_nocosim's RTL loop; its model run alone
+  (3 runs each, load about 4.4) took 1.41 s on the 8cfc33a models and
+  0.56 s on these (28.9 G and 12.7 G instructions).
+PLL noise-helper note (2026-12-28, 01:18-01:22Z; its files and figures
+  are superseded by the PLL in-block noise note above): in pll_cosim,
   pll_cosim_udn and pll_nocosim, netlist_top.sv and ro_vco.sv (and
   env/ro_vco/ro_vco.sv, the same file) are now from spice2rnm 8cfc33a =
   89c6921 + #169 + #170 (neither reaches these files) + #171: the supply
@@ -306,8 +358,8 @@ Refresh note (2026-12-25, 89c6921): full refresh of every case and of
     model, see the dcc2 model note), pi 2,570x, pll_cosim
     inv1/inv2 7.60x/7.81x (0.90x/0.88x), lpfilt 3.44x (0.16x), whole PLL
     26.5x (13.7x); pll_cosim_udn 7.71x/7.83x, 4.30x, 26.4x [whole PLL
-    38.6x and 38.9x on the 8cfc33a models and xezim 56caba9b, see the PLL
-    noise-helper note]; pll_nocosim
+    46.7x and 50.2x on the ca0e210 models and xezim 56caba9b, see the PLL
+    in-block noise note]; pll_nocosim
     inv1/inv2 7.72x/7.93x (3.47x/1.24x), lpfilt 4.09x (0.16x);
     bus12_sparams 7.01x (2.77x), every run 6.64 mV from the exact response.
     dcc2 and pll_nocosim's inverters race on longer stimuli since the race

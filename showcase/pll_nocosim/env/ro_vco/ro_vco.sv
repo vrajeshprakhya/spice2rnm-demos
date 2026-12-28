@@ -13,11 +13,15 @@ module ro_vco #(
   parameter real JITTER_FRAC = 0.0,              // RMS period jitter fraction (see NOTE 4)
   parameter real INTRINSIC_JITTER_FRAC = 0.0,    // RMS device jitter fraction (0 by default)
   parameter int  JITTER_SEED = 1,                // LCG seed for reproducible jitter
-  parameter real VDD = 3.3                       // V, swing fallback for unconnected supply
+  parameter real VDD = 3.3,                      // V, swing fallback for unconnected supply
+  parameter real SUP_NZ_RMS = 0.0,               // V, dd's white noise rms, integrated here; 0: off (see NOTE 5)
+  parameter real SUP_NZ_DT_S = 1.0e-10,          // s, its sample-and-hold interval
+  parameter int  SUP_NZ_SEED = 1                 // its LCG seed, the composer's for that rail
 ) (
   output s2r_nets_pkg::s2r_v   aout_v,
   input  wreal   cont_v,
-  input  s2r_nets_pkg::s2r_v   dd_v
+  input  s2r_nets_pkg::s2r_v   dd_v,
+  input  s2r_nets_pkg::s2r_v   dd_dc_v    // V, dd's DC level, read only when SUP_NZ_RMS != 0
 );
 
   logic clk;
@@ -59,6 +63,32 @@ module ro_vco #(
   real f_h;                 // Hz, held instantaneous frequency at t_last_s
   bit  primed_f = 1'b0;     // set once f_h holds the frequency of the held inputs
   bit  edge_armed = 1'b0;   // 1 while an edge timer is in flight
+
+  // The supply the frequency follows: dd_dc_v when SUP_NZ_RMS != 0 (its noise
+  // is integrated below), else dd_v, as before (see NOTE 5).
+  real vco_vs_in;  // V
+  if (SUP_NZ_RMS != 0.0) begin : g_sup_dc
+    assign vco_vs_in = dd_dc_v;
+  end else begin : g_sup_rail
+    assign vco_vs_in = dd_v;
+  end
+  localparam bit  NZ_ON = (SUP_NZ_RMS != 0.0);  // integrate the rail's noise here
+  // fs, the hold interval, whole (the top's #() rounding)
+  localparam real NZ_DT_FS = $floor(SUP_NZ_DT_S * FS_PER_S + 0.5);
+  // Draws kept: more than the longest walk to an edge (4 half periods at F_MIN), capped.
+  localparam real NZ_RING_R = NZ_ON ? 64.0 + 2.0 / (F_MIN * SUP_NZ_DT_S) : 1.0;
+  localparam int  NZ_RING = (NZ_RING_R < 1048576.0) ? int'(NZ_RING_R) : 1048576;
+  real         nz_ring [0:NZ_RING-1];           // V, draw k in slot k % NZ_RING
+  int unsigned nz_rng;                          // LCG state, seeded SUP_NZ_SEED as the top seeds the rail
+  int          nz_drawn = 0;                    // draws made so far (draw k holds segment k)
+  real         t_last_fs = 0.0;                 // fs, time of the last phase advance
+  int          k_last = 0;                      // the hold segment t_last_fs lies in
+  real         f0_vc;                           // Hz, freq_of() of the latched control
+  real         vs_lat;                          // V, the latched supply (its DC level when NZ_ON)
+  int          nz_saved = 0;                    // segment boundaries crossed without a wake
+  int          nz_look_max = 0;                 // longest walk to an edge, in segments
+  initial if (NZ_ON && !(NZ_DT_FS >= 1.0))
+    $fatal(1, "%m: SUP_NZ_DT_S = %g s rounds to %0.0f fs; the hold interval must be at least 1 fs", SUP_NZ_DT_S, NZ_DT_FS);
 
   // Piecewise-linear tuning table clamped outside VC[0..N-1].
   function automatic real freq_of(input real v_in);
@@ -229,17 +259,20 @@ module ro_vco #(
   // that block's writes to the ports in the same time step (sv_style.nba_published).
   bit pub_flush = 1'b0;
 
-  // Event-driven phase advance and exact edge scheduling (see NOTE 1).
-  always @(cont_v or dd_v or init_tick or edge_seq) begin : vco_event
-    real t_now_s, h, svc_in, svs_in, vs_cur, svs_eff, hp_fs, t_hit_s, t_hit_fs;
-    bit in_changed, edge_due, flat;
+  // Event-driven phase advance and exact edge scheduling (see NOTE 1);
+  // the rail's white noise integrated here when SUP_NZ_RMS != 0 (see NOTE 5).
+  always @(cont_v or vco_vs_in or init_tick or edge_seq) begin : vco_event
+    automatic real t_now_fs = 0.0, t = 0.0, seg_end = 0.0, ph = 0.0, f = 0.0, vs = 0.0;
+    automatic real t_hit_s = 0.0, t_hit_fs = 0.0, u1 = 0.0, u2 = 0.0;
+    automatic int  k = 0, nseg = 0;
+    automatic bit  in_changed = 1'b0, edge_due = 1'b0, found = 1'b0;
     pub_flush <= ~pub_flush;
     if (!tab_loaded) load_tab();
-    t_now_s = $realtime / FS_PER_S;
-    flat = (svc_h <= EPS_SLOPE && svc_h >= -EPS_SLOPE && svs_h <= EPS_SLOPE && svs_h >= -EPS_SLOPE);
+    t_now_fs = $realtime;
     if (!primed) begin
       primed = 1'b1;
       jrng = JITTER_SEED;
+      nz_rng = SUP_NZ_SEED;
       thr = next_thr();
       phase_clk = start_half_cycles();
       if (phase_clk >= 1.0) begin
@@ -247,18 +280,44 @@ module ro_vco #(
         phase_clk = phase_clk - 1.0;
       end
       phase_clk = phase_clk * thr;
-      t_last_s = t_now_s;
-    end else if (t_now_s > t_last_s) begin
-      h = t_now_s - t_last_s;
-      if (flat) phase_clk = phase_clk + 2.0 * f_h * h;
-      else      phase_clk = phase_clk + delta_phase(h);
-      vc_h = vc_h + svc_h * h;
-      vs_h = vs_h + svs_h * h;
-      t_last_s = t_now_s;
+      t_last_fs = t_now_fs;
+      k_last = 0;
+      if (NZ_ON) while ((k_last + 1) * NZ_DT_FS <= t_now_fs) k_last = k_last + 1;
+    end else if (t_now_fs > t_last_fs) begin
+      // The phase since the last wake: one step, or one per held segment.
+      t = t_last_fs;
+      k = k_last;
+      while (t < t_now_fs) begin
+        seg_end = t_now_fs;
+        f = f_h;
+        if (NZ_ON) begin
+          if ((k + 1) * NZ_DT_FS < t_now_fs) begin
+            seg_end = (k + 1) * NZ_DT_FS;
+            nz_saved = nz_saved + 1;
+          end
+          while (nz_drawn < k) begin   // the composer's draw: the same LCG and float operations
+            if (nz_drawn + 1 - NZ_RING >= k_last)
+              $fatal(1, "%m: supply-noise ring of %0d draws is too short (draw %0d, oldest needed %0d)", NZ_RING, nz_drawn + 1, k_last);
+            nz_rng = nz_rng * 32'd1664525 + 32'd1013904223;
+            u1 = (real'(nz_rng) + 0.5) / LCG_DENOM;
+            nz_rng = nz_rng * 32'd1664525 + 32'd1013904223;
+            u2 = (real'(nz_rng) + 0.5) / LCG_DENOM;
+            nz_drawn = nz_drawn + 1;
+            nz_ring[nz_drawn % NZ_RING] = SUP_NZ_RMS * ($sqrt(-2.0 * $ln(u1)) * $cos(TWO_PI * u2));
+          end
+          vs = vs_lat + ((k <= 0) ? 0.0 : nz_ring[k % NZ_RING]);
+          if (!(vs > 0.0)) vs = supply_eff(vs);
+          f = f0_vc + DFDV_SUP * (vs - VDD_NOM);
+          if (!(f > F_MIN)) f = F_MIN;
+        end
+        phase_clk = phase_clk + 2.0 * f * (seg_end / FS_PER_S - t / FS_PER_S);
+        if (NZ_ON && seg_end == (k + 1) * NZ_DT_FS) k = k + 1;
+        t = seg_end;
+      end
+      t_last_fs = t_now_fs;
+      k_last = k;
     end
-    svc_in = 0.0;
-    svs_in = 0.0;
-    in_changed = (!in_latched || cont_v != vc_seen || svc_in != svc_seen || dd_v != vs_seen || svs_in != svs_seen);
+    in_changed = (!in_latched || cont_v != vc_seen || vco_vs_in != vs_seen);
     edge_due = (edge_armed && $realtime >= t_edge_fs);
     if (edge_due) begin
       edge_armed = 1'b0;
@@ -273,42 +332,75 @@ module ro_vco #(
     end
     if (in_changed) begin
       vc_seen = cont_v;
-      svc_seen = svc_in;
-      vs_seen = dd_v;
-      svs_seen = svs_in;
+      vs_seen = vco_vs_in;
       in_latched = 1'b1;
       vc_h = cont_v;
-      svc_h = svc_in;
-      vs_cur = (dd_v > 0.0) ? dd_v : supply_eff(dd_v);
-      svs_eff = (dd_v > 0.0) ? svs_in : 0.0;
-      vs_h = vs_cur;
-      svs_h = svs_eff;
-    end
-    flat = (svc_h <= EPS_SLOPE && svc_h >= -EPS_SLOPE && svs_h <= EPS_SLOPE && svs_h >= -EPS_SLOPE);
-    if (in_changed || !flat || !primed_f) begin
-      f_h = inst_freq(0.0);
+      vs_h = (vco_vs_in > 0.0) ? vco_vs_in : supply_eff(vco_vs_in);
+      vs_lat = vs_h;
+      f0_vc = freq_of(vc_h);
+      f_h = f0_vc + DFDV_SUP * (vs_h - VDD_NOM);
+      if (!(f_h > F_MIN)) f_h = F_MIN;
       primed_f = 1'b1;
     end
-    hp_fs = FS_PER_S / (2.0 * f_h);
-    if (!step_warned && hp_fs < T_HALF_MIN_FS) begin
-      step_warned = 1'b1;
-      $warning("%m: half period %0.6g fs is shorter than T_HALF_MIN_FS = %0.6g fs. Reported once.", hp_fs, T_HALF_MIN_FS);
-    end
     if (edge_due || in_changed || !edge_armed) begin
-      if (flat) t_hit_s = (thr - phase_clk > 0.0) ? (thr - phase_clk) / (2.0 * f_h) : 0.0;
-      else      t_hit_s = solve_next_edge(thr - phase_clk);
-      t_hit_fs = $floor(t_hit_s * FS_PER_S + 0.5);
-      if (!(t_hit_fs >= 1.0)) t_hit_fs = 1.0;
+      // The next edge: in one step, or walking forward one held segment
+      // at a time, testing in each the edge a wake at its start would arm.
+      ph = phase_clk;
+      t = t_now_fs;
+      k = k_last;
+      nseg = 0;
+      found = 1'b0;
+      while (!found) begin
+        f = f_h;
+        seg_end = t;
+        if (NZ_ON) begin
+          seg_end = (k + 1) * NZ_DT_FS;
+          while (nz_drawn < k) begin   // the composer's draw: the same LCG and float operations
+            if (nz_drawn + 1 - NZ_RING >= k_last)
+              $fatal(1, "%m: supply-noise ring of %0d draws is too short (draw %0d, oldest needed %0d)", NZ_RING, nz_drawn + 1, k_last);
+            nz_rng = nz_rng * 32'd1664525 + 32'd1013904223;
+            u1 = (real'(nz_rng) + 0.5) / LCG_DENOM;
+            nz_rng = nz_rng * 32'd1664525 + 32'd1013904223;
+            u2 = (real'(nz_rng) + 0.5) / LCG_DENOM;
+            nz_drawn = nz_drawn + 1;
+            nz_ring[nz_drawn % NZ_RING] = SUP_NZ_RMS * ($sqrt(-2.0 * $ln(u1)) * $cos(TWO_PI * u2));
+          end
+          vs = vs_lat + ((k <= 0) ? 0.0 : nz_ring[k % NZ_RING]);
+          if (!(vs > 0.0)) vs = supply_eff(vs);
+          f = f0_vc + DFDV_SUP * (vs - VDD_NOM);
+          if (!(f > F_MIN)) f = F_MIN;
+        end
+        t_hit_s = (thr - ph > 0.0) ? (thr - ph) / (2.0 * f) : 0.0;
+        t_hit_fs = $floor(t_hit_s * FS_PER_S + 0.5);
+        if (!(t_hit_fs >= 1.0)) t_hit_fs = 1.0;
+        if (!NZ_ON || t + t_hit_fs <= seg_end) found = 1'b1;
+        else begin
+          ph = ph + 2.0 * f * (seg_end / FS_PER_S - t / FS_PER_S);
+          t = seg_end;
+          k = k + 1;
+          nseg = nseg + 1;
+        end
+      end
+      if (nseg > nz_look_max) nz_look_max = nseg;
+      if (!step_warned && FS_PER_S / (2.0 * f) < T_HALF_MIN_FS) begin
+        step_warned = 1'b1;
+        $warning("%m: half period %0.6g fs is shorter than T_HALF_MIN_FS = %0.6g fs. Reported once.", FS_PER_S / (2.0 * f), T_HALF_MIN_FS);
+      end
       edge_gen = edge_gen + 1;
       edge_armed = 1'b1;
-      t_edge_fs = $realtime + t_hit_fs;
-      edge_seq <= #(t_hit_fs) edge_gen;
+      t_edge_fs = t + t_hit_fs;
+      edge_seq <= #(t_edge_fs - t_now_fs) edge_gen;
     end
+  end
+  final begin
+    if (NZ_ON)
+      $display("[spice2rnm] %m: dd_v noise integrated in-block: rms=%g V dt=%0.0f fs seed=%0d draws=%0d boundaries_without_wake=%0d max_lookahead_segments=%0d ring=%0d",
+               SUP_NZ_RMS, NZ_DT_FS, SUP_NZ_SEED, nz_drawn, nz_saved, nz_look_max, NZ_RING);
   end
 
 
 `ifndef SPICE2RNM_NO_ASSERT
-  // Checks: input inside the characterised range, output not NaN (see NOTE 5).
+  // Checks: input inside the characterised range, output not NaN (see NOTE 6).
   localparam real DOMAIN_LO  = 0.495;
   localparam real DOMAIN_HI  = 2.805;
   localparam real DOMAIN_EPS = 0.0; // exact -- no stimulus here overshoots, so no margin is earned
@@ -398,7 +490,27 @@ endmodule : ro_vco
 //         another.) add in quadrature to perturb each half-cycle phase
 //         threshold thr around 1.0.
 //
-// NOTE 5. Checks. They report, once each, an input outside the characterised
+// NOTE 5. Supply noise, integrated here. A composition whose rail carries
+//         white noise alone (a sample-and-hold the top redraws every
+//         SUP_NZ_DT_S from an LCG seeded SUP_NZ_SEED) passes SUP_NZ_RMS and
+//         connects dd_dc_v, the rail without its noise. This block then
+//         regenerates the same draws and integrates the held value segment by
+//         segment itself, so it wakes on its own edges and on control changes
+//         only, not once per sample. Segment k = [k*DT, (k+1)*DT) holds draw
+//         k; draw 0 is 0.0, as in the top.
+//
+//         The phase is advanced over each held segment, in order, with the
+//         operations a wake per sample performed, and the next edge is found
+//         by walking forward segment by segment, testing in each the edge a
+//         wake there would have armed. The edges land on the femtosecond they
+//         did with the noisy rail on dd_v. dd_v still carries the noise, and
+//         the output swing reads it.
+//
+//         SUP_NZ_RMS = 0 (the default, and what a bench that does not connect
+//         dd_dc_v gets) is the model as it was: the frequency follows dd_v,
+//         one phase step per wake.
+//
+// NOTE 6. Checks. They report, once each, an input outside the characterised
 //         range and a NaN output; they do not stop the simulation. The range
 //         check allows a margin of DOMAIN_EPS, 2% of the span, because the
 //         equivalence stimulus overshoots the fitted end points slightly by
