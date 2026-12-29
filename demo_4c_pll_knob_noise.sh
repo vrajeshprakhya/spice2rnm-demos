@@ -24,6 +24,7 @@ COSIM="${COSIM:-$HOME/ams-cosim}"
 NGSPICE="${NGSPICE:-$HOME/ngspice-install/bin/ngspice}"
 NGLIB="${NGLIB:-$HOME/ngspice-46-shared/src/.libs}"
 XEZIM="${XEZIM:-$HOME/xezim/target/release/xezim}"
+BRIDGE_GIVEN="${BRIDGE:+1}"
 BRIDGE="${BRIDGE:-$COSIM/ams_bridge.so}"
 OUT="$HOME/s2r_runs/demo4c_knob"
 # A record of this run, written however the demo ends: harness/manifest.py
@@ -31,12 +32,21 @@ OUT="$HOME/s2r_runs/demo4c_knob"
 # argv, net mode, each block's model form and why, verdicts, UVM-MS check
 # counts and coverage, wall time). Two runs then compare from files:
 #   python3 harness/manifest.py compare A/manifest.json B/manifest.json
+# HOW spice2rnm IS RUN: source checkout ($S2R, the default) or the
+# compiled customer binary ($SPICE2RNM_BIN). One helper for every demo;
+# it logs which spice2rnm, every command line, timings and skips.
+. "$HERE/harness/s2r_cmd.sh"
+s2r_init || exit 1
 DEMO_T0=$(date +%s)
 DEMO_COMMITS=(--demos-commit "$(git -C "$HERE" rev-parse HEAD 2>/dev/null)"
-              --spice2rnm-commit "$(git -C "$S2R" rev-parse HEAD 2>/dev/null)")
+              "${S2R_MANIFEST_ARGS[@]}")
 trap '[ -d "$OUT" ] && python3 "$HERE/harness/manifest.py" write --demo "$(basename "$0" .sh)" --out "$OUT" --wall $(( $(date +%s) - DEMO_T0 )) --s2r "$S2R" "${DEMO_COMMITS[@]}" || true' EXIT
 PLL="$HOME/s2r_runs/demo4c_knob_deck"
 PLL_SRC="${PLL_SRC:-$HERE/rtl/pll}"
+# In binary mode the bundle's own bridge (lib/ams_bridge.so) is preferred
+# when it serves every DPI function the testbench imports; the helper logs
+# which bridge and why. An explicit BRIDGE=... always wins.
+[ -n "$BRIDGE_GIVEN" ] || BRIDGE=$(s2r_pick_bridge "$BRIDGE" "$PLL_SRC/tb_pll.sv")
 DECK_SRC="$HERE/netlists/pll_analog_knob.cir"
 # The testbench opens its deck by a fixed name, so the knob deck is copied
 # in under that name. The file in netlists/ keeps its own.
@@ -93,7 +103,7 @@ if [ "$n_knob" != "3" ] || ! grep -qE '^vdd dd 0 dc \{vcc\}$' "$NETLIST"; then
   say "{vcc}'; found $n_knob noise card(s)). Nothing was run."
   exit 1
 fi
-cd "$S2R" || exit 1
+s2r_cd || exit 1
 beat
 
 hr "1. Where the knob shakes"
@@ -119,7 +129,7 @@ say "      $PLL/pfd.sv $PLL/divn.sv $PLL/tb_pll.sv \\"
 say "      --hierarchical --emit-assertions --llm-block-function --out-dir $OUT"
 echo
 say "About 12 minutes, most of it timing the ring oscillator."
-python3 -m spice2rnm \
+s2r_run \
   "$NETLIST" "$PLL/pfd.sv" "$PLL/divn.sv" "$PLL/tb_pll.sv" \
   --hierarchical --emit-assertions \
   --llm-block-function \

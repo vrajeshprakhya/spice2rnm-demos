@@ -32,9 +32,14 @@ OUT="$HOME/s2r_runs/demo3_pi"
 # argv, net mode, each block's model form and why, verdicts, UVM-MS check
 # counts and coverage, wall time). Two runs then compare from files:
 #   python3 harness/manifest.py compare A/manifest.json B/manifest.json
+# HOW spice2rnm IS RUN: source checkout ($S2R, the default) or the
+# compiled customer binary ($SPICE2RNM_BIN). One helper for every demo;
+# it logs which spice2rnm, every command line, timings and skips.
+. "$HERE/harness/s2r_cmd.sh"
+s2r_init || exit 1
 DEMO_T0=$(date +%s)
 DEMO_COMMITS=(--demos-commit "$(git -C "$HERE" rev-parse HEAD 2>/dev/null)"
-              --spice2rnm-commit "$(git -C "$S2R" rev-parse HEAD 2>/dev/null)")
+              "${S2R_MANIFEST_ARGS[@]}")
 trap '[ -d "$OUT" ] && python3 "$HERE/harness/manifest.py" write --demo "$(basename "$0" .sh)" --out "$OUT" --wall $(( $(date +%s) - DEMO_T0 )) --s2r "$S2R" "${DEMO_COMMITS[@]}" || true' EXIT
 # START FROM EMPTY. A previous run's files linger otherwise, and the day
 # the tool stops emitting one of them, refresh.sh publishes the stale
@@ -56,7 +61,7 @@ beat(){ [ "${DEMO_PAUSE:-0}" = "1" ] && { printf '\n  [enter] '; read -r _; }; r
 for f in "$NGSPICE" "$NETLIST"; do
   [ -e "$f" ] || { echo "missing: $f"; exit 1; }
 done
-cd "$S2R" || exit 1
+s2r_cd || exit 1
 
 hr "1. The circuit"
 say "Sixteen identical current cells: eight driven by clock phase I, eight by"
@@ -109,7 +114,7 @@ say "      --llm-block-function \\"
 say "      --emit-uvm-ms --uvm-ms-lib $UVM_MS_LIB"
 echo
 T0=$(date +%s)
-( cd "$S2R" && python3 -m spice2rnm "$NETLIST" \
+( s2r_cd && s2r_run "$NETLIST" \
     --out-dir "$OUT" --output-node vout \
     --code-map thermometer:8 --code-period 2e-9 \
     --ngspice-bin "$NGSPICE" --emit-uvm-ms --uvm-ms-lib "$UVM_MS_LIB" \

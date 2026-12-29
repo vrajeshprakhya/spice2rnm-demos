@@ -62,6 +62,10 @@ run, and a race where either side used more than one is not timed.
 
     python3 harness/sim_race.py CASE [--runs ~/s2r_runs] --out DIR
                                 [--stimulus recorded|own] [--no-system]
+    python3 harness/sim_race.py direct --run-dir RUN --out DIR
+
+`direct` races any single-block run (run_demo.sh --race): the waveform pair
+its equivalence check left in RUN/equivalence, on that check's own stimulus.
 
 writes DIR/timing.txt (for a reader) and DIR/timing.json (for a tool).
 """
@@ -637,9 +641,21 @@ endmodule
 
 
 def s2r_equivalence():
-    """spice2rnm's equivalence module, from the tree S2R names."""
-    if str(S2R) not in sys.path:
-        sys.path.insert(0, str(S2R))
+    """spice2rnm's equivalence module, from the tree S2R names -- or, when
+    the demos run the compiled binary (harness/s2r_cmd.sh), from S2R_SRC,
+    which the helper exports as S2R_INTERNALS. A binary cannot serve it, so
+    without a source tree this raises, and the race that needed it is
+    written down as NOT TIMED with this reason rather than run against
+    whatever checkout happens to sit at ~/spice2rnm."""
+    tree = os.environ.get("S2R_INTERNALS")
+    if os.environ.get("S2R_MODE") == "binary" and not tree:
+        raise ValueError(
+            "this race regenerates the bench with spice2rnm's own "
+            "equivalence._replay_lines, which a compiled binary cannot "
+            "serve; set S2R_SRC to a source tree of the binary's revision")
+    root = str(Path(tree)) if tree else str(S2R)
+    if root not in sys.path:
+        sys.path.insert(0, root)
     from spice2rnm import equivalence
     return equivalence
 
@@ -1698,7 +1714,10 @@ def write_report(case, cfg, rows, recorded, outdir, rundir):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("case", choices=sorted(set(CASES) | set(NOT_RACED_CASES)))
+    ap.add_argument("case", choices=sorted(set(CASES) | set(NOT_RACED_CASES)
+                                           | {"direct"}))
+    ap.add_argument("--run-dir", default=None,
+                    help="direct: the run directory (its equivalence/ pair is raced)")
     ap.add_argument("--runs", default=str(HOME / "s2r_runs"))
     ap.add_argument("--out", required=True, help="directory for timing.txt")
     ap.add_argument("--stimulus", choices=("recorded", "own"),
@@ -1722,7 +1741,26 @@ def main():
         print(text, end="")
         return 0
     STIMULUS_MODE[0] = a.stimulus
-    cfg = CASES[a.case]
+    if a.case == "direct":
+        if not a.run_dir:
+            ap.error("direct needs --run-dir")
+        rd = Path(a.run_dir).resolve()
+        eq = rd / "equivalence"
+        if not ((eq / "xezim.log").is_file() and (eq / "tb_equiv.sv").is_file()
+                and (eq / "spice_tran" / "transient.cir").is_file()):
+            out.mkdir(parents=True, exist_ok=True)
+            text = ("SPICE against the model: %s\n\nNot raced: %s has no waveform "
+                    "pair (equivalence/xezim.log, tb_equiv.sv and "
+                    "spice_tran/transient.cir); only a single-block run on the "
+                    "waveform route leaves one.\n" % (rd.name, rd))
+            (out / "timing.txt").write_text(text)
+            print(text, end="")
+            return 0
+        a.runs = str(rd.parent)
+        cfg = {"run": rd.name, "pairs": [waveform(
+            "%s (direct input)" % rd.name, "equivalence")]}
+    else:
+        cfg = CASES[a.case]
     if a.no_system:
         cfg = dict(cfg, system=None)
     rundir = Path(a.runs) / cfg["run"]

@@ -49,6 +49,7 @@ XEZIM="${XEZIM:-$HOME/xezim/target/release/xezim}"
 # A wall-clock guard where the system has one (Linux does; stock macOS
 # does not). Without it the step simply runs to the end.
 limit() { if command -v timeout >/dev/null 2>&1; then timeout "$@"; else shift; "$@"; fi; }
+BRIDGE_GIVEN="${BRIDGE:+1}"
 BRIDGE="${BRIDGE:-$COSIM/ams_bridge.so}"
 OUT="$HOME/s2r_runs/demo4_pll$RUN_SUFFIX"
 # A record of this run, written however the demo ends: harness/manifest.py
@@ -56,9 +57,14 @@ OUT="$HOME/s2r_runs/demo4_pll$RUN_SUFFIX"
 # argv, net mode, each block's model form and why, verdicts, UVM-MS check
 # counts and coverage, wall time). Two runs then compare from files:
 #   python3 harness/manifest.py compare A/manifest.json B/manifest.json
+# HOW spice2rnm IS RUN: source checkout ($S2R, the default) or the
+# compiled customer binary ($SPICE2RNM_BIN). One helper for every demo;
+# it logs which spice2rnm, every command line, timings and skips.
+. "$HERE/harness/s2r_cmd.sh"
+s2r_init || exit 1
 DEMO_T0=$(date +%s)
 DEMO_COMMITS=(--demos-commit "$(git -C "$HERE" rev-parse HEAD 2>/dev/null)"
-              --spice2rnm-commit "$(git -C "$S2R" rev-parse HEAD 2>/dev/null)")
+              "${S2R_MANIFEST_ARGS[@]}")
 trap '[ -d "$OUT" ] && python3 "$HERE/harness/manifest.py" write --demo "$(basename "$0" .sh)" --out "$OUT" --wall $(( $(date +%s) - DEMO_T0 )) --s2r "$S2R" "${DEMO_COMMITS[@]}" || true' EXIT
 # START FROM EMPTY. A previous run's files linger otherwise, and the day
 # the tool stops emitting one of them, refresh.sh publishes the stale
@@ -78,6 +84,10 @@ mkdir -p "$OUT"
 # a repo the reader may not have is an input they cannot see, and the
 # testbench below is the golden this whole demo is judged against.
 PLL_SRC="${PLL_SRC:-$HERE/rtl/pll}"
+# In binary mode the bundle's own bridge (lib/ams_bridge.so) is preferred
+# when it serves every DPI function the testbench imports; the helper logs
+# which bridge and why. An explicit BRIDGE=... always wins.
+[ -n "$BRIDGE_GIVEN" ] || BRIDGE=$(s2r_pick_bridge "$BRIDGE" "$PLL_SRC/tb_pll.sv")
 
 # And the deck this demo actually runs: that one, with ONE line added --
 # 20 mV rms of noise on its supply. Written here rather than published
@@ -145,7 +155,7 @@ if ! grep -q '^vdd dd 0 dc {vcc} trnoise(0.02 1e-10 0 0)$' "$NETLIST"; then
   exit 1
 fi
 
-cd "$S2R" || exit 1
+s2r_cd || exit 1
 beat
 
 hr "1. Three problems in one netlist"
@@ -205,7 +215,10 @@ say "and where they disagree the measurement wins."
 # would take before deciding what would stop it: demanding botocore on a
 # run that reaches Claude's own API with a key would report the model off
 # while that part ran, which is the same mistake in the other direction.
-llm_state=$(cd "$S2R" && python3 - <<'PY' 2>/dev/null
+# Binary mode and --no-llm answer from the helper (a binary has no tree
+# to ask); otherwise the source tree is asked, as before.
+llm_state=$(s2r_llm_state)
+[ -n "$llm_state" ] || llm_state=$(cd "$S2R" && python3 - <<'PY' 2>/dev/null
 import importlib.util as iu
 
 
@@ -276,7 +289,7 @@ esac
 beat
 
 rm -rf "$OUT"
-python3 -m spice2rnm \
+s2r_run \
   "$PLL/pll_analog.cir" "$PLL/pfd.sv" "$PLL/divn.sv" "$PLL/tb_pll.sv" \
   --hierarchical --emit-assertions \
   --llm-block-function \

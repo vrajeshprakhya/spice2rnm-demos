@@ -28,9 +28,14 @@ OUT="$HOME/s2r_runs/dcc2"          # dcc_vcd.py reads the model from here
 # argv, net mode, each block's model form and why, verdicts, UVM-MS check
 # counts and coverage, wall time). Two runs then compare from files:
 #   python3 harness/manifest.py compare A/manifest.json B/manifest.json
+# HOW spice2rnm IS RUN: source checkout ($S2R, the default) or the
+# compiled customer binary ($SPICE2RNM_BIN). One helper for every demo;
+# it logs which spice2rnm, every command line, timings and skips.
+. "$HERE/harness/s2r_cmd.sh"
+s2r_init || exit 1
 DEMO_T0=$(date +%s)
 DEMO_COMMITS=(--demos-commit "$(git -C "$HERE" rev-parse HEAD 2>/dev/null)"
-              --spice2rnm-commit "$(git -C "$S2R" rev-parse HEAD 2>/dev/null)")
+              "${S2R_MANIFEST_ARGS[@]}")
 trap '[ -d "$OUT" ] && python3 "$HERE/harness/manifest.py" write --demo "$(basename "$0" .sh)" --out "$OUT" --wall $(( $(date +%s) - DEMO_T0 )) --s2r "$S2R" "${DEMO_COMMITS[@]}" || true' EXIT
 # START FROM EMPTY. A previous run's files linger otherwise, and the day
 # the tool stops emitting one of them, refresh.sh publishes the stale
@@ -52,7 +57,7 @@ beat(){ [ "${DEMO_PAUSE:-0}" = "1" ] && { printf '\n  [enter] '; read -r _; }; r
 for f in "$NGSPICE" "$XEZIM" "$NETLIST"; do
   [ -e "$f" ] || { echo "missing: $f"; exit 1; }
 done
-cd "$S2R" || exit 1
+s2r_cd || exit 1
 
 hr "1. The circuit"
 say "A comparator against a movable threshold, then a buffer to square the edge."
@@ -68,7 +73,7 @@ beat
 
 hr "2. Circuit -> model"
 T0=$(date +%s)
-python3 -m spice2rnm "$NETLIST" \
+s2r_run "$NETLIST" \
   --out-dir "$OUT" \
   --ngspice-bin "$NGSPICE" \
   --spec "$HERE/specs/dcc_spec.md" \

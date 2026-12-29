@@ -21,7 +21,9 @@ from model_consts import compile_first, dut_lines, first_pole_hz, tstep_seconds
 HOME = Path.home()
 NGSPICE = Path(os.environ.get("NGSPICE") or HOME / "ngspice-install/bin/ngspice")
 XEZIM = Path(os.environ.get("XEZIM") or HOME / "xezim/target/release/xezim")
-NETLIST = HOME / "spice2rnm/work/rc_lpf2.cir"
+# This repo's copy (netlists/, byte-identical to spice2rnm's work/), so
+# no spice2rnm checkout is needed -- the customer binary has none.
+NETLIST = Path(__file__).resolve().parent.parent / "netlists" / "rc_lpf2.cir"
 RNM = HOME / "s2r_runs/lpf2/rc_lpf2_rnm.sv"
 OUT = HOME / "s2r_runs/lpf2_vcd"
 OUT.mkdir(parents=True, exist_ok=True)

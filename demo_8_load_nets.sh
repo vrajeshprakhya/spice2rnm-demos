@@ -26,6 +26,10 @@ UVM_SRC="${UVM_SRC:-$HOME/iverilog-unified/uvm-core/src}"
 # Exported, not passed: the generated run script and the composition
 # check read these from the environment.
 export UVM_SRC XEZIM SPICE2RNM_NGSPICE="$NGSPICE"
+# HOW spice2rnm IS RUN: source checkout ($S2R, the default) or the
+# compiled customer binary ($SPICE2RNM_BIN); see harness/s2r_cmd.sh.
+. "$HERE/harness/s2r_cmd.sh"
+s2r_init || exit 1
 OUT="$HOME/s2r_runs/demo8_load_nets"
 # START FROM EMPTY, guarded to this run directory (see demo 3).
 case "$OUT" in
@@ -35,18 +39,31 @@ esac
 mkdir -p "$OUT"
 NETLIST="$HERE/netlists/inv_fanout.cir"
 IFACE="$OUT/iface"
-CHECK="$S2R/work/validate_load_net_composition.py"
+# The composition check is a script in spice2rnm's source tree (work/),
+# not part of the tool: in binary mode it comes from S2R_SRC, and act 5
+# is skipped, with the reason logged, without one.
+CHECK="${S2R_INTERNALS:-$S2R}/work/validate_load_net_composition.py"
+HAVE_CHECK=1
+if s2r_is_binary && [ ! -f "$CHECK" ]; then
+  s2r_skip "demo 8 act 5 (work/validate_load_net_composition.py)" "it is a script in the spice2rnm source tree; set S2R_SRC"
+  HAVE_CHECK=0
+fi
 
 hr()  { printf '\n\033[1m%s\033[0m\n%s\n' "$1" "$(printf '=%.0s' {1..72})"; }
 say() { printf '  %s\n' "$*"; }
 beat(){ [ "${DEMO_PAUSE:-0}" = "1" ] && { printf '\n  [enter] '; read -r _; }; return 0; }
 
-for f in "$NGSPICE" "$XEZIM" "$NETLIST" "$CHECK"; do
+for f in "$NGSPICE" "$XEZIM" "$NETLIST"; do
   [ -e "$f" ] || { echo "missing: $f"; exit 1; }
 done
+[ "$HAVE_CHECK" = 1 ] && { [ -e "$CHECK" ] || { echo "missing: $CHECK"; exit 1; }; }
+# A source tree is asked whether it has load nets; a binary is a release,
+# and every release (0.2.0 on) has them.
+if ! s2r_is_binary; then
 grep -q "load_net" "$S2R/spice2rnm/hierarchy.py" 2>/dev/null || {
   echo "this spice2rnm ($S2R) has no load nets: check out branch load-sum"; exit 1; }
-cd "$S2R" || exit 1
+fi
+s2r_cd || exit 1
 
 hr "1. The circuit"
 say "Two cells and seven instances. inv1 is a small inverter; inv2 is three"
@@ -86,7 +103,7 @@ say "measurement; the tables, pin capacitances and checks are all ngspice."
 [ -n "${ANTHROPIC_API_KEY:-}" ] || say "(no ANTHROPIC_API_KEY set: if no other backend is configured, act 3 stops)"
 echo
 T0=$(date +%s)
-( limit 3000 python3 -m spice2rnm "$NETLIST" --hierarchical \
+( S2R_TIMEOUT=3000 s2r_run "$NETLIST" --hierarchical \
     --block-context isolated --nets udn --llm-block-function \
     --ngspice-bin "$NGSPICE" \
     --emit-uvm-ms --uvm-ms-lib "$UVM_MS_LIB" \
@@ -135,6 +152,7 @@ PY
 say "Tolerance: ${TOL} ps, the model's own edge delay tolerance (the bound"
 say "its UVM-MS edge check uses), not a number chosen for this page."
 echo
+if [ "$HAVE_CHECK" = 1 ]; then
 say "With load nets -- what the tool generated:"
 python3 "$CHECK" "$NETLIST" "$IFACE" "$OUT/comp" --nets a b --tol-ps "$TOL" \
   > "$OUT/comp.out" 2>&1
@@ -145,6 +163,9 @@ say "C_LOAD_F, the load measured at its first instance:"
 python3 "$CHECK" "$NETLIST" "$IFACE" "$OUT/comp_nc" --nets a b --tol-ps "$TOL" \
   --no-load-nets > "$OUT/comp_nc.out" 2>&1
 grep -E "^\s+net |tolerance|ERROR" "$OUT/comp_nc.out" | sed 's/^/  /'
+else
+  say "(skipped: no composition check script without S2R_SRC; logged above)"
+fi
 beat
 
 hr "6. The environment it emitted, running"
