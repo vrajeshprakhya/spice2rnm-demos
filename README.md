@@ -142,9 +142,21 @@ In binary mode:
 - **The simulators** are the customer's own: `NGSPICE`/`XEZIM` as for
   source mode. They are also exported as `SPICE2RNM_NGSPICE` and
   `SPICE2RNM_XEZIM` for the steps that pass no `--xezim-bin`.
-- **The co-simulation demos (4a, 4c)** default to the bundle's own bridge,
-  `lib/ams_bridge.so`, which needs a shared libngspice (`NGLIB`, ngspice
-  built with `--with-ngshared`).
+- **The simulators must be installed where they were configured.** An
+  ngspice moved away from its build prefix still runs but loads no XSPICE
+  code models (it cannot find its `spinit`), and the PLL's charge-pump
+  characterisation then fails as "state 00 produced no I(V) data". The
+  helper checks for this at start-up and says so; set `SPICE_LIB_DIR` to
+  the install's `share/ngspice` if it has moved.
+- **The co-simulation demos (4a, 4c)** use the bundle's own bridge,
+  `lib/ams_bridge.so`, when it defines every DPI-C function
+  `rtl/pll/tb_pll.sv` imports, and otherwise fall back to
+  `$COSIM/ams_bridge.so` (ams-cosim's `build.sh`), saying which and why;
+  `BRIDGE=...` always wins. The 0.2.0 bundle's bridge has no
+  `ams_write_raw`, so with it the golden co-simulation stops on
+  "DPI import 'ams_write_raw__dpi' has no implementation"; build
+  ams-cosim's bridge against the same shared libngspice. Either needs a
+  shared libngspice (`NGLIB`, ngspice built with `--with-ngshared`).
 - **Harness steps that import spice2rnm's internals** cannot be served by
   a binary: demo 7's bus maker and race (`harness/make_bus.py`,
   `race_w.py`), demo 8's composition check, and the recorded-stimulus

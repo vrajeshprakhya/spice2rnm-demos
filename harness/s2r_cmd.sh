@@ -91,6 +91,11 @@ s2r_init() {
       local t0=$(date +%s)
       S2R_IDENT=$("$SPICE2RNM_BIN" --version 2>&1 | head -1)
       S2R_IDENT_OF="$SPICE2RNM_BIN"
+      case "$S2R_IDENT" in
+        spice2rnm\ *) ;;
+        *) s2r_log "SPICE2RNM_BIN=$SPICE2RNM_BIN does not answer --version like spice2rnm: $S2R_IDENT"
+           S2R_IDENT=""; return 1 ;;
+      esac
       local dt=$(( $(date +%s) - t0 ))
       if [ "$dt" -gt 1 ]; then
         s2r_log "spice2rnm --version took $dt s (the first run of a onefile build unpacks it)"
@@ -218,6 +223,36 @@ s2r_llm_state() {
     bedrock) echo "REACHABLE: bedrock" ;;
     *) echo "UNAVAILABLE: no model credentials: set ANTHROPIC_API_KEY, or AWS_REGION with AWS credentials" ;;
   esac
+}
+
+# The co-simulation bridge for demos 4a/4c. Prints the path to use.
+# Source mode: DEFAULT (the co-simulation's own, $COSIM/ams_bridge.so).
+# Binary mode: the bundle's lib/ams_bridge.so, if it defines every
+# function the testbench imports through DPI-C; otherwise DEFAULT when it
+# exists, with the missing function(s) logged. (spice2rnm 0.2.0's bundled
+# bridge has no ams_write_raw, which rtl/pll/tb_pll.sv imports, so its
+# golden co-simulation stops on "DPI import 'ams_write_raw__dpi' has no
+# implementation".)
+s2r_pick_bridge() {  # default testbench
+  local dflt="$1" tb="$2" missing="" fn
+  if ! s2r_is_binary || [ -z "${S2R_BUNDLE_BRIDGE:-}" ]; then
+    printf '%s\n' "$dflt"; return 0
+  fi
+  for fn in $(grep -oE 'import +"DPI-C" +((context|pure) +)?function +[a-z]+ +[A-Za-z_0-9]+' "$tb" 2>/dev/null \
+              | awk '{print $NF}' | sort -u); do
+    grep -aq "$fn" "$S2R_BUNDLE_BRIDGE" || missing="$missing $fn"
+  done
+  if [ -z "$missing" ]; then
+    s2r_log "co-simulation bridge: the bundle's, $S2R_BUNDLE_BRIDGE (defines every DPI-C import of $(basename "$tb"))"
+    printf '%s\n' "$S2R_BUNDLE_BRIDGE"
+  elif [ -f "$dflt" ]; then
+    s2r_log "WARNING: the bundle's bridge $S2R_BUNDLE_BRIDGE does not define$missing, which $(basename "$tb") imports; using $dflt instead"
+    printf '%s\n' "$dflt"
+  else
+    s2r_log "WARNING: the bundle's bridge $S2R_BUNDLE_BRIDGE does not define$missing, which $(basename "$tb") imports, and there is no other bridge at $dflt: the golden co-simulation will stop on the missing function. Build one (ams-cosim/build.sh) and pass BRIDGE=..."
+    printf '%s\n' "$S2R_BUNDLE_BRIDGE"
+  fi
+  return 0
 }
 
 # Change to where the demos have always run spice2rnm from: the checkout,

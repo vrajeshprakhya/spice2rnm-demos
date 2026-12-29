@@ -24,11 +24,8 @@ COSIM="${COSIM:-$HOME/ams-cosim}"
 NGSPICE="${NGSPICE:-$HOME/ngspice-install/bin/ngspice}"
 NGLIB="${NGLIB:-$HOME/ngspice-46-shared/src/.libs}"
 XEZIM="${XEZIM:-$HOME/xezim/target/release/xezim}"
+BRIDGE_GIVEN="${BRIDGE:+1}"
 BRIDGE="${BRIDGE:-$COSIM/ams_bridge.so}"
-# The customer binary ships its own bridge (lib/ams_bridge.so); in binary
-# mode that is the default, so the bundle is what gets exercised.
-[ -n "${SPICE2RNM_BIN:-}" ] && [ -f "$(dirname "$SPICE2RNM_BIN")/../lib/ams_bridge.so" ] \
-  && [ "$BRIDGE" = "$COSIM/ams_bridge.so" ] && BRIDGE="$(cd "$(dirname "$SPICE2RNM_BIN")/../lib" && pwd)/ams_bridge.so"
 OUT="$HOME/s2r_runs/demo4c_knob"
 # A record of this run, written however the demo ends: harness/manifest.py
 # reads the run's result.json and logs into $OUT/manifest.json (commits,
@@ -46,6 +43,10 @@ DEMO_COMMITS=(--demos-commit "$(git -C "$HERE" rev-parse HEAD 2>/dev/null)"
 trap '[ -d "$OUT" ] && python3 "$HERE/harness/manifest.py" write --demo "$(basename "$0" .sh)" --out "$OUT" --wall $(( $(date +%s) - DEMO_T0 )) --s2r "$S2R" "${DEMO_COMMITS[@]}" || true' EXIT
 PLL="$HOME/s2r_runs/demo4c_knob_deck"
 PLL_SRC="${PLL_SRC:-$HERE/rtl/pll}"
+# In binary mode the bundle's own bridge (lib/ams_bridge.so) is preferred
+# when it serves every DPI function the testbench imports; the helper logs
+# which bridge and why. An explicit BRIDGE=... always wins.
+[ -n "$BRIDGE_GIVEN" ] || BRIDGE=$(s2r_pick_bridge "$BRIDGE" "$PLL_SRC/tb_pll.sv")
 DECK_SRC="$HERE/netlists/pll_analog_knob.cir"
 # The testbench opens its deck by a fixed name, so the knob deck is copied
 # in under that name. The file in netlists/ keeps its own.

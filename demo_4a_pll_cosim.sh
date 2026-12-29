@@ -49,11 +49,8 @@ XEZIM="${XEZIM:-$HOME/xezim/target/release/xezim}"
 # A wall-clock guard where the system has one (Linux does; stock macOS
 # does not). Without it the step simply runs to the end.
 limit() { if command -v timeout >/dev/null 2>&1; then timeout "$@"; else shift; "$@"; fi; }
+BRIDGE_GIVEN="${BRIDGE:+1}"
 BRIDGE="${BRIDGE:-$COSIM/ams_bridge.so}"
-# The customer binary ships its own bridge (lib/ams_bridge.so); in binary
-# mode that is the default, so the bundle is what gets exercised.
-[ -n "${SPICE2RNM_BIN:-}" ] && [ -f "$(dirname "$SPICE2RNM_BIN")/../lib/ams_bridge.so" ] \
-  && [ "$BRIDGE" = "$COSIM/ams_bridge.so" ] && BRIDGE="$(cd "$(dirname "$SPICE2RNM_BIN")/../lib" && pwd)/ams_bridge.so"
 OUT="$HOME/s2r_runs/demo4_pll$RUN_SUFFIX"
 # A record of this run, written however the demo ends: harness/manifest.py
 # reads the run's result.json and logs into $OUT/manifest.json (commits,
@@ -87,6 +84,10 @@ mkdir -p "$OUT"
 # a repo the reader may not have is an input they cannot see, and the
 # testbench below is the golden this whole demo is judged against.
 PLL_SRC="${PLL_SRC:-$HERE/rtl/pll}"
+# In binary mode the bundle's own bridge (lib/ams_bridge.so) is preferred
+# when it serves every DPI function the testbench imports; the helper logs
+# which bridge and why. An explicit BRIDGE=... always wins.
+[ -n "$BRIDGE_GIVEN" ] || BRIDGE=$(s2r_pick_bridge "$BRIDGE" "$PLL_SRC/tb_pll.sv")
 
 # And the deck this demo actually runs: that one, with ONE line added --
 # 20 mV rms of noise on its supply. Written here rather than published
