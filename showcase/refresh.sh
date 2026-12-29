@@ -798,7 +798,7 @@ NOW="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 # In binary mode, the binary's own --version line: it is not a checkout,
 # and the revision it was built from is what it says it is.
 if s2r_is_binary; then
-  S2R_STAMP="$S2R_IDENT, compiled binary"
+  S2R_STAMP="binary ${S2R_IDENT#spice2rnm }"
   [ "${S2R_NO_LLM:-0}" = 1 ] && S2R_STAMP="$S2R_STAMP, --no-llm"
 else
   S2R_STAMP="$(git -C "$S2R" rev-parse --short HEAD)"
