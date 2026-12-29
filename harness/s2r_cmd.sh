@@ -232,7 +232,7 @@ s2r_llm_state() {
 # exists, with the missing function(s) logged. (spice2rnm 0.2.0's bundled
 # bridge has no ams_write_raw, which rtl/pll/tb_pll.sv imports, so its
 # golden co-simulation stops on "DPI import 'ams_write_raw__dpi' has no
-# implementation".)
+# implementation". 0.3.0's defines it, and demos 4a/4c pass on it.)
 s2r_pick_bridge() {  # default testbench
   local dflt="$1" tb="$2" missing="" fn
   if ! s2r_is_binary || [ -z "${S2R_BUNDLE_BRIDGE:-}" ]; then

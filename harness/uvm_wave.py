@@ -141,20 +141,76 @@ def read_vcd(path, names=("ain_net", "aout_net")):
     return out
 
 
+# The log line of an environment from before spice2rnm 0.2.0, which
+# carried the values; newer ones write them to <name>_sb.jsonl (read_sb).
 LINE = re.compile(r"@ (\d+): \S+ \[(DC_CHECK|AC_CHECK|AC_PHASE)\] "
                   r"(PASS|FAIL) (.*)$")
 NUM = r"(-?[0-9.]+(?:e[-+]?\d+)?)"
 
 
+def read_sb(path):
+    """The scoreboard's own record of each check, <name>_sb.jsonl beside
+    uvm.log. Since spice2rnm 0.2.0 the log line is only a verdict and a
+    label ("[dc_CHECK] PASS in_val = 0.002250"); the values it was judged
+    on (ngspice's, the model's, the error) are written here, one JSON
+    object per result. Returns what read_log returns, or None when the
+    run wrote no such file (an older environment: read the log)."""
+    import json
+    files = sorted(Path(path).glob("*_sb.jsonl"))
+    if not files:
+        return None
+    checks, ac_phase, tol_deg = [], {}, {}
+    for line in files[0].read_text(errors="replace").splitlines():
+        try:
+            d = json.loads(line)
+        except ValueError:
+            continue
+        if d.get("type") != "point" or d.get("model") is None \
+                or d.get("ref_value") is None:
+            continue
+        t, label = float(d["t_s"]), d.get("label", "")
+        verdict = "PASS" if d.get("ok") else "FAIL"
+        num = re.search(r"=\s*" + NUM, label)
+        if d["check"] == "dc" and num:
+            checks.append({"kind": "dc", "t": t, "verdict": verdict,
+                           "level": float(num.group(1)),
+                           "gold": d["ref_value"], "model": d["model"],
+                           "err": d["err"], "tol": d.get("tol")})
+        elif d["check"] == "ac" and num and d.get("result") == "gain":
+            checks.append({"kind": "ac", "t": t, "verdict": verdict,
+                           "f": float(num.group(1)),
+                           "gold_db": d["ref_value"],
+                           "model_db": d["model"], "err_db": d["err"],
+                           "tol_db": d.get("tol")})
+        elif d["check"] == "ac" and d.get("result") == "phase":
+            ac_phase[t] = (d["ref_value"], d["model"], verdict)
+            tol_deg[t] = d.get("tol")
+    # Each phase is scored against ngspice's own phase at that point,
+    # which the scoreboard records beside it.
+    for c in checks:
+        if c["kind"] == "ac" and c["t"] in ac_phase:
+            c["sb_gold_deg"] = ac_phase[c["t"]][0]
+            c["tol_deg"] = tol_deg.get(c["t"])
+    print("  scoreboard values from %s: %d DC, %d AC gain, %d AC phase"
+          % (files[0].name, sum(c["kind"] == "dc" for c in checks),
+             sum(c["kind"] == "ac" for c in checks), len(ac_phase)))
+    return checks, ac_phase
+
+
 def read_log(path):
+    """Verdicts and values from uvm.log; the summary always comes from
+    here. When the scoreboard wrote <name>_sb.jsonl (spice2rnm 0.2.0 on)
+    the per-check values come from that instead, and the log's check
+    lines, which no longer carry them, are not parsed."""
     checks, summary, ac_phase = [], [], {}
+    sb = read_sb(Path(path).parent)
     for line in Path(path).read_text(errors="replace").splitlines():
         if "[SB_SUMMARY]" in line:
             # not UVM's "report counts by id" line, which also names it
             if "checks=" in line:
                 summary.append(line.split("[SB_SUMMARY]", 1)[1].strip())
             continue
-        m = LINE.search(line)
+        m = None if sb else LINE.search(line)
         if not m:
             continue
         t = int(m.group(1)) * 1e-15
@@ -181,12 +237,89 @@ def read_log(path):
             # (ngspice, model, verdict). Only failures were logged before
             # spice2rnm #74; passes are too since.
             ac_phase[t] = (float(g.group(2)), float(g.group(3)), verdict)
+    if sb:
+        checks, ac_phase = sb
     return checks, summary, ac_phase
+
+
+def read_plan(points, core):
+    """The measurement settings of an environment generated from a
+    verification plan (spice2rnm 0.2.0 on): <name>_points_pkg.sv holds
+    every point as segments the bridge plays (a level, a settle, sine
+    cycles) and the measurement armed on one of them, all as case
+    tables. An AC check there is a continuous DFT: the held output
+    integrated against the sine and cosine of the drive over mk_clip
+    whole cycles of period mk_ref, from when the measuring segment starts
+    to when it ends, which is when the scoreboard logs it. Returns the
+    settings per AC check, keyed by period, and the settle step and
+    steps per cycle, from the bridge core."""
+    src = Path(points).read_text()
+
+    def table(fn):
+        m = re.search(r"function automatic \w+ %s\(.*?endfunction" % fn,
+                      src, re.S)
+        if not m:
+            raise SystemExit("%s has no %s(): not an environment this page "
+                             "knows how to read" % (points, fn))
+        body = m.group(0)
+        rows = {int(k): v.strip() for k, v in
+                re.findall(r"(\d+)\s*:\s*return\s+([^;]+);", body)}
+        d = re.search(r"default\s*:\s*return\s+([^;]+);", body)
+        dflt = d.group(1).strip() if d else "0"
+        return lambda i: rows.get(i, dflt)
+
+    csrc = Path(core).read_text()
+
+    def param(name):
+        m = re.search(r"(?:parameter|localparam)\s+(?:real|int)\s+%s\s*=\s*%s"
+                      % (name, NUM), csrc)
+        if not m:
+            raise SystemExit("%s has no %s" % (core, name))
+        return float(m.group(1))
+
+    n_point = int(re.search(r"localparam int N_POINT\s*=\s*(\d+)", src).group(1))
+    max_res = int(re.search(r"localparam int MAX_RES\s*=\s*(\d+)", src).group(1))
+    mk_kind, mk_seg, mk_lvl = table("mk_kind"), table("mk_seg"), table("mk_lvl")
+    mk_ref, mk_clip = table("mk_ref"), table("mk_clip")
+    seg0, nseg = table("pt_seg0"), table("pt_nseg")
+    seg_kind, seg_v, seg_steps = table("seg_kind"), table("seg_v"), table("seg_steps")
+    ac = {}
+    for i in range(n_point):
+        for k in range(max_res):
+            j = i * max_res + k
+            if mk_kind(j) != "7":   # 7: gain by DFT (8 is its phase)
+                continue
+            g0, gm = int(seg0(i)), int(seg0(i)) + int(mk_seg(j))
+            settle = [int(seg_steps(g)) for g in range(g0, gm)
+                      if seg_kind(g) == "4"]
+            bias = [float(seg_v(g)) for g in range(g0, gm)
+                    if seg_kind(g) == "1"]
+            ac[float(mk_ref(j))] = {"ampl": float(mk_lvl(j)),
+                                    "cycles": int(mk_clip(j)),
+                                    "settle_cycles": sum(settle),
+                                    "bias": bias[-1] if bias else None}
+    return {"mode": "plan", "ac": ac,
+            "settle_step": param("SETTLE_STEP_FS") * 1e-15,
+            "spc": int(param("DRIVE_STEPS")), "read": "dft"}
+
+
+def ac_settings(tb, chk):
+    """amplitude, measured cycles, settle cycles and bias for one AC
+    check: per check from the plan, or the environment's constants."""
+    if tb.get("mode") == "plan":
+        per = min(tb["ac"], key=lambda p: abs(p * chk["f"] - 1.0))
+        return tb["ac"][per]
+    return {"ampl": tb["ac_ampl"], "cycles": tb["meas_cycles"],
+            "settle_cycles": tb["settle_cycles"], "bias": tb["ac_bias"]}
 
 
 def read_tables(pkg, core):
     """The ngspice goldens and tolerances the scoreboard holds, and the
-    bridge core's measurement settings, read from the generated files."""
+    bridge core's measurement settings, read from the generated files.
+    An environment generated from a plan keeps them elsewhere (read_plan)."""
+    if "AC_SAMPLES_PER_CYCLE" not in Path(core).read_text():
+        return read_plan(Path(core).parent / Path(pkg).name.replace(
+            "_ms_pkg.sv", "_points_pkg.sv"), core)
     src = Path(pkg).read_text()
 
     def table(fn):
@@ -221,7 +354,7 @@ def read_tables(pkg, core):
             # middle of its drive step (#(dt_fs / 2.0); v = aout), which
             # removes the 2.8 degree lead reading at the end used to add.
             "midstep": bool(re.search(r"#\(dt_fs\s*/\s*2(\.0)?\);\s*\n\s*v\s*=\s*aout",
-                                      csrc))}
+                                      csrc))} | {"mode": "constants"}
 
 
 # --------------------------------------------------------------------------
@@ -266,6 +399,44 @@ def lockin(out, chk, tb):
     return {"db": 20 * math.log10(amp / tb["ac_ampl"]),
             "deg": math.degrees(math.atan2(acc_i, acc_q)),
             "mean": acc_m / n, "t0": t_end - off - (n - 1) * dt, "dt": dt,
+            "period": period}
+
+
+def lockin_dft(out, chk, tb):
+    """Re-measure one AC check as a plan environment's bridge does: the
+    output, held between changes, integrated against sin and cos of the
+    drive over the measured cycles, which end when the check is logged."""
+    st = ac_settings(tb, chk)
+    period = 1.0 / chk["f"]
+    t1 = chk["t"]
+    t0 = t1 - st["cycles"] * period
+    w = 2 * math.pi / period
+    di = dq = area = 0.0
+    lo, hi = 0, len(out) - 1
+    while hi - lo > 1:          # the last change at or before t0
+        m = (lo + hi) // 2
+        if out[m][0] <= t0:
+            lo = m
+        else:
+            hi = m
+    j = lo
+    v, tl = out[j][1], t0
+    j += 1
+    while True:
+        tn = out[j][0] if j < len(out) and out[j][0] < t1 else t1
+        a, b = w * (tl - t0), w * (tn - t0)
+        di += v * (math.cos(a) - math.cos(b)) / w
+        dq += v * (math.sin(b) - math.sin(a)) / w
+        area += v * (tn - tl)
+        if tn >= t1:
+            break
+        v, tl = out[j][1], tn
+        j += 1
+    T = t1 - t0
+    amp = 2 * math.hypot(di, dq) / T
+    return {"db": 20 * math.log10(max(amp, 1e-300) / st["ampl"]),
+            "deg": math.degrees(math.atan2(dq, di)),
+            "mean": area / T, "t0": t0, "dt": period / tb["spc"],
             "period": period}
 
 
@@ -333,8 +504,15 @@ def main():
                          "not finish" % (run / "uvm.log"))
     tb = read_tables(env / ("%s_ms_pkg.sv" % name),
                      env / ("%s_bridge_core.sv" % name))
-    w = read_vcd(run / "uvm_wave.vcd")
-    vin, vout = w["ain_net"], w["aout_net"]
+    # The stimulus and response nets: ain_net/aout_net before spice2rnm
+    # 0.2.0, d0_net (drives the input) and s0_net (senses the output) since.
+    vcd = run / "uvm_wave.vcd"
+    with open(vcd) as f:
+        head = f.read(1 << 16)
+    nets = (("d0_net", "s0_net") if re.search(r"\$var real \d+ \S+ d0_net ", head)
+            else ("ain_net", "aout_net"))
+    w = read_vcd(vcd, names=nets)
+    vin, vout = w[nets[0]], w[nets[1]]
     t_end = max(vin[-1][0], vout[-1][0])
 
     # --- the expectation trace, the marks, the windows -----------------
@@ -349,11 +527,12 @@ def main():
             k_dc += 1
             a0 = c["t"] - tb["settle_step"]
             expect += [(a0, c["gold"]), (c["t"], c["gold"]), (c["t"], None)]
-            ratio = abs(c["err"]) / tb["tol_abs"]
+            tol = c.get("tol") or tb["tol_abs"]
+            ratio = abs(c["err"]) / tol
             txt = ("DC check %d of %d at %s: input %.4f V. ngspice %.6f V, "
                    "model %.6f V, error %.3f mV against a %.1f mV tolerance: "
                    "%s" % (k_dc, n_dc, fmt_t(c["t"]), c["level"], c["gold"],
-                           c["model"], c["err"] * 1e3, tb["tol_abs"] * 1e3,
+                           c["model"], c["err"] * 1e3, tol * 1e3,
                            c["verdict"]))
             marks += [
                 {"t": c["t"], "panel": 0, "y": c["gold"], "color": "circuit",
@@ -365,33 +544,39 @@ def main():
             ]
         else:
             k_ac += 1
-            mm = lockin(vout, c, tb)
+            st = ac_settings(tb, c)
+            mm = (lockin_dft if tb["mode"] == "plan" else lockin)(vout, c, tb)
             worst_dev_db = max(worst_dev_db, abs(mm["db"] - c["model_db"]))
-            i = min(range(len(tb["ac_freq"])),
-                    key=lambda j: abs(tb["ac_freq"][j] - c["f"]))
-            gold_deg = tb["ac_phase"][i]
+            if "sb_gold_deg" in c:
+                gold_deg = c["sb_gold_deg"]
+            else:
+                i = min(range(len(tb["ac_freq"])),
+                        key=lambda j: abs(tb["ac_freq"][j] - c["f"]))
+                gold_deg = tb["ac_phase"][i]
+            tol_db = c.get("tol_db") or tb["tol_db"]
+            tol_deg = c.get("tol_deg") or tb["tol_deg"]
             model_deg = phase_log.get(c["t"], (None, mm["deg"]))[1]
             err_deg = abs(wrap180(model_deg - gold_deg))
-            amp = tb["ac_ampl"] * 10 ** (c["gold_db"] / 20)
+            amp = st["ampl"] * 10 ** (c["gold_db"] / 20)
             ph = math.radians(gold_deg)
             t0, dt = mm["t0"], mm["dt"]
-            npts = tb["meas_cycles"] * tb["spc"] * 4
+            npts = st["cycles"] * tb["spc"] * 4
             for k in range(npts + 1):
                 t = t0 + (k / 4.0) * dt
                 th = 2 * math.pi * (k / 4.0) / tb["spc"]
                 expect.append((t, mm["mean"] + amp * math.sin(th + ph)))
             expect.append((c["t"], None))
             shades.append({"a": t0, "b": c["t"], "label": fmt_f(c["f"])})
-            r_db = abs(c["err_db"]) / tb["tol_db"]
-            r_deg = err_deg / tb["tol_deg"]
+            r_db = abs(c["err_db"]) / tol_db
+            r_deg = err_deg / tol_deg
             txt = ("AC check %d of %d at %s, measured over %d cycles: gain "
                    "ngspice %.4f dB, model %.4f dB (error %.4f dB, tolerance "
                    "%.2f dB); phase ngspice %.2f°, model %.2f° "
                    "(error %.2f°, tolerance %.0f°): %s"
-                   % (k_ac, n_ac, fmt_f(c["f"]), tb["meas_cycles"],
+                   % (k_ac, n_ac, fmt_f(c["f"]), st["cycles"],
                       c["gold_db"], c["model_db"], abs(c["err_db"]),
-                      tb["tol_db"], gold_deg, model_deg, err_deg,
-                      tb["tol_deg"],
+                      tol_db, gold_deg, model_deg, err_deg,
+                      tol_deg,
                       "FAIL" if c["verdict"] == "FAIL" or c["t"] in phase_fails
                       else "PASS"))
             c.update({"ratio_db": r_db, "ratio_deg": r_deg, "gold_deg": gold_deg,
@@ -446,6 +631,7 @@ def main():
              % (n_dc, n_ac, fails, 100 * worst[0]))
     dc_levels = sorted({c["level"] for c in checks if c["kind"] == "dc"})
     freqs = sorted({c["f"] for c in acs})
+    st0 = ac_settings(tb, acs[0]) if acs else None
     notes = [
         "What the run does: it steps the model's input through %d levels "
         "from %.2f to %.2f V, waits at each until the output stops moving "
@@ -457,9 +643,9 @@ def main():
         "built from steps, %d per cycle, so the sines going in are "
         "staircases: that is what the model actually receives."
         % (len(dc_levels), dc_levels[0], dc_levels[-1],
-           tb["settle_step"] * 1e9, tb["ac_ampl"] * 1e3, tb["ac_bias"],
+           tb["settle_step"] * 1e9, st0["ampl"] * 1e3, st0["bias"] or 0.0,
            len(freqs), fmt_f(freqs[0]), fmt_f(freqs[-1]),
-           tb["settle_cycles"], tb["meas_cycles"], tb["spc"])
+           st0["settle_cycles"], st0["cycles"], tb["spc"])
         if acs and dc_levels else "",
         "Every reading is compared with what ngspice measured on the "
         "circuit: the DC levels from a DC sweep, the gain and phase from an "
@@ -484,7 +670,7 @@ def main():
         "lags a little (as a sampled model does) can therefore look better "
         "than it is, because the two cancel."
         % (tb["spc"], 2 * tb["spc"], 360.0 / (2 * tb["spc"]))
-        if acs and not tb["midstep"] else "",
+        if acs and tb["mode"] == "constants" and not tb["midstep"] else "",
         "How the phase checks read. The bridge holds each drive value for "
         "one step (1/%d of a cycle) and reads the output at the MIDDLE of "
         "the step, where the held value stands for the sine, so the reading "
@@ -492,7 +678,13 @@ def main():
         "(spice2rnm #74: reading at the step's end used to add a lead of "
         "360°/%d = %.1f° to every check)."
         % (tb["spc"], 2 * tb["spc"], 360.0 / (2 * tb["spc"]))
-        if acs and tb["midstep"] else "",
+        if acs and tb["mode"] == "constants" and tb["midstep"] else "",
+        "How the phase checks read. The bridge integrates the output, held "
+        "between its changes, against the sine and cosine of the drive over "
+        "whole cycles (a continuous DFT), so there is no sampling instant to "
+        "bias the phase; ngspice's goldens were reduced by the same "
+        "measurement on the same staircase drive, %d steps a cycle."
+        % tb["spc"] if acs and tb["mode"] == "plan" else "",
         "How this page was made: the generated environment was re-run "
         "unchanged except for three lines added to a copy of top_%s_ms.sv "
         "that record its stimulus and response nets. Every check above is "
@@ -560,7 +752,10 @@ def main():
             "agree with the scoreboard's to within %.1e dB." % (name, worst_dev_db),
             ("The bridge reads each AC sample at the middle of its drive "
              "step, so the phases carry no read bias of their own."
-             if tb["midstep"] else
+             if tb["mode"] == "constants" and tb["midstep"] else
+             "The bridge measures each AC check as a continuous DFT over "
+             "whole cycles, so the phases carry no read bias of their own."
+             if tb["mode"] == "plan" else
              "Caution: the bridge reads each AC sample at the end of a drive "
              "step but scores it against the phase at the step's start, a "
              "lead of about %.1f deg included in every phase error."

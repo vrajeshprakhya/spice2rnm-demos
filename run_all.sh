@@ -91,6 +91,35 @@ field() {  # log, label, pattern
   fi
 }
 
+# A scoreboard check, by name ("<name> checks=N failed=N"). Which checks a
+# UVM-MS scoreboard runs depends on the verification plan, and the plan can
+# change between runs (with the Claude options on, demo 2's plan drives
+# edge, clamp, pulse and wiggle checks and has no step_sens). So a check
+# that is absent while the scoreboard did report is said to be absent from
+# this run's plan, naming the checks it did run -- not a broken pattern,
+# and not silently skipped either.
+sb_names() {  # log -> the check names the scoreboard summarised
+  grep -hoE '\[SB_SUMMARY\] [a-z_]+ checks=' "$1" 2>/dev/null \
+    | sed -E 's/\[SB_SUMMARY\] ([a-z_]+) checks=/\1/' | awk '!seen[$0]++' | tr '\n' ' '
+}
+sb_field() {  # log, label, check name, [rest of the pattern after failed=N]
+  local log="$1" label="$2" name="$3" rest="${4:-}" ran
+  ran=$(sb_names "$log")
+  if [ -z "$ran" ] || [[ " $ran " == *" $name "* ]]; then
+    field "$log" "$label" "$name checks=[0-9]+ failed=[0-9]+$rest"
+  else
+    printf '    %-14s not in this run'"'"'s plan (the scoreboard ran: %s)\n' "$label" "${ran% }"
+  fi
+}
+sb_others() {  # log, names already shown...: every other check, one row each
+  local log="$1" n v; shift
+  for n in $(sb_names "$log"); do
+    [[ " $* " == *" $n "* ]] && continue
+    v=$(grep -hoE "\[SB_SUMMARY\] $n checks=[0-9]+ failed=[0-9]+( \| worst [^(]*)?" "$log" | head -1)
+    printf '    %-14s %s\n' "$n" "$(printf '%s' "${v#\[SB_SUMMARY\] }" | sed 's/ *$//')"
+  done
+}
+
 # Report only what ran THIS time. The logs persist between invocations,
 # and a stale result presented as current is worse than no result.
 ran_this() { [[ " $RAN_THIS_TIME " == *" $1 "* ]]; }
@@ -117,8 +146,9 @@ if ran_this demo_2_dcc.sh && [ -f "$L" ]; then
   # reported explicitly, with the step-size and off-grid checks beside it.
   # Older logs: "| worst 0.12 pp"; current: "| worst duty err -0.0123 pp".
   field "$L" 'duty'    'duty checks=[0-9]+ failed=[0-9]+ \| worst (duty err )?-?[0-9.]+ pp'
-  field "$L" 'step_sens' 'step_sens checks=[0-9]+ failed=[0-9]+'
-  field "$L" 'off_grid'  'off_grid checks=[0-9]+ failed=[0-9]+'
+  sb_field "$L" 'step_sens' step_sens
+  sb_field "$L" 'off_grid'  off_grid
+  sb_others "$L" dc duty step_sens off_grid range
 fi
 
 L="$LOGDIR/demo_3_pi.out"
