@@ -27,7 +27,7 @@ module analog_top #(
   input  s2r_nets_pkg::s2r_v dd_v_ext,
   // aout: read back by the digital side; one-way (inject 0%, load 0%)
   output s2r_nets_pkg::s2r_v aout_v,
-  // vout: read back by the digital side; measured two-way (inject 2.36e-15%, load 2.77%), carried as a voltage (see NOTE 4)
+  // vout: read back by the digital side; measured two-way (inject 0%, load 2.77%), carried as a voltage (see NOTE 4)
   output real   vout_v
 );
 
@@ -185,7 +185,7 @@ endmodule : analog_top
 //         source written `DC 3.3 trnoise(...)` is a noisy rail; a composition
 //         that made it a constant would remove a disturbance the design asked
 //         for, and every check downstream would agree about a circuit nobody
-//         ships. A transient of this deck put that source at 10.91 ps rms of
+//         ships. A transient of this deck put that source at 11.4 ps rms of
 //         period jitter.
 //
 //         White noise is a sample-and-hold at the source's own interval,

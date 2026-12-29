@@ -1,13 +1,13 @@
 {
   "meta": {
     "schema_version": 1,
-    "timestamp_utc": "2026-12-25T18:04:28.260473+00:00",
-    "python": "3.14.3",
+    "timestamp_utc": "2026-12-29T15:58:04.795570+00:00",
+    "python": "3.12.16",
     "numpy": "2.5.5",
-    "platform": "macOS-15.6-arm64-arm-64bit-Mach-O",
+    "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
     "argv": [
-      "~/s2r_89c6921/spice2rnm/__main__.py",
-      "~/demos_refresh/netlists/pi_therm.cir",
+      "<spice2rnm-bundle>/base/spice2rnm",
+      "~/s2r_x86/demos_refresh/netlists/pi_therm.cir",
       "--out-dir",
       "~/s2r_runs/demo3_pi",
       "--output-node",
@@ -17,21 +17,21 @@
       "--code-period",
       "2e-9",
       "--ngspice-bin",
-      "~/ngspice-install/bin/ngspice",
+      "/opt/tools/bin/ngspice",
       "--emit-uvm-ms",
       "--uvm-ms-lib",
       "~/uvm_ms_demo/ms",
       "--emit-assertions",
       "--llm-block-function"
     ],
-    "cwd": "~/s2r_89c6921",
+    "cwd": "~/s2r_x86/demos_refresh",
     "license": ""
   },
   "result_type": "CodePhasePipelineResult",
   "result": {
     "success": true,
     "stage": "code_phase",
-    "netlist": "~/demos_refresh/netlists/pi_therm.cir",
+    "netlist": "~/s2r_x86/demos_refresh/netlists/pi_therm.cir",
     "output_node": "vout",
     "period": 2e-09,
     "n_codes": 9,
@@ -235,6 +235,7 @@
       "measured 9 of 9 settings: traversal -500.1 ps, LSB -62.51 ps, monotonic",
       "phase equivalence PASS: worst 0.8322 ps at code 2, against 6.251 ps (a tenth of the 62.51 ps LSB, floored at the model's 1.236 ps step). Judged on delay RELATIVE to code 8, because the emitted model carries the traversal and not the absolute latency.",
       "uvm-ms: no DC probe: the card declares no DC transfer (a constant drive does not settle)",
+      "uvm-ms: step_sens: TSTEP paired with off_grid (3 points): 1e-13: 0.1 ps; |out(alt) - out(nom)| in s, TSTEP = 12363 vs 1236.3, the publish interval 10x coarser, both sampled in the same run",
       "uvm-ms: goldens: 9 ngspice runs",
       "uvm-ms: nets: udn -- environment nets use s2r_v from s2r_nets_pkg; pi_therm_ms_types_pkg.sv not emitted"
     ],

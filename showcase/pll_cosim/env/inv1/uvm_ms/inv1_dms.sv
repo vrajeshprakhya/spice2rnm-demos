@@ -20,11 +20,11 @@ module inv1_dms import s2r_nets_pkg::*; (
   s2r_nets_pkg::s2r_v dd_v, ss_v, sub_v, well_v;
   wreal s0_0, s0_1, s0_2, s0_3, s0_4, s0_5;
   // One instance per C_LOAD_F value the plan checks; lsel picks the one sensed.
-  inv1 #(.C_LOAD_F(1.018e-14)) u_rnm_0 (.in_v(d0), .out_v(s0_0), .dd_v(dd_v), .ss_v(ss_v), .sub_v(sub_v), .well_v(well_v));
-  inv1 #(.C_LOAD_F(3.055e-14)) u_rnm_1 (.in_v(d0), .out_v(s0_1), .dd_v(dd_v), .ss_v(ss_v), .sub_v(sub_v), .well_v(well_v));
-  inv1 #(.C_LOAD_F(4.073e-14)) u_rnm_2 (.in_v(d0), .out_v(s0_2), .dd_v(dd_v), .ss_v(ss_v), .sub_v(sub_v), .well_v(well_v));   // context instance
-  inv1 #(.C_LOAD_F(6.11e-14)) u_rnm_3 (.in_v(d0), .out_v(s0_3), .dd_v(dd_v), .ss_v(ss_v), .sub_v(sub_v), .well_v(well_v));
-  inv1 #(.C_LOAD_F(1.222e-13)) u_rnm_4 (.in_v(d0), .out_v(s0_4), .dd_v(dd_v), .ss_v(ss_v), .sub_v(sub_v), .well_v(well_v));
+  inv1 #(.C_LOAD_F(1.017e-14)) u_rnm_0 (.in_v(d0), .out_v(s0_0), .dd_v(dd_v), .ss_v(ss_v), .sub_v(sub_v), .well_v(well_v));
+  inv1 #(.C_LOAD_F(3.053e-14)) u_rnm_1 (.in_v(d0), .out_v(s0_1), .dd_v(dd_v), .ss_v(ss_v), .sub_v(sub_v), .well_v(well_v));
+  inv1 #(.C_LOAD_F(4.071e-14)) u_rnm_2 (.in_v(d0), .out_v(s0_2), .dd_v(dd_v), .ss_v(ss_v), .sub_v(sub_v), .well_v(well_v));   // context instance
+  inv1 #(.C_LOAD_F(6.107e-14)) u_rnm_3 (.in_v(d0), .out_v(s0_3), .dd_v(dd_v), .ss_v(ss_v), .sub_v(sub_v), .well_v(well_v));
+  inv1 #(.C_LOAD_F(1.221e-13)) u_rnm_4 (.in_v(d0), .out_v(s0_4), .dd_v(dd_v), .ss_v(ss_v), .sub_v(sub_v), .well_v(well_v));
   // load_sum: the load DUT's load net, 8 pin publishers and the parent's fixed part, set per point.
   s2r_nets_pkg::s2r_c lc;
   s2r_nets_pkg::s2r_cload_t lc_p0, lc_p1, lc_p2, lc_p3, lc_p4, lc_p5, lc_p6, lc_p7, lc_fix;
@@ -50,26 +50,26 @@ module inv1_dms import s2r_nets_pkg::*; (
     lc_p7.c_f = 0.0; lc_p7.n_pub = 0; lc_p7.n_fix = 0;
     lc_fix.c_f = 0.0; lc_fix.n_pub = 0; lc_fix.n_fix = 0;
     case (j)
-      0: begin lc_fix.c_f = 1.0185e-14; lc_fix.n_fix = 1; end   // 10.19 fF
-      1: begin lc_p0.c_f = 8.148e-15; lc_p0.n_pub = 1; lc_fix.c_f = 2.037e-15; lc_fix.n_fix = 1; end   // 10.19 fF
-      2: begin lc_p0.c_f = 2.716e-15; lc_p0.n_pub = 1; lc_p1.c_f = 2.716e-15; lc_p1.n_pub = 1; lc_p2.c_f = 2.716e-15; lc_p2.n_pub = 1; lc_fix.c_f = 2.037e-15; lc_fix.n_fix = 1; end   // 10.19 fF
-      3: begin lc_p0.c_f = 1.0185e-15; lc_p0.n_pub = 1; lc_p1.c_f = 1.0185e-15; lc_p1.n_pub = 1; lc_p2.c_f = 1.0185e-15; lc_p2.n_pub = 1; lc_p3.c_f = 1.0185e-15; lc_p3.n_pub = 1; lc_p4.c_f = 1.0185e-15; lc_p4.n_pub = 1; lc_p5.c_f = 1.0185e-15; lc_p5.n_pub = 1; lc_p6.c_f = 1.0185e-15; lc_p6.n_pub = 1; lc_p7.c_f = 1.0185e-15; lc_p7.n_pub = 1; lc_fix.c_f = 2.037e-15; lc_fix.n_fix = 1; end   // 10.19 fF
-      4: begin lc_fix.c_f = 3.055e-14; lc_fix.n_fix = 1; end   // 30.55 fF
-      5: begin lc_p0.c_f = 2.444e-14; lc_p0.n_pub = 1; lc_fix.c_f = 6.11e-15; lc_fix.n_fix = 1; end   // 30.55 fF
-      6: begin lc_p0.c_f = 8.14666667e-15; lc_p0.n_pub = 1; lc_p1.c_f = 8.14666667e-15; lc_p1.n_pub = 1; lc_p2.c_f = 8.14666667e-15; lc_p2.n_pub = 1; lc_fix.c_f = 6.11e-15; lc_fix.n_fix = 1; end   // 30.55 fF
-      7: begin lc_p0.c_f = 3.055e-15; lc_p0.n_pub = 1; lc_p1.c_f = 3.055e-15; lc_p1.n_pub = 1; lc_p2.c_f = 3.055e-15; lc_p2.n_pub = 1; lc_p3.c_f = 3.055e-15; lc_p3.n_pub = 1; lc_p4.c_f = 3.055e-15; lc_p4.n_pub = 1; lc_p5.c_f = 3.055e-15; lc_p5.n_pub = 1; lc_p6.c_f = 3.055e-15; lc_p6.n_pub = 1; lc_p7.c_f = 3.055e-15; lc_p7.n_pub = 1; lc_fix.c_f = 6.11e-15; lc_fix.n_fix = 1; end   // 30.55 fF
-      8: begin lc_fix.c_f = 6.1095e-14; lc_fix.n_fix = 1; end   // 61.1 fF
-      9: begin lc_p0.c_f = 4.8876e-14; lc_p0.n_pub = 1; lc_fix.c_f = 1.2219e-14; lc_fix.n_fix = 1; end   // 61.1 fF
-      10: begin lc_p0.c_f = 1.6292e-14; lc_p0.n_pub = 1; lc_p1.c_f = 1.6292e-14; lc_p1.n_pub = 1; lc_p2.c_f = 1.6292e-14; lc_p2.n_pub = 1; lc_fix.c_f = 1.2219e-14; lc_fix.n_fix = 1; end   // 61.1 fF
-      11: begin lc_p0.c_f = 6.1095e-15; lc_p0.n_pub = 1; lc_p1.c_f = 6.1095e-15; lc_p1.n_pub = 1; lc_p2.c_f = 6.1095e-15; lc_p2.n_pub = 1; lc_p3.c_f = 6.1095e-15; lc_p3.n_pub = 1; lc_p4.c_f = 6.1095e-15; lc_p4.n_pub = 1; lc_p5.c_f = 6.1095e-15; lc_p5.n_pub = 1; lc_p6.c_f = 6.1095e-15; lc_p6.n_pub = 1; lc_p7.c_f = 6.1095e-15; lc_p7.n_pub = 1; lc_fix.c_f = 1.2219e-14; lc_fix.n_fix = 1; end   // 61.1 fF
-      12: begin lc_fix.c_f = 1.2218e-13; lc_fix.n_fix = 1; end   // 122.2 fF
-      13: begin lc_p0.c_f = 9.7744e-14; lc_p0.n_pub = 1; lc_fix.c_f = 2.4436e-14; lc_fix.n_fix = 1; end   // 122.2 fF
-      14: begin lc_p0.c_f = 3.25813333e-14; lc_p0.n_pub = 1; lc_p1.c_f = 3.25813333e-14; lc_p1.n_pub = 1; lc_p2.c_f = 3.25813333e-14; lc_p2.n_pub = 1; lc_fix.c_f = 2.4436e-14; lc_fix.n_fix = 1; end   // 122.2 fF
-      15: begin lc_p0.c_f = 1.2218e-14; lc_p0.n_pub = 1; lc_p1.c_f = 1.2218e-14; lc_p1.n_pub = 1; lc_p2.c_f = 1.2218e-14; lc_p2.n_pub = 1; lc_p3.c_f = 1.2218e-14; lc_p3.n_pub = 1; lc_p4.c_f = 1.2218e-14; lc_p4.n_pub = 1; lc_p5.c_f = 1.2218e-14; lc_p5.n_pub = 1; lc_p6.c_f = 1.2218e-14; lc_p6.n_pub = 1; lc_p7.c_f = 1.2218e-14; lc_p7.n_pub = 1; lc_fix.c_f = 2.4436e-14; lc_fix.n_fix = 1; end   // 122.2 fF
-      16: begin lc_fix.c_f = 2.4435e-13; lc_fix.n_fix = 1; end   // 244.3 fF
-      17: begin lc_p0.c_f = 1.9548e-13; lc_p0.n_pub = 1; lc_fix.c_f = 4.887e-14; lc_fix.n_fix = 1; end   // 244.3 fF
-      18: begin lc_p0.c_f = 6.516e-14; lc_p0.n_pub = 1; lc_p1.c_f = 6.516e-14; lc_p1.n_pub = 1; lc_p2.c_f = 6.516e-14; lc_p2.n_pub = 1; lc_fix.c_f = 4.887e-14; lc_fix.n_fix = 1; end   // 244.3 fF
-      19: begin lc_p0.c_f = 2.4435e-14; lc_p0.n_pub = 1; lc_p1.c_f = 2.4435e-14; lc_p1.n_pub = 1; lc_p2.c_f = 2.4435e-14; lc_p2.n_pub = 1; lc_p3.c_f = 2.4435e-14; lc_p3.n_pub = 1; lc_p4.c_f = 2.4435e-14; lc_p4.n_pub = 1; lc_p5.c_f = 2.4435e-14; lc_p5.n_pub = 1; lc_p6.c_f = 2.4435e-14; lc_p6.n_pub = 1; lc_p7.c_f = 2.4435e-14; lc_p7.n_pub = 1; lc_fix.c_f = 4.887e-14; lc_fix.n_fix = 1; end   // 244.3 fF
+      0: begin lc_fix.c_f = 1.0175e-14; lc_fix.n_fix = 1; end   // 10.18 fF
+      1: begin lc_p0.c_f = 8.14e-15; lc_p0.n_pub = 1; lc_fix.c_f = 2.035e-15; lc_fix.n_fix = 1; end   // 10.18 fF
+      2: begin lc_p0.c_f = 2.71333333e-15; lc_p0.n_pub = 1; lc_p1.c_f = 2.71333333e-15; lc_p1.n_pub = 1; lc_p2.c_f = 2.71333333e-15; lc_p2.n_pub = 1; lc_fix.c_f = 2.035e-15; lc_fix.n_fix = 1; end   // 10.18 fF
+      3: begin lc_p0.c_f = 1.0175e-15; lc_p0.n_pub = 1; lc_p1.c_f = 1.0175e-15; lc_p1.n_pub = 1; lc_p2.c_f = 1.0175e-15; lc_p2.n_pub = 1; lc_p3.c_f = 1.0175e-15; lc_p3.n_pub = 1; lc_p4.c_f = 1.0175e-15; lc_p4.n_pub = 1; lc_p5.c_f = 1.0175e-15; lc_p5.n_pub = 1; lc_p6.c_f = 1.0175e-15; lc_p6.n_pub = 1; lc_p7.c_f = 1.0175e-15; lc_p7.n_pub = 1; lc_fix.c_f = 2.035e-15; lc_fix.n_fix = 1; end   // 10.18 fF
+      4: begin lc_fix.c_f = 3.053e-14; lc_fix.n_fix = 1; end   // 30.53 fF
+      5: begin lc_p0.c_f = 2.4424e-14; lc_p0.n_pub = 1; lc_fix.c_f = 6.106e-15; lc_fix.n_fix = 1; end   // 30.53 fF
+      6: begin lc_p0.c_f = 8.14133333e-15; lc_p0.n_pub = 1; lc_p1.c_f = 8.14133333e-15; lc_p1.n_pub = 1; lc_p2.c_f = 8.14133333e-15; lc_p2.n_pub = 1; lc_fix.c_f = 6.106e-15; lc_fix.n_fix = 1; end   // 30.53 fF
+      7: begin lc_p0.c_f = 3.053e-15; lc_p0.n_pub = 1; lc_p1.c_f = 3.053e-15; lc_p1.n_pub = 1; lc_p2.c_f = 3.053e-15; lc_p2.n_pub = 1; lc_p3.c_f = 3.053e-15; lc_p3.n_pub = 1; lc_p4.c_f = 3.053e-15; lc_p4.n_pub = 1; lc_p5.c_f = 3.053e-15; lc_p5.n_pub = 1; lc_p6.c_f = 3.053e-15; lc_p6.n_pub = 1; lc_p7.c_f = 3.053e-15; lc_p7.n_pub = 1; lc_fix.c_f = 6.106e-15; lc_fix.n_fix = 1; end   // 30.53 fF
+      8: begin lc_fix.c_f = 6.1065e-14; lc_fix.n_fix = 1; end   // 61.07 fF
+      9: begin lc_p0.c_f = 4.8852e-14; lc_p0.n_pub = 1; lc_fix.c_f = 1.2213e-14; lc_fix.n_fix = 1; end   // 61.07 fF
+      10: begin lc_p0.c_f = 1.6284e-14; lc_p0.n_pub = 1; lc_p1.c_f = 1.6284e-14; lc_p1.n_pub = 1; lc_p2.c_f = 1.6284e-14; lc_p2.n_pub = 1; lc_fix.c_f = 1.2213e-14; lc_fix.n_fix = 1; end   // 61.07 fF
+      11: begin lc_p0.c_f = 6.1065e-15; lc_p0.n_pub = 1; lc_p1.c_f = 6.1065e-15; lc_p1.n_pub = 1; lc_p2.c_f = 6.1065e-15; lc_p2.n_pub = 1; lc_p3.c_f = 6.1065e-15; lc_p3.n_pub = 1; lc_p4.c_f = 6.1065e-15; lc_p4.n_pub = 1; lc_p5.c_f = 6.1065e-15; lc_p5.n_pub = 1; lc_p6.c_f = 6.1065e-15; lc_p6.n_pub = 1; lc_p7.c_f = 6.1065e-15; lc_p7.n_pub = 1; lc_fix.c_f = 1.2213e-14; lc_fix.n_fix = 1; end   // 61.07 fF
+      12: begin lc_fix.c_f = 1.2211e-13; lc_fix.n_fix = 1; end   // 122.1 fF
+      13: begin lc_p0.c_f = 9.7688e-14; lc_p0.n_pub = 1; lc_fix.c_f = 2.4422e-14; lc_fix.n_fix = 1; end   // 122.1 fF
+      14: begin lc_p0.c_f = 3.25626667e-14; lc_p0.n_pub = 1; lc_p1.c_f = 3.25626667e-14; lc_p1.n_pub = 1; lc_p2.c_f = 3.25626667e-14; lc_p2.n_pub = 1; lc_fix.c_f = 2.4422e-14; lc_fix.n_fix = 1; end   // 122.1 fF
+      15: begin lc_p0.c_f = 1.2211e-14; lc_p0.n_pub = 1; lc_p1.c_f = 1.2211e-14; lc_p1.n_pub = 1; lc_p2.c_f = 1.2211e-14; lc_p2.n_pub = 1; lc_p3.c_f = 1.2211e-14; lc_p3.n_pub = 1; lc_p4.c_f = 1.2211e-14; lc_p4.n_pub = 1; lc_p5.c_f = 1.2211e-14; lc_p5.n_pub = 1; lc_p6.c_f = 1.2211e-14; lc_p6.n_pub = 1; lc_p7.c_f = 1.2211e-14; lc_p7.n_pub = 1; lc_fix.c_f = 2.4422e-14; lc_fix.n_fix = 1; end   // 122.1 fF
+      16: begin lc_fix.c_f = 2.442e-13; lc_fix.n_fix = 1; end   // 244.2 fF
+      17: begin lc_p0.c_f = 1.9536e-13; lc_p0.n_pub = 1; lc_fix.c_f = 4.884e-14; lc_fix.n_fix = 1; end   // 244.2 fF
+      18: begin lc_p0.c_f = 6.512e-14; lc_p0.n_pub = 1; lc_p1.c_f = 6.512e-14; lc_p1.n_pub = 1; lc_p2.c_f = 6.512e-14; lc_p2.n_pub = 1; lc_fix.c_f = 4.884e-14; lc_fix.n_fix = 1; end   // 244.2 fF
+      19: begin lc_p0.c_f = 2.442e-14; lc_p0.n_pub = 1; lc_p1.c_f = 2.442e-14; lc_p1.n_pub = 1; lc_p2.c_f = 2.442e-14; lc_p2.n_pub = 1; lc_p3.c_f = 2.442e-14; lc_p3.n_pub = 1; lc_p4.c_f = 2.442e-14; lc_p4.n_pub = 1; lc_p5.c_f = 2.442e-14; lc_p5.n_pub = 1; lc_p6.c_f = 2.442e-14; lc_p6.n_pub = 1; lc_p7.c_f = 2.442e-14; lc_p7.n_pub = 1; lc_fix.c_f = 4.884e-14; lc_fix.n_fix = 1; end   // 244.2 fF
       default: ;
     endcase
   end

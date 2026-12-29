@@ -8,7 +8,7 @@ generated model. Each side gets one CPU core: ngspice is limited to
 
                                    ------- SPICE (ngspice) --------  -------- model (xezim) ---------
   what                             setup      sim        total       compile    sim        total       simulated time    model is (sim only)
-  phase interpolator, all 9 codes  0.0471 s   5.46 s     5.51 s      0.00548 s  0.00212 s  0.00756 s   216 ns / 56.23 ns  2.57e+03x faster
+  phase interpolator, all 9 codes  0.0703 s   5.39 s     5.45 s      0.00949 s  0.003 s    0.0133 s    216 ns / 56.23 ns  1.8e+03x faster
 
   The ratio is SIMULATION time only (SPICE sim over model sim). Setup is
   excluded from it and shown in its own columns: SPICE setup is the same
@@ -18,9 +18,10 @@ generated model. Each side gets one CPU core: ngspice is limited to
   total - setup, per run; each column is the median over the runs.
 
 Notes:
-  - phase interpolator, all 9 codes: over 3 runs, SPICE took 5.5 s to 5.52 s (setup 0.0468 s to 0.0486 s, sim 5.45 s to 5.48 s) and the model 0.00742 s to 0.00972 s (compile 0.0053 s to 0.00659 s, sim 0.00208 s to 0.00312 s); the table shows the median of each. Ratio of the totals, SPICE over model: 729.
+  - phase interpolator, all 9 codes: over 3 runs, SPICE took 5.45 s to 5.46 s (setup 0.0614 s to 0.0712 s, sim 5.37 s to 5.39 s) and the model 0.0106 s to 0.0134 s (compile 0.00755 s to 0.0106 s, sim 0.00272 s to 0.0039 s); the table shows the median of each. Ratio of the totals, SPICE over model: 410.
+  - phase interpolator, all 9 codes: instructions retired (/usr/bin/time -l), median: SPICE setup 630 M, sim 114 G; model compile 46.7 M, sim 33 M; simulation ratio, SPICE over model, 3.45e+03x.
   - phase interpolator, all 9 codes: records, last run: ngspice 434610 data rows (setup run 531); model wrote phase_model.txt 9 lines (setup run: phase_model.txt 0 lines).
-  - phase interpolator, all 9 codes: xezim's own --profile split, from one extra untimed run (profiling adds overhead, so this is a cross-check of the setup run, not a time in the table): compilation 2.0 ms, simulation 3.4 ms, total 5.4 ms.
+  - phase interpolator, all 9 codes: xezim's own --profile split, from one extra untimed run (profiling adds overhead, so this is a cross-check of the setup run, not a time in the table): compilation 3.5 ms, simulation 3.8 ms, total 7.3 ms.
   - phase interpolator, all 9 codes: SPICE is 9 runs, one per code, timed together; the model is one run that steps through the same codes. Both measure the same delays, but the model's bench settles each code in less simulated time, so this is a ratio per JOB, not per simulated nanosecond.
 
 Commands (each run from a scratch copy, $SCRATCH; the setup
@@ -45,9 +46,9 @@ a recorded stimulus changes only the input (and stop time) of
 both, as its note says.
 
 ngspice threads: 1, set in a .spiceinit beside each deck.
-Most cores used in any run (CPU time over wall time): SPICE 1.00, model 0.87.
-Measured 2026-12-25T18:11Z on Apple M4 Max (16 hardware threads).
-Run directory ~/s2r_runs/demo3_pi (finished 2026-12-25T18:04Z).
-Simulators: ngspice-46; xezim built as c09ec79d (its checkout is at unknown).
+Most cores used in any run (CPU time over wall time): SPICE 1.00, model 0.84.
+Measured 2026-12-29T16:57Z on Apple M4 Max (16 hardware threads).
+Run directory ~/s2r_x86/home/s2r_runs/demo3_pi (finished 2026-12-29T15:58Z).
+Simulators: ngspice-46; xezim built as 56caba9b (its checkout is at 56caba9b).
 The model raced is the one in that run directory; STAMP says
 which spice2rnm revision made the run.

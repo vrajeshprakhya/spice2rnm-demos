@@ -30,7 +30,7 @@ package ro_vco_points_pkg;
   // Tolerances, per (check, result). The rule each comes from:
   //   rate: 0.5% to 7.9% of each point's ngspice frequency: the larger of 0.5% and 1.5 x the card's claimed error in the point's table interval; 50 cycles counted with hysteresis 0.99/2.31; outside the table the golden is ngspice at the level clamped to the table end, ngspice at the level itself is reported; table entries concentrated across the declared band 1.65..2.05 V, DECLARED by the specification -- NOT measured: no golden run against the transistors was available, so nothing has shown the loop staying inside it
   //   off_grid: off-grid pre-delay 0%, 30%, 70% of 32.78 ps; tol 0.5% of rate
-  //   step_sens: 10x publish-interval invariance (SUB = 160 vs 16, both sampled in the same run): |out(alt) - out(nom)| <= 3824.6 Hz
+  //   step_sens: 3825 = max of: 1e-5 of the 3.825e+08 Hz golden magnitude (3825); floor 1; |out(alt) - out(nom)| in Hz, SUB = 160 vs 16, 10x the sub-steps, both sampled in the same run
   function automatic string chk_name(input int c);
     case (c)
       0: return "rate";
@@ -43,7 +43,7 @@ package ro_vco_points_pkg;
     case (c)
       0: return "0.5% to 7.9% of each point's ngspice frequency: the larger of 0.5% and 1.5 x the card's claimed error in the point's table interval; 50 cycles counted with hysteresis 0.99/2.31; outside the table the golden is ngspice at the level clamped to the table end, ngspice at the level itself is reported; table entries concentrated across the declared band 1.65..2.05 V, DECLARED by the specification -- NOT measured: no golden run against the transistors was available, so nothing has shown the loop staying inside it";
       1: return "off-grid pre-delay 0%, 30%, 70% of 32.78 ps; tol 0.5% of rate";
-      2: return "10x publish-interval invariance (SUB = 160 vs 16, both sampled in the same run): |out(alt) - out(nom)| <= 3824.6 Hz";
+      2: return "3825 = max of: 1e-5 of the 3.825e+08 Hz golden magnitude (3825); floor 1; |out(alt) - out(nom)| in Hz, SUB = 160 vs 16, 10x the sub-steps, both sampled in the same run";
       default: return "";
     endcase
   endfunction
@@ -57,9 +57,9 @@ package ro_vco_points_pkg;
   endfunction
   function automatic real chk_tol(input int j);
     case (j)
-      0: return 4021824.17;
-      4: return 1912300.36;
-      8: return 3824.60073;
+      0: return 4021824.14;
+      4: return 1912300.24;
+      8: return 3824.60049;
       default: return 0.0;
     endcase
   endfunction
@@ -347,55 +347,55 @@ package ro_vco_points_pkg;
   function automatic real seg_t(input int g);
     case (g)
       1: return 1.65e-07;
-      2: return 9.93638744541e-08;
+      2: return 9.93638715961e-08;
       4: return 1.65e-07;
-      5: return 1.09381952549e-07;
+      5: return 1.09381959642e-07;
       7: return 1.65e-07;
-      8: return 1.23006937013e-07;
+      8: return 1.23006950793e-07;
       10: return 1.65e-07;
-      11: return 1.44641243742e-07;
+      11: return 1.44641244326e-07;
       13: return 1.65e-07;
-      14: return 1.67006398692e-07;
+      14: return 1.6700640865e-07;
       16: return 1.65e-07;
-      17: return 1.82448898176e-07;
+      17: return 1.82448910095e-07;
       19: return 1.65e-07;
-      20: return 1.99809158451e-07;
+      20: return 1.99809158508e-07;
       22: return 1.65e-07;
-      23: return 2.10314942166e-07;
+      23: return 2.10314941933e-07;
       25: return 1.65e-07;
-      26: return 2.23110296695e-07;
+      26: return 2.23110297483e-07;
       28: return 1.65e-07;
-      29: return 2.63266628991e-07;
+      29: return 2.63266582336e-07;
       31: return 1.65e-07;
-      32: return 3.88682953028e-07;
-      34: return 1.89764173696e-07;
-      35: return 7.25847964387e-07;
-      37: return 3.43136741497e-07;
-      38: return 1.31249803623e-06;
-      40: return 6.76264480931e-07;
-      41: return 2.58671163956e-06;
+      32: return 3.88682846448e-07;
+      34: return 1.89764260028e-07;
+      35: return 7.25848294608e-07;
+      37: return 3.43137019441e-07;
+      38: return 1.31249909936e-06;
+      40: return 6.76265179819e-07;
+      41: return 2.58671431281e-06;
       43: return 1.65e-07;
-      44: return 9.50933309607e-08;
-      46: return 1.19476924544e-06;
-      47: return 4.5699923638e-06;
-      48: return 6.55699793875e-11;
+      44: return 9.50933309699e-08;
+      46: return 1.19477383207e-06;
+      47: return 4.57000990767e-06;
+      48: return 6.55699835375e-11;
       50: return 1.65e-07;
-      51: return 1.99809158451e-07;
-      52: return 7.54054762956e-11;
+      51: return 1.99809158508e-07;
+      52: return 7.54054810681e-11;
       54: return 1.65e-07;
-      55: return 1.99809158451e-07;
-      56: return 8.85194721731e-11;
+      55: return 1.99809158508e-07;
+      56: return 8.85194777756e-11;
       58: return 1.65e-07;
-      59: return 1.99809158451e-07;
-      60: return 6.55699793875e-11;
+      59: return 1.99809158508e-07;
+      60: return 6.55699835375e-11;
       62: return 1.65e-07;
-      63: return 1.99809158451e-07;
-      64: return 7.54054762956e-11;
+      63: return 1.99809158508e-07;
+      64: return 7.54054810681e-11;
       66: return 1.65e-07;
-      67: return 1.99809158451e-07;
-      68: return 8.85194721731e-11;
+      67: return 1.99809158508e-07;
+      68: return 8.85194777756e-11;
       70: return 1.65e-07;
-      71: return 1.99809158451e-07;
+      71: return 1.99809158508e-07;
       default: return 0.0;
     endcase
   endfunction
@@ -616,25 +616,25 @@ package ro_vco_points_pkg;
   // ngspice goldens, per (point, result)
   function automatic real pt_gold(input int j);
     case (j)
-      0: return 769775515.152;
-      4: return 699960470.325;
-      8: return 623799738.819;
-      12: return 530925305.343;
-      16: return 457855941.966;
-      20: return 418962647.721;
-      24: return 382460072.714;
-      28: return 363414009.64;
-      32: return 342483402.11;
-      36: return 290590703.314;
-      40: return 198597372.922;
-      44: return 104926293.735;
-      48: return 58212265.6423;
-      52: return 28057847.4911;
-      56: return 804364834.573;
-      60: return 16729860.7528;
-      64: return 382460072.714;
-      68: return 382460072.714;
-      72: return 382460072.714;
+      0: return 769775923.668;
+      4: return 699960456.374;
+      8: return 623799738.952;
+      12: return 530925398.554;
+      16: return 457855941.858;
+      20: return 418962650.392;
+      24: return 382460048.618;
+      28: return 363414008.229;
+      32: return 342483423.717;
+      36: return 290590575.375;
+      40: return 198597355.622;
+      44: return 104926198.046;
+      48: return 58209349.0819;
+      52: return 28060621.7403;
+      56: return 804364827.831;
+      60: return 16727326.8605;
+      64: return 382460048.618;
+      68: return 382460048.618;
+      72: return 382460048.618;
       76: return 0.0;
       80: return 0.0;
       84: return 0.0;
@@ -651,7 +651,7 @@ package ro_vco_points_pkg;
   endfunction
   function automatic real pt_report(input int j);
     case (j)
-      56: return 819229760.736;
+      56: return 819229760.893;
       default: return 0.0;
     endcase
   endfunction
@@ -674,28 +674,28 @@ package ro_vco_points_pkg;
   // check's; negative = the check's
   function automatic real pt_tol(input int j);
     case (j)
-      0: return 3848877.57576;
-      4: return 3499802.35162;
-      8: return 3322036.11797;
-      12: return 3564357.06548;
-      16: return 2289279.70983;
-      20: return 2094813.23861;
-      24: return 1912300.36357;
-      28: return 1817070.0482;
-      32: return 1712417.01055;
-      36: return 1452953.51657;
-      40: return 3204482.94764;
-      44: return 524631.468676;
-      48: return 291061.328211;
-      52: return 2215329.90575;
-      56: return 4021824.17286;
-      60: return 1320919.6057;
-      64: return 1912300.36357;
-      68: return 1912300.36357;
-      72: return 1912300.36357;
-      76: return 3824.60072714;
-      80: return 3824.60072714;
-      84: return 3824.60072714;
+      0: return 3848879.61834;
+      4: return 3499802.28187;
+      8: return 3321969.69023;
+      12: return 3564132.84791;
+      16: return 2289279.70929;
+      20: return 2094813.25196;
+      24: return 1912300.24309;
+      28: return 1817070.04114;
+      32: return 1712417.11859;
+      36: return 1452952.87688;
+      40: return 3204334.39428;
+      44: return 524630.990229;
+      48: return 291046.745409;
+      52: return 2215544.55653;
+      56: return 4021824.13916;
+      60: return 1320716.92189;
+      64: return 1912300.24309;
+      68: return 1912300.24309;
+      72: return 1912300.24309;
+      76: return 3824.60048618;
+      80: return 3824.60048618;
+      84: return 3824.60048618;
       default: return -1.0;
     endcase
   endfunction

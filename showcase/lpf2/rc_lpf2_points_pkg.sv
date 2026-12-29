@@ -28,10 +28,10 @@ package rc_lpf2_points_pkg;
 
   // --- checks -------------------------------------------------------
   // Tolerances, per (check, result). The rule each comes from:
-  //   dc: max of: 0.2% of the 1.795 golden span; floor 0.0001
-  //   ac: gain: max of: 0.25; 4 x the model's ac_rms_db; phase: max of: 4; drive 0.0036 about 0.9, the golden is ngspice .ac at that bias times the drive staircase's own fundamental
-  //   off_grid: max of: 0.2% of the 1.078e-09 golden span; floor 0.0001; edges shifted by 0%, 30%, 70% of 303.7 ps
-  //   step_sens: 10x publish-interval invariance (DT = 5e-09 vs 5e-10, both sampled in the same run): |out(alt) - out(nom)| <= 8.99775e-05 V
+  //   dc: 0.003591 = max of: 0.2% of the 1.795 golden span; floor 0.0001; 3 x the model's settled_fit_rms, at most 5% of span
+  //   ac: gain: 0.25 = max of: 0.25; 4 x the model's ac_rms_db; phase: 4 = max of: 4; drive 0.0036 about 0.9, the golden is ngspice .ac at that bias times the drive staircase's own fundamental
+  //   off_grid: 0.008998 = max of: 0.2% of the 1.078e-09 golden span; floor 0.0001; 3 x the model's settled_fit_rms, at most 5% of span; floor 0.5% of the 1.8 drive-sense swing (0.008998); edges shifted by 0%, 30%, 70% of 303.7 ps
+  //   step_sens: 8.998e-05 = max of: 1e-5 of the 1.566 V golden magnitude (1.566e-05); floor 1e-06; 1% of off_grid's 0.008998 (8.998e-05); |out(alt) - out(nom)| in V, DT = 5e-09 vs 5e-10, the publish interval 10x coarser, both sampled in the same run
   function automatic string chk_name(input int c);
     case (c)
       0: return "dc";
@@ -43,10 +43,10 @@ package rc_lpf2_points_pkg;
   endfunction
   function automatic string chk_tol_note(input int c);
     case (c)
-      0: return "max of: 0.2% of the 1.795 golden span; floor 0.0001";
-      1: return "gain: max of: 0.25; 4 x the model's ac_rms_db; phase: max of: 4; drive 0.0036 about 0.9, the golden is ngspice .ac at that bias times the drive staircase's own fundamental";
-      2: return "max of: 0.2% of the 1.078e-09 golden span; floor 0.0001; edges shifted by 0%, 30%, 70% of 303.7 ps";
-      3: return "10x publish-interval invariance (DT = 5e-09 vs 5e-10, both sampled in the same run): |out(alt) - out(nom)| <= 8.99775e-05 V";
+      0: return "0.003591 = max of: 0.2% of the 1.795 golden span; floor 0.0001; 3 x the model's settled_fit_rms, at most 5% of span";
+      1: return "gain: 0.25 = max of: 0.25; 4 x the model's ac_rms_db; phase: 4 = max of: 4; drive 0.0036 about 0.9, the golden is ngspice .ac at that bias times the drive staircase's own fundamental";
+      2: return "0.008998 = max of: 0.2% of the 1.078e-09 golden span; floor 0.0001; 3 x the model's settled_fit_rms, at most 5% of span; floor 0.5% of the 1.8 drive-sense swing (0.008998); edges shifted by 0%, 30%, 70% of 303.7 ps";
+      3: return "8.998e-05 = max of: 1e-5 of the 1.566 V golden magnitude (1.566e-05); floor 1e-06; 1% of off_grid's 0.008998 (8.998e-05); |out(alt) - out(nom)| in V, DT = 5e-09 vs 5e-10, the publish interval 10x coarser, both sampled in the same run";
       default: return "";
     endcase
   endfunction

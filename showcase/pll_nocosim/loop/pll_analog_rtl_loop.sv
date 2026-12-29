@@ -61,10 +61,10 @@ module pll_analog_rtl_loop;
   // declares: characterization measured each switched block at its
   // rails, so that is the level between the two states it knows.
   localparam real VTH       = 1.65;
-  localparam real REF_HZ    = 10001401.476310011;
-  localparam real TARGET_HZ = 10001401.476310011;
-  localparam real SETTLE_S  = 1.99971974401521e-05;
-  localparam real WINDOW_S  = 4.999299360038025e-06;
+  localparam real REF_HZ    = 10001401.46550331;
+  localparam real TARGET_HZ = 10001401.46550331;
+  localparam real SETTLE_S  = 1.9997197461759446e-05;
+  localparam real WINDOW_S  = 4.9992993654398615e-06;
   localparam real TOL_FRAC  = 0.02;
 
   //------------------------------------------------------------------
@@ -128,7 +128,7 @@ module pll_analog_rtl_loop;
   //
   // The rate is taken from the FIRST and LAST edge inside the
   // window, not from the count alone. Counting clk_out at 1.00014e+07 Hz over
-  // 4.9993e-06 s gives about 49 edges, and +/-1 edge on that is 2.000% --
+  // 4.9993e-06 s gives about 50 edges, and +/-1 edge on that is 2.000% --
   // the same size as the tolerance it would be judged against.
   //------------------------------------------------------------------
   int unsigned __edges;
@@ -176,13 +176,13 @@ module pll_analog_rtl_loop;
   real  __hz, __err;
   logic __locked, __finite = 1'b1;
   initial begin
-    #(19997197440);
+    #(19997197462);
     __at_aout = aout_v;
     __at_dra = dra_v;
     __at_vout = vout_v;
     __edges    = 0;
     __counting = 1'b1;
-    #(4999299360);
+    #(4999299365);
     __counting = 1'b0;
 
     $display("[rtl-loop] %s: %0.6g s of settling, then a %0.6g s window", "pll_analog_rtl_loop", SETTLE_S, WINDOW_S);

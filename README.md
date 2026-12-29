@@ -120,8 +120,8 @@ One switch decides, and one helper (`harness/s2r_cmd.sh`) applies it
 everywhere:
 
 ```sh
-tar xzf spice2rnm-0.2.0-linux-x86_64.tar.gz
-export SPICE2RNM_BIN=$PWD/spice2rnm-0.2.0-linux-x86_64/bin/spice2rnm
+tar xzf spice2rnm-0.3.0-linux-x86_64.tar.gz
+export SPICE2RNM_BIN=$PWD/spice2rnm-0.3.0-linux-x86_64/bin/spice2rnm
 NGSPICE=/path/to/ngspice XEZIM=/path/to/xezim ./demo_1_lpf.sh
 # or, the same switch as a flag:
 ./run_all.sh --bin "$SPICE2RNM_BIN"
@@ -139,6 +139,13 @@ In binary mode:
   same, and `manifest.json` records `spice2rnm_run` (binary + version)
   and the revision the binary names; `STAMP` records the `--version` line
   instead of a git revision.
+- **A run from another spice2rnm is not curated.** `run_all.sh` does not
+  make the udn PLL (`./demo_4a_pll_cosim.sh --nets udn`) or
+  `pll_nocosim` (`./demo_4b_pll_nocosim.sh`), so `refresh.sh` would
+  otherwise publish whatever run of theirs is lying around. It compares
+  each case's `manifest.json` `spice2rnm_run.version` with the binary's
+  `--version` line and stops, naming the case, before copying anything;
+  `S2R_ALLOW_STALE=1` overrides.
 - **The simulators** are the customer's own: `NGSPICE`/`XEZIM` as for
   source mode. They are also exported as `SPICE2RNM_NGSPICE` and
   `SPICE2RNM_XEZIM` for the steps that pass no `--xezim-bin`.
@@ -152,10 +159,11 @@ In binary mode:
   `lib/ams_bridge.so`, when it defines every DPI-C function
   `rtl/pll/tb_pll.sv` imports, and otherwise fall back to
   `$COSIM/ams_bridge.so` (ams-cosim's `build.sh`), saying which and why;
-  `BRIDGE=...` always wins. The 0.2.0 bundle's bridge has no
-  `ams_write_raw`, so with it the golden co-simulation stops on
-  "DPI import 'ams_write_raw__dpi' has no implementation"; build
-  ams-cosim's bridge against the same shared libngspice. Either needs a
+  `BRIDGE=...` always wins. 0.3.0's bridge defines all of them. The
+  0.2.0 bundle's bridge has no `ams_write_raw`, so with it the golden
+  co-simulation stops on "DPI import 'ams_write_raw__dpi' has no
+  implementation"; build ams-cosim's bridge against the same shared
+  libngspice. Either needs a
   shared libngspice (`NGLIB`, ngspice built with `--with-ngshared`).
 - **Harness steps that import spice2rnm's internals** cannot be served by
   a binary: demo 7's bus maker and race (`harness/make_bus.py`,

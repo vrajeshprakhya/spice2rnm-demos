@@ -14,7 +14,7 @@ pll_nocosim_loop.html
 
 pll_nocosim_inv1.html  (and pll_nocosim_inv1.fst, pll_nocosim_inv1.gtkw for GTKWave)
   An inverter, circuit (ngspice) against model (xezim).
-  rms error 5.75% of the circuit's swing (pass mark 15%), worst single point 97.8%: PASS
+  rms error 5.65% of the circuit's swing (pass mark 15%), worst single point 97.2%: PASS
 
 pll_nocosim_inv2.html  (and pll_nocosim_inv2.fst, pll_nocosim_inv2.gtkw for GTKWave)
   An inverter, circuit (ngspice) against model (xezim).

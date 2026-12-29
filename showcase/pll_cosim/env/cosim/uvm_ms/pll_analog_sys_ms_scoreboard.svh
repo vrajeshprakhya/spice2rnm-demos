@@ -150,8 +150,8 @@ class pll_analog_sys_scoreboard extends uvm_scoreboard;
 
   function real golden_span(string node);
     case (node)
-      "aout": return 3.3660461;
-      "vout": return 0.0114222693;
+      "aout": return 3.36225336;
+      "vout": return 0.0112568238;
       "vpdn": return 3.3;
       "vpupb": return 3.3;
       default: return 1.0;
@@ -241,26 +241,26 @@ class pll_analog_sys_scoreboard extends uvm_scoreboard;
   function void build_phase(uvm_phase phase);
     inst = this;
     // ---- GOLDEN: reduced from the ngspice run of this same testbench ----
-    g_node[ 0] = "aout"; g_win[ 0] = 0; g_mean[ 0] = 1.73892904; g_rises[ 0] = 231;
-    g_node[ 1] = "aout"; g_win[ 1] = 1; g_mean[ 1] = 1.73495337; g_rises[ 1] = 231;
-    g_node[ 2] = "aout"; g_win[ 2] = 2; g_mean[ 2] = 1.73649661; g_rises[ 2] = 232;
-    g_node[ 3] = "aout"; g_win[ 3] = 3; g_mean[ 3] = 1.73626136; g_rises[ 3] = 233;
-    g_node[ 4] = "aout"; g_win[ 4] = 4; g_mean[ 4] = 1.73951841; g_rises[ 4] = 232;
-    g_node[ 5] = "vout"; g_win[ 5] = 0; g_mean[ 5] = 1.85594925; g_rises[ 5] = 0;
-    g_node[ 6] = "vout"; g_win[ 6] = 1; g_mean[ 6] = 1.85658036; g_rises[ 6] = 0;
-    g_node[ 7] = "vout"; g_win[ 7] = 2; g_mean[ 7] = 1.8498586; g_rises[ 7] = 0;
-    g_node[ 8] = "vout"; g_win[ 8] = 3; g_mean[ 8] = 1.84515809; g_rises[ 8] = 0;
-    g_node[ 9] = "vout"; g_win[ 9] = 4; g_mean[ 9] = 1.8476243; g_rises[ 9] = 0;
+    g_node[ 0] = "aout"; g_win[ 0] = 0; g_mean[ 0] = 1.73854319; g_rises[ 0] = 231;
+    g_node[ 1] = "aout"; g_win[ 1] = 1; g_mean[ 1] = 1.73490606; g_rises[ 1] = 231;
+    g_node[ 2] = "aout"; g_win[ 2] = 2; g_mean[ 2] = 1.73779672; g_rises[ 2] = 232;
+    g_node[ 3] = "aout"; g_win[ 3] = 3; g_mean[ 3] = 1.73745; g_rises[ 3] = 233;
+    g_node[ 4] = "aout"; g_win[ 4] = 4; g_mean[ 4] = 1.73787316; g_rises[ 4] = 232;
+    g_node[ 5] = "vout"; g_win[ 5] = 0; g_mean[ 5] = 1.85589879; g_rises[ 5] = 0;
+    g_node[ 6] = "vout"; g_win[ 6] = 1; g_mean[ 6] = 1.85620744; g_rises[ 6] = 0;
+    g_node[ 7] = "vout"; g_win[ 7] = 2; g_mean[ 7] = 1.84948904; g_rises[ 7] = 0;
+    g_node[ 8] = "vout"; g_win[ 8] = 3; g_mean[ 8] = 1.84495062; g_rises[ 8] = 0;
+    g_node[ 9] = "vout"; g_win[ 9] = 4; g_mean[ 9] = 1.84845487; g_rises[ 9] = 0;
     g_node[10] = "vpdn"; g_win[10] = 0; g_mean[10] = 0.0102422623; g_rises[10] = 6;
-    g_node[11] = "vpdn"; g_win[11] = 1; g_mean[11] = 0.0449560269; g_rises[11] = 6;
-    g_node[12] = "vpdn"; g_win[12] = 2; g_mean[12] = 0.0813760993; g_rises[12] = 5;
-    g_node[13] = "vpdn"; g_win[13] = 3; g_mean[13] = 0.0460941542; g_rises[13] = 6;
+    g_node[11] = "vpdn"; g_win[11] = 1; g_mean[11] = 0.0472322814; g_rises[11] = 6;
+    g_node[12] = "vpdn"; g_win[12] = 2; g_mean[12] = 0.0808070357; g_rises[12] = 5;
+    g_node[13] = "vpdn"; g_win[13] = 3; g_mean[13] = 0.0438178996; g_rises[13] = 6;
     g_node[14] = "vpdn"; g_win[14] = 4; g_mean[14] = 0.010244912; g_rises[14] = 6;
-    g_node[15] = "vpupb"; g_win[15] = 0; g_mean[15] = 3.19757738; g_rises[15] = 6;
-    g_node[16] = "vpupb"; g_win[16] = 1; g_mean[16] = 3.28634247; g_rises[16] = 6;
+    g_node[15] = "vpupb"; g_win[15] = 0; g_mean[15] = 3.20042245; g_rises[15] = 6;
+    g_node[16] = "vpupb"; g_win[16] = 1; g_mean[16] = 3.2874806; g_rises[16] = 6;
     g_node[17] = "vpupb"; g_win[17] = 2; g_mean[17] = 3.29146405; g_rises[17] = 5;
-    g_node[18] = "vpupb"; g_win[18] = 3; g_mean[18] = 3.28975685; g_rises[18] = 6;
-    g_node[19] = "vpupb"; g_win[19] = 4; g_mean[19] = 3.26641945; g_rises[19] = 6;
+    g_node[18] = "vpupb"; g_win[18] = 3; g_mean[18] = 3.28804966; g_rises[18] = 6;
+    g_node[19] = "vpupb"; g_win[19] = 4; g_mean[19] = 3.24991376; g_rises[19] = 6;
     inv_kind[ 0] = "constant_rate"; inv_node[ 0] = "aout"; inv_value[ 0] = 400581619; inv_tol[ 0] = 8011632.38; inv_units[ 0] = "Hz"; inv_tset[ 0] = -1; inv_sbnd[ 0] = 0;
   endfunction
 
@@ -284,8 +284,8 @@ class pll_analog_sys_scoreboard extends uvm_scoreboard;
 
   function real scale_of(string node);
     case (node)
-      "aout": return 3.3660461;
-      "vout": return 0.0371316072;
+      "aout": return 3.36225336;
+      "vout": return 0.0371241488;
       "vpdn": return 3.3;
       "vpupb": return 3.3;
       default: return 1.0;
@@ -297,7 +297,7 @@ class pll_analog_sys_scoreboard extends uvm_scoreboard;
   function real mid_of(string node);
     case (node)
       "aout": return 1.65;
-      "vout": return 1.85086923;
+      "vout": return 1.85057903;
       "vpdn": return 1.65;
       "vpupb": return 1.65;
       default: return 0.0;

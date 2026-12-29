@@ -1,11 +1,11 @@
-# command : ~/xezim_combo4/xezim ~/s2r_runs/demo4b_pll/s2r_nets_pkg.sv ~/s2r_runs/demo4b_pll/inv2/inv2.sv ~/s2r_runs/demo4b_pll/inv2/equivalence/tb_equiv.sv
-# started : 2026-12-25T17:43:37.950813+00:00
-# finished: 2026-12-25T17:43:37.950822+00:00
+# command : /opt/tools/bin/xezim ~/s2r_runs/demo4b_pll/s2r_nets_pkg.sv ~/s2r_runs/demo4b_pll/inv2/inv2.sv ~/s2r_runs/demo4b_pll/inv2/equivalence/tb_equiv.sv
+# started : 2026-12-29T16:37:43.517854+00:00
+# finished: 2026-12-29T16:37:43.517866+00:00
 # exit    : 0
 
 --- stdout ---
 === xezim 0.11.8 ===
-git c09ec79d (2026-12-25T08:56:38-08:00)
+git 56caba9b0 (2026-12-25T15:14:23-08:00)
 Simulation finished at time 15019686 ($finish called)
 
 --- stderr ---

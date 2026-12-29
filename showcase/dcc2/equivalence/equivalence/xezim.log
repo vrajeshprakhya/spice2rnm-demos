@@ -1,11 +1,11 @@
-# command : ~/xezim_combo4/xezim ~/s2r_runs/dcc2/dcc_rnm.sv ~/s2r_runs/dcc2/equivalence/tb_equiv.sv
-# started : 2026-12-25T18:04:01.529100+00:00
-# finished: 2026-12-25T18:04:01.529110+00:00
+# command : /opt/tools/bin/xezim ~/s2r_runs/dcc2/dcc_rnm.sv ~/s2r_runs/dcc2/equivalence/tb_equiv.sv
+# started : 2026-12-29T15:57:05.139775+00:00
+# finished: 2026-12-29T15:57:05.139805+00:00
 # exit    : 0
 
 --- stdout ---
 === xezim 0.11.8 ===
-git c09ec79d (2026-12-25T08:56:38-08:00)
+git 56caba9b0 (2026-12-25T15:14:23-08:00)
 ** Warning: tb.dut.edge_timing: input slew 1.6e-10 s is outside the characterized 2.127e-10..4.251e-09 s; delay and time constant are held at the nearest table end. Reported once.
    Time: 101660  Scope: tb.dut.edge_timing
 Simulation finished at time 7999860 ($finish called)
