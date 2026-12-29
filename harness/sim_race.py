@@ -413,8 +413,39 @@ class Portable:
 
 
 def portable_base(**more):
-    return Portable(xezim=XEZIM, ngspice=NGSPICE, bridge=BRIDGE, nglib=NGLIB,
-                    **more)
+    paths = dict(xezim=XEZIM, ngspice=NGSPICE, bridge=BRIDGE, nglib=NGLIB)
+    paths.update(more)
+    return Portable(**paths)
+
+
+def cosim_libs(rundir):
+    """The DPI bridge and shared libngspice for the whole-loop race.
+
+    BRIDGE / NGLIB, when set, win. Otherwise the ones the demo itself ran
+    with, read from the run's manifest.json (the spice2rnm command line,
+    --ams-bridge and --ngspice-lib), so the race runs the co-simulation the
+    demo ran: a demo given BRIDGE=... (the binary bundle's bridge, or one
+    built elsewhere) used to leave the race looking in $COSIM and the whole
+    PLL NOT TIMED. The $COSIM / $HOME defaults are the last resort. Returns
+    (bridge, nglib, where each came from)."""
+    found = {}
+    try:
+        argv = json.loads((rundir / "manifest.json").read_text()).get("argv", [])
+        for flag, key in (("--ams-bridge", "bridge"), ("--ngspice-lib", "nglib")):
+            if flag in argv[:-1]:
+                # The manifest writes paths under $HOME as ~ (it is published).
+                found[key] = Path(argv[argv.index(flag) + 1]).expanduser()
+    except (OSError, ValueError, AttributeError):
+        pass
+    out, why = {}, {}
+    for key, env, dflt in (("bridge", "BRIDGE", BRIDGE), ("nglib", "NGLIB", NGLIB)):
+        if os.environ.get(env):
+            out[key], why[key] = Path(os.environ[env]), "$%s" % env
+        elif key in found:
+            out[key], why[key] = found[key], "the run's manifest.json"
+        else:
+            out[key], why[key] = dflt, "default"
+    return out["bridge"], out["nglib"], why
 
 
 def model_stop_s(stdout, *texts):
@@ -1295,12 +1326,18 @@ def race_system(cfg, rundir, outdir):
     pkg = models[0].parent / "s2r_nets_pkg.sv"
     if pkg.is_file() and pkg not in models:
         models.insert(0, pkg)
-    need = [BRIDGE, NGLIB] + models
+    bridge, nglib, why = cosim_libs(rundir)
+    print("  co-simulation bridge %s (%s), libngspice %s (%s)"
+          % (portable_base()(str(bridge)), why["bridge"],
+             portable_base()(str(nglib)), why["nglib"]))
+    need = [bridge, nglib] + models
     for d in halves.values():
         need += [d / cfg["tb"], d / "boundary.log"]
     missing = [p for p in need if not p.exists()]
     if missing:
-        return not_timed(label, "missing " + ", ".join(map(str, missing)))
+        hint = ("; pass BRIDGE=... (and NGLIB=...) as given to the demo"
+                if bridge in missing or nglib in missing else "")
+        return not_timed(label, "missing " + ", ".join(map(str, missing)) + hint)
     for m in models:
         shown = outdir / m.name
         if not shown.is_file() or shown.read_bytes() != m.read_bytes():
@@ -1313,7 +1350,7 @@ def race_system(cfg, rundir, outdir):
         return not_timed(label, "could not find the deck and its RTL")
     rtl = [str(deckdir / f) for f in cfg["rtl"]]
     env = dict(os.environ)
-    env["LD_LIBRARY_PATH"] = "%s:%s" % (NGLIB, env.get("LD_LIBRARY_PATH", ""))
+    env["LD_LIBRARY_PATH"] = "%s:%s" % (nglib, env.get("LD_LIBRARY_PATH", ""))
     tb0 = setup_name(cfg["tb"])
     with tempfile.TemporaryDirectory(prefix="sim_race_") as tmp:
         jobs, saved = {}, {}
@@ -1327,7 +1364,7 @@ def race_system(cfg, rundir, outdir):
                 saved[h] = sum(1 for _ in fh)
             if h == "golden":
                 limit_threads(d)
-                head = [XEZIM, "--dpi-lib", str(BRIDGE)] + rtl
+                head = [XEZIM, "--dpi-lib", str(bridge)] + rtl
             else:
                 head = [XEZIM] + [str(p) for p in models] + rtl
             cmd = head + [str(d / cfg["tb"])]
@@ -1379,12 +1416,14 @@ def race_system(cfg, rundir, outdir):
             if problems:
                 break
         profile = None if problems else profile_model(jobs["model"])
-        port = portable_base(scratch=tmp, runs=rundir.parent)
+        port = portable_base(scratch=tmp, runs=rundir.parent, bridge=bridge,
+                             nglib=nglib)
         cmds = {h: {"cwd": port(str(j["cwd"])), "total": port(j["cmd"]),
                     "setup": port(j["setup_cmd"])}
                 for h, j in jobs.items()}
         commands = {"spice": [cmds["golden"]], "model": cmds["model"],
-                    "spice_env": port("LD_LIBRARY_PATH=%s:..." % NGLIB)}
+                    "spice_env": port("LD_LIBRARY_PATH=%s:..." % nglib),
+                    "cosim_libs_from": why}
     return result_row(label, 1, samples, sp_stop, commands, profile)
 
 
