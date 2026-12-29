@@ -15,12 +15,34 @@
 #
 #   ./run_all.sh            run all four
 #   ./run_all.sh demo_2     run just the ones matching
+#   ./run_all.sh --bin ~/spice2rnm-0.2.0-linux-x86_64/bin/spice2rnm [--no-llm]
+#                [--s2r-src DIR] [FILTER]
+#                           the same, through the compiled customer binary
+#                           (harness/s2r_cmd.sh; README "Running with the
+#                           customer binary"). --no-llm drops every Claude
+#                           option; --s2r-src names a source tree for the
+#                           harness steps that import spice2rnm.
 set -u
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$HERE" || exit 1
-FILTER="${1:-}"
+FILTER=""
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --bin)     export SPICE2RNM_BIN="${2:-}"; shift 2 ;;
+    --s2r-src) export S2R_SRC="${2:-}"; shift 2 ;;
+    --no-llm)  export S2R_NO_LLM=1; shift ;;
+    *)         FILTER="$1"; shift ;;
+  esac
+done
 LOGDIR="${TMPDIR:-/tmp}/spice2rnm_demos"
 mkdir -p "$LOGDIR"
+# Which spice2rnm, said once here and inherited by every demo (exported).
+export S2R_LOG_FILE="$LOGDIR/s2r_cmd.log"
+: > "$S2R_LOG_FILE"
+. "$HERE/harness/s2r_cmd.sh"
+s2r_init || exit 1
+echo "  spice2rnm: $S2R_IDENT"
+[ "${S2R_NO_LLM:-0}" = 1 ] && echo "  Claude: OFF (--no-llm)"
 
 DEMOS=(demo_1_lpf.sh demo_2_dcc.sh demo_3_pi.sh demo_4a_pll_cosim.sh
        demo_7_sparams_bus12.sh)
@@ -77,7 +99,7 @@ L="$LOGDIR/demo_1_lpf.out"
 if ran_this demo_1_lpf.sh && [ -f "$L" ]; then
   echo
   echo '  demo 1  LPF'
-  field "$L" chirp   'rms_error_norm=[0-9.]+|chirp[^:]*: +rms [0-9.]+'
+  field "$L" chirp   'rms_error_norm=[0-9.eE+-]+|chirp[^:]*: +rms [0-9.]+'
   field "$L" PRBS    'rms 0\.[0-9]+ normalized'
   field "$L" 'DC'    'dc checks=[0-9]+ failed=[0-9]+'
   field "$L" 'AC'    'ac checks=[0-9]+ failed=[0-9]+'
@@ -87,7 +109,7 @@ L="$LOGDIR/demo_2_dcc.out"
 if ran_this demo_2_dcc.sh && [ -f "$L" ]; then
   echo
   echo '  demo 2  DCC'
-  field "$L" transient 'rms_error_norm=[0-9.]+|transient +: +[0-9.]+ vs [0-9.]+ threshold +[A-Z]+'
+  field "$L" transient 'rms_error_norm=[0-9.eE+-]+|transient +: +[0-9.]+ vs [0-9.]+ threshold +[A-Z]+'
   field "$L" 'duty null' '50% duty null at vctrl = [0-9.]+ V'
   field "$L" 'DC'      'dc checks=[0-9]+ failed=[0-9]+'
   # No AC check: the duty section REPLACES it for this model, and the

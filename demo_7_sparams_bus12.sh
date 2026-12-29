@@ -33,9 +33,14 @@ OUT="$HOME/s2r_runs/bus12_sparams"
 # argv, net mode, each block's model form and why, verdicts, UVM-MS check
 # counts and coverage, wall time). Two runs then compare from files:
 #   python3 harness/manifest.py compare A/manifest.json B/manifest.json
+# HOW spice2rnm IS RUN: source checkout ($S2R, the default) or the
+# compiled customer binary ($SPICE2RNM_BIN). One helper for every demo;
+# it logs which spice2rnm, every command line, timings and skips.
+. "$HERE/harness/s2r_cmd.sh"
+s2r_init || exit 1
 DEMO_T0=$(date +%s)
 DEMO_COMMITS=(--demos-commit "$(git -C "$HERE" rev-parse HEAD 2>/dev/null)"
-              --spice2rnm-commit "$(git -C "$S2R" rev-parse HEAD 2>/dev/null)")
+              "${S2R_MANIFEST_ARGS[@]}")
 trap '[ -d "$OUT" ] && python3 "$HERE/harness/manifest.py" write --demo "$(basename "$0" .sh)" --out "$OUT" --wall $(( $(date +%s) - DEMO_T0 )) --s2r "$S2R" "${DEMO_COMMITS[@]}" || true' EXIT
 WIRES=6
 
@@ -51,7 +56,14 @@ beat(){ [ "${DEMO_PAUSE:-0}" = "1" ] && { printf '\n  [enter] '; read -r _; }; r
 
 # PREFLIGHT NAMES EVERY MISSING PIECE, not the first one.
 missing=0
-for f in "$NGSPICE" "$XEZIM" "$S2R" "$HARNESS/make_bus.py" \
+# The bus maker (act 1) and the race (act 5) import spice2rnm's n-port
+# code. In binary mode that comes from S2R_SRC; without one the demo
+# cannot make its input at all, so it stops here and says why.
+if ! s2r_need_src "demo 7 (harness/make_bus.py writes the Touchstone input; harness/race_w.py races it)"; then
+  echo; say "Nothing was run."
+  exit 1
+fi
+for f in "$NGSPICE" "$XEZIM" "$S2R_INTERNALS" "$HARNESS/make_bus.py" \
          "$HARNESS/race_w.py" "$HARNESS/nport_summary.py"; do
   [ -e "$f" ] || { echo "missing: $f"; missing=1; }
 done
@@ -64,9 +76,9 @@ if ! "$PYTHON" -c 'import numpy, scipy' >/dev/null 2>&1; then
 fi
 # The 12-port fit needs the staged energy fix: without it the fix can run
 # out of rounds and fail rule 3. Checked, not assumed.
-if [ -f "$S2R/spice2rnm/nport_fit.py" ] && \
-   ! grep -q 'stall_k' "$S2R/spice2rnm/nport_fit.py"; then
-  echo "missing: $S2R has no staged energy fix (needs spice2rnm master 3119eae or later, PR #101)"
+if [ -f "$S2R_INTERNALS/spice2rnm/nport_fit.py" ] && \
+   ! grep -q 'stall_k' "$S2R_INTERNALS/spice2rnm/nport_fit.py"; then
+  echo "missing: $S2R_INTERNALS has no staged energy fix (needs spice2rnm master 3119eae or later, PR #101)"
   missing=1
 fi
 if [ "$missing" != 0 ]; then
@@ -77,7 +89,7 @@ fi
 # stock macOS does not). Without it the fit simply runs to the end.
 TIMEOUT=""
 command -v timeout >/dev/null 2>&1 && TIMEOUT="timeout 3600"
-export PYTHONPATH="$S2R${PYTHONPATH:+:$PYTHONPATH}"
+export PYTHONPATH="$S2R_INTERNALS${PYTHONPATH:+:$PYTHONPATH}"
 T0=$(date +%s)
 
 hr "0. What is being claimed"
@@ -114,7 +126,10 @@ say "error, then makes the model passive (the energy fix), judges it, and"
 say "simulates the generated SystemVerilog in xezim. A few minutes."
 echo
 FT0=$(date +%s)
-( cd "$OUT" && $TIMEOUT "$PYTHON" -u -m spice2rnm --touchstone bus6.s12p \
+# s2r_run: the source tree or the binary. S2R_TIMEOUT is the guard
+# $TIMEOUT was (applied only where `timeout` exists); PYTHONUNBUFFERED
+# is what -u was.
+( cd "$OUT" && S2R_TIMEOUT=3600 S2R_PYTHON="$PYTHON" PYTHONUNBUFFERED=1 s2r_run --touchstone bus6.s12p \
     --out-dir fit --nport-waveforms --llm-block-function --xezim-bin "$XEZIM" ) > "$OUT/fit.log" 2>&1
 rc=$?
 FIT_S=$(( $(date +%s) - FT0 ))
@@ -133,7 +148,7 @@ fit_ok=$?
 echo
 say "The rules, as the tool states them (spice2rnm/nport_waveforms.py):"
 sed -n '/^  5  model against/,/broken model is not checking anything\./p' \
-  "$S2R/spice2rnm/nport_waveforms.py" | sed 's/^/  /'
+  "$S2R_INTERNALS/spice2rnm/nport_waveforms.py" | sed 's/^/  /'
 if [ "$fit_ok" -ne 0 ] || [ "$rc" -ne 0 ]; then
   echo; say "THE MODEL DID NOT PASS (fit exit $rc). Stopping before the race."
   exit 1

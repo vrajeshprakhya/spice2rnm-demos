@@ -12,11 +12,14 @@ goldens that are ngspice measurements rather than points read back from
 the model's own delay table.
 """
 import subprocess
+import os
 import sys
 import textwrap
 from pathlib import Path
 
-sys.path.insert(0, str(Path.home() / "spice2rnm"))
+# S2R_INTERNALS: the tree harness/s2r_cmd.sh resolved (S2R, or S2R_SRC
+# in binary mode); else the checkout at ~/spice2rnm, as before.
+sys.path.insert(0, os.environ.get("S2R_INTERNALS") or str(Path.home() / "spice2rnm"))
 from spice2rnm.code_phase import generate_code_delay_rnm  # noqa: E402
 from spice2rnm.uvm_ms_phase_codegen import (  # noqa: E402
     generate_uvm_ms_phase_tb,

@@ -14,7 +14,9 @@ from pathlib import Path
 
 HOME = Path.home()
 NGSPICE = Path(os.environ.get("NGSPICE") or HOME / "ngspice-install/bin/ngspice")
-NETLIST = HOME / "spice2rnm/work/pi_therm.cir"
+# This repo's copy (netlists/, byte-identical to spice2rnm's work/), so
+# no spice2rnm checkout is needed -- the customer binary has none.
+NETLIST = Path(__file__).resolve().parent.parent / "netlists" / "pi_therm.cir"
 OUT = HOME / "s2r_runs/demo_pi"
 OUT.mkdir(parents=True, exist_ok=True)
 

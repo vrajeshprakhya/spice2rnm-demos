@@ -4,7 +4,9 @@
     python3 harness/manifest.py write  --demo NAME --out DIR [--wall S] [--s2r DIR]
                                        [--extra DIR ...] [--dest FILE]
                                        [--demos-commit SHA] [--spice2rnm-commit SHA]
+                                       [--spice2rnm-binary PATH --spice2rnm-version TEXT]
     python3 harness/manifest.py compare A/manifest.json B/manifest.json
+    python3 harness/manifest.py summary DIR/manifest.json
 
 `write` reads what spice2rnm already left in DIR (every result.json, the
 UVM-MS run logs) and writes DIR/manifest.json:
@@ -16,7 +18,13 @@ UVM-MS run logs) and writes DIR/manifest.json:
     and its numbers;
   - per UVM-MS environment: each scoreboard check's count and failures,
     coverage, UVM_ERROR/UVM_FATAL;
-  - wall time.
+  - wall time;
+  - how spice2rnm was run (harness/s2r_cmd.sh): source tree and git rev,
+    or the compiled binary and its --version line; every invocation's
+    command line, exit and seconds (DIR/**/s2r_invocations.jsonl); any
+    Claude options dropped by --no-llm; any harness step skipped and why
+    (S2R_SKIPS_FILE or DIR/skips.tsv);
+  - the Claude calls each result.json records (llm_calls): count, tokens.
 
 `compare` says what differs between two of them -- forms, verdicts,
 check counts, coverage, wall times over 25% -- so two refreshes are
@@ -26,6 +34,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -217,11 +226,79 @@ def _tilde(x):
     return x
 
 
+def _invocations(out: Path) -> list:
+    """Every spice2rnm command harness/s2r_cmd.sh ran into this directory."""
+    recs = []
+    for jp in sorted(out.rglob("s2r_invocations.jsonl")):
+        if len(jp.relative_to(out).parts) > 4:
+            continue
+        for line in jp.read_text(errors="replace").splitlines():
+            try:
+                recs.append(json.loads(line))
+            except ValueError:
+                continue
+    return sorted(recs, key=lambda r: r.get("t_end_unix") or 0)
+
+
+def _skips(out: Path, extra_file) -> list:
+    rows = []
+    for f in [extra_file, str(out / "skips.tsv")]:
+        if not f or not Path(f).is_file():
+            continue
+        for line in Path(f).read_text(errors="replace").splitlines():
+            what, _, why = line.partition("\t")
+            if what and {"step": what, "reason": why} not in rows:
+                rows.append({"step": what, "reason": why})
+    return rows
+
+
+def _llm_usage(out: Path) -> dict:
+    """Claude calls recorded by each result.json (its llm_calls ledger).
+    Each ledger is cumulative for its process, so one per process counts:
+    the largest per directory tree root is taken per distinct ledger."""
+    seen, total = set(), {"calls": 0, "ok": 0, "error": 0, "blocked": 0,
+                          "input_tokens": 0, "output_tokens": 0}
+    per = {}
+    for rp in sorted(out.rglob("result.json")):
+        if len(rp.relative_to(out).parts) > 4:
+            continue
+        try:
+            led = json.loads(rp.read_text()).get("llm_calls") or {}
+        except (OSError, ValueError):
+            continue
+        ids = tuple(c.get("request_id") or c.get("t_start_unix")
+                    for c in led.get("calls") or [])
+        summ = led.get("summary") or {}
+        per[str(rp.relative_to(out))] = {k: summ.get(k) for k in
+                                         ("calls", "input_tokens", "output_tokens")}
+        for c, i in zip(led.get("calls") or [], ids):
+            if i in seen:
+                continue
+            seen.add(i)
+            total["calls"] += 1
+            st = c.get("status") or "?"
+            total[st if st in ("ok", "error", "blocked") else "error"] += 1
+            u = c.get("usage") or {}
+            total["input_tokens"] += int(u.get("input_tokens") or 0)
+            total["output_tokens"] += int(u.get("output_tokens") or 0)
+    return {"distinct_calls": total, "per_result_json": per}
+
+
 def write(args) -> int:
     out = Path(args.out).resolve()
     s2r = Path(args.s2r).expanduser().resolve()
     here = Path(__file__).resolve().parent.parent
     blocks, system, argv = _blocks(out)
+    inv = _invocations(out)
+    binary = args.spice2rnm_binary
+    if binary:
+        how = {"mode": "binary", "binary": binary,
+               "version": args.spice2rnm_version}
+    else:
+        how = {"mode": "source", "tree": str(s2r)}
+    dropped = sorted({d for r in inv for d in (r.get("llm") or {}).get("dropped") or []
+                      if d.startswith("--")})
+    no_llm = any((r.get("llm") or {}).get("no_llm") for r in inv)
     man = {
         "demo": args.demo,
         "written_utc": datetime.now(timezone.utc).isoformat(),
@@ -229,16 +306,25 @@ def write(args) -> int:
         # The commits the demo RAN at, when the demo passes them (it reads
         # them at its start); else the checkouts' HEAD now, which a manifest
         # written after the fact gets wrong if either has moved since.
-        "spice2rnm_commit": args.spice2rnm_commit or _git(s2r, "rev-parse", "HEAD"),
-        "spice2rnm_dirty": bool(_git(s2r, "status", "--porcelain", "--untracked-files=no")),
+        # In binary mode this is the revision the binary's --version names
+        # (the binary is not a checkout); spice2rnm_run says which.
+        "spice2rnm_commit": args.spice2rnm_commit or (None if binary else _git(s2r, "rev-parse", "HEAD")),
+        "spice2rnm_dirty": (None if binary else
+                            bool(_git(s2r, "status", "--porcelain", "--untracked-files=no"))),
+        "spice2rnm_run": how,
         "demos_commit": args.demos_commit or _git(here, "rev-parse", "HEAD"),
         "commits_from": "the demo's start" if args.demos_commit else "HEAD when written",
         "argv": argv,
-        "nets": _nets_mode(argv, s2r),
+        "nets": (_nets_mode(argv, s2r) if not binary or "--nets" in argv
+                 else "default (binary %s)" % (args.spice2rnm_version or "")),
         "wall_s": args.wall,
         "system": system,
         "blocks": blocks,
         "uvm_ms": _envs([out] + [Path(x) for x in (args.extra or [])]),
+        "invocations": inv,
+        "llm": {"no_llm": no_llm, "dropped_options": dropped,
+                "usage": _llm_usage(out)},
+        "skipped": _skips(out, args.skips),
     }
     path = Path(args.dest).resolve() if args.dest else out / "manifest.json"
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -251,6 +337,10 @@ def write(args) -> int:
 def compare(args) -> int:
     a, b = (json.loads(Path(p).read_text()) for p in (args.a, args.b))
     rows = []
+    ra, rb = (m.get("spice2rnm_run") or {"mode": "source"} for m in (a, b))
+    if (ra.get("mode"), ra.get("version")) != (rb.get("mode"), rb.get("version")):
+        rows.append("%-18s %s -> %s" % ("spice2rnm_run",
+                    ra.get("version") or ra.get("mode"), rb.get("version") or rb.get("mode")))
     for key in ("spice2rnm_commit", "demos_commit", "nets"):
         if a.get(key) != b.get(key):
             rows.append("%-18s %s -> %s" % (key, a.get(key), b.get(key)))
@@ -291,6 +381,51 @@ def compare(args) -> int:
     return 0
 
 
+def summary(args) -> int:
+    """The manifest as a reader wants it at the end of a run."""
+    m = json.loads(Path(args.manifest).read_text())
+    run = m.get("spice2rnm_run") or {}
+    print("  spice2rnm   : %s" % (run.get("version") and "binary %s (%s)"
+                                  % (run.get("version"), run.get("binary"))
+                                  or "source %s at %s" % (run.get("tree"),
+                                                          m.get("spice2rnm_commit"))))
+    llm = m.get("llm") or {}
+    u = ((llm.get("usage") or {}).get("distinct_calls")) or {}
+    print("  Claude      : %s; %s call(s), %s input / %s output tokens"
+          % ("OFF, dropped %s" % " ".join(llm.get("dropped_options") or [])
+             if llm.get("no_llm") else "options as given",
+             u.get("calls", 0), u.get("input_tokens", 0), u.get("output_tokens", 0)))
+    for r in m.get("invocations") or []:
+        print("  ran         : exit %s, %s s: %s" % (r.get("exit"), r.get("seconds"),
+                                                     " ".join(r.get("argv") or [])[:300]))
+    for name, b in sorted((m.get("blocks") or {}).items()):
+        e = b.get("equivalence") or {}
+        verdict = ("PASS" if e.get("success") else "FAIL") if e.get("checked") \
+            else "not checked"
+        nums = ", ".join("%s=%s" % (k, e[k]) for k in
+                         ("metric", "rms_error_norm", "threshold") if e.get(k) is not None)
+        print("  block %-6s: %s, form %s; equivalence %s%s"
+              % (name, "success" if b.get("success") else "FAILED",
+                 b.get("model_form"), verdict, " (%s)" % nums if nums else ""))
+    for name, sy in sorted((m.get("system") or {}).items()):
+        c = sy.get("cosim_system_equivalence") or {}
+        print("  system %-5s: %s %s%s" % (name, sy.get("type"),
+              "success" if sy.get("success") else "FAILED",
+              "; cosim system %s" % ("PASS" if c.get("success") else "FAIL")
+              if c.get("checked") else ""))
+    for name, env in sorted((m.get("uvm_ms") or {}).items()):
+        ch = ", ".join("%s %d/%d failed" % (k, v["failed"], v["checks"])
+                       for k, v in sorted(env["checks"].items()))
+        print("  UVM-MS %-5s: %s; UVM_ERROR %s UVM_FATAL %s%s"
+              % (name, ch or "no scoreboard summary", env.get("uvm_error"),
+                 env.get("uvm_fatal"),
+                 "; coverage %s" % env["coverage"] if env.get("coverage") else ""))
+    for sk in m.get("skipped") or []:
+        print("  SKIPPED     : %s -- %s" % (sk["step"], sk["reason"]))
+    print("  wall        : %s s" % m.get("wall_s"))
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -304,11 +439,19 @@ def main(argv=None) -> int:
     w.add_argument("--dest", default=None, help="where to write it (default OUT/manifest.json)")
     w.add_argument("--demos-commit", default=None, help="the demos commit the run used")
     w.add_argument("--spice2rnm-commit", default=None, help="the spice2rnm commit the run used")
+    w.add_argument("--spice2rnm-binary", default=None,
+                   help="the compiled spice2rnm the run used (binary mode)")
+    w.add_argument("--spice2rnm-version", default=None,
+                   help="that binary's --version line")
+    w.add_argument("--skips", default=os.environ.get("S2R_SKIPS_FILE"),
+                   help="a TSV of harness steps skipped (step, reason)")
     c = sub.add_parser("compare")
     c.add_argument("a")
     c.add_argument("b")
+    sm = sub.add_parser("summary")
+    sm.add_argument("manifest")
     args = ap.parse_args(argv)
-    return write(args) if args.cmd == "write" else compare(args)
+    return {"write": write, "compare": compare, "summary": summary}[args.cmd](args)
 
 
 if __name__ == "__main__":

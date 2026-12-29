@@ -25,15 +25,24 @@ NGSPICE="${NGSPICE:-$HOME/ngspice-install/bin/ngspice}"
 NGLIB="${NGLIB:-$HOME/ngspice-46-shared/src/.libs}"
 XEZIM="${XEZIM:-$HOME/xezim/target/release/xezim}"
 BRIDGE="${BRIDGE:-$COSIM/ams_bridge.so}"
+# The customer binary ships its own bridge (lib/ams_bridge.so); in binary
+# mode that is the default, so the bundle is what gets exercised.
+[ -n "${SPICE2RNM_BIN:-}" ] && [ -f "$(dirname "$SPICE2RNM_BIN")/../lib/ams_bridge.so" ] \
+  && [ "$BRIDGE" = "$COSIM/ams_bridge.so" ] && BRIDGE="$(cd "$(dirname "$SPICE2RNM_BIN")/../lib" && pwd)/ams_bridge.so"
 OUT="$HOME/s2r_runs/demo4c_knob"
 # A record of this run, written however the demo ends: harness/manifest.py
 # reads the run's result.json and logs into $OUT/manifest.json (commits,
 # argv, net mode, each block's model form and why, verdicts, UVM-MS check
 # counts and coverage, wall time). Two runs then compare from files:
 #   python3 harness/manifest.py compare A/manifest.json B/manifest.json
+# HOW spice2rnm IS RUN: source checkout ($S2R, the default) or the
+# compiled customer binary ($SPICE2RNM_BIN). One helper for every demo;
+# it logs which spice2rnm, every command line, timings and skips.
+. "$HERE/harness/s2r_cmd.sh"
+s2r_init || exit 1
 DEMO_T0=$(date +%s)
 DEMO_COMMITS=(--demos-commit "$(git -C "$HERE" rev-parse HEAD 2>/dev/null)"
-              --spice2rnm-commit "$(git -C "$S2R" rev-parse HEAD 2>/dev/null)")
+              "${S2R_MANIFEST_ARGS[@]}")
 trap '[ -d "$OUT" ] && python3 "$HERE/harness/manifest.py" write --demo "$(basename "$0" .sh)" --out "$OUT" --wall $(( $(date +%s) - DEMO_T0 )) --s2r "$S2R" "${DEMO_COMMITS[@]}" || true' EXIT
 PLL="$HOME/s2r_runs/demo4c_knob_deck"
 PLL_SRC="${PLL_SRC:-$HERE/rtl/pll}"
@@ -93,7 +102,7 @@ if [ "$n_knob" != "3" ] || ! grep -qE '^vdd dd 0 dc \{vcc\}$' "$NETLIST"; then
   say "{vcc}'; found $n_knob noise card(s)). Nothing was run."
   exit 1
 fi
-cd "$S2R" || exit 1
+s2r_cd || exit 1
 beat
 
 hr "1. Where the knob shakes"
@@ -119,7 +128,7 @@ say "      $PLL/pfd.sv $PLL/divn.sv $PLL/tb_pll.sv \\"
 say "      --hierarchical --emit-assertions --llm-block-function --out-dir $OUT"
 echo
 say "About 12 minutes, most of it timing the ring oscillator."
-python3 -m spice2rnm \
+s2r_run \
   "$NETLIST" "$PLL/pfd.sv" "$PLL/divn.sv" "$PLL/tb_pll.sv" \
   --hierarchical --emit-assertions \
   --llm-block-function \

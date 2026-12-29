@@ -16,10 +16,37 @@
 #                             Implies --no-run. STAMP is per case: this
 #                             rewrites that case's line and carries the
 #                             others forward unchanged.
+#
+# How spice2rnm is run, anywhere on the line (harness/s2r_cmd.sh):
+#   --bin PATH                the compiled customer binary (SPICE2RNM_BIN)
+#                             instead of the source tree $S2R; STAMP then
+#                             records the binary's --version line
+#   --s2r-src DIR             a source tree for the harness steps that
+#                             import spice2rnm (S2R_SRC); without one in
+#                             binary mode they are skipped, each logged
+#   --no-llm                  drop every Claude option (S2R_NO_LLM=1)
 set -eu
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 DEMOS="$(cd "$HERE/.." && pwd)"
 RUNS="$HOME/s2r_runs"
+
+# The binary switch and --no-llm may sit anywhere; what is left is parsed
+# as before.
+_rest=()
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --bin)     export SPICE2RNM_BIN="${2:-}"; shift 2 ;;
+    --s2r-src) export S2R_SRC="${2:-}"; shift 2 ;;
+    --no-llm)  export S2R_NO_LLM=1; shift ;;
+    *)         _rest+=("$1"); shift ;;
+  esac
+done
+set -- ${_rest[@]+"${_rest[@]}"}
+S2R="${S2R:-$HOME/spice2rnm}"
+NGSPICE="${NGSPICE:-$HOME/ngspice-install/bin/ngspice}"
+export S2R_LOG_FILE="${S2R_LOG_FILE:-${TMPDIR:-/tmp}/spice2rnm_demos/refresh_s2r.log}"
+. "$DEMOS/harness/s2r_cmd.sh"
+s2r_init
 
 # --only <name> curates a single case. It implies --no-run: rebuilding one
 # case from a run of all four would be the opposite of what was asked.
@@ -155,8 +182,6 @@ curate_waveforms() {  # case, dest-name
 # so the two directories can be diffed. Generated here rather than in a
 # demo because it demonstrates an ADOPTION path, not a modelling one --
 # and because its whole point is to sit next to lpf2 for comparison.
-S2R="${S2R:-$HOME/spice2rnm}"
-NGSPICE="${NGSPICE:-$HOME/ngspice-install/bin/ngspice}"
 #
 # Generated DIRECTLY into its published location, unlike the demo cases,
 # and for a reason: the conformed run script references the house package
@@ -164,7 +189,11 @@ NGSPICE="${NGSPICE:-$HOME/ngspice-install/bin/ngspice}"
 # joined can be published, moved or copied together. Generating in a
 # scratch directory and copying here afterwards would bake in a path
 # correct for a directory this case does not live in.
-if [ "${1:-}" != "--no-run" ]; then
+if [ "${1:-}" != "--no-run" ] && [ "${S2R_NO_LLM:-0}" = 1 ]; then
+  # Its whole point is --style-from, which --no-llm drops: generated
+  # without it the case is plain lpf2 again, so it is not regenerated.
+  s2r_skip "house-style case (lpf2_house)" "--no-llm drops --style-from, which is what this case demonstrates; the published copy is left as it was"
+elif [ "${1:-}" != "--no-run" ]; then
   # --sim went away with the second simulator: spice2rnm 01ea4a9 ("one
   # simulator: xezim, and no Icarus anywhere") removed the flag, and this
   # kept passing it. argparse rejects an unknown flag outright, so the full
@@ -173,7 +202,11 @@ if [ "${1:-}" != "--no-run" ]; then
   # invocation is a path nobody runs until it matters.
   echo "generating the house-style case:"
   rm -rf "$HERE/lpf2_house"
-  ( cd "$S2R" && python3 -m spice2rnm work/rc_lpf2.cir \
+  # The checkout's work/rc_lpf2.cir in source mode, as always; a binary has
+  # no checkout, so this repo's copy (byte-identical) in binary mode.
+  HOUSE_NETLIST=work/rc_lpf2.cir
+  s2r_is_binary && HOUSE_NETLIST="$DEMOS/netlists/rc_lpf2.cir"
+  ( s2r_cd && s2r_run "$HOUSE_NETLIST" \
       --out-dir "$HERE/lpf2_house" \
       --input-node vin --output-node vout \
       --ngspice-bin "$NGSPICE" \
@@ -694,6 +727,19 @@ done
 CASE_DIRS=("$HERE"/lpf2 "$HERE"/dcc2 "$HERE"/pi "$HERE"/lpf2_house \
            "$HERE"/pll_cosim "$HERE"/pll_cosim_udn "$HERE"/pll_nocosim \
            "$HERE"/bus12_sparams)
+# A binary records where it ran from too, and a bundle need not sit under
+# $HOME: its root is written as <spice2rnm-bundle> before the gate.
+if s2r_is_binary; then
+  BUNDLE_ROOT="$(cd "$(dirname "$SPICE2RNM_BIN")/.." && pwd)"
+  grep -rlIF "$BUNDLE_ROOT" "${CASE_DIRS[@]}" 2>/dev/null \
+    | B="$BUNDLE_ROOT" python3 -c '
+import os, sys
+b = os.environ["B"]
+for p in sys.stdin.read().splitlines():
+    s = open(p, encoding="utf-8").read()
+    open(p, "w", encoding="utf-8").write(s.replace(b, "<spice2rnm-bundle>"))
+' || true
+fi
 grep -rlIF "$HOME" "${CASE_DIRS[@]}" 2>/dev/null \
   | H="$HOME" python3 -c '
 import os, sys
@@ -731,6 +777,10 @@ XEZIM_BIN="${XEZIM:-$HOME/xezim/target/release/xezim}"
 XEZIM_REPO="$(cd "$(dirname "$XEZIM_BIN")/../.." 2>/dev/null && pwd || true)"
 xz_rev() {
   [ -n "${XEZIM_REPO:-}" ] && git -C "$XEZIM_REPO" rev-parse --short HEAD 2>/dev/null && return
+  # Not a checkout (an installed binary): ask the binary.
+  local g
+  g=$("$XEZIM_BIN" --version 2>/dev/null | sed -n 's/^git \([0-9a-f]*\).*/\1/p' | head -1)
+  [ -n "$g" ] && { echo "$g (from xezim --version)"; return; }
   echo "unknown"
 }
 core_rev() {
@@ -745,7 +795,16 @@ NOW="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 # That is the exact claim this directory exists to support, and it
 # has already been wrong: pll_nocosim has carried a revision with no
 # loop derivation in it since September.
-REVS="spice2rnm $(git -C "$S2R" rev-parse --short HEAD)  demos $(git -C "$DEMOS" rev-parse --short HEAD)  xezim $(xz_rev)  xezim-core $(core_rev)"
+# In binary mode, the binary's own --version line: it is not a checkout,
+# and the revision it was built from is what it says it is.
+if s2r_is_binary; then
+  S2R_STAMP="$S2R_IDENT, compiled binary"
+  [ "${S2R_NO_LLM:-0}" = 1 ] && S2R_STAMP="$S2R_STAMP, --no-llm"
+else
+  S2R_STAMP="$(git -C "$S2R" rev-parse --short HEAD)"
+  [ "${S2R_NO_LLM:-0}" = 1 ] && S2R_STAMP="$S2R_STAMP --no-llm"
+fi
+REVS="spice2rnm ${S2R_STAMP}  demos $(git -C "$DEMOS" rev-parse --short HEAD)  xezim $(xz_rev)  xezim-core $(core_rev)"
 python3 - "$HERE/STAMP" "$NOW" "$REVS" "$CURATED" "$RUNS" \
           "$([ -n "${ONLY:-}" ] && echo partial || echo full)" \
           /tmp/showcase_run_summary.txt <<'PY'

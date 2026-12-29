@@ -42,9 +42,14 @@ OUT="$HOME/s2r_runs/demo4b_pll"
 # argv, net mode, each block's model form and why, verdicts, UVM-MS check
 # counts and coverage, wall time). Two runs then compare from files:
 #   python3 harness/manifest.py compare A/manifest.json B/manifest.json
+# HOW spice2rnm IS RUN: source checkout ($S2R, the default) or the
+# compiled customer binary ($SPICE2RNM_BIN). One helper for every demo;
+# it logs which spice2rnm, every command line, timings and skips.
+. "$HERE/harness/s2r_cmd.sh"
+s2r_init || exit 1
 DEMO_T0=$(date +%s)
 DEMO_COMMITS=(--demos-commit "$(git -C "$HERE" rev-parse HEAD 2>/dev/null)"
-              --spice2rnm-commit "$(git -C "$S2R" rev-parse HEAD 2>/dev/null)")
+              "${S2R_MANIFEST_ARGS[@]}")
 trap '[ -d "$OUT" ] && python3 "$HERE/harness/manifest.py" write --demo "$(basename "$0" .sh)" --out "$OUT" --wall $(( $(date +%s) - DEMO_T0 )) --s2r "$S2R" "${DEMO_COMMITS[@]}" || true' EXIT
 # START FROM EMPTY, for the reason demos 1-4a do: a previous run's files
 # linger otherwise, and the day the tool stops emitting one of them a
@@ -144,7 +149,7 @@ if ! grep -q '^vdd dd 0 dc {vcc} trnoise(0.02 1e-10 0 0)$' "$NETLIST"; then
   exit 1
 fi
 
-cd "$S2R" || exit 1
+s2r_cd || exit 1
 
 hr "1. What breaks when the halves are not connected"
 say "Demo 4a's first act is a golden probe: the co-simulation runs against"
@@ -239,7 +244,10 @@ echo
 # would take before deciding what would stop it: demanding botocore on a
 # run that reaches Claude's own API with a key would report the model off
 # while that part ran, which is the same mistake in the other direction.
-llm_state=$(cd "$S2R" && python3 - <<'PY' 2>/dev/null
+# Binary mode and --no-llm answer from the helper (a binary has no tree
+# to ask); otherwise the source tree is asked, as before.
+llm_state=$(s2r_llm_state)
+[ -n "$llm_state" ] || llm_state=$(cd "$S2R" && python3 - <<'PY' 2>/dev/null
 import importlib.util as iu
 
 
@@ -327,7 +335,7 @@ else
   # this demo onto the stated wiring is a rewrite of what those acts
   # CLAIM, not a flag change. Until that is done, the flag keeps this
   # demo running exactly as it has.
-  python3 -m spice2rnm \
+  s2r_run \
     "$NETLIST" \
     "$PLL/pfd.sv" "$PLL/divn.sv" \
     --hierarchical --emit-assertions \

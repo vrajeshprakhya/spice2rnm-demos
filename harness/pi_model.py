@@ -12,10 +12,13 @@ with a clock, finds the output's falling edge, and asks whether it landed
 where the circuit put it.
 """
 import subprocess
+import os
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path.home() / "spice2rnm"))
+# S2R_INTERNALS: the tree harness/s2r_cmd.sh resolved (S2R, or S2R_SRC
+# in binary mode); else the checkout at ~/spice2rnm, as before.
+sys.path.insert(0, os.environ.get("S2R_INTERNALS") or str(Path.home() / "spice2rnm"))
 from spice2rnm.code_phase import generate_code_delay_rnm  # noqa: E402
 
 XEZIM = Path.home() / "xezim/target/release/xezim"

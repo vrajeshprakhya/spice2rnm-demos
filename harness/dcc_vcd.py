@@ -17,7 +17,9 @@ from pathlib import Path
 HOME = Path.home()
 NGSPICE = Path(os.environ.get("NGSPICE") or HOME / "ngspice-install/bin/ngspice")
 XEZIM = Path(os.environ.get("XEZIM") or HOME / "xezim/target/release/xezim")
-NETLIST = HOME / "spice2rnm/work/dcc.cir"
+# This repo's copy (netlists/, byte-identical to spice2rnm's work/), so
+# no spice2rnm checkout is needed -- the customer binary has none.
+NETLIST = Path(__file__).resolve().parent.parent / "netlists" / "dcc.cir"
 RNM = HOME / "s2r_runs/dcc2/dcc_rnm.sv"
 OUT = HOME / "s2r_runs/dcc2_vcd"
 OUT.mkdir(parents=True, exist_ok=True)
