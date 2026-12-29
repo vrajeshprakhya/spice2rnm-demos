@@ -93,7 +93,9 @@ S2R=/path/to/spice2rnm NGSPICE=/path/to/ngspice XEZIM=/path/to/xezim ./demo_1_lp
 
 | | default | notes |
 |---|---|---|
-| `S2R` | `~/spice2rnm` | the pipeline, plus the netlists in `work/` |
+| `S2R` | `~/spice2rnm` | the pipeline (source mode) |
+| `SPICE2RNM_BIN` | unset | the compiled customer binary; set, it is used instead of `S2R` (see below) |
+| `S2R_SRC` | unset | binary mode only: a source tree for the harness steps that import spice2rnm |
 | `NGSPICE` | `~/ngspice-install/bin/ngspice` | stock ngspice; the netlists are PDK-free LEVEL=3 |
 | `XEZIM` | `~/xezim/target/release/xezim` | used as both compiler and runtime |
 
@@ -109,12 +111,95 @@ and simulates UVM, the §6.6.7 nettypes and the proxy's out-of-module references
 together, so there is no separate elaborate step and no second simulator to
 install.
 
+## Running with the customer binary
+
+Every demo, `run_all.sh`, `run_demo.sh` and `showcase/refresh.sh` can run
+the compiled spice2rnm from a release bundle
+(`spice2rnm-<version>-linux-x86_64.tar.gz`) instead of a source checkout.
+One switch decides, and one helper (`harness/s2r_cmd.sh`) applies it
+everywhere:
+
+```sh
+tar xzf spice2rnm-0.2.0-linux-x86_64.tar.gz
+export SPICE2RNM_BIN=$PWD/spice2rnm-0.2.0-linux-x86_64/bin/spice2rnm
+NGSPICE=/path/to/ngspice XEZIM=/path/to/xezim ./demo_1_lpf.sh
+# or, the same switch as a flag:
+./run_all.sh --bin "$SPICE2RNM_BIN"
+cd showcase && ./refresh.sh --bin "$SPICE2RNM_BIN"
+```
+
+Without `SPICE2RNM_BIN` nothing changes: the demos run
+`python3 -m spice2rnm` from `$S2R`, as before.
+
+In binary mode:
+
+- **Which spice2rnm** is logged at the start (the binary's path and
+  `--version` line), then every spice2rnm command line with its exit code
+  and seconds. Each run directory gets `s2r_invocations.jsonl` with the
+  same, and `manifest.json` records `spice2rnm_run` (binary + version)
+  and the revision the binary names; `STAMP` records the `--version` line
+  instead of a git revision.
+- **The simulators** are the customer's own: `NGSPICE`/`XEZIM` as for
+  source mode. They are also exported as `SPICE2RNM_NGSPICE` and
+  `SPICE2RNM_XEZIM` for the steps that pass no `--xezim-bin`.
+- **The co-simulation demos (4a, 4c)** default to the bundle's own bridge,
+  `lib/ams_bridge.so`, which needs a shared libngspice (`NGLIB`, ngspice
+  built with `--with-ngshared`).
+- **Harness steps that import spice2rnm's internals** cannot be served by
+  a binary: demo 7's bus maker and race (`harness/make_bus.py`,
+  `race_w.py`), demo 8's composition check, and the recorded-stimulus
+  races in `harness/sim_race.py`. Give them a source tree of the same
+  revision with `S2R_SRC=DIR` (or `--s2r-src DIR`); without one each is
+  skipped and the reason is logged (demo 7 then runs nothing, and says
+  so; a race that needed it is written down as NOT TIMED).
+- **Claude options** (`--llm-*`, `--spec`, `--style-from`,
+  `--draft-integration`) need `SPICE2RNM_LLM_PYTHON`, a Python with
+  Anthropic's client, plus credentials (see the bundle's README). A demo
+  that passes one without `SPICE2RNM_LLM_PYTHON` stops before running and
+  names it.
+
+**No Claude:** `--no-llm` (or `S2R_NO_LLM=1`) drops every Claude option
+from every spice2rnm command, in either mode, and says so in the log and
+the manifest (`llm.dropped_options`). Without it, and without credentials,
+spice2rnm's own Claude steps fail safe (the block-function advisor keeps
+the chirp and the rms metric; a spec's model-read fields are ignored, its
+operating-conditions table is still read) and no call is made. Some
+demos come out differently without the advisor: see `docs/` and the
+per-case notes in `showcase/`.
+
+## Your own netlist, spec and flags
+
+`run_demo.sh` runs the same pipeline as the showcase on any input --
+generate, the model's own checks (spice2rnm's equivalence verdict and the
+UVM-MS environment it emitted, run), an optional race against SPICE, and a
+manifest:
+
+```sh
+./run_demo.sh --netlist my_block.cir
+./run_demo.sh --netlist my_block.cir --spec my_block_spec.md --race
+./run_demo.sh --bin "$SPICE2RNM_BIN" --no-llm --netlist ctle.cir \
+    -- --output-node outp --nets udn          # flags after -- go to spice2rnm
+./run_demo.sh --preset dcc2                   # demo 2's inputs and flags
+```
+
+It adds the showcase's own flags (`--llm-block-function --emit-uvm-ms
+--emit-assertions`; `--no-defaults` drops them) and writes to
+`~/s2r_runs/direct/<name>` (`--out`, `--name`). `--race` times ngspice
+against the model on the equivalence check's own stimulus, for a
+single-block run on the waveform route (`harness/sim_race.py direct`).
+At the end it prints a summary from the manifest: which spice2rnm, the
+command, Claude calls and tokens, each block's form and verdict, each
+environment's checks, and anything skipped. `./run_demo.sh --help` lists
+every option.
+
 ## Layout
 
 ```
 demo_1_lpf.sh  demo_2_dcc.sh  demo_3_pi.sh
 demo_4a_pll_cosim.sh  demo_4b_pll_nocosim.sh  demo_4c_pll_knob_noise.sh
 demo_7_sparams_bus12.sh  demo_8_load_nets.sh
+run_all.sh       demos 1-4a and 7, with a summary of each one's numbers
+run_demo.sh      the showcase pipeline on any netlist/spec/flags
 netlists/
   rc_lpf2.cir    the two-pole filter: demo 1's input
   dcc.cir        the duty-cycle corrector: demo 2
@@ -129,6 +214,8 @@ rtl/
                  both PLL demos instantiate, and tb_pll.sv, the
                  co-simulation testbench demo 4a runs as its golden
 harness/
+  s2r_cmd.sh     how spice2rnm is invoked, sourced by every script above:
+                 source tree or customer binary, --no-llm, logging
   prbs_vcd.py    PRBS through the LPF model, scored and dumped to VCD
   demo_dcc.py    threshold sweep -> the corrector's actuator characteristic
   dcc_vcd.py     clock in / clock out, SPICE and model on one set of axes

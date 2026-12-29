@@ -89,7 +89,10 @@ s2r_init() {
       local t0=$(date +%s)
       S2R_IDENT=$("$SPICE2RNM_BIN" --version 2>&1 | head -1)
       S2R_IDENT_OF="$SPICE2RNM_BIN"
-      s2r_log "spice2rnm --version took $(( $(date +%s) - t0 )) s (the first run of a onefile build unpacks it)"
+      local dt=$(( $(date +%s) - t0 ))
+      if [ "$dt" -gt 1 ]; then
+        s2r_log "spice2rnm --version took $dt s (the first run of a onefile build unpacks it)"
+      fi
     fi
     # "spice2rnm 0.2.0 (built ..., revision 0caceca)"
     S2R_REV=$(printf '%s' "$S2R_IDENT" | sed -n 's/.*revision \([0-9a-f]*\).*/\1/p')
