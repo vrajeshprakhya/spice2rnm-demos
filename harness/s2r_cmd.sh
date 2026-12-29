@@ -151,6 +151,7 @@ s2r_init() {
       s2r_log "  SPICE2RNM_XEZIM=${SPICE2RNM_XEZIM:-<unset: PATH>}  SPICE2RNM_NGSPICE=${SPICE2RNM_NGSPICE:-<unset: PATH>}"
     fi
     s2r_log "  Claude: $(s2r_llm_summary)"
+    s2r_check_ngspice
     S2R_ANNOUNCED=1
     export S2R_ANNOUNCED
   fi
@@ -161,6 +162,19 @@ s2r_init() {
                        --spice2rnm-version "$S2R_IDENT")
   else
     S2R_MANIFEST_ARGS=(--spice2rnm-commit "${S2R_REV}")
+  fi
+  return 0
+}
+
+# An ngspice that cannot find its spinit runs, but loads no XSPICE code
+# models: the PLL's charge-pump characterisation (adc_bridge) then fails
+# with "state 00 produced no I(V) data", which does not name the cause.
+# Said here, once, in terms of the install.
+s2r_check_ngspice() {
+  local ng="${NGSPICE:-${SPICE2RNM_NGSPICE:-}}"
+  [ -n "$ng" ] && [ -x "$ng" ] || return 0
+  if "$ng" -b /dev/null 2>&1 | grep -q "can't find the initialization file spinit"; then
+    s2r_log "  WARNING: $ng cannot find its spinit, so it loads no XSPICE code models (adc_bridge): the PLL demos' charge-pump characterisation will fail. Install ngspice at its configured prefix, or set SPICE_LIB_DIR to its share/ngspice."
   fi
   return 0
 }
