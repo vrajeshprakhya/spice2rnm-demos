@@ -38,7 +38,9 @@
 #                   SPICE2RNM_NGSPICE when those are unset (binary mode;
 #                   the demos that pass no --xezim-bin rely on it)
 #
-# Written for bash 3.2 (stock macOS) as well as bash 5.
+# Written for bash 3.2 (stock macOS) as well as bash 5, and safe under
+# `set -e` (showcase/refresh.sh): nothing here may fail the caller by
+# accident.
 
 # The demo's own stderr, saved before any pipeline: log lines go here so a
 # demo that filters spice2rnm's output through grep still shows them.
@@ -110,7 +112,7 @@ s2r_init() {
   else
     S2R_MODE=source
     S2R="${S2R:-$HOME/spice2rnm}"
-    S2R_REV=$(git -C "$S2R" rev-parse HEAD 2>/dev/null)
+    S2R_REV=$(git -C "$S2R" rev-parse HEAD 2>/dev/null || true)
     S2R_VERSION=""
     S2R_BUNDLE_BRIDGE=""
     local dirty=""
@@ -137,7 +139,7 @@ s2r_init() {
     if [ "$S2R_MODE" = binary ]; then
       if [ -n "$S2R_INTERNALS" ]; then
         local srcrev
-        srcrev=$(git -C "$S2R_INTERNALS" rev-parse --short HEAD 2>/dev/null)
+        srcrev=$(git -C "$S2R_INTERNALS" rev-parse --short HEAD 2>/dev/null || true)
         s2r_log "  harness steps needing spice2rnm internals use S2R_SRC=$S2R_INTERNALS (${srcrev:-no git rev})"
         if [ -n "$srcrev" ] && [ -n "$S2R_REV" ] \
            && [ "$(printf '%.7s' "$srcrev")" != "$(printf '%.7s' "$S2R_REV")" ]; then
@@ -301,11 +303,10 @@ s2r_run() {
   local t0 t1 rc
   t0=$(date +%s)
   if s2r_is_binary; then
-    "${cmd[@]}" ${args[@]+"${args[@]}"}
-    rc=$?
+    "${cmd[@]}" ${args[@]+"${args[@]}"} && rc=0 || rc=$?
   else
-    PYTHONPATH="$S2R${PYTHONPATH:+:$PYTHONPATH}" "${cmd[@]}" ${args[@]+"${args[@]}"}
-    rc=$?
+    PYTHONPATH="$S2R${PYTHONPATH:+:$PYTHONPATH}" "${cmd[@]}" ${args[@]+"${args[@]}"} \
+      && rc=0 || rc=$?
   fi
   t1=$(date +%s)
   s2r_log "spice2rnm exit $rc after $(( t1 - t0 )) s"
