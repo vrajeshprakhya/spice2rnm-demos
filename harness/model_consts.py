@@ -131,6 +131,12 @@ def compile_first(model_path):
     uses it (any --nets udn or ee model), from beside the model."""
     model_path = Path(model_path)
     pkg = model_path.parent / "s2r_nets_pkg.sv"
-    if "s2r_nets_pkg::" in model_path.read_text() and pkg.is_file():
+    text = model_path.read_text()
+    extra = [model_path.parent / n for n, imp in (("s2r_ee_pkg.sv", "s2r_ee_pkg::"),
+                                                  ("s2r_pwl_pkg.sv", "s2r_pwl_pkg::"))
+             if imp in text and (model_path.parent / n).is_file()]
+    if extra and pkg.is_file():
+        return [pkg] + extra      # the nets package, then the measured-curve packages
+    if "s2r_nets_pkg::" in text and pkg.is_file():
         return [pkg]
     return []
