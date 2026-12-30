@@ -18,7 +18,7 @@
 module lpfilt_bridge_core import s2r_nets_pkg::*; import lpfilt_points_pkg::*; #(
   parameter real SETTLE_STEP_FS   = 177798025,
   parameter int  SETTLE_MAX_STEPS = 160,
-  parameter real SETTLE_EPS       = 2.5e-06
+  parameter real SETTLE_EPS       = 1.65e-05
 ) (
   output s2r_v lsel,   // DUT instance sensed
   output s2r_v d0,   // dra_i

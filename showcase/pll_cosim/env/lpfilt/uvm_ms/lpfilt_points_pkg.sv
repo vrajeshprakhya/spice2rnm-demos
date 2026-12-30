@@ -32,7 +32,7 @@ package lpfilt_points_pkg;
   //   wave_dra_i_vout_v: 0.005336 = max of: 0.2% of the 2.668 golden span; floor 0.0001; 3 x the model's waveform_v, at most 5% of span; samples at 2%, 10%, 40%, 98% of each hold, ngspice from the card's initial state
   //   off_grid_dra_i_dra_v: 0.005 = max of: 0.2% of the 2.45e-06 golden span; floor 0.005; 3 x the model's waveform_v, at most 5% of span; off-grid floor 0.005 (no drive-sense probe to scale it to the swing); edges shifted by 0%, 30%, 70% of 2000 ps
   //   off_grid_dra_i_vout_v: 0.005 = max of: 0.2% of the 2.463e-06 golden span; floor 0.005; 3 x the model's waveform_v, at most 5% of span; off-grid floor 0.005 (no drive-sense probe to scale it to the swing); edges shifted by 0%, 30%, 70% of 2000 ps
-  //   step_sens: 5e-05 = max of: 1e-5 of the 3.791 V golden magnitude (3.791e-05); floor 1e-06; 1% of off_grid_dra_i_dra_v's 0.005 (5e-05); |out(alt) - out(nom)| in V, TOL_PWL = 1e-06 vs 1e-05, the publish tolerance 10x tighter, both sampled in the same run
+  //   step_sens: 0.00033: TOL_HOLD, the model's stated hold bound: its drive is held (no drive slope), so its output may move by up to the bound it publishes within; |out(alt) - out(nom)| in V, TOL_HOLD = 3.3e-05 vs 0.00033, the publish tolerance 10x tighter, both sampled in the same run
   function automatic string chk_name(input int c);
     case (c)
       0: return "wave_dra_i_dra_v";
@@ -49,7 +49,7 @@ package lpfilt_points_pkg;
       1: return "0.005336 = max of: 0.2% of the 2.668 golden span; floor 0.0001; 3 x the model's waveform_v, at most 5% of span; samples at 2%, 10%, 40%, 98% of each hold, ngspice from the card's initial state";
       2: return "0.005 = max of: 0.2% of the 2.45e-06 golden span; floor 0.005; 3 x the model's waveform_v, at most 5% of span; off-grid floor 0.005 (no drive-sense probe to scale it to the swing); edges shifted by 0%, 30%, 70% of 2000 ps";
       3: return "0.005 = max of: 0.2% of the 2.463e-06 golden span; floor 0.005; 3 x the model's waveform_v, at most 5% of span; off-grid floor 0.005 (no drive-sense probe to scale it to the swing); edges shifted by 0%, 30%, 70% of 2000 ps";
-      4: return "5e-05 = max of: 1e-5 of the 3.791 V golden magnitude (3.791e-05); floor 1e-06; 1% of off_grid_dra_i_dra_v's 0.005 (5e-05); |out(alt) - out(nom)| in V, TOL_PWL = 1e-06 vs 1e-05, the publish tolerance 10x tighter, both sampled in the same run";
+      4: return "0.00033: TOL_HOLD, the model's stated hold bound: its drive is held (no drive slope), so its output may move by up to the bound it publishes within; |out(alt) - out(nom)| in V, TOL_HOLD = 3.3e-05 vs 0.00033, the publish tolerance 10x tighter, both sampled in the same run";
       default: return "";
     endcase
   endfunction
@@ -75,7 +75,7 @@ package lpfilt_points_pkg;
       7: return 0.00533633019;
       8: return 0.005;
       12: return 0.005;
-      16: return 5e-05;
+      16: return 0.00033;
       default: return 0.0;
     endcase
   endfunction
@@ -1060,9 +1060,9 @@ package lpfilt_points_pkg;
   // check's; negative = the check's
   function automatic real pt_tol(input int j);
     case (j)
-      72: return 5e-05;
-      76: return 5e-05;
-      80: return 5e-05;
+      72: return 0.00033;
+      76: return 0.00033;
+      80: return 0.00033;
       default: return -1.0;
     endcase
   endfunction
@@ -1138,9 +1138,9 @@ package lpfilt_points_pkg;
       15: return "off-grid off_0pct (+0 ps)";
       16: return "off-grid off_30pct (+600 ps)";
       17: return "off-grid off_70pct (+1.4e+03 ps)";
-      18: return "step_sens off_0pct (TOL_PWL=1e-06 vs 1e-05)";
-      19: return "step_sens off_30pct (TOL_PWL=1e-06 vs 1e-05)";
-      20: return "step_sens off_70pct (TOL_PWL=1e-06 vs 1e-05)";
+      18: return "step_sens off_0pct (TOL_HOLD=3.3e-05 vs 0.00033)";
+      19: return "step_sens off_30pct (TOL_HOLD=3.3e-05 vs 0.00033)";
+      20: return "step_sens off_70pct (TOL_HOLD=3.3e-05 vs 0.00033)";
       default: return "?";
     endcase
   endfunction

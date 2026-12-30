@@ -1,12 +1,12 @@
 {
   "meta": {
     "schema_version": 1,
-    "timestamp_utc": "2026-12-29T16:38:27.302066+00:00",
-    "python": "3.12.16",
+    "timestamp_utc": "2026-12-30T17:03:32.274361+00:00",
+    "python": "3.14.3",
     "numpy": "2.5.5",
-    "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+    "platform": "macOS-15.6-arm64-arm-64bit-Mach-O",
     "argv": [
-      "<spice2rnm-bundle>/base/spice2rnm",
+      "~/s2r_master_a14/spice2rnm/__main__.py",
       "~/s2r_runs/demo4b_pll_deck/pll_analog.cir",
       "~/s2r_runs/demo4b_pll_deck/pfd.sv",
       "~/s2r_runs/demo4b_pll_deck/divn.sv",
@@ -22,15 +22,15 @@
       "--out-dir",
       "~/s2r_runs/demo4b_pll",
       "--ngspice-bin",
-      "/opt/tools/bin/ngspice",
+      "~/ngspice-install/bin/ngspice",
       "--xezim-bin",
-      "/opt/tools/bin/xezim"
+      "~/xezim_perf/rel/xezim_main_f0bf68e0/target/release/xezim"
     ],
-    "cwd": "~/s2r_x86/demos_refresh",
+    "cwd": "~/s2r_master_a14",
     "license": "",
     "netlist": "~/s2r_runs/demo4b_pll_deck/pll_analog.cir",
-    "ngspice_bin": "/opt/tools/bin/ngspice",
-    "xezim_bin": "/opt/tools/bin/xezim"
+    "ngspice_bin": "~/ngspice-install/bin/ngspice",
+    "xezim_bin": "~/xezim_perf/rel/xezim_main_f0bf68e0/target/release/xezim"
   },
   "result_type": "HierarchicalPipelineResult",
   "result": {
@@ -57,7 +57,7 @@
             "in": "input",
             "out": "output"
           },
-          "netlist_text": "subckt fragment: inv1\n.param vcc=3.3\n.model N1 NMOS version = 3.3.0 Level=        8 Tnom=27.0 Nch= 2.498E+17  Tox=9E-09 Xj=1.00000E-07 Lint=9.36e-8 Wint=1.47e-7 Vth0= .6322    K1= .756  K2= -3.83e-2  K3= -2.612 Dvt0= 2.812  Dvt1= 0.462  Dvt2=-9.17e-2 Nlx= 3.52291E-08  W0= 1.163e-6 K3b= 2.233 Vsat= 86301.58  Ua= 6.47e-9  Ub= 4.23e-18  Uc=-4.706281E-11 Rdsw= 650  U0= 388.3203 wr=1 A0= .3496967 Ags=.1    B0=0.546    B1= 1 Keta=-3.605872E-02  A1= 2.778747E-02  A2= .9 Voff=-6.735529E-02  NFactor= 1.139926  Cit= 1.622527E-04 Eta0= 1.0281729E-02  Etab=-5.042203E-03 Dsub= .31871233 Pclm= 1.114846 Pdiblc1= 2.45357E-03  Pdiblc2= 6.406289E-03 Drout= .31871233  Pscbe1= 5000000  Pscbe2= 5E-09 Pvag= 0 delta=0.01\n.model P1 PMOS version = 3.3.0 Level=        8 Tnom=27.0 Nch= 3.533024E+17  Tox=9E-09 Xj=1.00000E-07 Lint=6.23e-8 Wint=1.22e-7 Vth0=-.6732829 K1= .8362093  K2=-8.606622E-02  K3= 1.82 Dvt0= 1.903801  Dvt1= .5333922  Dvt2=-.1862677 Nlx= 1.28e-8  W0= 2.1e-6 K3b= -0.24 Vsat= 103503.2  Ua= 1.39995E-09  Ub= 1.e-19  Uc=-2.73e-11 Rdsw= 460  U0= 138.7609 A0= .4716551 Ags=0.12 Keta=-1.871516E-03  A1= .3417965  A2= 0.83 Voff=-.074182  NFactor= 1.54389  Cit=-1.015667E-03 Eta0= 6.024776E-02  Etab=-4.64593E-03 Dsub= .23222404 Pclm= .989 Pdiblc1= 2.07418E-02  Pdiblc2= 1.33813E-3 Drout= .3222404  Pscbe1= 118000  Pscbe2= 1E-09 Pvag= 0\nmn1  out in  ss  sub  n1  w=2u  l=0.35u  AS=3p AD=3p PS=4u PD=4u\nmp1  out in  dd  well  p1  w=4u l=0.35u  AS=7p AD=7p PS=6u PD=6u",
+          "netlist_text": "subckt fragment: inv1\n.param vcc=3.3\n.model P1 PMOS version = 3.3.0 Level=        8 Tnom=27.0 Nch= 3.533024E+17  Tox=9E-09 Xj=1.00000E-07 Lint=6.23e-8 Wint=1.22e-7 Vth0=-.6732829 K1= .8362093  K2=-8.606622E-02  K3= 1.82 Dvt0= 1.903801  Dvt1= .5333922  Dvt2=-.1862677 Nlx= 1.28e-8  W0= 2.1e-6 K3b= -0.24 Vsat= 103503.2  Ua= 1.39995E-09  Ub= 1.e-19  Uc=-2.73e-11 Rdsw= 460  U0= 138.7609 A0= .4716551 Ags=0.12 Keta=-1.871516E-03  A1= .3417965  A2= 0.83 Voff=-.074182  NFactor= 1.54389  Cit=-1.015667E-03 Eta0= 6.024776E-02  Etab=-4.64593E-03 Dsub= .23222404 Pclm= .989 Pdiblc1= 2.07418E-02  Pdiblc2= 1.33813E-3 Drout= .3222404  Pscbe1= 118000  Pscbe2= 1E-09 Pvag= 0\n.model N1 NMOS version = 3.3.0 Level=        8 Tnom=27.0 Nch= 2.498E+17  Tox=9E-09 Xj=1.00000E-07 Lint=9.36e-8 Wint=1.47e-7 Vth0= .6322    K1= .756  K2= -3.83e-2  K3= -2.612 Dvt0= 2.812  Dvt1= 0.462  Dvt2=-9.17e-2 Nlx= 3.52291E-08  W0= 1.163e-6 K3b= 2.233 Vsat= 86301.58  Ua= 6.47e-9  Ub= 4.23e-18  Uc=-4.706281E-11 Rdsw= 650  U0= 388.3203 wr=1 A0= .3496967 Ags=.1    B0=0.546    B1= 1 Keta=-3.605872E-02  A1= 2.778747E-02  A2= .9 Voff=-6.735529E-02  NFactor= 1.139926  Cit= 1.622527E-04 Eta0= 1.0281729E-02  Etab=-5.042203E-03 Dsub= .31871233 Pclm= 1.114846 Pdiblc1= 2.45357E-03  Pdiblc2= 6.406289E-03 Drout= .31871233  Pscbe1= 5000000  Pscbe2= 5E-09 Pvag= 0 delta=0.01\nmn1  out in  ss  sub  n1  w=2u  l=0.35u  AS=3p AD=3p PS=4u PD=4u\nmp1  out in  dd  well  p1  w=4u l=0.35u  AS=7p AD=7p PS=6u PD=6u",
           "source": "native"
         },
         "pipeline_result": {
@@ -107,20 +107,20 @@
             },
             "netlist_used": {
               "__omitted__": "bulk field; written to its own file",
-              "chars": 1817
+              "chars": 1823
             }
           },
           "cost": {
             "pipeline": {
               "what": "the whole pipeline for this block",
-              "wall_s": 33.4297,
-              "cpu_s": 7.6946,
+              "wall_s": 15.4079,
+              "cpu_s": 2.3457,
               "scale": {}
             },
             "ac_sweep": {
               "what": "the .ac characterization sweep alone",
-              "wall_s": 0.057,
-              "cpu_s": 0.0422,
+              "wall_s": 0.0067,
+              "cpu_s": 0.004,
               "scale": {}
             }
           },
@@ -132,7 +132,7 @@
             "poles_hz": [
               2126597791.9018636
             ],
-            "rms_error_db": 6.058940183421184e-09,
+            "rms_error_db": 6.058940144799394e-09,
             "max_error_db": 4.562083955050866e-08
           },
           "tf_source": "",
@@ -175,7 +175,7 @@
             },
             "netlist_used": {
               "__omitted__": "bulk field; written to its own file",
-              "chars": 1716
+              "chars": 1719
             }
           },
           "dc_fit": {
@@ -1291,7 +1291,7 @@
               "log": 4.993874106326681e-11
             }
           },
-          "timing_clock_hz": 500000000.0,
+          "timing_clock_hz": 381349026.64757,
           "model_ports": {
             "in": "in_v",
             "out": "out_v",
@@ -1586,62 +1586,62 @@
           "sv_path": "~/s2r_runs/demo4b_pll/inv1/inv1.sv",
           "sv_text": {
             "__omitted__": "bulk field; written to its own file",
-            "chars": 56655
+            "chars": 36908
           },
           "equivalence": {
             "success": true,
             "checked": true,
-            "rms_error_norm": 0.05648199723151669,
-            "max_error_norm": 0.9719460239399671,
+            "rms_error_norm": 0.05748711198599362,
+            "max_error_norm": 0.9778360471466692,
             "threshold": 0.15,
             "small_signal_error": null,
             "small_signal_limit": null,
             "small_signal_note": null,
             "timing": {
-              "threshold_v": 1.6462103229,
-              "ref_swing_v": 3.3952497142,
+              "threshold_v": 1.64704373445,
+              "ref_swing_v": 3.3747983311,
               "ref_edges": 8,
               "model_edges": 8,
-              "ref_near_rail_frac": 0.9177948360083741,
+              "ref_near_rail_frac": 0.9258897418004187,
               "model_edges_before_window": 1,
-              "model_first_edge_s": 3.9010202520087686e-12,
-              "ref_duty": 0.5093411808023403,
-              "model_duty": 0.5104778577117629,
-              "duty_error_pp": 0.11366769094226514,
+              "model_first_edge_s": 5.117315809898906e-12,
+              "ref_duty": 0.7084482608523407,
+              "model_duty": 0.7083808269964599,
+              "duty_error_pp": -0.00674338558808163,
               "duty_cycles_compared": 3,
-              "edge_skew_s": 4.751572190003341e-12,
-              "edge_jitter_s": 2.3856657534890016e-12,
-              "edge_worst_s": 8.657893885133084e-12,
+              "edge_skew_s": 5.16964426104131e-12,
+              "edge_jitter_s": 2.8788539888575034e-12,
+              "edge_worst_s": 9.437184065357555e-12,
               "edges_compared": 8,
               "edges_unmatched": 0,
-              "edge_mean_rise_s": 3.760034306288077e-12,
-              "edge_worst_rise_s": 6.644239421860885e-12,
+              "edge_mean_rise_s": 4.769509619957155e-12,
+              "edge_worst_rise_s": 8.525742966467184e-12,
               "edges_rise": 4,
-              "edge_mean_fall_s": 5.743110073718604e-12,
-              "edge_worst_fall_s": 8.657893885133084e-12,
+              "edge_mean_fall_s": 5.569778902125465e-12,
+              "edge_worst_fall_s": 9.437184065357555e-12,
               "edges_fall": 4
             },
             "spice_t": {
               "kind": "array",
-              "len": 7166,
+              "len": 7170,
               "shape": [
-                7166
+                7170
               ],
               "n_nonfinite": 0,
               "min": 0.0,
-              "max": 8e-09,
+              "max": 1.04891e-08,
               "first": 0.0,
-              "last": 8e-09
+              "last": 1.04891e-08
             },
             "spice_out": {
               "kind": "array",
-              "len": 7166,
+              "len": 7170,
               "shape": [
-                7166
+                7170
               ],
               "n_nonfinite": 0,
-              "min": -0.0514145342,
-              "max": 3.34383518,
+              "min": -0.0403554311,
+              "max": 3.3344429,
               "first": 3.29999946,
               "last": 3.29999946
             },
@@ -1653,9 +1653,9 @@
               ],
               "n_nonfinite": 0,
               "min": 0.0,
-              "max": 7.99986e-09,
+              "max": 1.0488819e-08,
               "first": 0.0,
-              "last": 7.99986e-09
+              "last": 1.0488819e-08
             },
             "sv_out": {
               "kind": "array",
@@ -1673,27 +1673,27 @@
             "cost": {
               "spice": {
                 "what": "ngspice transient, the reference",
-                "wall_s": 0.1131,
-                "cpu_s": 0.0964,
+                "wall_s": 0.036,
+                "cpu_s": 0.0331,
                 "scale": {
-                  "span_s": 8e-09,
+                  "span_s": 1.0489078824099546e-08,
                   "points": 1024,
-                  "step_s": 1.953125e-12
+                  "step_s": 2.560810259789928e-12
                 }
               },
               "model": {
                 "what": "xezim, the generated model",
-                "wall_s": 0.4135,
-                "cpu_s": 0.3977,
+                "wall_s": 0.0175,
+                "cpu_s": 0.0153,
                 "scale": {
-                  "span_s": 8e-09,
+                  "span_s": 1.0489078824099546e-08,
                   "elaborates": 1
                 }
               }
             },
             "timing_threshold_pp": 0.5,
             "norm_mode": "composite_excursion",
-            "norm_value": 3.3952497142,
+            "norm_value": 3.3747983311,
             "n_compared": 7165,
             "stim_min": 0.0,
             "stim_max": 3.3,
@@ -1705,7 +1705,7 @@
               "groups": 1023,
               "runs": [
                 {
-                  "delay": "7820 fs",
+                  "delay": "10253 fs",
                   "rows_per_wait": 1,
                   "count": 1023
                 }
@@ -1716,12 +1716,12 @@
               "runs_total": 1,
               "ref_rows": null,
               "ref_replay": null,
-              "generate_ms": 8.759
+              "generate_ms": 1.299
             },
             "warnings": [
-              "stimulus: 5e+08 Hz clock at 50.0% duty across 0..3.3 V (4 cycles), in place of the chirp",
-              "waveform dump disabled for this clock run: at the model's 7.81e-12 s step a 8e-09 s window dumps every RK4 internal and reaches hundreds of MB. Pass dump_waveforms=True to force it.",
-              "verdict from TIMING: duty error 0.114 pp against 0.500 pp (rms voltage was 0.0565 against 0.1500, reported but not decisive)",
+              "stimulus: 3.813e+08 Hz clock at 30.0% duty across 0..3.3 V (4 cycles), in place of the chirp",
+              "waveform dump disabled for this clock run: at the model's 1.02e-11 s step a 1.049e-08 s window dumps every RK4 internal and reaches hundreds of MB. Pass dump_waveforms=True to force it.",
+              "verdict from TIMING: duty error 0.007 pp against 0.500 pp (rms voltage was 0.0575 against 0.1500, reported but not decisive)",
               "replaced value spec of input source 'VCTX_IN' with PWL stimulus"
             ],
             "errors": []
@@ -1732,13 +1732,15 @@
             "kept the 1p1z fit: collapsing to one pole would cost 0.2754 dB in band against 0.0000 dB (slack 0.25 dB), so scheduled dynamics are not worth it here",
             "block dynamics are LEVEL-DEPENDENT across the characterized DC range (dominant pole moves 2.13e+09 Hz -> 1.24e+10 Hz, 6x). Pole SCHEDULING is only implemented for a one-pole/no-zero block and this one is 1p1z, so the fitted dynamics are kept fixed at the bias point and the model STRUCTURE is changed instead: WIENER form, y = H_norm(s)[static_curve(in)], so the shaping applies to the already-nonlinear signal and the output stays bounded by the static curve. Expect a TRANSIENT error larger than the AC fit suggests -- the dynamics still carry one bias point's poles -- but bounded, not a scale blow-up.",
             "rise/fall SKEW 8.872e-12 s residual calibrated at 9.405e-11 s ramp (ngspice 4.169e-11 s fall / 2.765e-11 s rise, skew +1.403e-11 s vs base model +5.161e-12 s): emitted as a direction-dependent transport delay.",
-            "block function: buffer (clock stimulus, timing metric, none environment) -- This is a standard CMOS inverter (single NMOS/PMOS pair, drains tied to out, gates tied to in). The DC sweep shows 59.4% of points saturated near the rails (0V or 3.3V), confirming it's a switching/digital element rather than a linear amplifier -- it's meant to produce sharp edges, not a smooth frequency response. That makes edge placement (timing) the meaningful metric, not rms voltage, since rms would be blind to duty-cycle/edge-timing degradation that matters for a digital buffer/inverter. A clock stimulus between 1.063e8 and 1.063e9 Hz is required to exercise real switching dynamics without exceeding the model's bandwidth; 5e8 Hz sits comfortably in that band, representative of the inverter's operating rate.",
-            "edge form timing: one compiled event block (edge_event): each wake, an edge's next step or a settle, is a delayed nonblocking update booked for the femtosecond the process form woke at; 10 PWL segments per edge, settle after 943544 fs of quiet input; generated in 19.0 ms",
+            "block function: buffer (clock stimulus, timing metric, none environment) -- This is a single CMOS inverter (mp1/mn1, standard cross-coupled gate structure) whose DC transfer curve saturates at the rails for 59.4% of swept points -- a switching, not smoothly analog, characteristic. Its function is edge placement/logic-level inversion, which rms voltage comparison cannot adequately judge, so a clock stimulus scored on timing (threshold crossings, duty cycle, period) is appropriate. The clock frequency is chosen at 500MHz, within the allowed 1.063e8-1.063e9 Hz band, well under the model's 2.127e9 Hz dominant corner so edges are still resolvable, and with a skewed duty cycle (0.3) to stress any duty-cycle distortion the inverter might introduce.",
+            "edge form timing: one compiled event block (edge_event): each wake, an edge's next step or a settle, is a delayed nonblocking update booked for the femtosecond the process form woke at; 10 PWL segments per edge, settle after 943544 fs of quiet input; generated in 7.7 ms",
+            "edge form DC curve: 82 breakpoints chosen from a 401-point sweep; worst interpolation error 0.0006897 V at 0.957 V input, within the stated bound 0.0006942 V (the uniform table's table_interp)",
             "emitted the EDGE form rather than wiener: the block's function is edge placement, so its model places edges by measured per-direction delay, indexed by input slew. Measured on 5 input ramps per direction (10-90 41.11..657.8 ps, DEFAULT, no measured input edge or step response: centred on the fastest fitted pole's 10-90 time (164.4 ps), 0.25x..4x): switching threshold 1.75 V (where the static curve crosses its mid-swing 1.65 V); at 164.4 ps input slew the output rises in 105.4 ps and falls in 142.9 ps (skew 37.5 ps), with time constants 72.57 / 119.3 ps. Load: no load beyond the block's own devices: the characterized deck connects nothing else to the output node",
             "edge form is load-aware: C_LOAD_F defaults to 39.66 fF, the load measured at ro_vco/xinv11 in the parent netlist (39.66 fF = 39.66 fF devices (xinv2 gaincell.out-, xinv3 gaincell.in+, xinv12 inv2.in)); tables span 0/19.83/39.66/79.32/158.6 fF, interpolated linearly in load",
-            "stimulus: 5e+08 Hz clock at 50.0% duty across 0..3.3 V (4 cycles), in place of the chirp",
-            "waveform dump disabled for this clock run: at the model's 7.81e-12 s step a 8e-09 s window dumps every RK4 internal and reaches hundreds of MB. Pass dump_waveforms=True to force it.",
-            "verdict from TIMING: duty error 0.114 pp against 0.500 pp (rms voltage was 0.0565 against 0.1500, reported but not decisive)",
+            "clock reduced from 5e+08 Hz to 3.813e+08 Hz for the edge form: its slowest full-swing output edge takes 2.622e-10 s (10-90), and the shortest phase (30% of the period) must hold 3 of them for the circuit to reach its rail -- faster than that the reference never switches fully and the comparison scores a swing the form does not model",
+            "stimulus: 3.813e+08 Hz clock at 30.0% duty across 0..3.3 V (4 cycles), in place of the chirp",
+            "waveform dump disabled for this clock run: at the model's 1.02e-11 s step a 1.049e-08 s window dumps every RK4 internal and reaches hundreds of MB. Pass dump_waveforms=True to force it.",
+            "verdict from TIMING: duty error 0.007 pp against 0.500 pp (rms voltage was 0.0575 against 0.1500, reported but not decisive)",
             "replaced value spec of input source 'VCTX_IN' with PWL stimulus"
           ],
           "errors": []
@@ -1763,7 +1765,7 @@
             "in": "input",
             "out": "output"
           },
-          "netlist_text": "subckt fragment: inv2\n.param vcc=3.3\n.model N1 NMOS version = 3.3.0 Level=        8 Tnom=27.0 Nch= 2.498E+17  Tox=9E-09 Xj=1.00000E-07 Lint=9.36e-8 Wint=1.47e-7 Vth0= .6322    K1= .756  K2= -3.83e-2  K3= -2.612 Dvt0= 2.812  Dvt1= 0.462  Dvt2=-9.17e-2 Nlx= 3.52291E-08  W0= 1.163e-6 K3b= 2.233 Vsat= 86301.58  Ua= 6.47e-9  Ub= 4.23e-18  Uc=-4.706281E-11 Rdsw= 650  U0= 388.3203 wr=1 A0= .3496967 Ags=.1    B0=0.546    B1= 1 Keta=-3.605872E-02  A1= 2.778747E-02  A2= .9 Voff=-6.735529E-02  NFactor= 1.139926  Cit= 1.622527E-04 Eta0= 1.0281729E-02  Etab=-5.042203E-03 Dsub= .31871233 Pclm= 1.114846 Pdiblc1= 2.45357E-03  Pdiblc2= 6.406289E-03 Drout= .31871233  Pscbe1= 5000000  Pscbe2= 5E-09 Pvag= 0 delta=0.01\n.model P1 PMOS version = 3.3.0 Level=        8 Tnom=27.0 Nch= 3.533024E+17  Tox=9E-09 Xj=1.00000E-07 Lint=6.23e-8 Wint=1.22e-7 Vth0=-.6732829 K1= .8362093  K2=-8.606622E-02  K3= 1.82 Dvt0= 1.903801  Dvt1= .5333922  Dvt2=-.1862677 Nlx= 1.28e-8  W0= 2.1e-6 K3b= -0.24 Vsat= 103503.2  Ua= 1.39995E-09  Ub= 1.e-19  Uc=-2.73e-11 Rdsw= 460  U0= 138.7609 A0= .4716551 Ags=0.12 Keta=-1.871516E-03  A1= .3417965  A2= 0.83 Voff=-.074182  NFactor= 1.54389  Cit=-1.015667E-03 Eta0= 6.024776E-02  Etab=-4.64593E-03 Dsub= .23222404 Pclm= .989 Pdiblc1= 2.07418E-02  Pdiblc2= 1.33813E-3 Drout= .3222404  Pscbe1= 118000  Pscbe2= 1E-09 Pvag= 0\nmn1  out in  ss  sub  n1  w=6u  l=0.35u  AS=12p AD=12p PS=16u PD=16u\nmp1  out in  dd  well  p1  w=12u l=0.35u  AS=24p AD=24p PS=28u PD=28u",
+          "netlist_text": "subckt fragment: inv2\n.param vcc=3.3\n.model P1 PMOS version = 3.3.0 Level=        8 Tnom=27.0 Nch= 3.533024E+17  Tox=9E-09 Xj=1.00000E-07 Lint=6.23e-8 Wint=1.22e-7 Vth0=-.6732829 K1= .8362093  K2=-8.606622E-02  K3= 1.82 Dvt0= 1.903801  Dvt1= .5333922  Dvt2=-.1862677 Nlx= 1.28e-8  W0= 2.1e-6 K3b= -0.24 Vsat= 103503.2  Ua= 1.39995E-09  Ub= 1.e-19  Uc=-2.73e-11 Rdsw= 460  U0= 138.7609 A0= .4716551 Ags=0.12 Keta=-1.871516E-03  A1= .3417965  A2= 0.83 Voff=-.074182  NFactor= 1.54389  Cit=-1.015667E-03 Eta0= 6.024776E-02  Etab=-4.64593E-03 Dsub= .23222404 Pclm= .989 Pdiblc1= 2.07418E-02  Pdiblc2= 1.33813E-3 Drout= .3222404  Pscbe1= 118000  Pscbe2= 1E-09 Pvag= 0\n.model N1 NMOS version = 3.3.0 Level=        8 Tnom=27.0 Nch= 2.498E+17  Tox=9E-09 Xj=1.00000E-07 Lint=9.36e-8 Wint=1.47e-7 Vth0= .6322    K1= .756  K2= -3.83e-2  K3= -2.612 Dvt0= 2.812  Dvt1= 0.462  Dvt2=-9.17e-2 Nlx= 3.52291E-08  W0= 1.163e-6 K3b= 2.233 Vsat= 86301.58  Ua= 6.47e-9  Ub= 4.23e-18  Uc=-4.706281E-11 Rdsw= 650  U0= 388.3203 wr=1 A0= .3496967 Ags=.1    B0=0.546    B1= 1 Keta=-3.605872E-02  A1= 2.778747E-02  A2= .9 Voff=-6.735529E-02  NFactor= 1.139926  Cit= 1.622527E-04 Eta0= 1.0281729E-02  Etab=-5.042203E-03 Dsub= .31871233 Pclm= 1.114846 Pdiblc1= 2.45357E-03  Pdiblc2= 6.406289E-03 Drout= .31871233  Pscbe1= 5000000  Pscbe2= 5E-09 Pvag= 0 delta=0.01\nmn1  out in  ss  sub  n1  w=6u  l=0.35u  AS=12p AD=12p PS=16u PD=16u\nmp1  out in  dd  well  p1  w=12u l=0.35u  AS=24p AD=24p PS=28u PD=28u",
           "source": "native"
         },
         "pipeline_result": {
@@ -1813,31 +1815,31 @@
             },
             "netlist_used": {
               "__omitted__": "bulk field; written to its own file",
-              "chars": 1826
+              "chars": 1832
             }
           },
           "cost": {
             "pipeline": {
               "what": "the whole pipeline for this block",
-              "wall_s": 32.0079,
-              "cpu_s": 8.5075,
+              "wall_s": 15.6544,
+              "cpu_s": 2.224,
               "scale": {}
             },
             "ac_sweep": {
               "what": "the .ac characterization sweep alone",
-              "wall_s": 0.0521,
-              "cpu_s": 0.0412,
+              "wall_s": 0.0062,
+              "cpu_s": 0.004,
               "scale": {}
             }
           },
           "tf": {
-            "gain": -7.000163602863778,
+            "gain": -7.000163602938108,
             "zeros_hz": [],
             "poles_hz": [
-              1420391300.4074297
+              1420391300.3999968
             ],
-            "rms_error_db": 0.2011572611441205,
-            "max_error_db": 1.347923036632646
+            "rms_error_db": 0.20115726114347796,
+            "max_error_db": 1.3479230365856427
           },
           "tf_source": "",
           "tf_crosscheck": null,
@@ -1864,10 +1866,10 @@
                 401
               ],
               "n_nonfinite": 0,
-              "min": 9.84193439e-08,
+              "min": 9.84193441e-08,
               "max": 3.29999948,
               "first": 3.29999948,
-              "last": 9.84193439e-08
+              "last": 9.84193441e-08
             },
             "warnings": [
               "appended 'AC 1' to input source 'VCTX_IN'"
@@ -1879,7 +1881,7 @@
             },
             "netlist_used": {
               "__omitted__": "bulk field; written to its own file",
-              "chars": 1725
+              "chars": 1728
             }
           },
           "dc_fit": {
@@ -2690,7 +2692,7 @@
               1.85671047e-07,
               1.50215877e-07,
               1.21566186e-07,
-              9.84193439e-08
+              9.84193441e-08
             ],
             "x_min": 0.0,
             "x_max": 3.3,
@@ -2700,135 +2702,135 @@
           "pole_schedule": [
             [
               0.0,
-              41552626601.28065
+              41552626601.24842
             ],
             [
               0.10312499999999991,
-              41673815808.603355
+              41673815808.57094
             ],
             [
               0.20624999999999982,
-              41876308971.595314
+              41876308971.562584
             ],
             [
               0.3093750000000002,
-              42120730931.62134
+              42120730931.58823
             ],
             [
               0.4125000000000001,
-              42421071216.92099
+              42421071216.887405
             ],
             [
               0.515625,
-              42816602842.66368
+              42816602842.62947
             ],
             [
               0.6187499999999999,
-              43327312262.352715
+              43327312262.31767
             ],
             [
               0.7218749999999998,
-              43931176149.57704
+              43931176149.54102
             ],
             [
               0.8250000000000002,
-              44605158592.58486
+              44605158592.54773
             ],
             [
               0.9281250000000001,
-              45383408981.50214
+              45383408981.4637
             ],
             [
               1.03125,
-              46251876208.46053
+              46251876208.42061
             ],
             [
               1.134375,
-              47266466667.8306
+              47266466667.788895
             ],
             [
               1.2374999999999998,
-              48464931543.900475
+              48464931543.85664
             ],
             [
               1.340625,
-              49953469510.24784
+              49953469510.20127
             ],
             [
               1.4437499999999999,
-              52058260953.38651
+              52058260953.33593
             ],
             [
               1.546875,
-              55496068300.38066
+              55496068300.32318
             ],
             [
               1.65,
-              33388899479.03552
+              33388899479.014656
             ],
             [
               1.7531249999999998,
-              30227332491.70549
+              30227332491.688393
             ],
             [
               1.85625,
-              28718299085.574574
+              28718299085.55918
             ],
             [
               1.9593749999999999,
-              27612733601.277374
+              27612733601.263103
             ],
             [
               2.0625,
-              26727332684.797657
+              26727332684.784363
             ],
             [
               2.165625,
-              25989689060.188763
+              25989689060.176155
             ],
             [
               2.26875,
-              25356209636.222725
+              25356209636.210693
             ],
             [
               2.3718749999999997,
-              24799747884.72866
+              24799747884.717182
             ],
             [
               2.4749999999999996,
-              24301669565.323334
+              24301669565.312283
             ],
             [
               2.578125,
-              23853445303.115788
+              23853445303.10517
             ],
             [
               2.68125,
-              23448287213.999733
+              23448287213.98947
             ],
             [
               2.784375,
-              23088733746.377544
+              23088733746.367622
             ],
             [
               2.8874999999999997,
-              22790022801.631336
+              22790022801.621616
             ],
             [
               2.9906249999999996,
-              22555958314.384193
+              22555958314.3747
             ],
             [
               3.09375,
-              22369774412.08612
+              22369774412.076756
             ],
             [
               3.196875,
-              22211859591.260853
+              22211859591.25167
             ],
             [
               3.3,
-              22087125489.03017
+              22087125489.021065
             ]
           ],
           "model_form": "edge",
@@ -2842,7 +2844,7 @@
             "point": {
               "v_threshold": 1.7248632412116136,
               "v_high": 3.29999948,
-              "v_low": 9.84193439e-08,
+              "v_low": 9.84193441e-08,
               "v_in_lo": 0.0,
               "v_in_hi": 3.3,
               "inverting": true
@@ -2857,7 +2859,7 @@
             "t_pd_rise_s": [
               1.1472503464306493e-10,
               1.2615598668031165e-10,
-              1.4547103643768506e-10,
+              1.4547103643768672e-10,
               1.7431949668463996e-10,
               2.1004079491137313e-10
             ],
@@ -2911,7 +2913,7 @@
               [
                 1.1472503464306493e-10,
                 1.2615598668031165e-10,
-                1.4547103643768506e-10,
+                1.4547103643768672e-10,
                 1.7431949668463996e-10,
                 2.1004079491137313e-10
               ],
@@ -2954,8 +2956,8 @@
               ],
               [
                 3.270825562104663e-10,
-                3.3112140714140635e-10,
-                3.389298118265798e-10,
+                3.311214071414055e-10,
+                3.3892981182657896e-10,
                 3.539480660700259e-10,
                 3.822383424534588e-10
               ],
@@ -3060,8 +3062,8 @@
               "free_nets": [],
               "free_caps": [],
               "c_explicit_f": 2e-13,
-              "c_fanout_f": -3.9993357539252804e-16,
-              "c_eff_f": 1.9960006642460748e-13,
+              "c_fanout_f": -3.999335753925028e-16,
+              "c_eff_f": 1.996000664246075e-13,
               "slew_s": 2.0448753917736447e-10,
               "conduction_frac": 4.598933375286e-16,
               "deck_path": "~/s2r_runs/demo4b_pll/inv2/edge_load/load.cir",
@@ -3086,7 +3088,7 @@
               "well_v"
             ]
           },
-          "band_hz": 20555605659.186848,
+          "band_hz": 20555605659.188087,
           "uvm_ms_environment": "none",
           "uvm_ms_files": [
             "~/s2r_runs/demo4b_pll/inv2/uvm_ms/inv2_proxy_pkg.sv",
@@ -3370,12 +3372,12 @@
           "sv_path": "~/s2r_runs/demo4b_pll/inv2/inv2.sv",
           "sv_text": {
             "__omitted__": "bulk field; written to its own file",
-            "chars": 55855
+            "chars": 36157
           },
           "equivalence": {
             "success": true,
             "checked": true,
-            "rms_error_norm": 0.05677035680582102,
+            "rms_error_norm": 0.056770356805821015,
             "max_error_norm": 0.9846275233734813,
             "threshold": 0.15,
             "small_signal_error": null,
@@ -3457,8 +3459,8 @@
             "cost": {
               "spice": {
                 "what": "ngspice transient, the reference",
-                "wall_s": 0.1107,
-                "cpu_s": 0.095,
+                "wall_s": 0.0306,
+                "cpu_s": 0.0275,
                 "scale": {
                   "span_s": 1.5019586869767714e-08,
                   "points": 1024,
@@ -3467,8 +3469,8 @@
               },
               "model": {
                 "what": "xezim, the generated model",
-                "wall_s": 0.4201,
-                "cpu_s": 0.4043,
+                "wall_s": 0.0189,
+                "cpu_s": 0.0165,
                 "scale": {
                   "span_s": 1.5019586869767714e-08,
                   "elaborates": 1
@@ -3500,7 +3502,7 @@
               "runs_total": 1,
               "ref_rows": null,
               "ref_replay": null,
-              "generate_ms": 3.809
+              "generate_ms": 1.264
             },
             "warnings": [
               "stimulus: 2.663e+08 Hz clock at 30.0% duty across 0..3.3 V (4 cycles), in place of the chirp",
@@ -3515,9 +3517,10 @@
             "appended 'AC 1' to input source 'VCTX_IN'",
             "collapsed the fitted 1p1z to ONE POLE at 1.42e+09 Hz so the dynamics can be SCHEDULED: in band (<= 2.056e+10 Hz) it costs 0.2012 dB vs 0.0000 dB, and the poles it drops sit above anything the comparison can drive",
             "LARGE-SIGNAL schedule measured at 33 of 33 operating points by stepping the input and timing the output: rate spans 2.209e+10 .. 5.55e+10 rad/s. Used in place of the AC pole schedule, which reports a stage's small-signal pole where its incremental gain has collapsed.",
-            "rise/fall SKEW 1.04e-12 s residual calibrated at 1.408e-10 s ramp (ngspice 4.956e-11 s fall / 3.532e-11 s rise, skew +1.424e-11 s vs base model +1.528e-11 s): emitted as a direction-dependent transport delay.",
-            "block function: buffer (clock stimulus, timing metric, none environment) -- This is a simple CMOS inverter (single NMOS/PMOS pair, out=in inverted) whose DC transfer curve is rail-to-rail with 59.4% of points saturated near 0 or 3.3V, confirming it operates as a switching/digital buffer-inverter rather than a linear analog stage. Since its function is about edge placement and timing (propagation delay, duty-cycle inversion) rather than preserving a frequency response shape, an RMS voltage/chirp comparison would be blind to the relevant behavior; a timing-based clock stimulus with a skewed duty cycle properly exercises and checks edge placement. The clock frequency is chosen within the allowed window (above the low-end pole ~3.5GHz/... within band limits) at 1.5GHz, comfortably below the 4.416GHz ceiling where the model can still follow edges, and well above the low end so the inverter's dynamics (pole motion 3.515e9-8.832e9 Hz) actually engage.",
-            "edge form timing: one compiled event block (edge_event): each wake, an edge's next step or a settle, is a delayed nonblocking update booked for the femtosecond the process form woke at; 10 PWL segments per edge, settle after 1085396 fs of quiet input; generated in 7.5 ms",
+            "rise/fall SKEW 1.041e-12 s residual calibrated at 1.408e-10 s ramp (ngspice 4.956e-11 s fall / 3.532e-11 s rise, skew +1.424e-11 s vs base model +1.528e-11 s): emitted as a direction-dependent transport delay.",
+            "block function: buffer (clock stimulus, timing metric, none environment) -- This is a standard CMOS inverter (mn1/mp1 cross-coupled on out/in with rail supplies), confirmed by the DC sweep showing 59.4% of points saturated near the rails (9.8e-8 to 3.3V) -- i.e., it switches rather than responds linearly. Since its function is edge placement/logic-level switching rather than linear frequency shaping, a timing-based comparison (threshold crossings, duty cycle, propagation delay) is the meaningful metric, not rms voltage. A clock stimulus at 1.5 GHz is chosen: within the swept band, below the 4.416 GHz model-following ceiling, but fast enough to engage the inverter's dynamic (pole near 1.42-8.8 GHz) switching behavior rather than being a static DC test. Duty cycle is skewed to 0.3 to stress edge-placement fidelity rather than relying on a symmetric 50% input.",
+            "edge form timing: one compiled event block (edge_event): each wake, an edge's next step or a settle, is a delayed nonblocking update booked for the femtosecond the process form woke at; 10 PWL segments per edge, settle after 1085396 fs of quiet input; generated in 7.4 ms",
+            "edge form DC curve: 83 breakpoints chosen from a 401-point sweep; worst interpolation error 0.0006838 V at 0.6188 V input, within the stated bound 0.0006843 V (the uniform table's table_interp)",
             "emitted the EDGE form rather than wiener (the re-emit of the drafted scheduled_lag): the block's function is edge placement, so its model places edges by measured per-direction delay, indexed by input slew. Measured on 5 input ramps per direction (10-90 79.73..524.5 ps, centred on the driving block's measured output transition (10-90 159.5 ps rising, 262.2 ps falling), 0.5x..2x): switching threshold 1.725 V (where the static curve crosses its mid-swing 1.65 V); at 204.5 ps input slew the output rises in 145.5 ps and falls in 199.2 ps (skew 53.71 ps), with time constants 105.6 / 170.9 ps. Load: no load beyond the block's own devices: the characterized deck connects nothing else to the output node",
             "edge form is load-aware: C_LOAD_F defaults to 199.6 fF, the load measured at ro_vco/xinv12 in the parent netlist (199.6 fF = 200 fF explicit (cout 200 fF)); tables span 0/99.8/199.6/399.2/798.4 fF, interpolated linearly in load",
             "clock reduced from 1.5e+09 Hz to 2.663e+08 Hz for the edge form: its slowest full-swing output edge takes 3.755e-10 s (10-90), and the shortest phase (30% of the period) must hold 3 of them for the circuit to reach its rail -- faster than that the reference never switches fully and the comparison scores a swing the form does not model",
@@ -3555,7 +3558,7 @@
           "out-": "other",
           "out+": "other"
         },
-        "netlist_text": "subckt fragment: gaincell\n.param vcc=3.3\n.model N1 NMOS version = 3.3.0 Level=        8 Tnom=27.0 Nch= 2.498E+17  Tox=9E-09 Xj=1.00000E-07 Lint=9.36e-8 Wint=1.47e-7 Vth0= .6322    K1= .756  K2= -3.83e-2  K3= -2.612 Dvt0= 2.812  Dvt1= 0.462  Dvt2=-9.17e-2 Nlx= 3.52291E-08  W0= 1.163e-6 K3b= 2.233 Vsat= 86301.58  Ua= 6.47e-9  Ub= 4.23e-18  Uc=-4.706281E-11 Rdsw= 650  U0= 388.3203 wr=1 A0= .3496967 Ags=.1    B0=0.546    B1= 1 Keta=-3.605872E-02  A1= 2.778747E-02  A2= .9 Voff=-6.735529E-02  NFactor= 1.139926  Cit= 1.622527E-04 Eta0= 1.0281729E-02  Etab=-5.042203E-03 Dsub= .31871233 Pclm= 1.114846 Pdiblc1= 2.45357E-03  Pdiblc2= 6.406289E-03 Drout= .31871233  Pscbe1= 5000000  Pscbe2= 5E-09 Pvag= 0 delta=0.01\n.model P1 PMOS version = 3.3.0 Level=        8 Tnom=27.0 Nch= 3.533024E+17  Tox=9E-09 Xj=1.00000E-07 Lint=6.23e-8 Wint=1.22e-7 Vth0=-.6732829 K1= .8362093  K2=-8.606622E-02  K3= 1.82 Dvt0= 1.903801  Dvt1= .5333922  Dvt2=-.1862677 Nlx= 1.28e-8  W0= 2.1e-6 K3b= -0.24 Vsat= 103503.2  Ua= 1.39995E-09  Ub= 1.e-19  Uc=-2.73e-11 Rdsw= 460  U0= 138.7609 A0= .4716551 Ags=0.12 Keta=-1.871516E-03  A1= .3417965  A2= 0.83 Voff=-.074182  NFactor= 1.54389  Cit=-1.015667E-03 Eta0= 6.024776E-02  Etab=-4.64593E-03 Dsub= .23222404 Pclm= .989 Pdiblc1= 2.07418E-02  Pdiblc2= 1.33813E-3 Drout= .3222404  Pscbe1= 118000  Pscbe2= 1E-09 Pvag= 0\nmn1  out- in+   ss  sub  n1  w=2u  l=0.35u  AS=3p AD=3p PS=4u PD=4u\nmn2  out- out+  ss  sub  n1  w=2u  l=0.35u  AS=3p AD=3p PS=4u PD=4u\nmn3  out+ out-  ss  sub  n1  w=2u  l=0.35u  AS=3p AD=3p PS=4u PD=4u\nmn4  out+ in-   ss  sub  n1  w=2u  l=0.35u  AS=3p AD=3p PS=4u PD=4u\nmp1  out- co    dd  well  p1  w=4u l=0.35u  AS=7p AD=7p PS=6u PD=6u\nmp2  out+ co    dd  well  p1  w=4u l=0.35u  AS=7p AD=7p PS=6u PD=6u",
+        "netlist_text": "subckt fragment: gaincell\n.param vcc=3.3\n.model P1 PMOS version = 3.3.0 Level=        8 Tnom=27.0 Nch= 3.533024E+17  Tox=9E-09 Xj=1.00000E-07 Lint=6.23e-8 Wint=1.22e-7 Vth0=-.6732829 K1= .8362093  K2=-8.606622E-02  K3= 1.82 Dvt0= 1.903801  Dvt1= .5333922  Dvt2=-.1862677 Nlx= 1.28e-8  W0= 2.1e-6 K3b= -0.24 Vsat= 103503.2  Ua= 1.39995E-09  Ub= 1.e-19  Uc=-2.73e-11 Rdsw= 460  U0= 138.7609 A0= .4716551 Ags=0.12 Keta=-1.871516E-03  A1= .3417965  A2= 0.83 Voff=-.074182  NFactor= 1.54389  Cit=-1.015667E-03 Eta0= 6.024776E-02  Etab=-4.64593E-03 Dsub= .23222404 Pclm= .989 Pdiblc1= 2.07418E-02  Pdiblc2= 1.33813E-3 Drout= .3222404  Pscbe1= 118000  Pscbe2= 1E-09 Pvag= 0\n.model N1 NMOS version = 3.3.0 Level=        8 Tnom=27.0 Nch= 2.498E+17  Tox=9E-09 Xj=1.00000E-07 Lint=9.36e-8 Wint=1.47e-7 Vth0= .6322    K1= .756  K2= -3.83e-2  K3= -2.612 Dvt0= 2.812  Dvt1= 0.462  Dvt2=-9.17e-2 Nlx= 3.52291E-08  W0= 1.163e-6 K3b= 2.233 Vsat= 86301.58  Ua= 6.47e-9  Ub= 4.23e-18  Uc=-4.706281E-11 Rdsw= 650  U0= 388.3203 wr=1 A0= .3496967 Ags=.1    B0=0.546    B1= 1 Keta=-3.605872E-02  A1= 2.778747E-02  A2= .9 Voff=-6.735529E-02  NFactor= 1.139926  Cit= 1.622527E-04 Eta0= 1.0281729E-02  Etab=-5.042203E-03 Dsub= .31871233 Pclm= 1.114846 Pdiblc1= 2.45357E-03  Pdiblc2= 6.406289E-03 Drout= .31871233  Pscbe1= 5000000  Pscbe2= 5E-09 Pvag= 0 delta=0.01\nmn1  out- in+   ss  sub  n1  w=2u  l=0.35u  AS=3p AD=3p PS=4u PD=4u\nmn2  out- out+  ss  sub  n1  w=2u  l=0.35u  AS=3p AD=3p PS=4u PD=4u\nmn3  out+ out-  ss  sub  n1  w=2u  l=0.35u  AS=3p AD=3p PS=4u PD=4u\nmn4  out+ in-   ss  sub  n1  w=2u  l=0.35u  AS=3p AD=3p PS=4u PD=4u\nmp1  out- co    dd  well  p1  w=4u l=0.35u  AS=7p AD=7p PS=6u PD=6u\nmp2  out+ co    dd  well  p1  w=4u l=0.35u  AS=7p AD=7p PS=6u PD=6u",
         "source": "native"
       },
       {
@@ -3570,7 +3573,7 @@
           "cont": "other",
           "dd": "other"
         },
-        "netlist_text": "subckt fragment: ro_vco\n.param vcc=3.3\n.subckt gaincell dd ss sub well co in- in+ out- out+\n.model N1 NMOS version = 3.3.0 Level=        8 Tnom=27.0 Nch= 2.498E+17  Tox=9E-09 Xj=1.00000E-07 Lint=9.36e-8 Wint=1.47e-7 Vth0= .6322    K1= .756  K2= -3.83e-2  K3= -2.612 Dvt0= 2.812  Dvt1= 0.462  Dvt2=-9.17e-2 Nlx= 3.52291E-08  W0= 1.163e-6 K3b= 2.233 Vsat= 86301.58  Ua= 6.47e-9  Ub= 4.23e-18  Uc=-4.706281E-11 Rdsw= 650  U0= 388.3203 wr=1 A0= .3496967 Ags=.1    B0=0.546    B1= 1 Keta=-3.605872E-02  A1= 2.778747E-02  A2= .9 Voff=-6.735529E-02  NFactor= 1.139926  Cit= 1.622527E-04 Eta0= 1.0281729E-02  Etab=-5.042203E-03 Dsub= .31871233 Pclm= 1.114846 Pdiblc1= 2.45357E-03  Pdiblc2= 6.406289E-03 Drout= .31871233  Pscbe1= 5000000  Pscbe2= 5E-09 Pvag= 0 delta=0.01\n.model P1 PMOS version = 3.3.0 Level=        8 Tnom=27.0 Nch= 3.533024E+17  Tox=9E-09 Xj=1.00000E-07 Lint=6.23e-8 Wint=1.22e-7 Vth0=-.6732829 K1= .8362093  K2=-8.606622E-02  K3= 1.82 Dvt0= 1.903801  Dvt1= .5333922  Dvt2=-.1862677 Nlx= 1.28e-8  W0= 2.1e-6 K3b= -0.24 Vsat= 103503.2  Ua= 1.39995E-09  Ub= 1.e-19  Uc=-2.73e-11 Rdsw= 460  U0= 138.7609 A0= .4716551 Ags=0.12 Keta=-1.871516E-03  A1= .3417965  A2= 0.83 Voff=-.074182  NFactor= 1.54389  Cit=-1.015667E-03 Eta0= 6.024776E-02  Etab=-4.64593E-03 Dsub= .23222404 Pclm= .989 Pdiblc1= 2.07418E-02  Pdiblc2= 1.33813E-3 Drout= .3222404  Pscbe1= 118000  Pscbe2= 1E-09 Pvag= 0\nmn1  out- in+   ss  sub  n1  w=2u  l=0.35u  AS=3p AD=3p PS=4u PD=4u\nmn2  out- out+  ss  sub  n1  w=2u  l=0.35u  AS=3p AD=3p PS=4u PD=4u\nmn3  out+ out-  ss  sub  n1  w=2u  l=0.35u  AS=3p AD=3p PS=4u PD=4u\nmn4  out+ in-   ss  sub  n1  w=2u  l=0.35u  AS=3p AD=3p PS=4u PD=4u\nmp1  out- co    dd  well  p1  w=4u l=0.35u  AS=7p AD=7p PS=6u PD=6u\nmp2  out+ co    dd  well  p1  w=4u l=0.35u  AS=7p AD=7p PS=6u PD=6u\n.ends\n.subckt inv1 dd ss sub well in out\n.model N1 NMOS version = 3.3.0 Level=        8 Tnom=27.0 Nch= 2.498E+17  Tox=9E-09 Xj=1.00000E-07 Lint=9.36e-8 Wint=1.47e-7 Vth0= .6322    K1= .756  K2= -3.83e-2  K3= -2.612 Dvt0= 2.812  Dvt1= 0.462  Dvt2=-9.17e-2 Nlx= 3.52291E-08  W0= 1.163e-6 K3b= 2.233 Vsat= 86301.58  Ua= 6.47e-9  Ub= 4.23e-18  Uc=-4.706281E-11 Rdsw= 650  U0= 388.3203 wr=1 A0= .3496967 Ags=.1    B0=0.546    B1= 1 Keta=-3.605872E-02  A1= 2.778747E-02  A2= .9 Voff=-6.735529E-02  NFactor= 1.139926  Cit= 1.622527E-04 Eta0= 1.0281729E-02  Etab=-5.042203E-03 Dsub= .31871233 Pclm= 1.114846 Pdiblc1= 2.45357E-03  Pdiblc2= 6.406289E-03 Drout= .31871233  Pscbe1= 5000000  Pscbe2= 5E-09 Pvag= 0 delta=0.01\n.model P1 PMOS version = 3.3.0 Level=        8 Tnom=27.0 Nch= 3.533024E+17  Tox=9E-09 Xj=1.00000E-07 Lint=6.23e-8 Wint=1.22e-7 Vth0=-.6732829 K1= .8362093  K2=-8.606622E-02  K3= 1.82 Dvt0= 1.903801  Dvt1= .5333922  Dvt2=-.1862677 Nlx= 1.28e-8  W0= 2.1e-6 K3b= -0.24 Vsat= 103503.2  Ua= 1.39995E-09  Ub= 1.e-19  Uc=-2.73e-11 Rdsw= 460  U0= 138.7609 A0= .4716551 Ags=0.12 Keta=-1.871516E-03  A1= .3417965  A2= 0.83 Voff=-.074182  NFactor= 1.54389  Cit=-1.015667E-03 Eta0= 6.024776E-02  Etab=-4.64593E-03 Dsub= .23222404 Pclm= .989 Pdiblc1= 2.07418E-02  Pdiblc2= 1.33813E-3 Drout= .3222404  Pscbe1= 118000  Pscbe2= 1E-09 Pvag= 0\nmn1  out in  ss  sub  n1  w=2u  l=0.35u  AS=3p AD=3p PS=4u PD=4u\nmp1  out in  dd  well  p1  w=4u l=0.35u  AS=7p AD=7p PS=6u PD=6u\n.ends\n.subckt inv2 dd ss sub well in out\n.model N1 NMOS version = 3.3.0 Level=        8 Tnom=27.0 Nch= 2.498E+17  Tox=9E-09 Xj=1.00000E-07 Lint=9.36e-8 Wint=1.47e-7 Vth0= .6322    K1= .756  K2= -3.83e-2  K3= -2.612 Dvt0= 2.812  Dvt1= 0.462  Dvt2=-9.17e-2 Nlx= 3.52291E-08  W0= 1.163e-6 K3b= 2.233 Vsat= 86301.58  Ua= 6.47e-9  Ub= 4.23e-18  Uc=-4.706281E-11 Rdsw= 650  U0= 388.3203 wr=1 A0= .3496967 Ags=.1    B0=0.546    B1= 1 Keta=-3.605872E-02  A1= 2.778747E-02  A2= .9 Voff=-6.735529E-02  NFactor= 1.139926  Cit= 1.622527E-04 Eta0= 1.0281729E-02  Etab=-5.042203E-03 Dsub= .31871233 Pclm= 1.114846 Pdiblc1= 2.45357E-03  Pdiblc2= 6.406289E-03 Drout= .31871233  Pscbe1= 5000000  Pscbe2= 5E-09 Pvag= 0 delta=0.01\n.model P1 PMOS version = 3.3.0 Level=        8 Tnom=27.0 Nch= 3.533024E+17  Tox=9E-09 Xj=1.00000E-07 Lint=6.23e-8 Wint=1.22e-7 Vth0=-.6732829 K1= .8362093  K2=-8.606622E-02  K3= 1.82 Dvt0= 1.903801  Dvt1= .5333922  Dvt2=-.1862677 Nlx= 1.28e-8  W0= 2.1e-6 K3b= -0.24 Vsat= 103503.2  Ua= 1.39995E-09  Ub= 1.e-19  Uc=-2.73e-11 Rdsw= 460  U0= 138.7609 A0= .4716551 Ags=0.12 Keta=-1.871516E-03  A1= .3417965  A2= 0.83 Voff=-.074182  NFactor= 1.54389  Cit=-1.015667E-03 Eta0= 6.024776E-02  Etab=-4.64593E-03 Dsub= .23222404 Pclm= .989 Pdiblc1= 2.07418E-02  Pdiblc2= 1.33813E-3 Drout= .3222404  Pscbe1= 118000  Pscbe2= 1E-09 Pvag= 0\nmn1  out in  ss  sub  n1  w=6u  l=0.35u  AS=12p AD=12p PS=16u PD=16u\nmp1  out in  dd  well  p1  w=12u l=0.35u  AS=24p AD=24p PS=28u PD=28u\n.ends\nvin  inm1 outp7 dc 0\nvin2 inp1 outm7 dc 0\nvss  ss   0 dc 0\nve   sub  0 dc 0\nvpe  well 0 dc 3.3\nxinv1 dd ss sub well cont inm1  inp1  outm1 outp1 gaincell\nxinv2 dd ss sub well cont outp1 outm1 outm2 outp2 gaincell\nxinv3 dd ss sub well cont outp2 outm2 outm3 outp3 gaincell\nxinv4 dd ss sub well cont outp3 outm3 outm4 outp4 gaincell\nxinv5 dd ss sub well cont outp4 outm4 outm5 outp5 gaincell\nxinv6 dd ss sub well cont outp5 outm5 outm6 outp6 gaincell\nxinv7 dd ss sub well cont outp6 outm6 outm7 outp7 gaincell\nxinv11 dd 0 sub well outm1 outm2 inv1\nxinv12 dd 0 sub well outm2 aout inv2\ncout  aout 0 0.2pF",
+        "netlist_text": "subckt fragment: ro_vco\n.param vcc=3.3\n.subckt gaincell dd ss sub well co in- in+ out- out+\n.model P1 PMOS version = 3.3.0 Level=        8 Tnom=27.0 Nch= 3.533024E+17  Tox=9E-09 Xj=1.00000E-07 Lint=6.23e-8 Wint=1.22e-7 Vth0=-.6732829 K1= .8362093  K2=-8.606622E-02  K3= 1.82 Dvt0= 1.903801  Dvt1= .5333922  Dvt2=-.1862677 Nlx= 1.28e-8  W0= 2.1e-6 K3b= -0.24 Vsat= 103503.2  Ua= 1.39995E-09  Ub= 1.e-19  Uc=-2.73e-11 Rdsw= 460  U0= 138.7609 A0= .4716551 Ags=0.12 Keta=-1.871516E-03  A1= .3417965  A2= 0.83 Voff=-.074182  NFactor= 1.54389  Cit=-1.015667E-03 Eta0= 6.024776E-02  Etab=-4.64593E-03 Dsub= .23222404 Pclm= .989 Pdiblc1= 2.07418E-02  Pdiblc2= 1.33813E-3 Drout= .3222404  Pscbe1= 118000  Pscbe2= 1E-09 Pvag= 0\n.model N1 NMOS version = 3.3.0 Level=        8 Tnom=27.0 Nch= 2.498E+17  Tox=9E-09 Xj=1.00000E-07 Lint=9.36e-8 Wint=1.47e-7 Vth0= .6322    K1= .756  K2= -3.83e-2  K3= -2.612 Dvt0= 2.812  Dvt1= 0.462  Dvt2=-9.17e-2 Nlx= 3.52291E-08  W0= 1.163e-6 K3b= 2.233 Vsat= 86301.58  Ua= 6.47e-9  Ub= 4.23e-18  Uc=-4.706281E-11 Rdsw= 650  U0= 388.3203 wr=1 A0= .3496967 Ags=.1    B0=0.546    B1= 1 Keta=-3.605872E-02  A1= 2.778747E-02  A2= .9 Voff=-6.735529E-02  NFactor= 1.139926  Cit= 1.622527E-04 Eta0= 1.0281729E-02  Etab=-5.042203E-03 Dsub= .31871233 Pclm= 1.114846 Pdiblc1= 2.45357E-03  Pdiblc2= 6.406289E-03 Drout= .31871233  Pscbe1= 5000000  Pscbe2= 5E-09 Pvag= 0 delta=0.01\nmn1  out- in+   ss  sub  n1  w=2u  l=0.35u  AS=3p AD=3p PS=4u PD=4u\nmn2  out- out+  ss  sub  n1  w=2u  l=0.35u  AS=3p AD=3p PS=4u PD=4u\nmn3  out+ out-  ss  sub  n1  w=2u  l=0.35u  AS=3p AD=3p PS=4u PD=4u\nmn4  out+ in-   ss  sub  n1  w=2u  l=0.35u  AS=3p AD=3p PS=4u PD=4u\nmp1  out- co    dd  well  p1  w=4u l=0.35u  AS=7p AD=7p PS=6u PD=6u\nmp2  out+ co    dd  well  p1  w=4u l=0.35u  AS=7p AD=7p PS=6u PD=6u\n.ends\n.subckt inv1 dd ss sub well in out\n.model P1 PMOS version = 3.3.0 Level=        8 Tnom=27.0 Nch= 3.533024E+17  Tox=9E-09 Xj=1.00000E-07 Lint=6.23e-8 Wint=1.22e-7 Vth0=-.6732829 K1= .8362093  K2=-8.606622E-02  K3= 1.82 Dvt0= 1.903801  Dvt1= .5333922  Dvt2=-.1862677 Nlx= 1.28e-8  W0= 2.1e-6 K3b= -0.24 Vsat= 103503.2  Ua= 1.39995E-09  Ub= 1.e-19  Uc=-2.73e-11 Rdsw= 460  U0= 138.7609 A0= .4716551 Ags=0.12 Keta=-1.871516E-03  A1= .3417965  A2= 0.83 Voff=-.074182  NFactor= 1.54389  Cit=-1.015667E-03 Eta0= 6.024776E-02  Etab=-4.64593E-03 Dsub= .23222404 Pclm= .989 Pdiblc1= 2.07418E-02  Pdiblc2= 1.33813E-3 Drout= .3222404  Pscbe1= 118000  Pscbe2= 1E-09 Pvag= 0\n.model N1 NMOS version = 3.3.0 Level=        8 Tnom=27.0 Nch= 2.498E+17  Tox=9E-09 Xj=1.00000E-07 Lint=9.36e-8 Wint=1.47e-7 Vth0= .6322    K1= .756  K2= -3.83e-2  K3= -2.612 Dvt0= 2.812  Dvt1= 0.462  Dvt2=-9.17e-2 Nlx= 3.52291E-08  W0= 1.163e-6 K3b= 2.233 Vsat= 86301.58  Ua= 6.47e-9  Ub= 4.23e-18  Uc=-4.706281E-11 Rdsw= 650  U0= 388.3203 wr=1 A0= .3496967 Ags=.1    B0=0.546    B1= 1 Keta=-3.605872E-02  A1= 2.778747E-02  A2= .9 Voff=-6.735529E-02  NFactor= 1.139926  Cit= 1.622527E-04 Eta0= 1.0281729E-02  Etab=-5.042203E-03 Dsub= .31871233 Pclm= 1.114846 Pdiblc1= 2.45357E-03  Pdiblc2= 6.406289E-03 Drout= .31871233  Pscbe1= 5000000  Pscbe2= 5E-09 Pvag= 0 delta=0.01\nmn1  out in  ss  sub  n1  w=2u  l=0.35u  AS=3p AD=3p PS=4u PD=4u\nmp1  out in  dd  well  p1  w=4u l=0.35u  AS=7p AD=7p PS=6u PD=6u\n.ends\n.subckt inv2 dd ss sub well in out\n.model P1 PMOS version = 3.3.0 Level=        8 Tnom=27.0 Nch= 3.533024E+17  Tox=9E-09 Xj=1.00000E-07 Lint=6.23e-8 Wint=1.22e-7 Vth0=-.6732829 K1= .8362093  K2=-8.606622E-02  K3= 1.82 Dvt0= 1.903801  Dvt1= .5333922  Dvt2=-.1862677 Nlx= 1.28e-8  W0= 2.1e-6 K3b= -0.24 Vsat= 103503.2  Ua= 1.39995E-09  Ub= 1.e-19  Uc=-2.73e-11 Rdsw= 460  U0= 138.7609 A0= .4716551 Ags=0.12 Keta=-1.871516E-03  A1= .3417965  A2= 0.83 Voff=-.074182  NFactor= 1.54389  Cit=-1.015667E-03 Eta0= 6.024776E-02  Etab=-4.64593E-03 Dsub= .23222404 Pclm= .989 Pdiblc1= 2.07418E-02  Pdiblc2= 1.33813E-3 Drout= .3222404  Pscbe1= 118000  Pscbe2= 1E-09 Pvag= 0\n.model N1 NMOS version = 3.3.0 Level=        8 Tnom=27.0 Nch= 2.498E+17  Tox=9E-09 Xj=1.00000E-07 Lint=9.36e-8 Wint=1.47e-7 Vth0= .6322    K1= .756  K2= -3.83e-2  K3= -2.612 Dvt0= 2.812  Dvt1= 0.462  Dvt2=-9.17e-2 Nlx= 3.52291E-08  W0= 1.163e-6 K3b= 2.233 Vsat= 86301.58  Ua= 6.47e-9  Ub= 4.23e-18  Uc=-4.706281E-11 Rdsw= 650  U0= 388.3203 wr=1 A0= .3496967 Ags=.1    B0=0.546    B1= 1 Keta=-3.605872E-02  A1= 2.778747E-02  A2= .9 Voff=-6.735529E-02  NFactor= 1.139926  Cit= 1.622527E-04 Eta0= 1.0281729E-02  Etab=-5.042203E-03 Dsub= .31871233 Pclm= 1.114846 Pdiblc1= 2.45357E-03  Pdiblc2= 6.406289E-03 Drout= .31871233  Pscbe1= 5000000  Pscbe2= 5E-09 Pvag= 0 delta=0.01\nmn1  out in  ss  sub  n1  w=6u  l=0.35u  AS=12p AD=12p PS=16u PD=16u\nmp1  out in  dd  well  p1  w=12u l=0.35u  AS=24p AD=24p PS=28u PD=28u\n.ends\nvin  inm1 outp7 dc 0\nvin2 inp1 outm7 dc 0\nvss  ss   0 dc 0\nve   sub  0 dc 0\nvpe  well 0 dc 3.3\nxinv1 dd ss sub well cont inm1  inp1  outm1 outp1 gaincell\nxinv2 dd ss sub well cont outp1 outm1 outm2 outp2 gaincell\nxinv3 dd ss sub well cont outp2 outm2 outm3 outp3 gaincell\nxinv4 dd ss sub well cont outp3 outm3 outm4 outp4 gaincell\nxinv5 dd ss sub well cont outp4 outm4 outm5 outp5 gaincell\nxinv6 dd ss sub well cont outp5 outm5 outm6 outp6 gaincell\nxinv7 dd ss sub well cont outp6 outm6 outm7 outp7 gaincell\nxinv11 dd 0 sub well outm1 outm2 inv1\nxinv12 dd 0 sub well outm2 aout inv2\ncout  aout 0 0.2pF",
         "source": "native"
       },
       {
@@ -3587,7 +3590,7 @@
           "dra": "other",
           "dd": "other"
         },
-        "netlist_text": "subckt fragment: cpump\n.param vcc=3.3\n.model N1 NMOS version = 3.3.0 Level=        8 Tnom=27.0 Nch= 2.498E+17  Tox=9E-09 Xj=1.00000E-07 Lint=9.36e-8 Wint=1.47e-7 Vth0= .6322    K1= .756  K2= -3.83e-2  K3= -2.612 Dvt0= 2.812  Dvt1= 0.462  Dvt2=-9.17e-2 Nlx= 3.52291E-08  W0= 1.163e-6 K3b= 2.233 Vsat= 86301.58  Ua= 6.47e-9  Ub= 4.23e-18  Uc=-4.706281E-11 Rdsw= 650  U0= 388.3203 wr=1 A0= .3496967 Ags=.1    B0=0.546    B1= 1 Keta=-3.605872E-02  A1= 2.778747E-02  A2= .9 Voff=-6.735529E-02  NFactor= 1.139926  Cit= 1.622527E-04 Eta0= 1.0281729E-02  Etab=-5.042203E-03 Dsub= .31871233 Pclm= 1.114846 Pdiblc1= 2.45357E-03  Pdiblc2= 6.406289E-03 Drout= .31871233  Pscbe1= 5000000  Pscbe2= 5E-09 Pvag= 0 delta=0.01\n.model P1 PMOS version = 3.3.0 Level=        8 Tnom=27.0 Nch= 3.533024E+17  Tox=9E-09 Xj=1.00000E-07 Lint=6.23e-8 Wint=1.22e-7 Vth0=-.6732829 K1= .8362093  K2=-8.606622E-02  K3= 1.82 Dvt0= 1.903801  Dvt1= .5333922  Dvt2=-.1862677 Nlx= 1.28e-8  W0= 2.1e-6 K3b= -0.24 Vsat= 103503.2  Ua= 1.39995E-09  Ub= 1.e-19  Uc=-2.73e-11 Rdsw= 460  U0= 138.7609 A0= .4716551 Ags=0.12 Keta=-1.871516E-03  A1= .3417965  A2= 0.83 Voff=-.074182  NFactor= 1.54389  Cit=-1.015667E-03 Eta0= 6.024776E-02  Etab=-4.64593E-03 Dsub= .23222404 Pclm= .989 Pdiblc1= 2.07418E-02  Pdiblc2= 1.33813E-3 Drout= .3222404  Pscbe1= 118000  Pscbe2= 1E-09 Pvag= 0\nvss ss 0 dc 0\nmnd dra pdn  ss ss n1 w=12u l=0.35u AS=24p AD=24p PS=28u PD=28u\nmpd dra pupb dd dd p1 w=24u l=0.35u AS=48p AD=48p PS=52u PD=52u",
+        "netlist_text": "subckt fragment: cpump\n.param vcc=3.3\n.model P1 PMOS version = 3.3.0 Level=        8 Tnom=27.0 Nch= 3.533024E+17  Tox=9E-09 Xj=1.00000E-07 Lint=6.23e-8 Wint=1.22e-7 Vth0=-.6732829 K1= .8362093  K2=-8.606622E-02  K3= 1.82 Dvt0= 1.903801  Dvt1= .5333922  Dvt2=-.1862677 Nlx= 1.28e-8  W0= 2.1e-6 K3b= -0.24 Vsat= 103503.2  Ua= 1.39995E-09  Ub= 1.e-19  Uc=-2.73e-11 Rdsw= 460  U0= 138.7609 A0= .4716551 Ags=0.12 Keta=-1.871516E-03  A1= .3417965  A2= 0.83 Voff=-.074182  NFactor= 1.54389  Cit=-1.015667E-03 Eta0= 6.024776E-02  Etab=-4.64593E-03 Dsub= .23222404 Pclm= .989 Pdiblc1= 2.07418E-02  Pdiblc2= 1.33813E-3 Drout= .3222404  Pscbe1= 118000  Pscbe2= 1E-09 Pvag= 0\n.model N1 NMOS version = 3.3.0 Level=        8 Tnom=27.0 Nch= 2.498E+17  Tox=9E-09 Xj=1.00000E-07 Lint=9.36e-8 Wint=1.47e-7 Vth0= .6322    K1= .756  K2= -3.83e-2  K3= -2.612 Dvt0= 2.812  Dvt1= 0.462  Dvt2=-9.17e-2 Nlx= 3.52291E-08  W0= 1.163e-6 K3b= 2.233 Vsat= 86301.58  Ua= 6.47e-9  Ub= 4.23e-18  Uc=-4.706281E-11 Rdsw= 650  U0= 388.3203 wr=1 A0= .3496967 Ags=.1    B0=0.546    B1= 1 Keta=-3.605872E-02  A1= 2.778747E-02  A2= .9 Voff=-6.735529E-02  NFactor= 1.139926  Cit= 1.622527E-04 Eta0= 1.0281729E-02  Etab=-5.042203E-03 Dsub= .31871233 Pclm= 1.114846 Pdiblc1= 2.45357E-03  Pdiblc2= 6.406289E-03 Drout= .31871233  Pscbe1= 5000000  Pscbe2= 5E-09 Pvag= 0 delta=0.01\nvss ss 0 dc 0\nmnd dra pdn  ss ss n1 w=12u l=0.35u AS=24p AD=24p PS=28u PD=28u\nmpd dra pupb dd dd p1 w=24u l=0.35u AS=48p AD=48p PS=52u PD=52u",
         "source": "native"
       },
       {
@@ -3652,12 +3655,12 @@
       },
       "ro_vco": {
         "kind": "oscillator",
-        "reason": "oscillates at 4.606e+08 Hz with its inputs held at DC, so its function is a frequency rather than a transfer function",
+        "reason": "oscillates at 4.61e+08 Hz with its inputs held at DC, so its function is a frequency rather than a transfer function",
         "inject_node": null,
         "control_source": "cont",
         "control_ports": [],
         "output_port": "aout",
-        "osc_hz": 460590841.61478883,
+        "osc_hz": 461016529.3380867,
         "digital_models": [],
         "parts": [],
         "counts": {
@@ -3735,21 +3738,21 @@
             2.8049999999999997
           ],
           "f": [
-            804472818.6477871,
-            735322255.1782634,
-            663445882.6472734,
-            580386266.7802743,
-            477403305.7063465,
-            438729202.24119544,
-            399861721.2150015,
-            365868944.6997901,
-            361611464.4115416,
-            324148008.4857055,
-            257011964.96159273,
-            136625164.6367771,
-            74162683.3701507,
-            42408825.192688696,
-            16739569.835857352
+            804472818.7261548,
+            735322210.8111577,
+            663446017.7239035,
+            580386271.0494705,
+            477403305.7091252,
+            438729256.8640359,
+            399861721.3749551,
+            365868944.75837195,
+            361611463.5485618,
+            324148011.77190113,
+            257011858.6847851,
+            136625162.97493297,
+            74162780.92912722,
+            42408822.05783831,
+            16739634.097852312
           ],
           "v_holdout": [
             0.6393749999999999,
@@ -3768,24 +3771,24 @@
             2.7689062499999997
           ],
           "f_holdout": [
-            769944703.0258402,
-            700185044.7068729,
-            624034933.2973871,
-            531189811.01487195,
-            458144286.8800226,
-            421453265.9446039,
-            419264484.65563077,
-            380623820.7760894,
-            342813423.4424931,
-            311795454.8708592,
-            198927538.2743396,
-            105100554.59758963,
-            58246557.98332804,
-            28099473.5638756
+            769944672.0612768,
+            700184992.2253277,
+            624034907.653756,
+            531189844.49372625,
+            458144286.8876151,
+            421453265.97550976,
+            419264484.73131144,
+            380623821.7405262,
+            342813422.40160096,
+            311795456.5728237,
+            198927538.84545368,
+            105100556.37363933,
+            58246557.9383059,
+            28099505.786992606
           ],
           "monotonic": true,
-          "kvco_hz_per_v": -341010064.42074883,
-          "converge_pct": 0.015483568411428202,
+          "kvco_hz_per_v": -341010036.6356288,
+          "converge_pct": 0.015505928026197767,
           "method_pct": null,
           "focus_lo": 1.65,
           "focus_hi": 2.05,
@@ -3797,14 +3800,14 @@
           ],
           "errors": []
         },
-        "holdout_pct": 4.986522287496381,
-        "holdout_ps": 1774.596337600788,
+        "holdout_pct": 4.986511522704643,
+        "holdout_ps": 1774.590471627769,
         "intrinsic_jitter": {
-          "n_cycles": 199,
-          "mean_period_s": 2.5056596338382293e-09,
-          "rms_s": 1.1314588874128406e-11,
-          "pk_pk_s": 6.134053163430561e-11,
-          "rel_uncertainty": 0.05012547071170855,
+          "n_cycles": 200,
+          "mean_period_s": 2.505109058619326e-09,
+          "rms_s": 1.1881113745079922e-11,
+          "pk_pk_s": 6.736858842040274e-11,
+          "rel_uncertainty": 0.05,
           "control_v": 1.8499999999999999,
           "sources": [
             "VBIAS2"
@@ -3813,37 +3816,37 @@
         "isf_jitter": {
           "usable": false,
           "measured": false,
-          "why_not": "the declared source is worth 11.31 ps rms at this oscillator, and its own measurement carries 5%. Because the two add in quadrature, an intrinsic contribution would have to exceed 3.582 ps -- 0.00143 of the period -- before it changed the total by as much as that uncertainty, and a ring does not reach 0.00143 of its period. Sixteen transients would refine a number no reader could see move"
+          "why_not": "the declared source is worth 11.88 ps rms at this oscillator, and its own measurement carries 5%. Because the two add in quadrature, an intrinsic contribution would have to exceed 3.757 ps -- 0.0015 of the period -- before it changed the total by as much as that uncertainty, and a ring does not reach 0.0015 of its period. Sixteen transients would refine a number no reader could see move"
         },
         "supply_sensitivity": {
           "source": "VBIAS2",
           "nominal_v": 3.3,
-          "dfdv_hz_per_v": 450627965.1370006,
+          "dfdv_hz_per_v": 450628147.9637087,
           "points": [
             [
               3.2009999999999996,
-              354309481.7984547
+              354309445.4286334
             ],
             [
               3.3,
-              399552662.2344711
+              399552662.5960688
             ],
             [
               3.399,
-              443533818.895581
+              443533818.7254479
             ]
           ],
           "control_v": 1.8499999999999999
         },
         "model_timing": {
           "sub": 16,
-          "dt_fs": 32784.99176904386,
-          "dt_s": 3.278499176904386e-11,
-          "t_half_min_s": 5.245598683047017e-10,
-          "f_max_hz": 953180047.1429973,
-          "f_table_max_hz": 804472818.6477871,
+          "dt_fs": 32784.98969117833,
+          "dt_s": 3.278498969117833e-11,
+          "t_half_min_s": 5.245598350588533e-10,
+          "f_max_hz": 953180107.5541787,
+          "f_table_max_hz": 804472818.7261548,
           "supply_margin_v": 0.33,
-          "dfdv_hz_per_v": 450627965.1370006,
+          "dfdv_hz_per_v": 450628147.9637087,
           "noise_interval_s": 1e-10,
           "noise_nets": [
             "dd"
@@ -3867,58 +3870,58 @@
               "source": "vctrl",
               "replay_node": "cont",
               "model_port": "cont",
-              "worst_ratio": 0.8465833540722212,
-              "worst_sigma_v": 0.02,
+              "worst_ratio": 1.080209383629129,
+              "worst_sigma_v": 0.005,
               "tol_frac": 0.25,
-              "floor_spice_s": 5.045231350679219e-14,
-              "floor_model_s": 4.98397431341788e-16,
+              "floor_spice_s": 5.039342734735275e-14,
+              "floor_model_s": 4.983974339972773e-16,
               "points": [
                 {
                   "sigma_v": 0.0,
-                  "spice_rms_s": 5.045231350679219e-14,
-                  "model_rms_s": 4.98397431341788e-16,
+                  "spice_rms_s": 5.039342734735275e-14,
+                  "model_rms_s": 4.983974339972773e-16,
                   "spice_cycles": 200,
                   "model_cycles": 200,
                   "ratio": null,
                   "judged": false,
-                  "note": "floor, not judged: with nothing injected the reference still reports 0.05045 ps, which is the edge finder's threshold interpolation and not the circuit"
+                  "note": "floor, not judged: with nothing injected the reference still reports 0.05039 ps, which is the edge finder's threshold interpolation and not the circuit"
                 },
                 {
                   "sigma_v": 0.005,
-                  "spice_rms_s": 2.634048541914642e-12,
-                  "model_rms_s": 2.3949809001290386e-12,
+                  "spice_rms_s": 2.363352389041041e-12,
+                  "model_rms_s": 2.5529154274644523e-12,
                   "spice_cycles": 200,
                   "model_cycles": 200,
-                  "ratio": 0.9092394699712597,
+                  "ratio": 1.080209383629129,
                   "judged": true,
-                  "note": "model 2.395 ps against reference 2.634 ps over 200 cycles"
+                  "note": "model 2.553 ps against reference 2.363 ps over 200 cycles"
                 },
                 {
                   "sigma_v": 0.02,
-                  "spice_rms_s": 1.0519835053388707e-11,
-                  "model_rms_s": 8.905917243784336e-12,
+                  "spice_rms_s": 1.0088831206670253e-11,
+                  "model_rms_s": 1.0106857031927113e-11,
                   "spice_cycles": 200,
                   "model_cycles": 200,
-                  "ratio": 0.8465833540722212,
+                  "ratio": 1.001786710956661,
                   "judged": true,
-                  "note": "model 8.906 ps against reference 10.52 ps over 200 cycles"
+                  "note": "model 10.11 ps against reference 10.09 ps over 200 cycles"
                 },
                 {
                   "sigma_v": 0.05,
-                  "spice_rms_s": 2.4310627293531426e-11,
-                  "model_rms_s": 2.311285342513551e-11,
+                  "spice_rms_s": 2.5314937873903377e-11,
+                  "model_rms_s": 2.50715019190129e-11,
                   "spice_cycles": 200,
                   "model_cycles": 200,
-                  "ratio": 0.9507304417144916,
+                  "ratio": 0.990383703246555,
                   "judged": true,
-                  "note": "model 23.11 ps against reference 24.31 ps over 200 cycles"
+                  "note": "model 25.07 ps against reference 25.31 ps over 200 cycles"
                 }
               ],
-              "replay_interval_s": 1.0003458165102134e-10,
+              "replay_interval_s": 1.0003458161100527e-10,
               "deck_interval_s": 1e-10,
-              "model_sub": 16,
-              "model_sub_used": 16,
-              "step_note": "SUB left at the model's own 16. This bench replays at 100 ps against the 100 ps the deck declares, and the model's step tracks that.",
+              "model_sub": null,
+              "model_sub_used": null,
+              "step_note": "SUB left at the model's own value. This bench replays at 100 ps against the 100 ps the deck declares, and the model's step tracks that.",
               "errors": []
             },
             {
@@ -3928,106 +3931,106 @@
               "source": "VBIAS2",
               "replay_node": "dd",
               "model_port": "vdd",
-              "worst_ratio": 1.037510475792579,
+              "worst_ratio": 0.9390012692240378,
               "worst_sigma_v": 0.02,
               "tol_frac": 0.25,
-              "floor_spice_s": 5.045231350679219e-14,
-              "floor_model_s": 4.98397431341788e-16,
+              "floor_spice_s": 5.039342734735275e-14,
+              "floor_model_s": 4.983974339972773e-16,
               "points": [
                 {
                   "sigma_v": 0.0,
-                  "spice_rms_s": 5.045231350679219e-14,
-                  "model_rms_s": 4.98397431341788e-16,
+                  "spice_rms_s": 5.039342734735275e-14,
+                  "model_rms_s": 4.983974339972773e-16,
                   "spice_cycles": 200,
                   "model_cycles": 200,
                   "ratio": null,
                   "judged": false,
-                  "note": "floor, not judged: with nothing injected the reference still reports 0.05045 ps, which is the edge finder's threshold interpolation and not the circuit"
+                  "note": "floor, not judged: with nothing injected the reference still reports 0.05039 ps, which is the edge finder's threshold interpolation and not the circuit"
                 },
                 {
                   "sigma_v": 0.005,
-                  "spice_rms_s": 2.8100541848235175e-12,
-                  "model_rms_s": 2.77144422458427e-12,
-                  "spice_cycles": 199,
+                  "spice_rms_s": 2.788199801819426e-12,
+                  "model_rms_s": 2.690288993768733e-12,
+                  "spice_cycles": 200,
                   "model_cycles": 200,
-                  "ratio": 0.9862600655717704,
+                  "ratio": 0.9648838623448716,
                   "judged": true,
-                  "note": "model 2.771 ps against reference 2.81 ps over 199 cycles"
+                  "note": "model 2.69 ps against reference 2.788 ps over 200 cycles"
                 },
                 {
                   "sigma_v": 0.02,
-                  "spice_rms_s": 1.038626355611965e-11,
-                  "model_rms_s": 1.077585724381682e-11,
-                  "spice_cycles": 199,
+                  "spice_rms_s": 1.0796741791136762e-11,
+                  "model_rms_s": 1.013815424536163e-11,
+                  "spice_cycles": 200,
                   "model_cycles": 200,
-                  "ratio": 1.037510475792579,
+                  "ratio": 0.9390012692240378,
                   "judged": true,
-                  "note": "model 10.78 ps against reference 10.39 ps over 199 cycles"
+                  "note": "model 10.14 ps against reference 10.8 ps over 200 cycles"
                 },
                 {
                   "sigma_v": 0.05,
-                  "spice_rms_s": 2.7653349635906086e-11,
-                  "model_rms_s": 2.70602491271874e-11,
+                  "spice_rms_s": 2.5910115689582248e-11,
+                  "model_rms_s": 2.6523330144456983e-11,
                   "spice_cycles": 200,
                   "model_cycles": 200,
-                  "ratio": 0.9785523086162198,
+                  "ratio": 1.0236669902296611,
                   "judged": true,
-                  "note": "model 27.06 ps against reference 27.65 ps over 200 cycles"
+                  "note": "model 26.52 ps against reference 25.91 ps over 200 cycles"
                 }
               ],
-              "replay_interval_s": 1.0003458165102134e-10,
+              "replay_interval_s": 1.0003458161100527e-10,
               "deck_interval_s": 1e-10,
-              "model_sub": 16,
-              "model_sub_used": 16,
-              "step_note": "SUB left at the model's own 16. This bench replays at 100 ps against the 100 ps the deck declares, and the model's step tracks that.",
+              "model_sub": null,
+              "model_sub_used": null,
+              "step_note": "SUB left at the model's own value. This bench replays at 100 ps against the 100 ps the deck declares, and the model's step tracks that.",
               "errors": []
             }
           ],
           "source": "vctrl",
-          "worst_ratio": 0.8465833540722212,
-          "worst_sigma_v": 0.02,
+          "worst_ratio": 1.080209383629129,
+          "worst_sigma_v": 0.005,
           "worst_path": "control",
           "tol_frac": 0.25,
           "points": [
             {
               "sigma_v": 0.0,
-              "spice_rms_s": 5.045231350679219e-14,
-              "model_rms_s": 4.98397431341788e-16,
+              "spice_rms_s": 5.039342734735275e-14,
+              "model_rms_s": 4.983974339972773e-16,
               "spice_cycles": 200,
               "model_cycles": 200,
               "ratio": null,
               "judged": false,
-              "note": "floor, not judged: with nothing injected the reference still reports 0.05045 ps, which is the edge finder's threshold interpolation and not the circuit"
+              "note": "floor, not judged: with nothing injected the reference still reports 0.05039 ps, which is the edge finder's threshold interpolation and not the circuit"
             },
             {
               "sigma_v": 0.005,
-              "spice_rms_s": 2.634048541914642e-12,
-              "model_rms_s": 2.3949809001290386e-12,
+              "spice_rms_s": 2.363352389041041e-12,
+              "model_rms_s": 2.5529154274644523e-12,
               "spice_cycles": 200,
               "model_cycles": 200,
-              "ratio": 0.9092394699712597,
+              "ratio": 1.080209383629129,
               "judged": true,
-              "note": "model 2.395 ps against reference 2.634 ps over 200 cycles"
+              "note": "model 2.553 ps against reference 2.363 ps over 200 cycles"
             },
             {
               "sigma_v": 0.02,
-              "spice_rms_s": 1.0519835053388707e-11,
-              "model_rms_s": 8.905917243784336e-12,
+              "spice_rms_s": 1.0088831206670253e-11,
+              "model_rms_s": 1.0106857031927113e-11,
               "spice_cycles": 200,
               "model_cycles": 200,
-              "ratio": 0.8465833540722212,
+              "ratio": 1.001786710956661,
               "judged": true,
-              "note": "model 8.906 ps against reference 10.52 ps over 200 cycles"
+              "note": "model 10.11 ps against reference 10.09 ps over 200 cycles"
             },
             {
               "sigma_v": 0.05,
-              "spice_rms_s": 2.4310627293531426e-11,
-              "model_rms_s": 2.311285342513551e-11,
+              "spice_rms_s": 2.5314937873903377e-11,
+              "model_rms_s": 2.50715019190129e-11,
               "spice_cycles": 200,
               "model_cycles": 200,
-              "ratio": 0.9507304417144916,
+              "ratio": 0.990383703246555,
               "judged": true,
-              "note": "model 23.11 ps against reference 24.31 ps over 200 cycles"
+              "note": "model 25.07 ps against reference 25.31 ps over 200 cycles"
             }
           ],
           "errors": []
@@ -4037,10 +4040,10 @@
           "checked": true,
           "metric": "frequency_at_control",
           "threshold_pct": 2.0,
-          "worst_pct_breakpoint": 0.0005186094396539464,
-          "worst_pct_holdout": 4.986807883302703,
-          "worst_pct_holdout_band": 0.02286252714327244,
-          "worst_ps_holdout": 1774.6979750231662,
+          "worst_pct_breakpoint": 0.0005186209150554595,
+          "worst_pct_holdout": 4.986797138898446,
+          "worst_pct_holdout_band": 0.022862457642543115,
+          "worst_ps_holdout": 1774.6921161890534,
           "n_compared": 29,
           "swing_hi_v": 3.3,
           "swing_ref_v": 3.3,
@@ -4048,205 +4051,205 @@
           "points": [
             [
               0.49499999999999994,
-              804472818.6477871,
+              804472818.7261548,
               804472817.4,
-              1.5510618705657527e-07,
+              1.6484769300160885e-07,
               false
             ],
             [
               0.78375,
-              735322255.1782634,
-              735322257.2,
-              2.7494566541134107e-07,
+              735322210.8111577,
+              735322211.3,
+              6.64800046104562e-08,
               false
             ],
             [
               1.0724999999999998,
-              663445882.6472734,
-              663445882.4,
-              3.727107119496123e-08,
+              663446017.7239035,
+              663446016.6,
+              1.6940391170635374e-07,
               false
             ],
             [
               1.3612499999999998,
-              580386266.7802743,
-              580386266.3,
-              8.27508049870024e-08,
+              580386271.0494705,
+              580386271.4,
+              6.03958855428973e-08,
               false
             ],
             [
               1.6499999999999997,
-              477403305.7063465,
+              477403305.7091252,
               477403305.6,
-              2.2276021792355628e-08,
+              2.285808281809418e-08,
               false
             ],
             [
               1.75,
-              438729202.24119544,
-              438729202.0,
-              5.4975924456653856e-08,
+              438729256.8640359,
+              438729256.9,
+              8.197319044617081e-09,
               false
             ],
             [
               1.8499999999999999,
-              399861721.2150015,
-              399861720.6,
-              1.538035311001127e-07,
+              399861721.3749551,
+              399861721.4,
+              6.263379746612156e-09,
               false
             ],
             [
               1.9387499999999995,
-              365868944.6997901,
+              365868944.75837195,
               365868944.5,
-              5.46070057186899e-08,
+              7.061870369308086e-08,
               false
             ],
             [
               1.9499999999999997,
-              361611464.4115416,
-              361611464.4,
-              3.19170862864597e-09,
+              361611463.5485618,
+              361611463.7,
+              4.1878702430742517e-08,
               false
             ],
             [
               2.05,
-              324148008.4857055,
-              324148009.0,
-              1.5866039834768691e-07,
+              324148011.77190113,
+              324148011.6,
+              5.303167005758294e-08,
               false
             ],
             [
               2.2274999999999996,
-              257011964.96159273,
-              257011964.9,
-              2.3964934396644706e-08,
+              257011858.6847851,
+              257011858.9,
+              8.373732678554347e-08,
               false
             ],
             [
               2.51625,
-              136625164.6367771,
-              136625164.6,
-              2.6918244236854422e-08,
+              136625162.97493297,
+              136625163.0,
+              1.8347297264580208e-08,
               false
             ],
             [
               2.6606249999999996,
-              74162683.3701507,
-              74162683.37,
-              2.0320227131354956e-10,
+              74162780.92912722,
+              74162780.92,
+              1.2307004325688678e-08,
               false
             ],
             [
               2.7328124999999996,
-              42408825.192688696,
-              42409045.13,
-              0.0005186094396539464,
+              42408822.05783831,
+              42409042.0,
+              0.0005186209150554595,
               false
             ],
             [
               2.8049999999999997,
-              16739569.835857352,
-              16739569.84,
-              2.4747636985669236e-08,
+              16739634.097852312,
+              16739634.1,
+              1.2829954164228392e-08,
               false
             ],
             [
               0.6393749999999999,
-              769944703.0258402,
-              769897536.0,
-              0.00612640301270941,
+              769944672.0612768,
+              769897512.3,
+              0.006125459625901026,
               true
             ],
             [
               0.9281249999999999,
-              700185044.7068729,
-              699384067.8,
-              0.11452604423669045,
+              700184992.2253277,
+              699384114.3,
+              0.11451188394940608,
               true
             ],
             [
               1.2168749999999997,
-              624034933.2973871,
-              621916075.6,
-              0.3406983322215803,
+              624034907.653756,
+              621916143.3,
+              0.3406832860960135,
               true
             ],
             [
               1.5056249999999998,
-              531189811.01487195,
-              528894786.2,
-              0.43392842485010136,
+              531189844.49372625,
+              528894789.0,
+              0.43393422311187035,
               true
             ],
             [
               1.7,
-              458144286.8800226,
-              458066253.8,
-              0.01703532608552894,
+              458144286.8876151,
+              458066281.1,
+              0.017029366891554945,
               true
             ],
             [
               1.7943749999999996,
-              421453265.9446039,
-              421481757.7,
-              0.006759902386179466,
+              421453265.97550976,
+              421481787.9,
+              0.0067670597660481726,
               true
             ],
             [
               1.7999999999999998,
-              419264484.65563077,
-              419295461.4,
-              0.007387808173683868,
+              419264484.73131144,
+              419295489.5,
+              0.007394491346773883,
               true
             ],
             [
               1.9,
-              380623820.7760894,
-              380710860.9,
-              0.02286252714327244,
+              380623821.7405262,
+              380710861.6,
+              0.022862457642543115,
               true
             ],
             [
               1.9999999999999998,
-              342813423.4424931,
-              342879736.7,
-              0.01934009228574684,
+              342813422.40160096,
+              342879737.8,
+              0.019340716609431017,
               true
             ],
             [
               2.083125,
-              311795454.8708592,
-              311619099.1,
-              0.056593376775846985,
+              311795456.5728237,
+              311619082.1,
+              0.05659938140986343,
               true
             ],
             [
               2.3718749999999997,
-              198927538.2743396,
-              196818564.9,
-              1.0715317304600354,
+              198927538.84545368,
+              196818510.8,
+              1.071559802419602,
               true
             ],
             [
               2.5884374999999995,
-              105100554.59758963,
-              105394140.3,
-              0.278559796184774,
+              105100556.37363933,
+              105394188.3,
+              0.27860352747805034,
               true
             ],
             [
               2.6967187499999996,
-              58246557.98332804,
-              58285644.3,
-              0.0670599375564477,
+              58246557.9383059,
+              58285691.52,
+              0.06714097520944666,
               true
             ],
             [
               2.7689062499999997,
-              28099473.5638756,
-              29574286.41,
-              4.986807883302703,
+              28099505.786992606,
+              29574316.98,
+              4.986797138898446,
               true
             ]
           ],
@@ -4275,21 +4278,20 @@
           "refinement pass 1: the worst held-out error did not improve (3.286% -> 6.694%). Subdividing is not converging here, which is what a curve bending faster than the grid can follow looks like -- each new midpoint lands somewhere harder. More passes would not fix it; a different range or a different interpolant would.",
           "refinement pass 2: 1 interval(s) missed 2%; adding their measured midpoints to the table and re-scoring on fresh points",
           "intrinsic jitter: the top-level deck declares transient noise on dd, which this block is wired to, so it was restored onto VBIAS2 for the measurement -- extraction had rebuilt that rail as a plain DC source and the condition would otherwise not be measured at all",
-          "intrinsic jitter at 1.85 V: 11.31 ps rms over 199 cycles (61.34 ps peak-to-peak, mean period 2506 ps), from the noise this deck declares on VBIAS2. The rms carries about 5% uncertainty at this cycle count.",
+          "intrinsic jitter at 1.85 V: 11.88 ps rms over 200 cycles (67.37 ps peak-to-peak, mean period 2505 ps), from the noise this deck declares on VBIAS2. The rms carries about 5% uncertainty at this cycle count.",
           "supply sensitivity at 1.85 V control: 450.6 MHz/V from 'VBIAS2' (nominal 3.3 V, 3 points). For scale, 100 mV of droop is worth 45.06 MHz here -- a model without this input cannot show that at all.",
-          "ISF: not measured -- the declared source is worth 11.31 ps rms at this oscillator, and its own measurement carries 5%. Because the two add in quadrature, an intrinsic contribution would have to exceed 3.582 ps -- 0.00143 of the period -- before it changed the total by as much as that uncertainty, and a ring does not reach 0.00143 of its period. Sixteen transients would refine a number no reader could see move",
-          "model jitter: none emitted, and none is wanted. The 11.31 ps rms measured here comes from VBIAS2, a top-level source, and the generated composition drives that source itself -- so the disturbance reaches this model through its own input, exactly as it does in the netlist. A model emitting it as well would count it twice.",
+          "ISF: not measured -- the declared source is worth 11.88 ps rms at this oscillator, and its own measurement carries 5%. Because the two add in quadrature, an intrinsic contribution would have to exceed 3.757 ps -- 0.0015 of the period -- before it changed the total by as much as that uncertainty, and a ring does not reach 0.0015 of its period. Sixteen transients would refine a number no reader could see move",
+          "model jitter: none emitted, and none is wanted. The 11.88 ps rms measured here comes from VBIAS2, a top-level source, and the generated composition drives that source itself -- so the disturbance reaches this model through its own input, exactly as it does in the netlist. A model emitting it as well would count it twice.",
           "model timing: SUB = 16, step 32.78 ps, from a fastest half period of 524.6 ps (953.2 MHz: the table's 804.5 MHz plus 450.6 MHz/V over 0.33 V of assumed supply margin). Noise of 100 ps on dd sets it. For scale, the step used to be read from the ports at t = 0, where this deck's control voltage decides between 621.5 ps and 2.987e+04 ps depending on an ordering IEEE 1800 leaves undefined.",
           "supply noise in-block: offered; declared on dd (dd_dc_v; SUP_NZ_RMS = 0 by default, the model as before): a composer whose rail carries white noise alone switches it on",
           "uvm-ms plan: no DC probe: the card declares no DC transfer (a constant drive does not settle)",
           "uvm-ms plan: check rate: ngspice at 2.861 V not reported -- it completes fewer than 50 cycles in the window sized for the table's end",
-          "uvm-ms plan: step_sens: SUB paired with off_grid (3 points): 3825 = max of: 1e-5 of the 3.825e+08 Hz golden magnitude (3825); floor 1; |out(alt) - out(nom)| in Hz, SUB = 160 vs 16, 10x the sub-steps, both sampled in the same run",
           "uvm-ms plan: goldens: 18 ngspice runs",
           "uvm-ms plan: settle step raised from 1.493e-08 s to the model's longest internal delay, 1.65e-07 s",
           "uvm-ms plan: nets: udn -- environment nets use s2r_v from s2r_nets_pkg; ro_vco_ms_types_pkg.sv not emitted",
           "held-out frequency error is 0.023% inside the declared operating band 1.6500..2.0500 V (5 point(s)), which is what this gate judges. Over the WHOLE characterized range it reaches 4.987% at 2.7689 V -- outside the band, where the curve bends hardest and the loop does not go. That is reported, not failed.",
-          "jitter transfer (control): jitter transfer on 'vctrl': 3 amplitude(s) judged, worst ratio 0.85 at 0.02 V rms (tolerance +/-25%). The reference floor with nothing injected is 0.05045 ps.",
-          "jitter transfer (supply): jitter transfer on 'VBIAS2': 3 amplitude(s) judged, worst ratio 1.04 at 0.02 V rms (tolerance +/-25%). The reference floor with nothing injected is 0.05045 ps.",
+          "jitter transfer (control): jitter transfer on 'vctrl': 3 amplitude(s) judged, worst ratio 1.08 at 0.005 V rms (tolerance +/-25%). The reference floor with nothing injected is 0.05039 ps.",
+          "jitter transfer (supply): jitter transfer on 'VBIAS2': 3 amplitude(s) judged, worst ratio 0.94 at 0.02 V rms (tolerance +/-25%). The reference floor with nothing injected is 0.05039 ps.",
           "jitter transfer: run because the top-level deck declares transient noise on dd, which this block is wired to, so this design is asking for noise to be simulated -- the block's own fragment shows a plain DC source there because extraction rebuilt it -- 2 path(s) exercised (control, supply)"
         ],
         "errors": []
@@ -4366,71 +4368,90 @@
           "last": 300.0
         },
         "noise": [],
+        "elements": [
+          {
+            "name": "R1",
+            "kind": "R",
+            "a": "dra",
+            "b": "int1",
+            "value": 300.0
+          },
+          {
+            "name": "R2",
+            "kind": "R",
+            "a": "int1",
+            "b": "c1",
+            "value": 200.0
+          },
+          {
+            "name": "R3",
+            "kind": "R",
+            "a": "int1",
+            "b": "vout",
+            "value": 50.0
+          },
+          {
+            "name": "C1",
+            "kind": "C",
+            "a": "c1",
+            "b": "0",
+            "value": 1e-08
+          },
+          {
+            "name": "C2",
+            "kind": "C",
+            "a": "int1",
+            "b": "0",
+            "value": 5e-09
+          },
+          {
+            "name": "C3",
+            "kind": "C",
+            "a": "vout",
+            "b": "0",
+            "value": 5e-10
+          }
+        ],
         "dc_gain_to_out": null,
         "sv_path": "~/s2r_runs/demo4b_pll/lpfilt/lpfilt.sv",
         "module_name": "lpfilt",
         "slope_v_span": 3.3,
-        "slope_tol_pwl": 1e-05,
-        "slope_tol_hold": 0.0033,
+        "slope_tol_hold": 0.00033,
         "equivalence": {
           "success": true,
           "checked": true,
           "metric": "voltage_from_injected_current",
           "threshold_pct": 2.0,
-          "worst_pct": 0.0007276439292394828,
-          "worst_abs_v": 9.847004748347876e-06,
-          "rms_pct": 0.00032111432985706067,
+          "worst_pct": 0.02437691689783874,
+          "worst_abs_v": 0.00032988609785281064,
+          "rms_pct": 0.014094087114154372,
           "excursion_v": 1.3532724389853352,
-          "i_step_a": 0.004358878570676368,
-          "t_end_s": 3.555960495039637e-06,
+          "i_step_a": 0.004358878570676369,
+          "t_end_s": 3.555960495039636e-06,
           "n_compared": 2010,
           "compare_csv_path": "~/s2r_runs/demo4b_pll/lpfilt/equivalence/rc_compare.csv",
           "compare_points": "ngspice_times",
-          "worst_t_s": 3.4663503e-07,
-          "rms_abs_v": 4.345551723588059e-06,
+          "worst_t_s": 3.21743306e-07,
+          "rms_abs_v": 0.0001907313964424347,
           "n_spice_points": 2011,
-          "n_model_records": 295,
-          "n_publish_times": 295,
+          "n_model_records": 4214,
+          "n_publish_times": 4214,
           "model_counters": {
-            "wakes": 568,
-            "publishes": 295,
-            "drive_publishes": 273,
+            "wakes": 12640,
+            "publishes": 4214,
+            "drive_publishes": 4214,
             "dt_wakes": 0,
-            "TOL_PWL": 1e-05,
-            "TOL_HOLD": 0.0033,
-            "PWL_OUT": 1,
-            "TOL_HOLD_DRV": 0.00165,
-            "ramp_wakes": 0,
-            "PWL_DRV": 1,
-            "echo_wakes": 273,
-            "slow_wakes": 1,
-            "due_wakes": 295,
-            "drv_due": 0,
-            "drv_err": 0,
-            "drv_early": 272,
-            "drv_input": 1,
-            "drv_kept": 0,
-            "coalesced": 0,
-            "h_drv_min": 1.4003e-09,
-            "h_drv_max": 6.41642e-08,
-            "b2d_max": 4358880000000.0,
-            "max_drv_deltas": 0
+            "TOL_HOLD": 0.00033,
+            "TOL_HOLD_DRV": 0.000165
           },
-          "slope_port": "vout_dv",
-          "pwl_out_passed": true,
-          "drive_slope_ports": [
-            "dra_dj",
-            "dra_tj"
-          ],
-          "pwl_drv_passed": true,
-          "legacy_worst_pct": 0.0007154282607303854,
-          "legacy_rms_pct": 0.0003076869382987107,
-          "ngspice_wall_s": 0.06003786599967498,
-          "sim_wall_s": 0.45088724400011415,
+          "legacy_worst_pct": 0.024159662551836523,
+          "legacy_rms_pct": 0.013175170450557412,
+          "ngspice_wall_s": 0.008924208814278245,
+          "sim_wall_s": 0.06843854207545519,
           "ngspice_cmd": "ngspice -b rc_tran.cir",
-          "sim_cmd": "xezim s2r_nets_pkg.sv lpfilt.sv tb_rc.sv",
+          "sim_cmd": "xezim +define+S2R_STATS s2r_nets_pkg.sv lpfilt.sv tb_rc.sv",
           "notes": [
-            "model logged on change (295 records at 295 distinct times, slope port vout_dv, PWL_OUT(1) passed, drive-slope companions dra_dj/dra_tj, PWL_DRV(1) passed) and evaluated at 2010 of 2011 ngspice output times; the old fixed-grid figure from the same log is worst 0.0007154% rms 0.0003077% -- its reads came before the model's same-time publish, a one-DT lag the event-driven read does not have"
+            "model logged on change (4214 records at 4214 distinct times, held) and evaluated at 2010 of 2011 ngspice output times; the old fixed-grid figure from the same log is worst 0.02416% rms 0.01318% -- its reads came before the model's same-time publish, a one-DT lag the event-driven read does not have"
           ],
           "noise": [],
           "warnings": [],
@@ -5035,13 +5056,14 @@
       "band for 'xvco.sub' DERIVED as 0 V, fixed: source ve ties it to 0 V",
       "band for 'xvco.well' DERIVED as 3.3 V, fixed: source vpe ties it to 3.3 V",
       "block 'gaincell' has no confident input/output port role assignment (ports: ['dd', 'ss', 'sub', 'well', 'co', 'in-', 'in+', 'out-', 'out+']); skipped, not characterized",
-      "block 'ro_vco' is not a transfer function: oscillates at 4.606e+08 Hz with its inputs held at DC, so its function is a frequency rather than a transfer function. Skipped by the hierarchical path; run the VCO path (`--vco`), which measures a tuning curve rather than a transfer function",
+      "block 'ro_vco' is not a transfer function: oscillates at 4.61e+08 Hz with its inputs held at DC, so its function is a frequency rather than a transfer function. Skipped by the hierarchical path; run the VCO path (`--vco`), which measures a tuning curve rather than a transfer function",
       "block 'cpump' is not a transfer function: a complementary pair drives node 'dra' from INDEPENDENTLY controlled gates (pdn, pupb), which is a switched current driver rather than a gain stage -- an inverter would tie those gates together. Skipped by the hierarchical path; run the charge-pump path, which measures one I(V) table per control state",
       "block 'lpfilt' is not a transfer function: only resistors and capacitors (6), so its state space is exact and needs no fitting. Skipped by the hierarchical path; run the RC path, which extracts a state space from the topology rather than measuring it",
-      "block 'lpfilt' (rc): slope publishing -- TOL_PWL 1e-05 V; TOL_HOLD 0.0033 V (hold share 0.5 of the 0.002 span fraction over 3.3 V); held drive (PWL_DRV = 0, the standalone default): republished past TOL_HOLD_DRV 0.00165 V (split 0.5) and woken before the other half, so it is within TOL_HOLD at every instant; PWL_DRV = 1 (set per instance by the composer or a slope-aware bench) publishes it as a line within TOL_PWL instead",
+      "block 'lpfilt' (rc): held publishing -- TOL_HOLD 0.00033 V (hold share 0.05 of the 0.002 span fraction over 3.3 V; 0.05 so that the step-sensitivity check, judged against TOL_HOLD, holds); held drive: republished past TOL_HOLD_DRV 0.000165 V (split 0.5) and woken before the other half, so it is within TOL_HOLD at every instant",
       "block 'lpfilt' (rc): no DC path to ground: a constant injected current ramps the output without settling. That is what a charge pump into a capacitive filter does, and it is why this is modelled as a state space rather than a DC gain",
-      "block 'lpfilt' (rc): equivalence PASS -- the emitted model tracks SPICE to 0.001% of the output's own 1.353 V excursion (rms 0.000%), under a 0.004359 A step into 'dra' over 3.556e-06 s",
-      "block 'lpfilt' (rc): equivalence bench -- model logged on change (295 records at 295 distinct times, slope port vout_dv, PWL_OUT(1) passed, drive-slope companions dra_dj/dra_tj, PWL_DRV(1) passed) and evaluated at 2010 of 2011 ngspice output times; the old fixed-grid figure from the same log is worst 0.0007154% rms 0.0003077% -- its reads came before the model's same-time publish, a one-DT lag the event-driven read does not have; worst at t=3.46635e-07 s; ngspice 0.06 s [ngspice -b rc_tran.cir], model 0.451 s [xezim s2r_nets_pkg.sv lpfilt.sv tb_rc.sv]",
+      "block 'lpfilt' (rc): network computed at time zero from the netlist's element values (checked bit for bit against the generator's numbers); modes recomputed independently agree within 7.92e-18 of the fastest rate (rates) and 0 (shapes, 1 - |cos|)",
+      "block 'lpfilt' (rc): equivalence PASS -- the emitted model tracks SPICE to 0.024% of the output's own 1.353 V excursion (rms 0.014%), under a 0.004359 A step into 'dra' over 3.556e-06 s",
+      "block 'lpfilt' (rc): equivalence bench -- model logged on change (4214 records at 4214 distinct times, held) and evaluated at 2010 of 2011 ngspice output times; the old fixed-grid figure from the same log is worst 0.02416% rms 0.01318% -- its reads came before the model's same-time publish, a one-DT lag the event-driven read does not have; worst at t=3.21743e-07 s; ngspice 0.00892 s [ngspice -b rc_tran.cir], model 0.0684 s [xezim +define+S2R_STATS s2r_nets_pkg.sv lpfilt.sv tb_rc.sv]",
       "block 'lpfilt': 3-state current-driven network (c1, int1, vout), current into 'dra' and voltage out of 'vout' by topology (no capacitance on 'dra') -- exact from the topology, nothing fitted -> ~/s2r_runs/demo4b_pll/lpfilt/lpfilt.sv",
       "block 'cpump': 4 control state(s) measured as I(V) onto 'dra', 0.549% held out -> ~/s2r_runs/demo4b_pll/cpump/cpump.sv",
       "block 'ro_vco': control port 'cont' is net 'vout', which a spec DECLARES as 1.7500..1.9500 V, not measured (the specification's 'Control voltage' row reads | Control voltage    | 1.75 | 1.85 | 1.95 | V    |) -- 8.7% of the 0.495..2.805 V being swept. Adding 5 measured points across 1.6500..2.0500 V (the band plus margin for acquisition); the full range is still swept, because the loop leaves the band on its way in and a table that stopped at the edge would clamp there.",
@@ -5049,21 +5071,20 @@
       "block 'ro_vco' (vco): refinement pass 1: the worst held-out error did not improve (3.286% -> 6.694%). Subdividing is not converging here, which is what a curve bending faster than the grid can follow looks like -- each new midpoint lands somewhere harder. More passes would not fix it; a different range or a different interpolant would.",
       "block 'ro_vco' (vco): refinement pass 2: 1 interval(s) missed 2%; adding their measured midpoints to the table and re-scoring on fresh points",
       "block 'ro_vco' (vco): intrinsic jitter: the top-level deck declares transient noise on dd, which this block is wired to, so it was restored onto VBIAS2 for the measurement -- extraction had rebuilt that rail as a plain DC source and the condition would otherwise not be measured at all",
-      "block 'ro_vco' (vco): intrinsic jitter at 1.85 V: 11.31 ps rms over 199 cycles (61.34 ps peak-to-peak, mean period 2506 ps), from the noise this deck declares on VBIAS2. The rms carries about 5% uncertainty at this cycle count.",
+      "block 'ro_vco' (vco): intrinsic jitter at 1.85 V: 11.88 ps rms over 200 cycles (67.37 ps peak-to-peak, mean period 2505 ps), from the noise this deck declares on VBIAS2. The rms carries about 5% uncertainty at this cycle count.",
       "block 'ro_vco' (vco): supply sensitivity at 1.85 V control: 450.6 MHz/V from 'VBIAS2' (nominal 3.3 V, 3 points). For scale, 100 mV of droop is worth 45.06 MHz here -- a model without this input cannot show that at all.",
-      "block 'ro_vco' (vco): ISF: not measured -- the declared source is worth 11.31 ps rms at this oscillator, and its own measurement carries 5%. Because the two add in quadrature, an intrinsic contribution would have to exceed 3.582 ps -- 0.00143 of the period -- before it changed the total by as much as that uncertainty, and a ring does not reach 0.00143 of its period. Sixteen transients would refine a number no reader could see move",
-      "block 'ro_vco' (vco): model jitter: none emitted, and none is wanted. The 11.31 ps rms measured here comes from VBIAS2, a top-level source, and the generated composition drives that source itself -- so the disturbance reaches this model through its own input, exactly as it does in the netlist. A model emitting it as well would count it twice.",
+      "block 'ro_vco' (vco): ISF: not measured -- the declared source is worth 11.88 ps rms at this oscillator, and its own measurement carries 5%. Because the two add in quadrature, an intrinsic contribution would have to exceed 3.757 ps -- 0.0015 of the period -- before it changed the total by as much as that uncertainty, and a ring does not reach 0.0015 of its period. Sixteen transients would refine a number no reader could see move",
+      "block 'ro_vco' (vco): model jitter: none emitted, and none is wanted. The 11.88 ps rms measured here comes from VBIAS2, a top-level source, and the generated composition drives that source itself -- so the disturbance reaches this model through its own input, exactly as it does in the netlist. A model emitting it as well would count it twice.",
       "block 'ro_vco' (vco): model timing: SUB = 16, step 32.78 ps, from a fastest half period of 524.6 ps (953.2 MHz: the table's 804.5 MHz plus 450.6 MHz/V over 0.33 V of assumed supply margin). Noise of 100 ps on dd sets it. For scale, the step used to be read from the ports at t = 0, where this deck's control voltage decides between 621.5 ps and 2.987e+04 ps depending on an ordering IEEE 1800 leaves undefined.",
       "block 'ro_vco' (vco): supply noise in-block: offered; declared on dd (dd_dc_v; SUP_NZ_RMS = 0 by default, the model as before): a composer whose rail carries white noise alone switches it on",
       "block 'ro_vco' (vco): uvm-ms plan: no DC probe: the card declares no DC transfer (a constant drive does not settle)",
       "block 'ro_vco' (vco): uvm-ms plan: check rate: ngspice at 2.861 V not reported -- it completes fewer than 50 cycles in the window sized for the table's end",
-      "block 'ro_vco' (vco): uvm-ms plan: step_sens: SUB paired with off_grid (3 points): 3825 = max of: 1e-5 of the 3.825e+08 Hz golden magnitude (3825); floor 1; |out(alt) - out(nom)| in Hz, SUB = 160 vs 16, 10x the sub-steps, both sampled in the same run",
       "block 'ro_vco' (vco): uvm-ms plan: goldens: 18 ngspice runs",
       "block 'ro_vco' (vco): uvm-ms plan: settle step raised from 1.493e-08 s to the model's longest internal delay, 1.65e-07 s",
       "block 'ro_vco' (vco): uvm-ms plan: nets: udn -- environment nets use s2r_v from s2r_nets_pkg; ro_vco_ms_types_pkg.sv not emitted",
       "block 'ro_vco' (vco): held-out frequency error is 0.023% inside the declared operating band 1.6500..2.0500 V (5 point(s)), which is what this gate judges. Over the WHOLE characterized range it reaches 4.987% at 2.7689 V -- outside the band, where the curve bends hardest and the loop does not go. That is reported, not failed.",
-      "block 'ro_vco' (vco): jitter transfer (control): jitter transfer on 'vctrl': 3 amplitude(s) judged, worst ratio 0.85 at 0.02 V rms (tolerance +/-25%). The reference floor with nothing injected is 0.05045 ps.",
-      "block 'ro_vco' (vco): jitter transfer (supply): jitter transfer on 'VBIAS2': 3 amplitude(s) judged, worst ratio 1.04 at 0.02 V rms (tolerance +/-25%). The reference floor with nothing injected is 0.05045 ps.",
+      "block 'ro_vco' (vco): jitter transfer (control): jitter transfer on 'vctrl': 3 amplitude(s) judged, worst ratio 1.08 at 0.005 V rms (tolerance +/-25%). The reference floor with nothing injected is 0.05039 ps.",
+      "block 'ro_vco' (vco): jitter transfer (supply): jitter transfer on 'VBIAS2': 3 amplitude(s) judged, worst ratio 0.94 at 0.02 V rms (tolerance +/-25%). The reference floor with nothing injected is 0.05039 ps.",
       "block 'ro_vco' (vco): jitter transfer: run because the top-level deck declares transient noise on dd, which this block is wired to, so this design is asking for noise to be simulated -- the block's own fragment shows a plain DC source there because extraction rebuilt it -- 2 path(s) exercised (control, supply)",
       "block 'ro_vco' characterized on the VCO path: 15-point tuning curve, 4.987% held-out error",
       "block 'inv1': input port 'in' is net 'xvco.outm1', which the deck itself gives as 0.0000..3.3000 V (a complementary pair drives it between 0 V and 3.3 V), derived and not measured -- 100% of the 3.3 V rail. The comparison below is judged over the whole range, which is what this block uses.",
@@ -5084,32 +5105,32 @@
       "blocked": 0,
       "error": 0,
       "input_tokens": 9790,
-      "output_tokens": 1334,
+      "output_tokens": 1375,
       "cache_read_input_tokens": 0,
       "cache_creation_input_tokens": 0,
-      "seconds": 18.853,
+      "seconds": 14.902,
       "by_model": {
         "claude-sonnet-5": {
           "calls": 2,
           "input_tokens": 6679,
-          "output_tokens": 952
+          "output_tokens": 923
         },
         "claude-opus-5": {
           "calls": 1,
           "input_tokens": 3111,
-          "output_tokens": 382
+          "output_tokens": 452
         }
       },
       "by_step": {
         "llm_block_function.advise_block_function": {
           "calls": 2,
           "input_tokens": 6679,
-          "output_tokens": 952
+          "output_tokens": 923
         },
         "llm_spec.parse_spec": {
           "calls": 1,
           "input_tokens": 3111,
-          "output_tokens": 382
+          "output_tokens": 452
         }
       }
     },
@@ -5119,15 +5140,15 @@
         "model": "claude-sonnet-5",
         "max_tokens": 1024,
         "tool_choice": "classify_block_function",
-        "t_start_unix": 1798562217.595,
-        "seconds": 6.429,
+        "t_start_unix": 1798650172.146,
+        "seconds": 4.582,
         "status": "ok",
-        "request_id": "msg_011CiWLu89RMSEAoxRGqin69",
+        "request_id": "msg_011CiYGgZFhoNG3Y6oRzKNQm",
         "model_answered": "claude-sonnet-5",
         "stop_reason": "tool_use",
         "usage": {
           "input_tokens": 3319,
-          "output_tokens": 446,
+          "output_tokens": 435,
           "cache_read_input_tokens": 0,
           "cache_creation_input_tokens": 0
         },
@@ -5139,10 +5160,10 @@
                 "kind": "buffer",
                 "stimulus": "clock",
                 "metric": "timing",
-                "clock_hz": 500000000.0,
-                "duty": 0.5,
+                "clock_hz": 500000000,
+                "duty": 0.3,
                 "environment": "none",
-                "reasoning": "This is a standard CMOS inverter (single NMOS/PMOS pair, drains tied to out, gat..."
+                "reasoning": "This is a single CMOS inverter (mp1/mn1, standard cross-coupled gate structure) ..."
               },
               "n_fields": 7
             }
@@ -5155,15 +5176,15 @@
         "model": "claude-sonnet-5",
         "max_tokens": 1024,
         "tool_choice": "classify_block_function",
-        "t_start_unix": 1798562251.173,
-        "seconds": 6.641,
+        "t_start_unix": 1798650187.993,
+        "seconds": 5.106,
         "status": "ok",
-        "request_id": "msg_011CiWLwbaUcXWsY9MjmDdBH",
+        "request_id": "msg_011CiYGhitfuNzgwhtC3YfZE",
         "model_answered": "claude-sonnet-5",
         "stop_reason": "tool_use",
         "usage": {
           "input_tokens": 3360,
-          "output_tokens": 506,
+          "output_tokens": 488,
           "cache_read_input_tokens": 0,
           "cache_creation_input_tokens": 0
         },
@@ -5178,7 +5199,7 @@
                 "clock_hz": 1500000000,
                 "duty": 0.3,
                 "environment": "none",
-                "reasoning": "This is a simple CMOS inverter (single NMOS/PMOS pair, out=in inverted) whose DC..."
+                "reasoning": "This is a standard CMOS inverter (mn1/mp1 cross-coupled on out/in with rail supp..."
               },
               "n_fields": 7
             }
@@ -5191,15 +5212,15 @@
         "model": "claude-opus-5",
         "max_tokens": 1024,
         "tool_choice": "read_functional_spec",
-        "t_start_unix": 1798562301.494,
-        "seconds": 5.783,
+        "t_start_unix": 1798650207.048,
+        "seconds": 5.214,
         "status": "ok",
-        "request_id": "msg_011CiWM1JujcrKW4eACFTRCx",
+        "request_id": "msg_011CiYGj8L6EMHmhwobCKb9H",
         "model_answered": "claude-opus-5",
         "stop_reason": "tool_use",
         "usage": {
           "input_tokens": 3111,
-          "output_tokens": 382,
+          "output_tokens": 452,
           "cache_read_input_tokens": 0,
           "cache_creation_input_tokens": 0
         },
@@ -5208,15 +5229,17 @@
             {
               "tool": "read_functional_spec",
               "fields": {
-                "reasoning": "Document states \"Multiplies a 10 MHz reference up to 400 MHz\" with Output typ 40...",
+                "reasoning": "Document states \"PLL \u2014 400 MHz ring-oscillator phase-locked loop\", \"Multiplies a...",
                 "kind": "oscillator",
                 "environment": "vco",
                 "metric": "timing",
                 "clock_min_hz": 10000000,
                 "clock_max_hz": 400000000,
-                "supply_noise_rms_v": 0.02
+                "supply_noise_rms_v": 0.02,
+                "swing_lo": 1.75,
+                "swing_hi": 1.95
               },
-              "n_fields": 7
+              "n_fields": 9
             }
           ]
         },
@@ -5226,7 +5249,7 @@
   },
   "spec": {
     "notes": [
-      "read as: Document states \"Multiplies a 10 MHz reference up to 400 MHz\" with Output typ 400 MHz and Reference 10 MHz; block is a \"seven-stage differential ring\" oscillator whose \"behaviour is a frequency, not a gain\", so the vco environment applies and correctness is judged on where edges land (timing), not a frequency response (\"No small-signal specification ... Do not verify any of them against a frequency response\"). \"the loop shall hold 400 MHz to within 2%\" and \"20 mV rms of wideband noise is specified on it\" (the supply).",
+      "read as: Document states \"PLL \u2014 400 MHz ring-oscillator phase-locked loop\", \"Multiplies a 10 MHz reference up to 400 MHz\" with Output typ 400 MHz and Reference 10 MHz; \"the loop shall hold 400 MHz to within 2%\"; supply \"20 mV rms of wideband noise is specified on it\"; control voltage range \"1.75 ... 1.95 V\" is \"the one that matters\"; \"No small-signal specification ... Do not verify any of them against a frequency response\" and \"its behaviour is a frequency, not a gain\" imply a VCO environment judged on timing.",
       "the document states 20 mV rms of supply noise as a condition to work under. That is a property of this block's environment, so it belongs in the stimulus rather than in the model"
     ]
   },
@@ -5235,12 +5258,12 @@
       "port classes: supply span 3.3 V, threshold 1%",
       "net aout: single -- one attachment (xvco.aout); nothing on the net to load it",
       "net dd: one-way (inject 0%, load 0%; driver vdd) at 3.3 V [vdd ideal, xcp.dd I=-7.12 mA G=5.17 mS, xvco.dd I=-6.04 mA G=11 mS]; nothing on it moves its voltage",
-      "net dra: two-way (inject 37.4%, load 42.3%; driver xlf.dra) at 1.849 V [xcp.dra I=7.12 mA G=2.44 mS, xlf.dra I=0 A G=3.33 mS]",
+      "net dra: two-way (inject 37.4%, load 42.3%; driver xlf.dra) at 1.849 V [xcp.dra I=7.12 mA G=2.44 mS, xlf.dra I=-3.33e-19 A G=3.33 mS]",
       "net pdn: logic -- the deck marks its source external: the digital side drives it",
       "net pupb: logic -- the deck marks its source external: the digital side drives it",
-      "net vout: two-way (inject 0%, load 2.77%; driver xlf.vout) at 1.849 V [xlf.vout I=0 A G=20 mS, xvco.cont I=0 A G=570 uS]",
+      "net vout: two-way (inject 2.36e-15%, load 2.77%; driver xlf.vout) at 1.849 V [xlf.vout I=1.6e-18 A G=20 mS, xvco.cont I=0 A G=570 uS]",
       "net xvco.aout: one-way (inject 1.05e-11%, load 0%; driver xinv12.out) at 9.842e-08 V [xinv12.out I=8.68e-16 A G=2.49 mS, cout I=0 A G=0 S, outside I=0 A G=0 S]",
-      "net xvco.cont: one-way (inject 0%, load 0%; driver outside) at 1.849 V [xinv1.co I=0 A G=0 S, xinv2.co I=0 A G=0 S, xinv3.co I=0 A G=0 S, xinv4.co I=0 A G=0 S, xinv5.co I=0 A G=0 S, xinv6.co I=0 A G=0 S, xinv7.co I=0 A G=0 S, outside I=0 A G=20 mS]",
+      "net xvco.cont: one-way (inject 2.43e-15%, load 0%; driver outside) at 1.849 V [xinv1.co I=0 A G=0 S, xinv2.co I=0 A G=0 S, xinv3.co I=0 A G=0 S, xinv4.co I=0 A G=0 S, xinv5.co I=0 A G=0 S, xinv6.co I=0 A G=0 S, xinv7.co I=0 A G=0 S, outside I=1.6e-18 A G=20 mS]",
       "net xvco.dd: one-way (inject 0%, load 0%; driver outside) at 3.3 V [xinv1.dd I=-651 uA G=1.33 mS, xinv2.dd I=-326 uA G=1.18 mS, xinv3.dd I=-652 uA G=1.33 mS, xinv4.dd I=-651 uA G=1.33 mS, xinv5.dd I=-651 uA G=1.33 mS, xinv6.dd I=-651 uA G=1.33 mS, xinv7.dd I=-651 uA G=1.33 mS, xinv11.dd I=-2.47 nA G=1.23 mS, xinv12.dd I=-242 pA G=8.9 nS, outside ideal]; nothing on it moves its voltage",
       "net xvco.outm1: one-way (inject 0%, load 0%; driver xinv1.out-) at 0.008041 V [xinv1.out- I=326 uA G=45.8 uS, xinv2.in+ I=0 A G=0 S, xinv11.in I=0 A G=0 S]; the operating point does not balance here (largest current 326 uA), so injection is not judged, only loading",
       "net xvco.outm2: two-way (inject 2.86e-05%, load 29.6%; driver xinv11.out) at 3.3 V [xinv2.out- I=-447 pA G=517 uS, xinv3.in+ I=0 A G=0 S, xinv11.out I=1.65 nA G=1.23 mS, xinv12.in I=0 A G=0 S]",
@@ -5344,7 +5367,7 @@
           {
             "label": "xlf.dra",
             "kind": "pin",
-            "i_inject_a": 0.0,
+            "i_inject_a": -3.32885e-19,
             "g_s": 0.003333333,
             "g_dc_s": 0.002857143,
             "ideal": false,
@@ -5379,7 +5402,7 @@
         "scope": "",
         "net": "vout",
         "kind": "two_way",
-        "inject": 0.0,
+        "inject": 2.3609592826837787e-17,
         "load": 0.027730416770891875,
         "v_op": 1.8495,
         "driver": "xlf.vout",
@@ -5387,7 +5410,7 @@
           {
             "label": "xlf.vout",
             "kind": "pin",
-            "i_inject_a": 0.0,
+            "i_inject_a": 1.602676e-18,
             "g_s": 0.02,
             "g_dc_s": 0.002857143,
             "ideal": false,
@@ -5448,7 +5471,7 @@
         "scope": "xvco",
         "net": "cont",
         "kind": "one_way",
-        "inject": 0.0,
+        "inject": 2.4282969696969695e-17,
         "load": 0.0,
         "v_op": 1.8495,
         "driver": "outside",
@@ -5519,7 +5542,7 @@
           {
             "label": "outside",
             "kind": "parent",
-            "i_inject_a": 0.0,
+            "i_inject_a": 1.602676e-18,
             "g_s": 0.02,
             "g_dc_s": 0.002857143,
             "ideal": false,

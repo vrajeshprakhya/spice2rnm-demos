@@ -1,34 +1,34 @@
 {
   "meta": {
     "schema_version": 1,
-    "timestamp_utc": "2026-12-29T16:12:31.062029+00:00",
-    "python": "3.12.16",
+    "timestamp_utc": "2026-12-30T17:11:16.701828+00:00",
+    "python": "3.14.3",
     "numpy": "2.5.5",
-    "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+    "platform": "macOS-15.6-arm64-arm-64bit-Mach-O",
     "argv": [
-      "<spice2rnm-bundle>/base/spice2rnm",
-      "~/s2r_x86/demos_refresh/netlists/rc_lpf2.cir",
+      "~/s2r_master_a14/spice2rnm/__main__.py",
+      "work/rc_lpf2.cir",
       "--out-dir",
-      "~/s2r_x86/demos_refresh/showcase/lpf2_house",
+      "~/s2r_x86/demos_pwlpkg/showcase/lpf2_house",
       "--input-node",
       "vin",
       "--output-node",
       "vout",
       "--ngspice-bin",
-      "/opt/tools/bin/ngspice",
+      "~/ngspice-install/bin/ngspice",
       "--emit-uvm-ms",
       "--emit-assertions",
       "--style-from",
-      "~/s2r_x86/demos_refresh/showcase/house_lib",
+      "~/s2r_x86/demos_pwlpkg/showcase/house_lib",
       "--model-ports",
       "house",
       "--llm-block-function"
     ],
-    "cwd": "~/s2r_x86/demos_refresh",
+    "cwd": "~/s2r_master_a14",
     "license": "",
-    "netlist": "~/s2r_x86/demos_refresh/netlists/rc_lpf2.cir",
-    "ngspice_bin": "/opt/tools/bin/ngspice",
-    "xezim_bin": "/opt/tools/bin/xezim"
+    "netlist": "work/rc_lpf2.cir",
+    "ngspice_bin": "~/ngspice-install/bin/ngspice",
+    "xezim_bin": "~/xezim_perf/rel/xezim_main_f0bf68e0/target/release/xezim"
   },
   "result_type": "PipelineResult",
   "result": {
@@ -76,20 +76,20 @@
       },
       "netlist_used": {
         "__omitted__": "bulk field; written to its own file",
-        "chars": 940
+        "chars": 938
       }
     },
     "cost": {
       "pipeline": {
         "what": "the whole pipeline for this block",
-        "wall_s": 23.0811,
-        "cpu_s": 9.9787,
+        "wall_s": 10.3973,
+        "cpu_s": 3.6668,
         "scale": {}
       },
       "ac_sweep": {
         "what": "the .ac characterization sweep alone",
-        "wall_s": 0.0703,
-        "cpu_s": 0.0406,
+        "wall_s": 0.0151,
+        "cpu_s": 0.0082,
         "scale": {}
       }
     },
@@ -100,7 +100,7 @@
         3823382.3097665044,
         26205852.219306976
       ],
-      "rms_error_db": 1.4174425298619187e-08,
+      "rms_error_db": 1.4174425092524833e-08,
       "max_error_db": 5.8104447475670895e-08
     },
     "tf_source": "",
@@ -141,21 +141,21 @@
       },
       "netlist_used": {
         "__omitted__": "bulk field; written to its own file",
-        "chars": 829
+        "chars": 828
       }
     },
     "dc_fit": {
       "is_lut": false,
       "kind": "poly",
       "coeffs": [
-        -1.774140548032655e-16,
+        0.0,
         1.0
       ],
       "lut_x": [],
       "lut_y": [],
       "x_min": 0.0,
       "x_max": 1.8,
-      "rms_error": 2.0879389624479537e-16,
+      "rms_error": 0.0,
       "order": 1
     },
     "pole_schedule": null,
@@ -170,7 +170,7 @@
     "uvm_ms_files": [],
     "uvm_plan": null,
     "dc_bias": 0.9,
-    "sv_path": "~/s2r_x86/demos_refresh/showcase/lpf2_house/rc_lpf2_rnm.sv",
+    "sv_path": "~/s2r_x86/demos_pwlpkg/showcase/lpf2_house/rc_lpf2_rnm.sv",
     "sv_text": {
       "__omitted__": "bulk field; written to its own file",
       "chars": 20616
@@ -178,10 +178,10 @@
     "equivalence": {
       "success": true,
       "checked": true,
-      "rms_error_norm": 7.712921069673785e-05,
+      "rms_error_norm": 7.712921069835773e-05,
       "max_error_norm": 0.0001746087430998288,
       "threshold": 0.15,
-      "small_signal_error": 0.005095310205289697,
+      "small_signal_error": 0.005095310205289699,
       "small_signal_limit": 0.1,
       "small_signal_note": null,
       "timing": null,
@@ -237,8 +237,8 @@
       "cost": {
         "spice": {
           "what": "ngspice transient, the reference",
-          "wall_s": 7.5229,
-          "cpu_s": 7.3179,
+          "wall_s": 3.3119,
+          "cpu_s": 3.2643,
           "scale": {
             "span_s": 7.846455721513268e-06,
             "points": 39479,
@@ -247,8 +247,8 @@
         },
         "model": {
           "what": "xezim, the generated model",
-          "wall_s": 0.9969,
-          "cpu_s": 0.9781,
+          "wall_s": 0.2966,
+          "cpu_s": 0.294,
           "scale": {
             "span_s": 7.846455721513268e-06,
             "elaborates": 1
@@ -261,7 +261,7 @@
       "n_compared": 276350,
       "stim_min": -0.017988476486080717,
       "stim_max": 1.8146546792023766,
-      "compare_csv_path": "~/s2r_x86/demos_refresh/showcase/lpf2_house/equivalence/waveform_compare.csv",
+      "compare_csv_path": "~/s2r_x86/demos_pwlpkg/showcase/lpf2_house/equivalence/waveform_compare.csv",
       "vcd_path": null,
       "tb_replay": {
         "rows": 39479,
@@ -280,7 +280,7 @@
         "runs_total": 1,
         "ref_rows": 276355,
         "ref_replay": "dynamic arrays, allocated only under +with_ref",
-        "generate_ms": 577.016
+        "generate_ms": 303.531
       },
       "warnings": [
         "replaced value spec of input source 'VIN' with PWL stimulus"
@@ -288,7 +288,7 @@
       "errors": []
     },
     "warnings": [
-      "block function: filter (chirp stimulus, rms_voltage metric, dc_ac environment) -- The netlist is a passive 2-pole RC low-pass with two interacting RC sections (no actives, no switching elements), and the measured DC transfer curve is smooth (only 10.2% near the rails, indicating a linear, non-saturating response) rather than a switching characteristic. Its function is purely a frequency response (two measured corners at 3.823e6 and 2.621e7 Hz), so a logarithmic chirp with normalized rms voltage error -- comparing the fitted model's magnitude/phase response against the real two-pole RC network -- is the meaningful test; timing/duty metrics are irrelevant since this block does not produce or correct edges.",
+      "block function: filter (chirp stimulus, rms_voltage metric, dc_ac environment) -- This is a passive 2-pole RC low-pass (two loaded RC sections) with measured corners at 3.823e6 and 2.621e7 Hz and a smooth DC transfer curve (only 10.2% of points near the rails, indicating linear, non-switching behavior). Its function is defined entirely by frequency response, so a logarithmic chirp with normalized rms voltage error is the appropriate equivalence check; timing/duty-cycle metrics are irrelevant since there is no edge-placement behavior, and no discrete control or self-oscillation exists to justify phase or vco environments.",
       "replaced value spec of input source 'VIN' with PWL stimulus"
     ],
     "errors": []
@@ -304,7 +304,7 @@
       "output_tokens": 712,
       "cache_read_input_tokens": 0,
       "cache_creation_input_tokens": 0,
-      "seconds": 10.087,
+      "seconds": 6.56,
       "by_model": {
         "claude-sonnet-5": {
           "calls": 2,
@@ -316,12 +316,12 @@
         "house_style.advise_house_style": {
           "calls": 1,
           "input_tokens": 1485,
-          "output_tokens": 362
+          "output_tokens": 382
         },
         "llm_block_function.advise_block_function": {
           "calls": 1,
           "input_tokens": 2439,
-          "output_tokens": 350
+          "output_tokens": 330
         }
       }
     },
@@ -331,15 +331,15 @@
         "model": "claude-sonnet-5",
         "max_tokens": 1024,
         "tool_choice": "read_house_style",
-        "t_start_unix": 1798560723.29,
-        "seconds": 4.66,
+        "t_start_unix": 1798650662.845,
+        "seconds": 3.455,
         "status": "ok",
-        "request_id": "msg_011CiWJzyTDpxxrpnvBh9bpR",
+        "request_id": "msg_011CiYHJjGiHvd5byjXYtfLv",
         "model_answered": "claude-sonnet-5",
         "stop_reason": "tool_use",
         "usage": {
           "input_tokens": 1485,
-          "output_tokens": 362,
+          "output_tokens": 382,
           "cache_read_input_tokens": 0,
           "cache_creation_input_tokens": 0
         },
@@ -352,7 +352,7 @@
                 "package": "ng_ams_pkg",
                 "package_file": "ng_ams_pkg.sv",
                 "port_discipline": "real",
-                "reasoning": "ng_ams_pkg.sv:20 declares `nettype real ng_anet with ng_sum;` as the only user-d..."
+                "reasoning": "ng_ams_pkg.sv line 20 declares `nettype real ng_anet with ng_sum;` as the sole u..."
               },
               "n_fields": 5
             }
@@ -365,15 +365,15 @@
         "model": "claude-sonnet-5",
         "max_tokens": 1024,
         "tool_choice": "classify_block_function",
-        "t_start_unix": 1798560735.022,
-        "seconds": 5.427,
+        "t_start_unix": 1798650669.237,
+        "seconds": 3.105,
         "status": "ok",
-        "request_id": "msg_011CiWK1qPKPxG5JXzmCjnVG",
+        "request_id": "msg_011CiYHKCQ7dPrVNSocP2jKj",
         "model_answered": "claude-sonnet-5",
         "stop_reason": "tool_use",
         "usage": {
           "input_tokens": 2439,
-          "output_tokens": 350,
+          "output_tokens": 330,
           "cache_read_input_tokens": 0,
           "cache_creation_input_tokens": 0
         },
@@ -386,7 +386,7 @@
                 "stimulus": "chirp",
                 "metric": "rms_voltage",
                 "environment": "dc_ac",
-                "reasoning": "The netlist is a passive 2-pole RC low-pass with two interacting RC sections (no..."
+                "reasoning": "This is a passive 2-pole RC low-pass (two loaded RC sections) with measured corn..."
               },
               "n_fields": 5
             }
@@ -398,8 +398,8 @@
   },
   "style": {
     "notes": [
-      "adopting nettype ng_anet (resolver ng_sum) from package ng_ams_pkg [~/s2r_x86/demos_refresh/showcase/house_lib/ng_ams_pkg.sv:19]. The generated environment's analog nets use it and its types package is not emitted. Single-driver nets, so any sane resolver behaves identically there.",
-      "the library's timescale is 1ns/1ps [~/s2r_x86/demos_refresh/showcase/house_lib/ng_ams_pkg.sv:1]. Generated files keep 1fs/1fs: their delays are computed real femtosecond values, and timescale is per compilation unit, so the two interoperate unchanged.",
+      "adopting nettype ng_anet (resolver ng_sum) from package ng_ams_pkg [~/s2r_x86/demos_pwlpkg/showcase/house_lib/ng_ams_pkg.sv:19]. The generated environment's analog nets use it and its types package is not emitted. Single-driver nets, so any sane resolver behaves identically there.",
+      "the library's timescale is 1ns/1ps [~/s2r_x86/demos_pwlpkg/showcase/house_lib/ng_ams_pkg.sv:1]. Generated files keep 1fs/1fs: their delays are computed real femtosecond values, and timescale is per compilation unit, so the two interoperate unchanged.",
       "advisor reads the port discipline as real, but the module count says udn ({'real': 0, 'wreal': 0, 'udn': 2}) and the count wins; recorded, not adopted"
     ]
   },
@@ -412,19 +412,19 @@
       "house style: environment nets use ng_anet from ng_ams_pkg; rc_lpf2_ms_types_pkg.sv not emitted; the run script compiles ../house_lib/ng_ams_pkg.sv (override with HOUSE_NET_SRC)"
     ],
     "files": [
-      "~/s2r_x86/demos_refresh/showcase/lpf2_house/model_card.json",
-      "~/s2r_x86/demos_refresh/showcase/lpf2_house/rc_lpf2_bridge.sv",
-      "~/s2r_x86/demos_refresh/showcase/lpf2_house/rc_lpf2_bridge_core.sv",
-      "~/s2r_x86/demos_refresh/showcase/lpf2_house/rc_lpf2_dms.sv",
-      "~/s2r_x86/demos_refresh/showcase/lpf2_house/rc_lpf2_ms_pkg.sv",
-      "~/s2r_x86/demos_refresh/showcase/lpf2_house/rc_lpf2_ms_scoreboard.svh",
-      "~/s2r_x86/demos_refresh/showcase/lpf2_house/rc_lpf2_ms_tb.svh",
-      "~/s2r_x86/demos_refresh/showcase/lpf2_house/rc_lpf2_ms_test.svh",
-      "~/s2r_x86/demos_refresh/showcase/lpf2_house/rc_lpf2_points_pkg.sv",
-      "~/s2r_x86/demos_refresh/showcase/lpf2_house/rc_lpf2_proxy_pkg.sv",
-      "~/s2r_x86/demos_refresh/showcase/lpf2_house/run_rc_lpf2_ms.sh",
-      "~/s2r_x86/demos_refresh/showcase/lpf2_house/top_rc_lpf2_ms.sv",
-      "~/s2r_x86/demos_refresh/showcase/lpf2_house/uvm_plan.json"
+      "~/s2r_x86/demos_pwlpkg/showcase/lpf2_house/model_card.json",
+      "~/s2r_x86/demos_pwlpkg/showcase/lpf2_house/rc_lpf2_bridge.sv",
+      "~/s2r_x86/demos_pwlpkg/showcase/lpf2_house/rc_lpf2_bridge_core.sv",
+      "~/s2r_x86/demos_pwlpkg/showcase/lpf2_house/rc_lpf2_dms.sv",
+      "~/s2r_x86/demos_pwlpkg/showcase/lpf2_house/rc_lpf2_ms_pkg.sv",
+      "~/s2r_x86/demos_pwlpkg/showcase/lpf2_house/rc_lpf2_ms_scoreboard.svh",
+      "~/s2r_x86/demos_pwlpkg/showcase/lpf2_house/rc_lpf2_ms_tb.svh",
+      "~/s2r_x86/demos_pwlpkg/showcase/lpf2_house/rc_lpf2_ms_test.svh",
+      "~/s2r_x86/demos_pwlpkg/showcase/lpf2_house/rc_lpf2_points_pkg.sv",
+      "~/s2r_x86/demos_pwlpkg/showcase/lpf2_house/rc_lpf2_proxy_pkg.sv",
+      "~/s2r_x86/demos_pwlpkg/showcase/lpf2_house/run_rc_lpf2_ms.sh",
+      "~/s2r_x86/demos_pwlpkg/showcase/lpf2_house/top_rc_lpf2_ms.sv",
+      "~/s2r_x86/demos_pwlpkg/showcase/lpf2_house/uvm_plan.json"
     ],
     "model_form": null,
     "plan": {

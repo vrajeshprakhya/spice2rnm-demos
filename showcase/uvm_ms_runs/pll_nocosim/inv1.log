@@ -1,6 +1,6 @@
 === running UVM-MS testbench for inv1 on xezim ===
 === xezim 0.11.8 ===
-git 56caba9b (2026-12-25T15:14:23-08:00)
+git f0bf68e02 (2026-12-29T12:51:01-08:00)
 Max time: 50000000 ns
 ------------------------------
 [compile] (1/11) parsing ~/iverilog-unified/uvm-core/src/uvm_pkg.sv
@@ -37,7 +37,7 @@ In file included from ~/iverilog-unified/uvm-core/src/base/uvm_base.svh:125,
 [compile]   top_inv1_ms.sv: module top
 [xezim][warning] unconnected port: module 'inv1' port 'out_c' is not in the connection list of instance 'u_dut.u_rnm_0' (at inv1_dms.sv:23:32), so it is unconnected (IEEE 1800-2023 §23.3.2). Connect it, or write `.out_c()` to leave it open on purpose. Further instances of this (module, port) pair are not reported.
 [xezim][warning] unconnected port: module 'inv1' port 'in_c' is not in the connection list of instance 'u_dut.u_rnm_0' (at inv1_dms.sv:23:32), so it is unconnected (IEEE 1800-2023 §23.3.2). Connect it, or write `.in_c()` to leave it open on purpose. Further instances of this (module, port) pair are not reported.
-[PHASE] compilation: 234.4ms
+[PHASE] compilation: 274.7ms
 [EVENT-EDGE] ARMED mode ON: 6 input signals, 6 fanout edges
 [EVENT-EDGE] measure (timestamp): 25 edge blocks, 6 gateable, 0 gateable-with-EMPTY-data-reads, avg data-reads/gateable=1.00
 [EVENT-EDGE] SKIP mode ON (sim_time >= 0) — skipping gateable flop fires with no data-input change
@@ -97,7 +97,7 @@ UVM_INFO inv1_ms_pkg.sv(56) @ 75591161: uvm_test_top.tb.agent.driver [inv1_ms_dr
    Time: 75593730  Scope: top.u_dut.u_rnm_4.edge_timing
 ** Warning: top.u_dut.u_rnm_5.edge_timing: input slew 0 s is outside the characterized 4.111e-11..6.578e-10 s; delay and time constant are held at the nearest table end. Reported once.
    Time: 75593730  Scope: top.u_dut.u_rnm_5.edge_timing
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(228) @ 78426931: uvm_test_top.tb.sb [RANGE_CHECK] flag 1 raised at in_v = 1.810875, whose stimulus does not control it; not judged, and later points that must raise it are not distinguishable
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(228) @ 78426931: uvm_test_top.tb.sb [RANGE_CHECK] flag 1 raised at in_v = 1.810875, whose stimulus does not control it; not judged, and later points that must raise it are not distinguishable
 UVM_INFO inv1_ms_pkg.sv(56) @ 78426931: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 23: in_v = 1.893375
 UVM_INFO inv1_ms_pkg.sv(56) @ 82206245: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 24: in_v = 1.975875
 UVM_INFO inv1_ms_pkg.sv(56) @ 85985559: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 25: in_v = 2.058375
@@ -114,252 +114,261 @@ UVM_INFO inv1_ms_pkg.sv(56) @ 123778699: uvm_test_top.tb.agent.driver [inv1_ms_d
 UVM_INFO inv1_ms_pkg.sv(56) @ 127558013: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 36: in_v = 2.965875
 UVM_INFO inv1_ms_pkg.sv(56) @ 131337327: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 37: in_v = 3.048375
 UVM_INFO inv1_ms_pkg.sv(56) @ 135116641: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 38: in_v = 3.130875
-UVM_INFO inv1_ms_pkg.sv(56) @ 137008867: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 39: in_v = 3.213375
-UVM_INFO inv1_ms_pkg.sv(56) @ 138901093: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 40: in_v = 3.295875
-UVM_INFO inv1_ms_pkg.sv(56) @ 140793319: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 41: in_v = -0.041250
+UVM_INFO inv1_ms_pkg.sv(56) @ 138895955: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 39: in_v = 3.213375
+UVM_INFO inv1_ms_pkg.sv(56) @ 140788181: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 40: in_v = 3.295875
+UVM_INFO inv1_ms_pkg.sv(56) @ 142680407: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 41: in_v = -0.041250
 ** Warning: top.u_dut.u_rnm_0.domain_check.a_input_domain: input -0.04125 V is outside the characterized range 0..3.3 V. static_curve clamps there, so this model keeps running and returns the endpoint value -- it is not extrapolating, and it is no longer evidence. Reported once.
-   Time: 141001189  Scope: top.u_dut.u_rnm_0.domain_check.a_input_domain
+   Time: 142888277  Scope: top.u_dut.u_rnm_0.domain_check.a_input_domain
 ** Warning: top.u_dut.u_rnm_1.domain_check.a_input_domain: input -0.04125 V is outside the characterized range 0..3.3 V. static_curve clamps there, so this model keeps running and returns the endpoint value -- it is not extrapolating, and it is no longer evidence. Reported once.
-   Time: 141001189  Scope: top.u_dut.u_rnm_1.domain_check.a_input_domain
+   Time: 142888277  Scope: top.u_dut.u_rnm_1.domain_check.a_input_domain
 ** Warning: top.u_dut.u_rnm_2.domain_check.a_input_domain: input -0.04125 V is outside the characterized range 0..3.3 V. static_curve clamps there, so this model keeps running and returns the endpoint value -- it is not extrapolating, and it is no longer evidence. Reported once.
-   Time: 141001189  Scope: top.u_dut.u_rnm_2.domain_check.a_input_domain
+   Time: 142888277  Scope: top.u_dut.u_rnm_2.domain_check.a_input_domain
 ** Warning: top.u_dut.u_rnm_3.domain_check.a_input_domain: input -0.04125 V is outside the characterized range 0..3.3 V. static_curve clamps there, so this model keeps running and returns the endpoint value -- it is not extrapolating, and it is no longer evidence. Reported once.
-   Time: 141001189  Scope: top.u_dut.u_rnm_3.domain_check.a_input_domain
+   Time: 142888277  Scope: top.u_dut.u_rnm_3.domain_check.a_input_domain
 ** Warning: top.u_dut.u_rnm_4.domain_check.a_input_domain: input -0.04125 V is outside the characterized range 0..3.3 V. static_curve clamps there, so this model keeps running and returns the endpoint value -- it is not extrapolating, and it is no longer evidence. Reported once.
-   Time: 141001189  Scope: top.u_dut.u_rnm_4.domain_check.a_input_domain
+   Time: 142888277  Scope: top.u_dut.u_rnm_4.domain_check.a_input_domain
 ** Warning: top.u_dut.u_rnm_5.domain_check.a_input_domain: input -0.04125 V is outside the characterized range 0..3.3 V. static_curve clamps there, so this model keeps running and returns the endpoint value -- it is not extrapolating, and it is no longer evidence. Reported once.
-   Time: 141001189  Scope: top.u_dut.u_rnm_5.domain_check.a_input_domain
-UVM_INFO inv1_ms_pkg.sv(56) @ 143831821: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 42: in_v = 3.341250
-UVM_INFO inv1_ms_pkg.sv(56) @ 146873125: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 43: f = 5e+08 Hz, in 40%
-UVM_INFO inv1_ms_pkg.sv(56) @ 161911887: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 44: f = 5e+08 Hz, in 50%
-UVM_INFO inv1_ms_pkg.sv(56) @ 175798975: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 45: f = 5e+08 Hz, in 60%
-UVM_INFO inv1_ms_pkg.sv(56) @ 189686063: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 46: f = 2.5e+08 Hz, in 40%
-UVM_INFO inv1_ms_pkg.sv(56) @ 215573151: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 47: f = 2.5e+08 Hz, in 50%
-UVM_INFO inv1_ms_pkg.sv(56) @ 241460239: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 48: f = 2.5e+08 Hz, in 60%
-UVM_INFO inv1_ms_pkg.sv(56) @ 267347327: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 49: rise 58.1 ps, C_LOAD_F 9.915e-15
-UVM_INFO inv1_ms_pkg.sv(56) @ 272882688: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 50: rise 116.3 ps, C_LOAD_F 9.915e-15
-UVM_INFO inv1_ms_pkg.sv(56) @ 278563329: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 51: rise 232.6 ps, C_LOAD_F 9.915e-15
-UVM_INFO inv1_ms_pkg.sv(56) @ 286121331: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 52: rise 465.1 ps, C_LOAD_F 9.915e-15
-UVM_INFO inv1_ms_pkg.sv(56) @ 301237335: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 53: rise 58.1 ps, C_LOAD_F 2.974e-14
-UVM_INFO inv1_ms_pkg.sv(56) @ 308822293: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 54: rise 116.3 ps, C_LOAD_F 2.974e-14
-UVM_INFO inv1_ms_pkg.sv(56) @ 316552531: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 55: rise 232.6 ps, C_LOAD_F 2.974e-14
-UVM_INFO inv1_ms_pkg.sv(56) @ 324573457: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 56: rise 465.1 ps, C_LOAD_F 2.974e-14
-UVM_INFO inv1_ms_pkg.sv(56) @ 339689461: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 57: rise 58.1 ps, C_LOAD_F 3.966e-14
-UVM_INFO inv1_ms_pkg.sv(56) @ 348216221: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 58: rise 116.3 ps, C_LOAD_F 3.966e-14
-UVM_INFO inv1_ms_pkg.sv(56) @ 356888261: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 59: rise 232.6 ps, C_LOAD_F 3.966e-14
-UVM_INFO inv1_ms_pkg.sv(56) @ 365850989: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 60: rise 465.1 ps, C_LOAD_F 3.966e-14
-UVM_INFO inv1_ms_pkg.sv(56) @ 380966993: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 61: rise 58.1 ps, C_LOAD_F 5.949e-14
-UVM_INFO inv1_ms_pkg.sv(56) @ 391349943: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 62: rise 116.3 ps, C_LOAD_F 5.949e-14
-UVM_INFO inv1_ms_pkg.sv(56) @ 401878173: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 63: rise 232.6 ps, C_LOAD_F 5.949e-14
-UVM_INFO inv1_ms_pkg.sv(56) @ 412697091: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 64: rise 465.1 ps, C_LOAD_F 5.949e-14
-UVM_INFO inv1_ms_pkg.sv(56) @ 427813095: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 65: rise 58.1 ps, C_LOAD_F 1.19e-13
-UVM_INFO inv1_ms_pkg.sv(56) @ 444102982: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 66: rise 116.3 ps, C_LOAD_F 1.19e-13
-UVM_INFO inv1_ms_pkg.sv(56) @ 460538149: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 67: rise 232.6 ps, C_LOAD_F 1.19e-13
-UVM_INFO inv1_ms_pkg.sv(56) @ 477264004: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 68: rise 465.1 ps, C_LOAD_F 1.19e-13
-UVM_INFO inv1_ms_pkg.sv(56) @ 494571235: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 69: rise 20.6 ps, C_LOAD_F 9.915e-15
-UVM_INFO inv1_ms_pkg.sv(56) @ 500012516: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 70: rise 1315.5 ps, C_LOAD_F 9.915e-15
-UVM_INFO inv1_ms_pkg.sv(56) @ 542767107: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 71: rise 20.6 ps, C_LOAD_F 2.974e-14
-UVM_INFO inv1_ms_pkg.sv(56) @ 550257985: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 72: rise 1315.5 ps, C_LOAD_F 2.974e-14
-UVM_INFO inv1_ms_pkg.sv(56) @ 593012576: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 73: rise 20.6 ps, C_LOAD_F 3.966e-14
-UVM_INFO inv1_ms_pkg.sv(56) @ 601445256: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 74: rise 1315.5 ps, C_LOAD_F 3.966e-14
-UVM_INFO inv1_ms_pkg.sv(56) @ 644199847: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 75: rise 20.6 ps, C_LOAD_F 5.949e-14
-UVM_INFO inv1_ms_pkg.sv(56) @ 654488717: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 76: rise 1315.5 ps, C_LOAD_F 5.949e-14
-UVM_INFO inv1_ms_pkg.sv(56) @ 697243308: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 77: rise 20.6 ps, C_LOAD_F 1.19e-13
-UVM_INFO inv1_ms_pkg.sv(56) @ 713439115: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 78: rise 1315.5 ps, C_LOAD_F 1.19e-13
-UVM_INFO inv1_ms_pkg.sv(56) @ 756193706: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 79: load 9.915 fF: 0 pin(s) + fixed 9.915 fF, rise 164.4 ps
+   Time: 142888277  Scope: top.u_dut.u_rnm_5.domain_check.a_input_domain
+UVM_INFO inv1_ms_pkg.sv(56) @ 145718909: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 42: in_v = 3.341250
+UVM_INFO inv1_ms_pkg.sv(56) @ 148760213: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 43: f = 3.81349e+08 Hz, in 40%
+UVM_INFO inv1_ms_pkg.sv(56) @ 167532367: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 44: f = 3.81349e+08 Hz, in 50%
+UVM_INFO inv1_ms_pkg.sv(56) @ 185152847: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 45: f = 3.81349e+08 Hz, in 60%
+UVM_INFO inv1_ms_pkg.sv(56) @ 202773327: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 46: f = 1.90675e+08 Hz, in 40%
+UVM_INFO inv1_ms_pkg.sv(56) @ 236127967: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 47: f = 1.90675e+08 Hz, in 50%
+UVM_INFO inv1_ms_pkg.sv(56) @ 269482607: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 48: f = 1.90675e+08 Hz, in 60%
+UVM_INFO inv1_ms_pkg.sv(56) @ 302837247: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 49: rise 58.1 ps, C_LOAD_F 9.915e-15
+UVM_INFO inv1_ms_pkg.sv(56) @ 308372608: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 50: rise 116.3 ps, C_LOAD_F 9.915e-15
+UVM_INFO inv1_ms_pkg.sv(56) @ 314053249: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 51: rise 232.6 ps, C_LOAD_F 9.915e-15
+UVM_INFO inv1_ms_pkg.sv(56) @ 321611251: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 52: rise 465.1 ps, C_LOAD_F 9.915e-15
+UVM_INFO inv1_ms_pkg.sv(56) @ 336727255: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 53: rise 58.1 ps, C_LOAD_F 2.974e-14
+UVM_INFO inv1_ms_pkg.sv(56) @ 344312213: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 54: rise 116.3 ps, C_LOAD_F 2.974e-14
+UVM_INFO inv1_ms_pkg.sv(56) @ 352042451: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 55: rise 232.6 ps, C_LOAD_F 2.974e-14
+UVM_INFO inv1_ms_pkg.sv(56) @ 360063377: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 56: rise 465.1 ps, C_LOAD_F 2.974e-14
+UVM_INFO inv1_ms_pkg.sv(56) @ 375179381: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 57: rise 58.1 ps, C_LOAD_F 3.966e-14
+UVM_INFO inv1_ms_pkg.sv(56) @ 383706141: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 58: rise 116.3 ps, C_LOAD_F 3.966e-14
+UVM_INFO inv1_ms_pkg.sv(56) @ 392378181: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 59: rise 232.6 ps, C_LOAD_F 3.966e-14
+UVM_INFO inv1_ms_pkg.sv(56) @ 401340909: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 60: rise 465.1 ps, C_LOAD_F 3.966e-14
+UVM_INFO inv1_ms_pkg.sv(56) @ 416456913: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 61: rise 58.1 ps, C_LOAD_F 5.949e-14
+UVM_INFO inv1_ms_pkg.sv(56) @ 426839863: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 62: rise 116.3 ps, C_LOAD_F 5.949e-14
+UVM_INFO inv1_ms_pkg.sv(56) @ 437368093: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 63: rise 232.6 ps, C_LOAD_F 5.949e-14
+UVM_INFO inv1_ms_pkg.sv(56) @ 448187011: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 64: rise 465.1 ps, C_LOAD_F 5.949e-14
+UVM_INFO inv1_ms_pkg.sv(56) @ 463303015: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 65: rise 58.1 ps, C_LOAD_F 1.19e-13
+UVM_INFO inv1_ms_pkg.sv(56) @ 479592902: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 66: rise 116.3 ps, C_LOAD_F 1.19e-13
+UVM_INFO inv1_ms_pkg.sv(56) @ 496028069: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 67: rise 232.6 ps, C_LOAD_F 1.19e-13
+UVM_INFO inv1_ms_pkg.sv(56) @ 512753924: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 68: rise 465.1 ps, C_LOAD_F 1.19e-13
+UVM_INFO inv1_ms_pkg.sv(56) @ 530061155: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 69: rise 20.6 ps, C_LOAD_F 9.915e-15
+UVM_INFO inv1_ms_pkg.sv(56) @ 535502436: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 70: rise 1315.5 ps, C_LOAD_F 9.915e-15
+UVM_INFO inv1_ms_pkg.sv(56) @ 578257027: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 71: rise 20.6 ps, C_LOAD_F 2.974e-14
+UVM_INFO inv1_ms_pkg.sv(56) @ 585747905: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 72: rise 1315.5 ps, C_LOAD_F 2.974e-14
+UVM_INFO inv1_ms_pkg.sv(56) @ 628502496: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 73: rise 20.6 ps, C_LOAD_F 3.966e-14
+UVM_INFO inv1_ms_pkg.sv(56) @ 636935176: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 74: rise 1315.5 ps, C_LOAD_F 3.966e-14
+UVM_INFO inv1_ms_pkg.sv(56) @ 679689767: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 75: rise 20.6 ps, C_LOAD_F 5.949e-14
+UVM_INFO inv1_ms_pkg.sv(56) @ 689978637: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 76: rise 1315.5 ps, C_LOAD_F 5.949e-14
+UVM_INFO inv1_ms_pkg.sv(56) @ 732733228: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 77: rise 20.6 ps, C_LOAD_F 1.19e-13
+UVM_INFO inv1_ms_pkg.sv(56) @ 748929035: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 78: rise 1315.5 ps, C_LOAD_F 1.19e-13
+UVM_INFO inv1_ms_pkg.sv(56) @ 791683626: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 79: load 9.915 fF: 0 pin(s) + fixed 9.915 fF, rise 164.4 ps
 ** Info: top.u_dut.u_rnm_5.on_load: load 9.915e-15 F on out_c, from 0 published pin(s) and 1 fixed part(s); C_LOAD_F (3.966e-14 F) is not used while the load is published.
-   Time: 756193706  Scope: top.u_dut.u_rnm_5.on_load
-UVM_INFO inv1_ms_pkg.sv(56) @ 761994795: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 80: load 9.915 fF: 1 pin(s) + fixed 1.983 fF, rise 164.4 ps
-UVM_INFO inv1_ms_pkg.sv(56) @ 767795884: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 81: load 9.915 fF: 3 pin(s) + fixed 1.983 fF, rise 164.4 ps
-UVM_INFO inv1_ms_pkg.sv(56) @ 773596973: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 82: load 9.915 fF: 8 pin(s) + fixed 1.983 fF, rise 164.4 ps
-UVM_INFO inv1_ms_pkg.sv(56) @ 779398062: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 83: load 29.74 fF: 0 pin(s) + fixed 29.74 fF, rise 164.4 ps
-UVM_INFO inv1_ms_pkg.sv(56) @ 787249222: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 84: load 29.74 fF: 1 pin(s) + fixed 5.949 fF, rise 164.4 ps
-UVM_INFO inv1_ms_pkg.sv(56) @ 795100382: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 85: load 29.74 fF: 3 pin(s) + fixed 5.949 fF, rise 164.4 ps
-UVM_INFO inv1_ms_pkg.sv(56) @ 802951542: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 86: load 29.74 fF: 8 pin(s) + fixed 5.949 fF, rise 164.4 ps
-UVM_INFO inv1_ms_pkg.sv(56) @ 810802702: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 87: load 59.49 fF: 0 pin(s) + fixed 59.49 fF, rise 164.4 ps
-UVM_INFO inv1_ms_pkg.sv(56) @ 821451380: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 88: load 59.49 fF: 1 pin(s) + fixed 11.9 fF, rise 164.4 ps
-UVM_INFO inv1_ms_pkg.sv(56) @ 832100058: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 89: load 59.49 fF: 3 pin(s) + fixed 11.9 fF, rise 164.4 ps
-UVM_INFO inv1_ms_pkg.sv(56) @ 842748736: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 90: load 59.49 fF: 8 pin(s) + fixed 11.9 fF, rise 164.4 ps
-UVM_INFO inv1_ms_pkg.sv(56) @ 853397414: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 91: load 119 fF: 0 pin(s) + fixed 119 fF, rise 164.4 ps
-UVM_INFO inv1_ms_pkg.sv(56) @ 869948946: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 92: load 119 fF: 1 pin(s) + fixed 23.79 fF, rise 164.4 ps
-UVM_INFO inv1_ms_pkg.sv(56) @ 886500478: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 93: load 119 fF: 3 pin(s) + fixed 23.79 fF, rise 164.4 ps
-UVM_INFO inv1_ms_pkg.sv(56) @ 903052010: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 94: load 119 fF: 8 pin(s) + fixed 23.79 fF, rise 164.4 ps
-UVM_INFO inv1_ms_pkg.sv(56) @ 919603542: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 95: load 237.9 fF: 0 pin(s) + fixed 237.9 fF, rise 164.4 ps
+   Time: 791683626  Scope: top.u_dut.u_rnm_5.on_load
+UVM_INFO inv1_ms_pkg.sv(56) @ 797484715: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 80: load 9.915 fF: 1 pin(s) + fixed 1.983 fF, rise 164.4 ps
+UVM_INFO inv1_ms_pkg.sv(56) @ 803285804: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 81: load 9.915 fF: 3 pin(s) + fixed 1.983 fF, rise 164.4 ps
+UVM_INFO inv1_ms_pkg.sv(56) @ 809086893: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 82: load 9.915 fF: 8 pin(s) + fixed 1.983 fF, rise 164.4 ps
+UVM_INFO inv1_ms_pkg.sv(56) @ 814887982: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 83: load 29.74 fF: 0 pin(s) + fixed 29.74 fF, rise 164.4 ps
+UVM_INFO inv1_ms_pkg.sv(56) @ 822739142: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 84: load 29.74 fF: 1 pin(s) + fixed 5.949 fF, rise 164.4 ps
+UVM_INFO inv1_ms_pkg.sv(56) @ 830590302: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 85: load 29.74 fF: 3 pin(s) + fixed 5.949 fF, rise 164.4 ps
+UVM_INFO inv1_ms_pkg.sv(56) @ 838441462: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 86: load 29.74 fF: 8 pin(s) + fixed 5.949 fF, rise 164.4 ps
+UVM_INFO inv1_ms_pkg.sv(56) @ 846292622: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 87: load 59.49 fF: 0 pin(s) + fixed 59.49 fF, rise 164.4 ps
+UVM_INFO inv1_ms_pkg.sv(56) @ 856941300: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 88: load 59.49 fF: 1 pin(s) + fixed 11.9 fF, rise 164.4 ps
+UVM_INFO inv1_ms_pkg.sv(56) @ 867589978: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 89: load 59.49 fF: 3 pin(s) + fixed 11.9 fF, rise 164.4 ps
+UVM_INFO inv1_ms_pkg.sv(56) @ 878238656: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 90: load 59.49 fF: 8 pin(s) + fixed 11.9 fF, rise 164.4 ps
+UVM_INFO inv1_ms_pkg.sv(56) @ 888887334: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 91: load 119 fF: 0 pin(s) + fixed 119 fF, rise 164.4 ps
+UVM_INFO inv1_ms_pkg.sv(56) @ 905438866: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 92: load 119 fF: 1 pin(s) + fixed 23.79 fF, rise 164.4 ps
+UVM_INFO inv1_ms_pkg.sv(56) @ 921990398: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 93: load 119 fF: 3 pin(s) + fixed 23.79 fF, rise 164.4 ps
+UVM_INFO inv1_ms_pkg.sv(56) @ 938541930: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 94: load 119 fF: 8 pin(s) + fixed 23.79 fF, rise 164.4 ps
+UVM_INFO inv1_ms_pkg.sv(56) @ 955093462: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 95: load 237.9 fF: 0 pin(s) + fixed 237.9 fF, rise 164.4 ps
 ** Warning: top.u_dut.u_rnm_5.pick_load_rows: load 2.379e-13 F is outside the characterized 0..1.586e-13 F; delay and time constant are held at the nearest table end. Reported once.
-   Time: 919603542  Scope: top.u_dut.u_rnm_5.pick_load_rows
-UVM_INFO inv1_ms_pkg.sv(56) @ 940201738: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 96: load 237.9 fF: 1 pin(s) + fixed 47.58 fF, rise 164.4 ps
-UVM_INFO inv1_ms_pkg.sv(56) @ 960799934: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 97: load 237.9 fF: 3 pin(s) + fixed 47.58 fF, rise 164.4 ps
-UVM_INFO inv1_ms_pkg.sv(56) @ 981398130: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 98: load 237.9 fF: 8 pin(s) + fixed 47.58 fF, rise 164.4 ps
-UVM_INFO inv1_ms_pkg.sv(56) @ 1001996326: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 99: 71.5 ps high pulse
-UVM_INFO inv1_ms_pkg.sv(56) @ 1007873326: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 100: 198.8 ps high pulse
-UVM_INFO inv1_ms_pkg.sv(56) @ 1013877727: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 101: 52.7 ps low pulse
-UVM_INFO inv1_ms_pkg.sv(56) @ 1019916641: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 102: 164.4 ps low pulse
-UVM_INFO inv1_ms_pkg.sv(56) @ 1025861713: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 103: level 1.637625 from the low side
-UVM_INFO inv1_ms_pkg.sv(56) @ 1033950001: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 104: level 1.875225 from the high side
-UVM_INFO inv1_ms_pkg.sv(56) @ 1041883251: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 105: off-grid off_0pct (+0 ps)
-UVM_INFO inv1_ms_pkg.sv(56) @ 1051215467: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 106: off-grid off_30pct (+52.4 ps)
-UVM_INFO inv1_ms_pkg.sv(56) @ 1059539713: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 107: off-grid off_70pct (+122 ps)
-UVM_INFO inv1_ms_pkg.sv(56) @ 1067933804: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 86: load 29.74 fF: 8 pin(s) + fixed 5.949 fF, rise 164.4 ps
-UVM_INFO inv1_ms_pkg.sv(56) @ 1075784964: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 44: f = 5e+08 Hz, in 50%
-UVM_INFO inv1_ms_pkg.sv(56) @ 1089672052: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 52: rise 465.1 ps, C_LOAD_F 9.915e-15
-UVM_INFO inv1_ms_pkg.sv(56) @ 1104788056: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 71: rise 20.6 ps, C_LOAD_F 2.974e-14
-UVM_INFO inv1_ms_pkg.sv(56) @ 1112278934: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 28: in_v = 2.305875
-UVM_INFO inv1_ms_pkg.sv(56) @ 1115253206: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 46: f = 2.5e+08 Hz, in 40%
-UVM_INFO inv1_ms_pkg.sv(56) @ 1142227478: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 35: in_v = 2.883375
-UVM_INFO inv1_ms_pkg.sv(56) @ 1145237702: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 15: in_v = 1.241625
-UVM_INFO inv1_ms_pkg.sv(56) @ 1148170606: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 26: in_v = 2.140875
-UVM_INFO inv1_ms_pkg.sv(56) @ 1151057254: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 46: f = 2.5e+08 Hz, in 40%
-UVM_INFO inv1_ms_pkg.sv(56) @ 1178021236: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 3: in_v = 0.251625
-UVM_INFO inv1_ms_pkg.sv(56) @ 1179923999: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 43: f = 5e+08 Hz, in 40%
-UVM_INFO inv1_ms_pkg.sv(56) @ 1193826762: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 106: off-grid off_30pct (+52.4 ps)
-UVM_INFO inv1_ms_pkg.sv(56) @ 1202151008: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 107: off-grid off_70pct (+122 ps)
-UVM_INFO inv1_ms_pkg.sv(56) @ 1210545099: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 81: load 9.915 fF: 3 pin(s) + fixed 1.983 fF, rise 164.4 ps
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(347) @ 1231442897: uvm_test_top.tb.sb [SB_SUMMARY] dc checks=48 failed=0 | worst output err -0.000576 V at in_v = 1.654125 (tol 0.0066) | ngspice differs by up to -3.5e-07 V (reported, not judged)
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(347) @ 1231442897: uvm_test_top.tb.sb [SB_SUMMARY] duty checks=10 failed=0 | worst duty err -0.00211 pp at f = 5e+08 Hz, in 40% (tol 0.5)
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(347) @ 1231442897: uvm_test_top.tb.sb [SB_SUMMARY] edge checks=21 failed=0 | worst delay rise err 3.85 ps at rise 232.6 ps, C_LOAD_F 1.19e-13 (tol 22.2) | worst delay fall err 4.84 ps at rise 465.1 ps, C_LOAD_F 1.19e-13 (tol 22.2) | worst transition rise err 5.36 ps at rise 465.1 ps, C_LOAD_F 3.966e-14 (tol 11.1) | worst transition fall err 4.85 ps at rise 465.1 ps, C_LOAD_F 2.974e-14 (tol 11.1)
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(347) @ 1231442897: uvm_test_top.tb.sb [SB_SUMMARY] clamp checks=11 failed=0 | worst delay rise err -4.21 ps at rise 1315.5 ps, C_LOAD_F 9.915e-15 (tol 22.2) | worst delay fall err -4.12 ps at rise 1315.5 ps, C_LOAD_F 9.915e-15 (tol 22.2) | worst transition rise err 1.69 ps at rise 1315.5 ps, C_LOAD_F 3.966e-14 (tol 11.1) | worst transition fall err -5.67 ps at rise 20.6 ps, C_LOAD_F 1.19e-13 (tol 26.6) | ngspice differs by up to -116 ps (reported, not judged)
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(347) @ 1231442897: uvm_test_top.tb.sb [SB_SUMMARY] load_sum checks=22 failed=0 | worst delay rise err -2.52 ps at load 9.915 fF: 0 pin(s) + fixed 9.915 fF, rise 164.4 ps (tol 22.2) | worst delay fall err -1.72 ps at load 9.915 fF: 0 pin(s) + fixed 9.915 fF, rise 164.4 ps (tol 22.2) | worst transition rise err -2.74 ps at load 237.9 fF: 0 pin(s) + fixed 237.9 fF, rise 164.4 ps (tol 26.6) | worst transition fall err -7.48 ps at load 237.9 fF: 0 pin(s) + fixed 237.9 fF, rise 164.4 ps (tol 26.6) | ngspice differs by up to -224 ps (reported, not judged)
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(347) @ 1231442897: uvm_test_top.tb.sb [SB_SUMMARY] pulse checks=4 failed=0
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(347) @ 1231442897: uvm_test_top.tb.sb [SB_SUMMARY] wiggle checks=2 failed=0 | worst settled err -0.00059 V at level 1.637625 from the low side (tol 0.0066)
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(347) @ 1231442897: uvm_test_top.tb.sb [SB_SUMMARY] off_grid checks=5 failed=0 | worst delay err 0.012 ps at off-grid off_70pct (+122 ps) (tol 22.2)
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(364) @ 1231442897: uvm_test_top.tb.sb [SB_SUMMARY] range checks=17 failed=0
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(367) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] cg_dc 100.00% (simulator's figure)
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(368) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] cg_duty 100.00% (simulator's figure)
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(369) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] cg_edge 100.00% (simulator's figure)
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(370) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] cg_clamp 100.00% (simulator's figure)
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(371) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] cg_load_sum 100.00% (simulator's figure)
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(372) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] cg_pulse 100.00% (simulator's figure)
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(373) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] cg_wiggle 100.00% (simulator's figure)
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(374) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] cg_off_grid 100.00% (simulator's figure)
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(375) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] cg_range 100.00% (simulator's figure)
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] dc.below_gain                    hit 21
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] dc.gain                          hit 10
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] dc.above_gain                    hit 17
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] duty.f0.d40                      hit 2
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] duty.f0.d50                      hit 2
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] duty.f0.d60                      hit 1
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] duty.f1.d40                      hit 3
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] duty.f1.d50                      hit 1
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] duty.f1.d60                      hit 1
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] edge.rise.below.c0               not generated
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] edge.rise.below.c1               not generated
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] edge.rise.below.c2               not generated
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] edge.rise.below.c3               not generated
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] edge.rise.r0.c0                  hit 1
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] edge.rise.r0.c1                  hit 1
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] edge.rise.r0.c2                  hit 2
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] edge.rise.r0.c3                  hit 1
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] edge.rise.r1.c0                  hit 1
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] edge.rise.r1.c1                  hit 1
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] edge.rise.r1.c2                  hit 2
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] edge.rise.r1.c3                  hit 1
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] edge.rise.r2.c0                  hit 1
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] edge.rise.r2.c1                  hit 1
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] edge.rise.r2.c2                  hit 2
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] edge.rise.r2.c3                  hit 1
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] edge.rise.r3.c0                  hit 2
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] edge.rise.r3.c1                  hit 1
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] edge.rise.r3.c2                  hit 2
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] edge.rise.r3.c3                  hit 1
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] edge.rise.above.c0               not generated
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] edge.rise.above.c1               not generated
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] edge.rise.above.c2               not generated
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] edge.rise.above.c3               not generated
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] edge.fall.below.c0               not generated
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] edge.fall.below.c1               not generated
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] edge.fall.below.c2               not generated
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] edge.fall.below.c3               not generated
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] edge.fall.r0.c0                  hit 1
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] edge.fall.r0.c1                  hit 1
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] edge.fall.r0.c2                  hit 2
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] edge.fall.r0.c3                  hit 1
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] edge.fall.r1.c0                  hit 1
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] edge.fall.r1.c1                  hit 1
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] edge.fall.r1.c2                  hit 2
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] edge.fall.r1.c3                  hit 1
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] edge.fall.r2.c0                  hit 1
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] edge.fall.r2.c1                  hit 1
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] edge.fall.r2.c2                  hit 2
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] edge.fall.r2.c3                  hit 1
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] edge.fall.r3.c0                  hit 2
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] edge.fall.r3.c1                  hit 1
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] edge.fall.r3.c2                  hit 2
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] edge.fall.r3.c3                  hit 1
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] edge.fall.above.c0               not generated
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] edge.fall.above.c1               not generated
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] edge.fall.above.c2               not generated
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] edge.fall.above.c3               not generated
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] clamp.rise.below.c0              hit 1
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] clamp.rise.below.c1              hit 2
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] clamp.rise.below.c2              hit 2
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] clamp.rise.below.c3              hit 1
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] clamp.rise.r0.c0                 not generated
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] clamp.rise.r0.c1                 not generated
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] clamp.rise.r0.c2                 not generated
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] clamp.rise.r0.c3                 not generated
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] clamp.rise.r1.c0                 not generated
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] clamp.rise.r1.c1                 not generated
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] clamp.rise.r1.c2                 not generated
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] clamp.rise.r1.c3                 not generated
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] clamp.rise.r2.c0                 not generated
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] clamp.rise.r2.c1                 not generated
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] clamp.rise.r2.c2                 not generated
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] clamp.rise.r2.c3                 not generated
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] clamp.rise.r3.c0                 not generated
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] clamp.rise.r3.c1                 not generated
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] clamp.rise.r3.c2                 not generated
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] clamp.rise.r3.c3                 not generated
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] clamp.rise.above.c0              hit 1
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] clamp.rise.above.c1              hit 1
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] clamp.rise.above.c2              hit 2
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] clamp.rise.above.c3              hit 1
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] clamp.fall.below.c0              hit 1
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] clamp.fall.below.c1              hit 2
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] clamp.fall.below.c2              hit 2
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] clamp.fall.below.c3              hit 1
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] clamp.fall.r0.c0                 not generated
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] clamp.fall.r0.c1                 not generated
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] clamp.fall.r0.c2                 not generated
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] clamp.fall.r0.c3                 not generated
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] clamp.fall.r1.c0                 not generated
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] clamp.fall.r1.c1                 not generated
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] clamp.fall.r1.c2                 not generated
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] clamp.fall.r1.c3                 not generated
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] clamp.fall.r2.c0                 not generated
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] clamp.fall.r2.c1                 not generated
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] clamp.fall.r2.c2                 not generated
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] clamp.fall.r2.c3                 not generated
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] clamp.fall.r3.c0                 not generated
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] clamp.fall.r3.c1                 not generated
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] clamp.fall.r3.c2                 not generated
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] clamp.fall.r3.c3                 not generated
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] clamp.fall.above.c0              hit 1
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] clamp.fall.above.c1              hit 1
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] clamp.fall.above.c2              hit 2
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] clamp.fall.above.c3              hit 1
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] load_sum.none.in_axis            hit 4
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] load_sum.none.above              hit 1
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] load_sum.one.in_axis             hit 4
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] load_sum.one.above               hit 1
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] load_sum.few.in_axis             hit 5
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] load_sum.few.above               hit 1
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] load_sum.many.in_axis            hit 5
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] load_sum.many.above              hit 1
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] pulse.swallowed                  hit 2
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] pulse.passed                     hit 2
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] wiggle.seen                      hit 2
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] off_grid.off_0pct                hit 1
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] off_grid.off_30pct               hit 2
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] off_grid.off_70pct               hit 2
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] range.input_out_of_range         hit 2
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] range.slew_out_of_table          hit 11
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] range.load_out_of_table          hit 4
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(393) @ 1231442897: uvm_test_top.tb.sb [COV_SUMMARY] every expected bin hit (74 of 74)
-UVM_INFO ~/iverilog-unified/uvm-core/src/base/uvm_report_server.svh(1009) @ 1231442897: reporter [UVM/REPORT/SERVER] 
+   Time: 955093462  Scope: top.u_dut.u_rnm_5.pick_load_rows
+UVM_INFO inv1_ms_pkg.sv(56) @ 975691658: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 96: load 237.9 fF: 1 pin(s) + fixed 47.58 fF, rise 164.4 ps
+UVM_INFO inv1_ms_pkg.sv(56) @ 996289854: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 97: load 237.9 fF: 3 pin(s) + fixed 47.58 fF, rise 164.4 ps
+UVM_INFO inv1_ms_pkg.sv(56) @ 1016888050: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 98: load 237.9 fF: 8 pin(s) + fixed 47.58 fF, rise 164.4 ps
+UVM_INFO inv1_ms_pkg.sv(56) @ 1037486246: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 99: 71.5 ps high pulse
+UVM_INFO inv1_ms_pkg.sv(56) @ 1043363246: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 100: 198.8 ps high pulse
+UVM_INFO inv1_ms_pkg.sv(56) @ 1049367647: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 101: 52.7 ps low pulse
+UVM_INFO inv1_ms_pkg.sv(56) @ 1055406561: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 102: 164.4 ps low pulse
+UVM_INFO inv1_ms_pkg.sv(56) @ 1061351633: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 103: level 1.637625 from the low side
+UVM_INFO inv1_ms_pkg.sv(56) @ 1069439921: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 104: level 1.875225 from the high side
+UVM_INFO inv1_ms_pkg.sv(56) @ 1077373171: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 105: off-grid off_0pct (+0 ps)
+UVM_INFO inv1_ms_pkg.sv(56) @ 1086705387: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 106: off-grid off_30pct (+52.4 ps)
+UVM_INFO inv1_ms_pkg.sv(56) @ 1095029633: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 107: off-grid off_70pct (+122 ps)
+UVM_INFO inv1_ms_pkg.sv(56) @ 1103423724: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 71: rise 20.6 ps, C_LOAD_F 2.974e-14
+UVM_INFO inv1_ms_pkg.sv(56) @ 1110914602: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 63: rise 232.6 ps, C_LOAD_F 5.949e-14
+UVM_INFO inv1_ms_pkg.sv(56) @ 1121733520: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 19: in_v = 1.571625
+UVM_INFO inv1_ms_pkg.sv(56) @ 1125605594: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 24: in_v = 1.975875
+UVM_INFO inv1_ms_pkg.sv(56) @ 1128461402: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 90: load 59.49 fF: 8 pin(s) + fixed 11.9 fF, rise 164.4 ps
+UVM_INFO inv1_ms_pkg.sv(56) @ 1139233164: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 51: rise 232.6 ps, C_LOAD_F 9.915e-15
+UVM_INFO inv1_ms_pkg.sv(56) @ 1146791166: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 98: load 237.9 fF: 8 pin(s) + fixed 47.58 fF, rise 164.4 ps
+UVM_INFO inv1_ms_pkg.sv(56) @ 1167389362: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 13: in_v = 1.076625
+UVM_INFO inv1_ms_pkg.sv(56) @ 1171230591: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 21: in_v = 1.728375
+UVM_INFO inv1_ms_pkg.sv(56) @ 1175045366: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 64: rise 465.1 ps, C_LOAD_F 5.949e-14
+UVM_INFO inv1_ms_pkg.sv(56) @ 1190269014: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 73: rise 20.6 ps, C_LOAD_F 3.966e-14
+UVM_INFO inv1_ms_pkg.sv(56) @ 1198701694: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 79: load 9.915 fF: 0 pin(s) + fixed 9.915 fF, rise 164.4 ps
+UVM_INFO inv1_ms_pkg.sv(56) @ 1204502783: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 74: rise 1315.5 ps, C_LOAD_F 3.966e-14
+UVM_INFO inv1_ms_pkg.sv(56) @ 1247257374: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 34: in_v = 2.800875
+UVM_INFO inv1_ms_pkg.sv(56) @ 1250262466: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 14: in_v = 1.159125
+UVM_INFO inv1_ms_pkg.sv(56) @ 1253195370: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 63: rise 232.6 ps, C_LOAD_F 5.949e-14
+UVM_INFO inv1_ms_pkg.sv(56) @ 1264086485: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 34: in_v = 2.800875
+UVM_INFO inv1_ms_pkg.sv(56) @ 1267091577: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 39: in_v = 3.213375
+UVM_INFO inv1_ms_pkg.sv(56) @ 1270891448: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 74: rise 1315.5 ps, C_LOAD_F 3.966e-14
+UVM_INFO inv1_ms_pkg.sv(56) @ 1313846190: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 27: in_v = 2.223375
+UVM_INFO inv1_ms_pkg.sv(56) @ 1316815290: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 103: level 1.637625 from the low side
+UVM_INFO inv1_ms_pkg.sv(56) @ 1324836478: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 65: rise 58.1 ps, C_LOAD_F 1.19e-13
+UVM_INFO inv1_ms_pkg.sv(56) @ 1341228381: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 90: load 59.49 fF: 8 pin(s) + fixed 11.9 fF, rise 164.4 ps
+UVM_INFO inv1_ms_pkg.sv(56) @ 1351877059: uvm_test_top.tb.agent.driver [inv1_ms_driver] pushing point 96: load 237.9 fF: 1 pin(s) + fixed 47.58 fF, rise 164.4 ps
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(347) @ 1387571964: uvm_test_top.tb.sb [SB_SUMMARY] dc checks=52 failed=0 | worst output err 0.000721 V at in_v = 1.975875 (tol 0.0066) | ngspice differs by up to -3.5e-07 V (reported, not judged)
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(347) @ 1387571964: uvm_test_top.tb.sb [SB_SUMMARY] duty checks=6 failed=0 | worst duty err 0.0286 pp at f = 3.81349e+08 Hz, in 40% (tol 0.5)
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(347) @ 1387571964: uvm_test_top.tb.sb [SB_SUMMARY] edge checks=25 failed=0 | worst delay rise err 3.85 ps at rise 232.6 ps, C_LOAD_F 1.19e-13 (tol 23.7) | worst delay fall err 4.84 ps at rise 465.1 ps, C_LOAD_F 1.19e-13 (tol 23.7) | worst transition rise err 5.36 ps at rise 465.1 ps, C_LOAD_F 3.966e-14 (tol 11.1) | worst transition fall err 4.85 ps at rise 465.1 ps, C_LOAD_F 2.974e-14 (tol 11.1)
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(347) @ 1387571964: uvm_test_top.tb.sb [SB_SUMMARY] clamp checks=14 failed=0 | worst delay rise err -4.21 ps at rise 1315.5 ps, C_LOAD_F 9.915e-15 (tol 23.7) | worst delay fall err -4.12 ps at rise 1315.5 ps, C_LOAD_F 9.915e-15 (tol 23.7) | worst transition rise err 1.69 ps at rise 1315.5 ps, C_LOAD_F 3.966e-14 (tol 11.1) | worst transition fall err -5.67 ps at rise 20.6 ps, C_LOAD_F 1.19e-13 (tol 26.6) | ngspice differs by up to -116 ps (reported, not judged)
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(347) @ 1387571964: uvm_test_top.tb.sb [SB_SUMMARY] load_sum checks=25 failed=0 | worst delay rise err -2.52 ps at load 9.915 fF: 0 pin(s) + fixed 9.915 fF, rise 164.4 ps (tol 23.7) | worst delay fall err -1.72 ps at load 9.915 fF: 0 pin(s) + fixed 9.915 fF, rise 164.4 ps (tol 23.7) | worst transition rise err -2.74 ps at load 237.9 fF: 0 pin(s) + fixed 237.9 fF, rise 164.4 ps (tol 26.6) | worst transition fall err -7.48 ps at load 237.9 fF: 0 pin(s) + fixed 237.9 fF, rise 164.4 ps (tol 26.6) | ngspice differs by up to -224 ps (reported, not judged)
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(347) @ 1387571964: uvm_test_top.tb.sb [SB_SUMMARY] pulse checks=4 failed=0
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(347) @ 1387571964: uvm_test_top.tb.sb [SB_SUMMARY] wiggle checks=3 failed=0 | worst settled err -0.00059 V at level 1.637625 from the low side (tol 0.0066)
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(347) @ 1387571964: uvm_test_top.tb.sb [SB_SUMMARY] off_grid checks=3 failed=0 | worst delay err 0.012 ps at off-grid off_70pct (+122 ps) (tol 23.7)
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(364) @ 1387571964: uvm_test_top.tb.sb [SB_SUMMARY] range checks=22 failed=0
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(367) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] cg_dc 100.00% (simulator's figure)
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(368) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] cg_duty 100.00% (simulator's figure)
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(369) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] cg_edge 100.00% (simulator's figure)
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(370) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] cg_clamp 100.00% (simulator's figure)
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(371) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] cg_load_sum 100.00% (simulator's figure)
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(372) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] cg_pulse 100.00% (simulator's figure)
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(373) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] cg_wiggle 100.00% (simulator's figure)
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(374) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] cg_off_grid 100.00% (simulator's figure)
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(375) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] cg_range 100.00% (simulator's figure)
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] dc.below_gain                    hit 21
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] dc.gain                          hit 12
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] dc.above_gain                    hit 19
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] duty.f0.d40                      hit 1
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] duty.f0.d50                      hit 1
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] duty.f0.d60                      hit 1
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] duty.f1.d40                      hit 1
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] duty.f1.d50                      hit 1
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] duty.f1.d60                      hit 1
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] edge.rise.below.c0               not generated
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] edge.rise.below.c1               not generated
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] edge.rise.below.c2               not generated
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] edge.rise.below.c3               not generated
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] edge.rise.r0.c0                  hit 1
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] edge.rise.r0.c1                  hit 1
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] edge.rise.r0.c2                  hit 2
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] edge.rise.r0.c3                  hit 2
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] edge.rise.r1.c0                  hit 1
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] edge.rise.r1.c1                  hit 1
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] edge.rise.r1.c2                  hit 2
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] edge.rise.r1.c3                  hit 1
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] edge.rise.r2.c0                  hit 2
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] edge.rise.r2.c1                  hit 1
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] edge.rise.r2.c2                  hit 4
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] edge.rise.r2.c3                  hit 1
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] edge.rise.r3.c0                  hit 1
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] edge.rise.r3.c1                  hit 1
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] edge.rise.r3.c2                  hit 3
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] edge.rise.r3.c3                  hit 1
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] edge.rise.above.c0               not generated
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] edge.rise.above.c1               not generated
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] edge.rise.above.c2               not generated
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] edge.rise.above.c3               not generated
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] edge.fall.below.c0               not generated
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] edge.fall.below.c1               not generated
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] edge.fall.below.c2               not generated
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] edge.fall.below.c3               not generated
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] edge.fall.r0.c0                  hit 1
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] edge.fall.r0.c1                  hit 1
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] edge.fall.r0.c2                  hit 2
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] edge.fall.r0.c3                  hit 2
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] edge.fall.r1.c0                  hit 1
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] edge.fall.r1.c1                  hit 1
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] edge.fall.r1.c2                  hit 2
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] edge.fall.r1.c3                  hit 1
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] edge.fall.r2.c0                  hit 2
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] edge.fall.r2.c1                  hit 1
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] edge.fall.r2.c2                  hit 4
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] edge.fall.r2.c3                  hit 1
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] edge.fall.r3.c0                  hit 1
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] edge.fall.r3.c1                  hit 1
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] edge.fall.r3.c2                  hit 3
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] edge.fall.r3.c3                  hit 1
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] edge.fall.above.c0               not generated
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] edge.fall.above.c1               not generated
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] edge.fall.above.c2               not generated
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] edge.fall.above.c3               not generated
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] clamp.rise.below.c0              hit 1
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] clamp.rise.below.c1              hit 2
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] clamp.rise.below.c2              hit 3
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] clamp.rise.below.c3              hit 1
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] clamp.rise.r0.c0                 not generated
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] clamp.rise.r0.c1                 not generated
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] clamp.rise.r0.c2                 not generated
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] clamp.rise.r0.c3                 not generated
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] clamp.rise.r1.c0                 not generated
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] clamp.rise.r1.c1                 not generated
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] clamp.rise.r1.c2                 not generated
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] clamp.rise.r1.c3                 not generated
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] clamp.rise.r2.c0                 not generated
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] clamp.rise.r2.c1                 not generated
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] clamp.rise.r2.c2                 not generated
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] clamp.rise.r2.c3                 not generated
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] clamp.rise.r3.c0                 not generated
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] clamp.rise.r3.c1                 not generated
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] clamp.rise.r3.c2                 not generated
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] clamp.rise.r3.c3                 not generated
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] clamp.rise.above.c0              hit 1
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] clamp.rise.above.c1              hit 1
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] clamp.rise.above.c2              hit 4
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] clamp.rise.above.c3              hit 1
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] clamp.fall.below.c0              hit 1
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] clamp.fall.below.c1              hit 2
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] clamp.fall.below.c2              hit 3
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] clamp.fall.below.c3              hit 1
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] clamp.fall.r0.c0                 not generated
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] clamp.fall.r0.c1                 not generated
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] clamp.fall.r0.c2                 not generated
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] clamp.fall.r0.c3                 not generated
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] clamp.fall.r1.c0                 not generated
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] clamp.fall.r1.c1                 not generated
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] clamp.fall.r1.c2                 not generated
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] clamp.fall.r1.c3                 not generated
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] clamp.fall.r2.c0                 not generated
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] clamp.fall.r2.c1                 not generated
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] clamp.fall.r2.c2                 not generated
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] clamp.fall.r2.c3                 not generated
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] clamp.fall.r3.c0                 not generated
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] clamp.fall.r3.c1                 not generated
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] clamp.fall.r3.c2                 not generated
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(380) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] clamp.fall.r3.c3                 not generated
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] clamp.fall.above.c0              hit 1
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] clamp.fall.above.c1              hit 1
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] clamp.fall.above.c2              hit 4
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] clamp.fall.above.c3              hit 1
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] load_sum.none.in_axis            hit 5
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] load_sum.none.above              hit 1
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] load_sum.one.in_axis             hit 4
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] load_sum.one.above               hit 2
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] load_sum.few.in_axis             hit 4
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] load_sum.few.above               hit 1
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] load_sum.many.in_axis            hit 6
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] load_sum.many.above              hit 2
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] pulse.swallowed                  hit 2
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] pulse.passed                     hit 2
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] wiggle.seen                      hit 3
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] off_grid.off_0pct                hit 1
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] off_grid.off_30pct               hit 1
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] off_grid.off_70pct               hit 1
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] range.input_out_of_range         hit 2
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] range.slew_out_of_table          hit 14
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(387) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] range.load_out_of_table          hit 6
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/inv1/uvm_ms/inv1_ms_scoreboard.svh(393) @ 1387571964: uvm_test_top.tb.sb [COV_SUMMARY] every expected bin hit (74 of 74)
+UVM_INFO ~/iverilog-unified/uvm-core/src/base/uvm_report_server.svh(1009) @ 1387571964: reporter [UVM/REPORT/SERVER] 
 --- UVM Report Summary ---
 
 ** Report counts by severity
-UVM_INFO :  269
+UVM_INFO :  278
 UVM_WARNING :    2
 UVM_ERROR :    0
 UVM_FATAL :    0
@@ -373,67 +382,53 @@ UVM_FATAL :    0
 [TOP_MS]     1
 [UVM/COMP/NAMECHECK]     1
 [UVM/RELNOTES]     1
-[inv1_ms_driver]   123
+[inv1_ms_driver]   132
 
 [PROF] settle=0.0ms edges=0.0ms nba=0.0ms process=0.0ms snap=0.0ms sched=0.0ms clocking=0.0ms cond=0.0ms late=0.0ms
-[PROF] condition_waiter_rechecks=2265
-[PROF] vm_direct_calls=11011
+[PROF] condition_waiter_rechecks=2391
+[PROF] vm_direct_calls=12843
 [PROF] queue_elem_moves=0
-[PROF] row_clear_keys=819
+[PROF] row_clear_keys=815
 [PROF] delayed_queue_visits=0
 [PROF] timescale_scope_walks=14
 [PROF] sva_site_visits=0 sva_event_evals=0 sva_guard_evals=0
+[PROF] sva_preponed cells=0 full=0 taken=0
+[PROF] sva_scan sites=0 clock_cells=0 every_pass=0 loud_guards=0
 [PROF] timing_conds compiled=0 interpreted=0
 [PROF] select_store_copies=0
-[PROF] local_meta_reapplies=36979
-[PROF] local_meta_swaps=46718 local_meta_scans=2
+[PROF] local_meta_reapplies=34869
+[PROF] local_meta_swaps=43021 local_meta_scans=2
 [PROF] release_noop_skips=0 release_target_walks=0 release_index_evals=0
-[PROF] edge_waiters=0.0ms edge_cg=0.0ms waiter_iters=2380
+[PROF] edge_waiters=0.0ms edge_cg=0.0ms waiter_iters=2497
 [PROF] implicit_net_scope_steps=0
 [PROF] clocks_only_detect=0 nba_elided=0 (iters with clocks-only scan / NBAs dropped at eval because value matched signal_table)
-[PROF] edge_detect=0.0ms edge_exec=0.0ms edges_fired=320494 insns=26424599 ns_per_insn=0.0 fallbacks=41482
+[PROF] edge_detect=0.0ms edge_exec=0.0ms edges_fired=288240 insns=24337044 ns_per_insn=0.0 fallbacks=8267
 [FUSE] array-read-NBA fusions (static sites): 0
 [FUSE] packed-loop NBA copies (static sites): 0
 [FUSE] packed blocking fills (dynamic executions): 0
-[FUSE] const-operand ALU fusions (static sites): Add=54 Eq=72 CaseEq=4930 Xor=0 And=0 Or=0 Mul=208 Sub=15 total=5279
+[FUSE] const-operand ALU fusions (static sites): Add=113 Eq=106 CaseEq=5509 Xor=11 And=0 Or=0 Mul=432 Sub=35 total=6206
 [FUSE] Move-into-assign forwards (static sites): 0
-[FUSE] copies forwarded into readers (static sites): 2016
-[FUSE] provably-unsigned scrubs elided (static sites): 850
+[FUSE] copies forwarded into readers (static sites): 2604
+[FUSE] provably-unsigned scrubs elided (static sites): 873
 [FUSE] AddC2 superinstructions (static sites): 0
-[EVENT-EDGE] would-skip 0/99630 gateable main-clk flop-fires (0.0%) had NO data-input change since last posedge => event-driven edge could skip them
+[EVENT-EDGE] would-skip 0/89640 gateable main-clk flop-fires (0.0%) had NO data-input change since last posedge => event-driven edge could skip them
 [EVENT-EDGE] adaptive epoch-fast-exec=0 snapshot-checks=0 healed=0
 [EVENT-EDGE] armed-fast-skips=0 shadow-checks=0
-[PROF] fallback_reason           free_fn_pkg_variable: count=   31083 total=   133.6ms avg=    4.3µs
-[PROF] fallback_reason                    scoped_call: count=    3533 total=   115.5ms avg=   32.7µs
-[PROF] fallback_reason             scoped_member_read: count=     270 total=    39.3ms avg=  145.5µs
-[PROF] fallback_reason                  Expr_Call_new: count=     355 total=    27.4ms avg=   77.1µs
-[PROF] fallback_reason             Expr_syscall_other: count=    1005 total=    23.2ms avg=   23.1µs
-[PROF] fallback_reason               new_target_class: count=     297 total=    14.0ms avg=   47.2µs
-[PROF] fallback_reason Expr_Call_func_not_single_ident: count=    1310 total=    12.5ms avg=    9.5µs
-[PROF] fallback_reason          method_receiver_field: count=     975 total=    12.1ms avg=   12.4µs
-[PROF] fallback_reason          blocking_frame_target: count=     518 total=     3.1ms avg=    6.1µs
-[PROF] fallback_reason                   ident_lookup: count=     502 total=     1.8ms avg=    3.6µs
-[PROF] fallback_reason               SystemCall_other: count=     690 total=     1.8ms avg=    2.6µs
-[PROF] fallback_reason                  Expr_NamedArg: count=     133 total=     1.5ms avg=   11.1µs
-[PROF] fallback_reason            SystemCall_sformatf: count=      19 total=     1.1ms avg=   55.3µs
-[PROF] fallback_reason     method_coll_literal_actual: count=      34 total=     0.7ms avg=   19.9µs
-[PROF] fallback_reason                   EventTrigger: count=     556 total=     0.5ms avg=    0.9µs
-[PROF] settle_dc=0.0ms(64554) settle_ca=0.0ms(15) settle_ab=0.0ms(15551)
+[PROF] settle_dc=0.0ms(57908) settle_ca=0.0ms(15) settle_ab=0.0ms(13886)
 [PROF] engine=event
-[PROF] tables: signals=7678 sig_to_edge_pos=1025 edge_signals=32 armed_input_ranges=989 dirty_signals=7678 gate_lane_ops=0
-[PROF] vm_insns_total=26424599
+[PROF] tables: signals=3828 sig_to_edge_pos=1003 edge_signals=32 armed_input_ranges=967 dirty_signals=3828 gate_lane_ops=0
+[PROF] vm_insns_total=24337044
 [PROF] write_observer: quiet=0 observed=0
 [PROF] clock_tree: roots=0 entries=0 eager_evals=0
-[PROF] settle_calls=90769 settle_iters=43032 max_iters=2 entry_evals=80120 unresolved_entries=0/41
-[PROF] settle_writes=54546 (68.1% of evals changed a signal, 25574 quiet) dep_edges=50767 (0.9 per write) repass_evals=15454
-[PROF] two_state_evals=113139 (8 entries lowered)
-[PROF] two_state_bail warn_x=0 forced_write=0 x_read=0 run_abort=1 x_plane_runs=0
-[PROF] simulation_loop=1284.5ms iters=32028 avg=40.11µs/iter
+[PROF] settle_calls=77885 settle_iters=38597 max_iters=2 entry_evals=71809 unresolved_entries=0/41
+[PROF] settle_writes=49059 (68.3% of evals changed a signal, 22750 quiet) dep_edges=45559 (0.9 per write) repass_evals=13775
+[PROF] two_state_evals=101874 (9 entries lowered)
+[PROF] simulation_loop=1154.7ms iters=28726 avg=40.20µs/iter
 [COV] assertions: 1 sites (assert=1, assume=0, cover=0) — 0 passes, 6 fails
-[COV] coverage: 9 covergroup instances, 172 samples, 41 unique coverpoint values, 62 unique cross tuples
+[COV] coverage: 9 covergroup instances, 193 samples, 41 unique coverpoint values, 62 unique cross tuples
 [COV] wrote coverage DB to xezim_cov.json
-[PHASE] simulation: 1285.4ms
-[PHASE] total: 1519.8ms
+[PHASE] simulation: 1155.4ms
+[PHASE] total: 1430.1ms
 ------------------------------
 ------------------------------
-Simulation finished at time 1231442897 ($finish called)
+Simulation finished at time 1387571964 ($finish called)

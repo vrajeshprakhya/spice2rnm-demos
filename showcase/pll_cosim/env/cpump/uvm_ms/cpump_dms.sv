@@ -22,8 +22,6 @@ module cpump_dms import s2r_nets_pkg::*; (
   s2r_nets_pkg::s2r_v dd_v;
   wire logic d0_l = (d0 > 1.65);
   wire logic d1_l = (d1 > 1.65);
-  s2r_nets_pkg::s2r_dj c_dra_0_dj;  // A/s, dra's drive-slope companions (instance 0)
-  s2r_nets_pkg::s2r_tj c_dra_0_tj;  // A
   localparam real G_TB_DRV = 1.0e4;
   real d2_r = 0.0;
   always @(d2) d2_r = d2;
@@ -34,7 +32,7 @@ module cpump_dms import s2r_nets_pkg::*; (
   always @(d2_0.V or d2_0.I or d2_0.R or d2_r)
     s0_0_i = (d2_0.I - G_TB_DRV * d2_r) - (s2r_nets_pkg::s2r_ee_g(d2_0.R) - G_TB_DRV) * d2_0.V;
   assign s0_0 = s0_0_i;
-  cpump u_rnm_0 (.pupb(d0_l), .pdn(d1_l), .dra(d2_0), .dra_dj(c_dra_0_dj), .dra_tj(c_dra_0_tj), .dd_v(dd_v));   // context instance
+  cpump u_rnm_0 (.pupb(d0_l), .pdn(d1_l), .dra(d2_0), .dd_v(dd_v));   // context instance
   assign s0 = s0_0;
 
 endmodule : cpump_dms

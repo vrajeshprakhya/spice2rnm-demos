@@ -1,12 +1,12 @@
-# command : /opt/tools/bin/xezim ~/s2r_runs/demo4_pll_udn/s2r_nets_pkg.sv ~/s2r_runs/demo4_pll_udn/inv1/inv1.sv ~/s2r_runs/demo4_pll_udn/inv1/equivalence/tb_equiv.sv
-# started : 2026-12-29T16:29:38.796135+00:00
-# finished: 2026-12-29T16:29:38.796161+00:00
+# command : ~/xezim_perf/rel/xezim_main_f0bf68e0/target/release/xezim ~/s2r_runs/demo4_pll_udn/s2r_nets_pkg.sv ~/s2r_runs/demo4_pll_udn/inv1/inv1.sv ~/s2r_runs/demo4_pll_udn/inv1/equivalence/tb_equiv.sv
+# started : 2026-12-30T16:59:19.371464+00:00
+# finished: 2026-12-30T16:59:19.371466+00:00
 # exit    : 0
 
 --- stdout ---
 === xezim 0.11.8 ===
-git 56caba9b0 (2026-12-25T15:14:23-08:00)
-Simulation finished at time 11131263 ($finish called)
+git f0bf68e02 (2026-12-29T12:51:01-08:00)
+Simulation finished at time 11117964 ($finish called)
 
 --- stderr ---
 [xezim][warning] unconnected port: module 'inv1' port 'out_c' is not in the connection list of instance 'dut' (at ~/s2r_runs/demo4_pll_udn/inv1/equivalence/tb_equiv.sv:14:26), so it is unconnected (IEEE 1800-2023 §23.3.2). Connect it, or write `.out_c()` to leave it open on purpose. Further instances of this (module, port) pair are not reported.

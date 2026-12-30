@@ -15,5 +15,5 @@
  "runs_total": 1,
  "ref_rows": 276355,
  "ref_replay": "dynamic arrays, allocated only under +with_ref",
- "generate_ms": 560.595
+ "generate_ms": 308.664
 }

@@ -7,8 +7,7 @@
 module ro_vco_bridge import s2r_nets_pkg::*; (
   inout interconnect lsel,     // DUT instance sensed
   inout interconnect d0,
-  inout interconnect s0,
-  inout interconnect s1
+  inout interconnect s0
 );
 
   import uvm_pkg::*;
@@ -50,8 +49,7 @@ module ro_vco_bridge import s2r_nets_pkg::*; (
   ro_vco_bridge_core core (
     .lsel (lsel),
     .d0 (d0),
-    .s0 (s0),
-    .s1 (s1)
+    .s0 (s0)
   );
 
   always begin

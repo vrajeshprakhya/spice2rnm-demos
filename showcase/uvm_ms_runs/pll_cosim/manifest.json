@@ -1,17 +1,17 @@
 {
   "demo": "pll_cosim",
-  "written_utc": "2026-12-29T17:04:43.367025+00:00",
-  "out_dir": "~/s2r_x86/demos_refresh/showcase/pll_cosim",
-  "spice2rnm_commit": "86b10efe0e0f70e5078b6209f98e20015bdd0767",
+  "written_utc": "2026-12-30T17:25:24.919601+00:00",
+  "out_dir": "~/s2r_x86/demos_pwlpkg/showcase/pll_cosim",
+  "spice2rnm_commit": "a14148659c6ecb41d6670ec4afaeef76ee502cd2",
   "spice2rnm_dirty": false,
   "spice2rnm_run": {
     "mode": "source",
-    "tree": "~/spice2rnm"
+    "tree": "~/s2r_master_a14"
   },
-  "demos_commit": "03db1a9da3c027684a9e578521c94bcbb656800f",
+  "demos_commit": "150d04385b7747ddc07ec5dc1bfbb68e9ac64a40",
   "commits_from": "HEAD when written",
   "argv": [
-    "<spice2rnm-bundle>/base/spice2rnm",
+    "~/s2r_master_a14/spice2rnm/__main__.py",
     "~/s2r_runs/demo4_pll_deck/pll_analog.cir",
     "~/s2r_runs/demo4_pll_deck/pfd.sv",
     "~/s2r_runs/demo4_pll_deck/divn.sv",
@@ -25,15 +25,15 @@
     "--out-dir",
     "~/s2r_runs/demo4_pll",
     "--ngspice-bin",
-    "/opt/tools/bin/ngspice",
+    "~/ngspice-install/bin/ngspice",
     "--xezim-bin",
-    "/opt/tools/bin/xezim",
+    "~/xezim_perf/rel/xezim_main_f0bf68e0/target/release/xezim",
     "--ngspice-lib",
-    "~/ngspice-46-src/release-shared/src/.libs",
+    "~/ngspice-46-shared/src/.libs",
     "--ams-bridge",
-    "<spice2rnm-bundle>/lib/ams_bridge.so"
+    "~/xezim_perf/rel/mac_bridge_v030/ams_bridge.so"
   ],
-  "nets": "?",
+  "nets": "ee (default)",
   "wall_s": null,
   "system": {
     ".": {
@@ -54,18 +54,17 @@
       "model_desc": null,
       "success": true,
       "why": [
-        "clock from MEASUREMENT not proposal: the golden run switches this block's input at 3.997e+08 Hz; the advisor proposed 2e+09 Hz. The measured rate is where the block works, so it is what the timing verdict uses",
-        "clock reduced from 3.997e+08 Hz to 3.608e+08 Hz for the edge form: its slowest full-swing output edge takes 2.772e-10 s (10-90), and the shortest phase (30% of the period) must hold 3 of them for the circuit to reach its rail -- faster than"
+        "clock from MEASUREMENT not proposal: the golden run switches this block's input at 3.998e+08 Hz; the advisor proposed 1.5e+09 Hz. The measured rate is where the block works, so it is what the timing verdict uses"
       ],
-      "timing_clock_hz": 360760151.5681042,
+      "timing_clock_hz": 399834479.9048259,
       "equivalence": {
         "success": true,
         "checked": true,
         "metric": "timing",
-        "rms_error_norm": 0.055187102866288126,
+        "rms_error_norm": 0.05516239500276945,
         "threshold": 0.15,
         "timing_threshold_pp": 0.5,
-        "max_error_norm": 0.9771240623122449
+        "max_error_norm": 0.9748794783290161
       }
     },
     "inv2": {
@@ -74,18 +73,18 @@
       "model_desc": null,
       "success": true,
       "why": [
-        "clock from MEASUREMENT not proposal: the golden run switches this block's input at 3.998e+08 Hz; the advisor proposed 1e+09 Hz. The measured rate is where the block works, so it is what the timing verdict uses",
-        "clock reduced from 3.998e+08 Hz to 2.759e+08 Hz for the edge form: its slowest full-swing output edge takes 3.625e-10 s (10-90), and the shortest phase (30% of the period) must hold 3 of them for the circuit to reach its rail -- faster than"
+        "clock from MEASUREMENT not proposal: the golden run switches this block's input at 3.997e+08 Hz; the advisor proposed 1.5e+09 Hz. The measured rate is where the block works, so it is what the timing verdict uses",
+        "clock reduced from 3.997e+08 Hz to 2.756e+08 Hz for the edge form: its slowest full-swing output edge takes 3.628e-10 s (10-90), and the shortest phase (30% of the period) must hold 3 of them for the circuit to reach its rail -- faster than"
       ],
-      "timing_clock_hz": 275877444.4932362,
+      "timing_clock_hz": 275626781.8989119,
       "equivalence": {
         "success": true,
         "checked": true,
         "metric": "timing",
-        "rms_error_norm": 0.05582043077322079,
+        "rms_error_norm": 0.056472890560449324,
         "threshold": 0.15,
         "timing_threshold_pp": 0.5,
-        "max_error_norm": 0.9831247301955821
+        "max_error_norm": 0.983149580891447
       }
     },
     "cpump": {
@@ -130,28 +129,28 @@
   },
   "uvm_ms": {
     "pll_analog_sys": {
-      "log": "~/s2r_x86/demos_refresh/showcase/uvm_ms_runs/pll_cosim/cosim.log",
+      "log": "~/s2r_x86/demos_pwlpkg/showcase/uvm_ms_runs/pll_cosim/cosim.log",
       "checks": {
         "system": {
-          "checks": 5,
+          "checks": 7,
           "failed": 0,
           "inconclusive": 1
         }
       },
-      "coverage": "12 of 12",
+      "coverage": "14 of 14",
       "coverage_missing": [],
       "uvm_error": null,
       "uvm_fatal": null
     },
     "cpump": {
-      "log": "~/s2r_x86/demos_refresh/showcase/uvm_ms_runs/pll_cosim/cpump.log",
+      "log": "~/s2r_x86/demos_pwlpkg/showcase/uvm_ms_runs/pll_cosim/cpump.log",
       "checks": {
         "dc": {
-          "checks": 67,
+          "checks": 60,
           "failed": 0
         },
         "range": {
-          "checks": 12,
+          "checks": 9,
           "failed": 0
         }
       },
@@ -161,26 +160,26 @@
       "uvm_fatal": 0
     },
     "inv1": {
-      "log": "~/s2r_x86/demos_refresh/showcase/uvm_ms_runs/pll_cosim/inv1.log",
+      "log": "~/s2r_x86/demos_pwlpkg/showcase/uvm_ms_runs/pll_cosim/inv1.log",
       "checks": {
         "dc": {
-          "checks": 48,
+          "checks": 52,
           "failed": 0
         },
         "duty": {
-          "checks": 10,
+          "checks": 6,
           "failed": 0
         },
         "edge": {
-          "checks": 21,
+          "checks": 25,
           "failed": 0
         },
         "clamp": {
-          "checks": 11,
+          "checks": 14,
           "failed": 0
         },
         "load_sum": {
-          "checks": 22,
+          "checks": 25,
           "failed": 0
         },
         "pulse": {
@@ -188,15 +187,15 @@
           "failed": 0
         },
         "wiggle": {
-          "checks": 2,
+          "checks": 3,
           "failed": 0
         },
         "off_grid": {
-          "checks": 5,
+          "checks": 3,
           "failed": 0
         },
         "range": {
-          "checks": 17,
+          "checks": 22,
           "failed": 0
         }
       },
@@ -206,30 +205,30 @@
       "uvm_fatal": 0
     },
     "inv2": {
-      "log": "~/s2r_x86/demos_refresh/showcase/uvm_ms_runs/pll_cosim/inv2.log",
+      "log": "~/s2r_x86/demos_pwlpkg/showcase/uvm_ms_runs/pll_cosim/inv2.log",
       "checks": {
         "dc": {
           "checks": 51,
           "failed": 0
         },
         "duty": {
-          "checks": 7,
+          "checks": 9,
           "failed": 0
         },
         "edge": {
-          "checks": 21,
+          "checks": 24,
           "failed": 0
         },
         "clamp": {
-          "checks": 12,
+          "checks": 11,
           "failed": 0
         },
         "load_sum": {
-          "checks": 23,
+          "checks": 24,
           "failed": 0
         },
         "pulse": {
-          "checks": 4,
+          "checks": 6,
           "failed": 0
         },
         "wiggle": {
@@ -237,11 +236,11 @@
           "failed": 0
         },
         "off_grid": {
-          "checks": 3,
+          "checks": 5,
           "failed": 0
         },
         "range": {
-          "checks": 18,
+          "checks": 20,
           "failed": 0
         }
       },
@@ -251,26 +250,26 @@
       "uvm_fatal": 0
     },
     "lpfilt": {
-      "log": "~/s2r_x86/demos_refresh/showcase/uvm_ms_runs/pll_cosim/lpfilt.log",
+      "log": "~/s2r_x86/demos_pwlpkg/showcase/uvm_ms_runs/pll_cosim/lpfilt.log",
       "checks": {
         "wave_dra_i_dra_v": {
-          "checks": 13,
-          "failed": 0
-        },
-        "wave_dra_i_vout_v": {
           "checks": 9,
           "failed": 0
         },
+        "wave_dra_i_vout_v": {
+          "checks": 7,
+          "failed": 0
+        },
         "off_grid_dra_i_dra_v": {
-          "checks": 5,
+          "checks": 4,
           "failed": 0
         },
         "off_grid_dra_i_vout_v": {
-          "checks": 5,
+          "checks": 4,
           "failed": 0
         },
         "step_sens": {
-          "checks": 4,
+          "checks": 5,
           "failed": 0
         },
         "range": {
@@ -284,26 +283,22 @@
       "uvm_fatal": 0
     },
     "ro_vco": {
-      "log": "~/s2r_x86/demos_refresh/showcase/uvm_ms_runs/pll_cosim/ro_vco.log",
+      "log": "~/s2r_x86/demos_pwlpkg/showcase/uvm_ms_runs/pll_cosim/ro_vco.log",
       "checks": {
         "rate": {
-          "checks": 29,
+          "checks": 32,
           "failed": 0
         },
         "off_grid": {
-          "checks": 5,
-          "failed": 0
-        },
-        "step_sens": {
-          "checks": 4,
+          "checks": 7,
           "failed": 0
         },
         "range": {
-          "checks": 3,
+          "checks": 4,
           "failed": 0
         }
       },
-      "coverage": "10 of 10",
+      "coverage": "7 of 7",
       "coverage_missing": [],
       "uvm_error": 0,
       "uvm_fatal": 0
@@ -320,13 +315,13 @@
         "error": 0,
         "blocked": 0,
         "input_tokens": 6724,
-        "output_tokens": 945
+        "output_tokens": 872
       },
       "per_result_json": {
         "result.json": {
           "calls": 2,
           "input_tokens": 6724,
-          "output_tokens": 945
+          "output_tokens": 872
         }
       }
     }

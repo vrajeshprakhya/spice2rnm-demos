@@ -1,5 +1,5 @@
 === xezim 0.11.8 ===
-git 56caba9b0 (2026-12-25T15:14:23-08:00)
+git f0bf68e02 (2026-12-29T12:51:01-08:00)
 CPEQ 0 0.150000 9.074533256e-03
 CPEQ 0 0.450000 8.864216272e-03
 CPEQ 0 0.750000 8.630267900e-03
@@ -47,5 +47,4 @@ CPEQ 3 3.150000 -5.029629664e-03
 CPEQ 0 -0.825000 9.175150461e-03
 CPEQ 0 4.125000 -3.958120942e-09
 CPEQ-DONE
-[spice2rnm] tb_cpump_equiv.dut: cp_wakes=92 cp_pubs=46 relin_arms=0 max_delta=0
 Simulation finished at time 46 ($finish called)

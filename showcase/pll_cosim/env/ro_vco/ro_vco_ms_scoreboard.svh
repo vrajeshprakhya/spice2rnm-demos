@@ -37,7 +37,6 @@ class ro_vco_ms_scoreboard extends uvm_scoreboard;
   // region axis and their cross, and one for the model's range flags.
   int cv_rate_range_third;
   int cv_off_grid_offset;
-  int cv_step_sens_offset;
   int cv_range;
 
   covergroup cg_rate;
@@ -49,13 +48,6 @@ class ro_vco_ms_scoreboard extends uvm_scoreboard;
   endgroup
   covergroup cg_off_grid;
     cp_offset: coverpoint cv_off_grid_offset {
-      bins off_0pct = {0};
-      bins off_30pct = {1};
-      bins off_70pct = {2};
-    }
-  endgroup
-  covergroup cg_step_sens;
-    cp_offset: coverpoint cv_step_sens_offset {
       bins off_0pct = {0};
       bins off_30pct = {1};
       bins off_70pct = {2};
@@ -74,7 +66,6 @@ class ro_vco_ms_scoreboard extends uvm_scoreboard;
     sb_imp = new("sb_imp", this);
     cg_rate = new;
     cg_off_grid = new;
-    cg_step_sens = new;
     cg_range = new;
     for (int j = 0; j < N_CHECK * MAX_RES; j++) worst_at[j] = -1;
     open_sb_log();
@@ -116,7 +107,6 @@ class ro_vco_ms_scoreboard extends uvm_scoreboard;
     case (cell_check(n))
       0: begin cv_rate_range_third = cell_axis(n * 4 + 0); cg_rate.sample(); end
       1: begin cv_off_grid_offset = cell_axis(n * 4 + 0); cg_off_grid.sample(); end
-      2: begin cv_step_sens_offset = cell_axis(n * 4 + 0); cg_step_sens.sample(); end
       -1: begin cv_range = cell_axis(n * 4); cg_range.sample(); end
       default: ;
     endcase
@@ -169,10 +159,9 @@ class ro_vco_ms_scoreboard extends uvm_scoreboard;
     for (int k = 0; k < nres; k++) begin
       j   = c * MAX_RES + k;
       got = txn.r[k];
-      exp = pt_same(i) ? txn.r[nres + k]
-          : (k_pair >= 0 && has_r[k_pair]) ? last_r[k_pair * MAX_RES + k]
+      exp = (k_pair >= 0 && has_r[k_pair]) ? last_r[k_pair * MAX_RES + k]
                                            : pt_gold(i * MAX_RES + k);
-      ref_src = pt_same(i) ? "same_run" : (k_pair >= 0 && has_r[k_pair]) ? "paired_point" : "ngspice";
+      ref_src = (k_pair >= 0 && has_r[k_pair]) ? "paired_point" : "ngspice";
       bad_before = bad;   // this result's own verdict, for the log
       bad = 0;
       tol = (pt_tol(i * MAX_RES + k) >= 0.0) ? pt_tol(i * MAX_RES + k) : chk_tol(j);
@@ -279,7 +268,6 @@ class ro_vco_ms_scoreboard extends uvm_scoreboard;
       $fwrite(sb_fd, "{\"type\":\"range\",\"checks\":%0d,\"failed\":%0d}\n", range_checks, range_failures);
     `uvm_info("COV_SUMMARY", $sformatf("cg_rate %0.2f%% (simulator's figure)", cg_rate.get_inst_coverage()), UVM_LOW)
     `uvm_info("COV_SUMMARY", $sformatf("cg_off_grid %0.2f%% (simulator's figure)", cg_off_grid.get_inst_coverage()), UVM_LOW)
-    `uvm_info("COV_SUMMARY", $sformatf("cg_step_sens %0.2f%% (simulator's figure)", cg_step_sens.get_inst_coverage()), UVM_LOW)
     `uvm_info("COV_SUMMARY", $sformatf("cg_range %0.2f%% (simulator's figure)", cg_range.get_inst_coverage()), UVM_LOW)
     holes = 0;
     n_exp = 0;

@@ -4,7 +4,7 @@
  "groups": 1023,
  "runs": [
   {
-   "delay": "14163 fs",
+   "delay": "14210 fs",
    "rows_per_wait": 1,
    "count": 1023
   }
@@ -15,5 +15,5 @@
  "runs_total": 1,
  "ref_rows": null,
  "ref_replay": null,
- "generate_ms": 3.543
+ "generate_ms": 1.352
 }

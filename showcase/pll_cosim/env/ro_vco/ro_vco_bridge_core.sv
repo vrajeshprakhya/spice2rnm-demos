@@ -22,8 +22,7 @@ module ro_vco_bridge_core import s2r_nets_pkg::*; import ro_vco_points_pkg::*; #
 ) (
   output s2r_v lsel,   // DUT instance sensed
   output s2r_v d0,   // cont_v
-  input  s2r_v s0,   // aout_v
-  input  s2r_v s1   // aout_v of the context instance (step_sens reference)
+  input  s2r_v s0   // aout_v
 );
 
   localparam real FS_PER_S    = 1.0e15;
@@ -62,7 +61,6 @@ module ro_vco_bridge_core import s2r_nets_pkg::*; import ro_vco_points_pkg::*; #
   function automatic real sense(input int k);
     case (k)
       0: return s0;
-      1: return s1;
       default: return 0.0;
     endcase
   endfunction
@@ -105,17 +103,14 @@ module ro_vco_bridge_core import s2r_nets_pkg::*; import ro_vco_points_pkg::*; #
   task automatic settle_response();
     real delta;
     int  n, quiet;
-    real prev0, prev1;
+    real prev0;
     prev0 = s0;
-    prev1 = s1;
     quiet = 0;
     for (n = 0; n < SETTLE_MAX_STEPS; n++) begin
       #(SETTLE_STEP_FS);
       delta = 0.0;
       if (((s0 - prev0) < 0.0 ? -(s0 - prev0) : (s0 - prev0)) > delta) delta = ((s0 - prev0) < 0.0 ? -(s0 - prev0) : (s0 - prev0));
       prev0 = s0;
-      if (((s1 - prev1) < 0.0 ? -(s1 - prev1) : (s1 - prev1)) > delta) delta = ((s1 - prev1) < 0.0 ? -(s1 - prev1) : (s1 - prev1));
-      prev1 = s1;
       if (delta < SETTLE_EPS) begin
         quiet = quiet + 1;
         if (quiet >= 2) return;
@@ -689,7 +684,7 @@ module ro_vco_bridge_core import s2r_nets_pkg::*; import ro_vco_points_pkg::*; #
     endcase
   endfunction
 
-  always @(s0 or s1) begin
+  always @(s0) begin
     upd_0();
     upd_1();
     upd_2();
