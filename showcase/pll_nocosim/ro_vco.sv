@@ -6,9 +6,9 @@
 
 module ro_vco #(
   parameter real VDD_NOM = 3.3,                  // V, nominal supply voltage
-  parameter real DFDV_SUP = 450628148.0,         // Hz/V, supply frequency sensitivity
+  parameter real DFDV_SUP = 450627965.1,         // Hz/V, supply frequency sensitivity
   parameter int  SUB = 16,                       // compatibility parameter (unused in exact mode)
-  parameter real T_HALF_MIN_FS = 524559.8351,    // fs, fastest characterized half period
+  parameter real T_HALF_MIN_FS = 524559.8683,    // fs, fastest characterized half period
   parameter real DT_FS = T_HALF_MIN_FS / SUB,    // fs, legacy substep expression (unused in exact mode)
   parameter real JITTER_FRAC = 0.0,              // RMS period jitter fraction (see NOTE 4)
   parameter real INTRINSIC_JITTER_FRAC = 0.0,    // RMS device jitter fraction (0 by default)
@@ -30,7 +30,7 @@ module ro_vco #(
   // Tuning table size and numerical constants (see NOTE 2)
   localparam int  N = 15;                      // number of tuning-table points
   localparam int  MAX_NEWTON = 40;             // Newton iteration cap (asserts on failure)
-  localparam real F_MIN = 16739634.1;          // Hz, frequency floor
+  localparam real F_MIN = 16739569.84;         // Hz, frequency floor
   localparam real FS_PER_S = 1.0e15;           // timescale is 1 fs
   localparam real EPS_SLOPE = 1.0e-6;          // V/s, slope threshold for constant-input fast path
   localparam real SQRT2 = 1.4142135623730951;  // sqrt(2) for half-cycle jitter scaling
@@ -433,21 +433,21 @@ module ro_vco #(
 
   // Tuning table: (control V, frequency Hz).
   function automatic void load_tab();
-    VC[0] = 0.495; FO[0] = 804472818.7;
-    VC[1] = 0.78375; FO[1] = 735322210.8;
-    VC[2] = 1.0725; FO[2] = 663446017.7;
-    VC[3] = 1.36125; FO[3] = 580386271.0;
+    VC[0] = 0.495; FO[0] = 804472818.6;
+    VC[1] = 0.78375; FO[1] = 735322255.2;
+    VC[2] = 1.0725; FO[2] = 663445882.6;
+    VC[3] = 1.36125; FO[3] = 580386266.8;
     VC[4] = 1.65; FO[4] = 477403305.7;
-    VC[5] = 1.75; FO[5] = 438729256.9;
-    VC[6] = 1.85; FO[6] = 399861721.4;
-    VC[7] = 1.93875; FO[7] = 365868944.8;
-    VC[8] = 1.95; FO[8] = 361611463.5;
-    VC[9] = 2.05; FO[9] = 324148011.8;
-    VC[10] = 2.2275; FO[10] = 257011858.7;
-    VC[11] = 2.51625; FO[11] = 136625163.0;
-    VC[12] = 2.660625; FO[12] = 74162780.93;
-    VC[13] = 2.7328125; FO[13] = 42408822.06;
-    VC[14] = 2.805; FO[14] = 16739634.1;
+    VC[5] = 1.75; FO[5] = 438729202.2;
+    VC[6] = 1.85; FO[6] = 399861721.2;
+    VC[7] = 1.93875; FO[7] = 365868944.7;
+    VC[8] = 1.95; FO[8] = 361611464.4;
+    VC[9] = 2.05; FO[9] = 324148008.5;
+    VC[10] = 2.2275; FO[10] = 257011965.0;
+    VC[11] = 2.51625; FO[11] = 136625164.6;
+    VC[12] = 2.660625; FO[12] = 74162683.37;
+    VC[13] = 2.7328125; FO[13] = 42408825.19;
+    VC[14] = 2.805; FO[14] = 16739569.84;
     tab_loaded = 1'b1;
   endfunction
 

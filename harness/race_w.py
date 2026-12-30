@@ -1,7 +1,10 @@
 """Portable speed race for a W-wire bus, any machine: circuit B, 30 ns
 (6000 steps of 5 ps), SV model in xezim against the N-cell coupled RLGC
 ladder in ngspice, RUNS runs per side, sides alternating. Each run starts
-only when the load average is below max(1, cores/4).
+only when the load average is below max(1, cores/4), or below RACE_MAX_LOAD
+when that is set (a machine whose background services keep the load just
+over the default, with most cores idle, would otherwise wait forever).
+Every run records the load it started at.
 
 TIMED IS SIMULATION, AS harness/sim_race.py TIMES EVERY OTHER RACE: wall
 clock, start to finish, of each simulator run, and each run is followed by
@@ -75,6 +78,7 @@ NSTEP = 6000
 XZ = os.environ.get("XEZIM") or shutil.which("xezim")
 NG = os.environ.get("NGSPICE") or shutil.which("ngspice")
 assert XZ and NG, "set XEZIM and NGSPICE (or put both on PATH)"
+MAX_LOAD = float(os.environ.get("RACE_MAX_LOAD") or max(1.0, os.cpu_count() / 4))
 MODEL = NModel.load(MODEL_PATH)
 PORTS, QUIET = circuits(2 * W)["B"]
 # The model's net mode is spice2rnm's own (demo 7 fits with its default, ee
@@ -329,7 +333,7 @@ def main():
     try:
         for r in range(RUNS):
             for side in (("sv", "spice") if r % 2 == 0 else ("spice", "sv")):
-                while os.getloadavg()[0] >= max(1.0, os.cpu_count() / 4):
+                while os.getloadavg()[0] >= MAX_LOAD:
                     time.sleep(15)
                 ld = os.getloadavg()[0]
                 v, tot, sup, extra = (run_sv if side == "sv" else run_spice)(

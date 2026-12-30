@@ -29,9 +29,9 @@ package pi_therm_points_pkg;
 
   // --- checks -------------------------------------------------------
   // Tolerances, per (check, result). The rule each comes from:
-  //   phase: max of: 1.5 x the model's phase_s; relative to code = 8, where the model zeroes its delay; 8 cycles averaged after 4, falling edges at each side's own midpoint; outside the codes the golden is ngspice at the nearest code
-  //   off_grid: max of: 1.5 x the model's phase_s; clock start shifted by 0%, 30%, 70% of 1.236 ps
-  //   step_sens: 10x publish-interval invariance (TSTEP = 12363 vs 1236.3, both sampled in the same run): |out(alt) - out(nom)| <= 1e-13 s
+  //   phase: 1.5e-12 = max of: 1.5 x the model's phase_s; relative to code = 8, where the model zeroes its delay; 8 cycles averaged after 4, falling edges at each side's own midpoint; outside the codes the golden is ngspice at the nearest code
+  //   off_grid: 1.5e-12 = max of: 1.5 x the model's phase_s; clock start shifted by 0%, 30%, 70% of 1.236 ps
+  //   step_sens: 1e-13: 0.1 ps; |out(alt) - out(nom)| in s, TSTEP = 12363 vs 1236.3, the publish interval 10x coarser, both sampled in the same run
   function automatic string chk_name(input int c);
     case (c)
       0: return "phase";
@@ -42,9 +42,9 @@ package pi_therm_points_pkg;
   endfunction
   function automatic string chk_tol_note(input int c);
     case (c)
-      0: return "max of: 1.5 x the model's phase_s; relative to code = 8, where the model zeroes its delay; 8 cycles averaged after 4, falling edges at each side's own midpoint; outside the codes the golden is ngspice at the nearest code";
-      1: return "max of: 1.5 x the model's phase_s; clock start shifted by 0%, 30%, 70% of 1.236 ps";
-      2: return "10x publish-interval invariance (TSTEP = 12363 vs 1236.3, both sampled in the same run): |out(alt) - out(nom)| <= 1e-13 s";
+      0: return "1.5e-12 = max of: 1.5 x the model's phase_s; relative to code = 8, where the model zeroes its delay; 8 cycles averaged after 4, falling edges at each side's own midpoint; outside the codes the golden is ngspice at the nearest code";
+      1: return "1.5e-12 = max of: 1.5 x the model's phase_s; clock start shifted by 0%, 30%, 70% of 1.236 ps";
+      2: return "1e-13: 0.1 ps; |out(alt) - out(nom)| in s, TSTEP = 12363 vs 1236.3, the publish interval 10x coarser, both sampled in the same run";
       default: return "";
     endcase
   endfunction

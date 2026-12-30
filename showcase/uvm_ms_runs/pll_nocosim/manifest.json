@@ -1,13 +1,17 @@
 {
   "demo": "pll_nocosim",
-  "written_utc": "2026-12-25T18:21:55.501213+00:00",
-  "out_dir": "~/demos_refresh/showcase/pll_nocosim",
-  "spice2rnm_commit": "89c6921a9965135e8f54050c0f1e46eb7b3d7d1f",
+  "written_utc": "2026-12-29T17:04:49.692051+00:00",
+  "out_dir": "~/s2r_x86/demos_refresh/showcase/pll_nocosim",
+  "spice2rnm_commit": "86b10efe0e0f70e5078b6209f98e20015bdd0767",
   "spice2rnm_dirty": false,
-  "demos_commit": "f306633e7c893916b60eb656653b6105636fc2bb",
+  "spice2rnm_run": {
+    "mode": "source",
+    "tree": "~/spice2rnm"
+  },
+  "demos_commit": "03db1a9da3c027684a9e578521c94bcbb656800f",
   "commits_from": "HEAD when written",
   "argv": [
-    "~/s2r_89c6921/spice2rnm/__main__.py",
+    "<spice2rnm-bundle>/base/spice2rnm",
     "~/s2r_runs/demo4b_pll_deck/pll_analog.cir",
     "~/s2r_runs/demo4b_pll_deck/pfd.sv",
     "~/s2r_runs/demo4b_pll_deck/divn.sv",
@@ -23,11 +27,11 @@
     "--out-dir",
     "~/s2r_runs/demo4b_pll",
     "--ngspice-bin",
-    "~/ngspice-install/bin/ngspice",
+    "/opt/tools/bin/ngspice",
     "--xezim-bin",
-    "~/xezim_combo4/xezim"
+    "/opt/tools/bin/xezim"
   ],
-  "nets": "ee (default)",
+  "nets": "?",
   "wall_s": null,
   "system": {
     ".": {
@@ -44,18 +48,16 @@
       "model_form": "edge",
       "model_desc": null,
       "success": true,
-      "why": [
-        "clock reduced from 5.3e+08 Hz to 3.813e+08 Hz for the edge form: its slowest full-swing output edge takes 2.622e-10 s (10-90), and the shortest phase (30% of the period) must hold 3 of them for the circuit to reach its rail -- faster than t"
-      ],
-      "timing_clock_hz": 381349026.64757,
+      "why": [],
+      "timing_clock_hz": 500000000.0,
       "equivalence": {
         "success": true,
         "checked": true,
         "metric": "timing",
-        "rms_error_norm": 0.05748711198599362,
+        "rms_error_norm": 0.05648199723151669,
         "threshold": 0.15,
         "timing_threshold_pp": 0.5,
-        "max_error_norm": 0.9778360471466692
+        "max_error_norm": 0.9719460239399671
       }
     },
     "inv2": {
@@ -71,7 +73,7 @@
         "success": true,
         "checked": true,
         "metric": "timing",
-        "rms_error_norm": 0.056770356805821015,
+        "rms_error_norm": 0.05677035680582102,
         "threshold": 0.15,
         "timing_threshold_pp": 0.5,
         "max_error_norm": 0.9846275233734813
@@ -119,7 +121,7 @@
   },
   "uvm_ms": {
     "inv1": {
-      "log": "~/demos_refresh/showcase/uvm_ms_runs/pll_nocosim/inv1.log",
+      "log": "~/s2r_x86/demos_refresh/showcase/uvm_ms_runs/pll_nocosim/inv1.log",
       "checks": {
         "dc": {
           "checks": 48,
@@ -164,7 +166,7 @@
       "uvm_fatal": 0
     },
     "inv2": {
-      "log": "~/demos_refresh/showcase/uvm_ms_runs/pll_nocosim/inv2.log",
+      "log": "~/s2r_x86/demos_refresh/showcase/uvm_ms_runs/pll_nocosim/inv2.log",
       "checks": {
         "dc": {
           "checks": 51,
@@ -209,7 +211,7 @@
       "uvm_fatal": 0
     },
     "ro_vco": {
-      "log": "~/demos_refresh/showcase/uvm_ms_runs/pll_nocosim/ro_vco.log",
+      "log": "~/s2r_x86/demos_refresh/showcase/uvm_ms_runs/pll_nocosim/ro_vco.log",
       "checks": {
         "rate": {
           "checks": 25,
@@ -232,6 +234,54 @@
       "coverage_missing": [],
       "uvm_error": 0,
       "uvm_fatal": 0
+    },
+    "pll_analog_loop": {
+      "log": "~/s2r_x86/demos_refresh/showcase/uvm_ms_runs/pll_nocosim/rtl_loop.log",
+      "checks": {
+        "rate": {
+          "checks": 3,
+          "failed": 0
+        },
+        "control-window": {
+          "checks": 3,
+          "failed": 0
+        },
+        "tuning-curve": {
+          "checks": 3,
+          "failed": 0
+        },
+        "finite": {
+          "checks": 3,
+          "failed": 0
+        }
+      },
+      "coverage": "12 of 12",
+      "coverage_missing": [],
+      "uvm_error": 0,
+      "uvm_fatal": 0
     }
-  }
+  },
+  "invocations": [],
+  "llm": {
+    "no_llm": false,
+    "dropped_options": [],
+    "usage": {
+      "distinct_calls": {
+        "calls": 3,
+        "ok": 3,
+        "error": 0,
+        "blocked": 0,
+        "input_tokens": 9790,
+        "output_tokens": 1334
+      },
+      "per_result_json": {
+        "result.json": {
+          "calls": 3,
+          "input_tokens": 9790,
+          "output_tokens": 1334
+        }
+      }
+    }
+  },
+  "skipped": []
 }

@@ -1,10 +1,10 @@
 A full S-parameter model from bus6.s12p, with no netlist
-  sha256 1ea1d69405bb4032c33e30309cdf2a4337f642b42051e45eba9fe969f6a2ed98
+  sha256 a1db8fd81003d7cf5c46707ffb0899f9b96fd9e1fe26cba2e66ba0c2a0e1f2e0
   nets: ee -- using s2r_nets_pkg::s2r_ee from ~/s2r_runs/bus12_sparams/fit/touchstone/s2r_nets_pkg.sv
 
 [1/4] the measurement
   12-port, 0.01 to 50 GHz, 5000 points, 50 ohm reference
-  passive: largest singular value 1.00000 at 0.01 GHz; reciprocal: largest |Sij-Sji| 0.00000 at 42.7 GHz
+  passive: largest singular value 1.00000 at 0.01 GHz; reciprocal: largest |Sij-Sji| 0.00000 at 43 GHz
   onto 10 MHz-50 GHz in 10 MHz steps: taken as is
   throughs (file ports): 1-7 & 2-8 & 3-9 & 4-10 & 5-11 & 6-12; scores 1-7 & 2-8 & 3-9 & 4-10 & 5-11 & 6-12 0.9890
   model p1 = file port 1; model p2 = file port 2; model p3 = file port 3; model p4 = file port 4; model p5 = file port 5; model p6 = file port 6; model p7 = file port 7; model p8 = file port 8; model p9 = file port 9; model p10 = file port 10; model p11 = file port 11; model p12 = file port 12
@@ -41,31 +41,31 @@ A full S-parameter model from bus6.s12p, with no netlist
     r=1 X: delay   8, 10 pairs + 4: held-out rms 0.06666
     r=1 X: delay  16, 10 pairs + 4: held-out rms 0.06821
     r=1 X AUTO: 10 pairs best 0.00488 (family best 0.00488)
-    r=1 X: delay   1, 14 pairs + 4: held-out rms 0.00291
-    r=1 X: delay   2, 14 pairs + 4: held-out rms 0.00565
-    r=1 X: delay   4, 14 pairs + 4: held-out rms 0.02265
-    r=1 X: delay   8, 14 pairs + 4: held-out rms 0.06433
-    r=1 X: delay  16, 14 pairs + 4: held-out rms 0.06694
-    r=1 X AUTO: 14 pairs best 0.00291 (family best 0.00291)
-    r=1 X: delay   1, 18 pairs + 4: held-out rms 0.00360
-    r=1 X: delay   2, 18 pairs + 4: held-out rms 0.00450
-    r=1 X: delay   4, 18 pairs + 4: held-out rms 0.01627
-    r=1 X: delay   8, 18 pairs + 4: held-out rms 0.05979
-    r=1 X: delay  16, 18 pairs + 4: held-out rms 0.06648
-    r=1 X AUTO: 18 pairs best 0.00360 (family best 0.00291)
-    r=1 X: delay   1, 22 pairs + 4: held-out rms 0.00152
-    r=1 X: delay   2, 22 pairs + 4: held-out rms 0.00198
-    r=1 X: delay   4, 22 pairs + 4: held-out rms 0.00924
-    r=1 X: delay   8, 22 pairs + 4: held-out rms 0.05087
-    r=1 X: delay  16, 22 pairs + 4: held-out rms 0.06690
-    r=1 X AUTO: 22 pairs best 0.00152 (family best 0.00152)
-    r=1 X: delay   1, 26 pairs + 4: held-out rms 0.00016
-    r=1 X: delay   2, 26 pairs + 4: held-out rms 0.00089
-    r=1 X: delay   4, 26 pairs + 4: held-out rms 0.00663
-    r=1 X: delay   8, 26 pairs + 4: held-out rms 0.04396
-    r=1 X: delay  16, 26 pairs + 4: held-out rms 0.06631
-    r=1 X AUTO: 26 pairs best 0.00016 (family best 0.00016); stop: target
-  r=1 X CHOSEN: delay 1 steps, 26 pairs + 4, held-out rms 0.00016
+    r=1 X: delay   1, 14 pairs + 4: held-out rms 0.00285
+    r=1 X: delay   2, 14 pairs + 4: held-out rms 0.00567
+    r=1 X: delay   4, 14 pairs + 4: held-out rms 0.02276
+    r=1 X: delay   8, 14 pairs + 4: held-out rms 0.06438
+    r=1 X: delay  16, 14 pairs + 4: held-out rms 0.06695
+    r=1 X AUTO: 14 pairs best 0.00285 (family best 0.00285)
+    r=1 X: delay   1, 18 pairs + 4: held-out rms 0.00265
+    r=1 X: delay   2, 18 pairs + 4: held-out rms 0.00381
+    r=1 X: delay   4, 18 pairs + 4: held-out rms 0.01618
+    r=1 X: delay   8, 18 pairs + 4: held-out rms 0.05982
+    r=1 X: delay  16, 18 pairs + 4: held-out rms 0.06644
+    r=1 X AUTO: 18 pairs best 0.00265 (family best 0.00265)
+    r=1 X: delay   1, 22 pairs + 4: held-out rms 0.00035
+    r=1 X: delay   2, 22 pairs + 4: held-out rms 0.00183
+    r=1 X: delay   4, 22 pairs + 4: held-out rms 0.01153
+    r=1 X: delay   8, 22 pairs + 4: held-out rms 0.05450
+    r=1 X: delay  16, 22 pairs + 4: held-out rms 0.06668
+    r=1 X AUTO: 22 pairs best 0.00035 (family best 0.00035)
+    r=1 X: delay   1, 26 pairs + 4: held-out rms 0.00015
+    r=1 X: delay   2, 26 pairs + 4: held-out rms 0.00081
+    r=1 X: delay   4, 26 pairs + 4: held-out rms 0.00620
+    r=1 X: delay   8, 26 pairs + 4: held-out rms 0.04285
+    r=1 X: delay  16, 26 pairs + 4: held-out rms 0.06621
+    r=1 X AUTO: 26 pairs best 0.00015 (family best 0.00015); stop: target
+  r=1 X CHOSEN: delay 1 steps, 26 pairs + 4, held-out rms 0.00015
     r=1 T: delay  16, 10 pairs + 4: held-out rms 0.00688
     r=1 T: delay  21, 10 pairs + 4: held-out rms 0.00540
     r=1 T: delay  24, 10 pairs + 4: held-out rms 0.00166
@@ -103,41 +103,39 @@ A full S-parameter model from bus6.s12p, with no netlist
     r=1 F: delay  28, 18 pairs + 4: held-out rms 0.00004
     r=1 F AUTO: 18 pairs best 0.00003 (family best 0.00003); stop: target
   r=1 F CHOSEN: delay 26 steps, 18 pairs + 4, held-out rms 0.00003
-  r=1 before the energy fix: largest 3.744874
-    round  0:  22 peaks over 1, largest 3.7448743, 0 cuts kept
-    round  1:  25 peaks over 1, largest 1.6496790, 65 cuts kept
-    round  2:  29 peaks over 1, largest 1.3061451, 94 cuts kept
-    round  3:  39 peaks over 1, largest 1.1439794, 145 cuts kept
-    round  4:  43 peaks over 1, largest 1.1007942, 181 cuts kept
-    round  5:  57 peaks over 1, largest 1.0872422, 216 cuts kept
-    round  6:  30 peaks over 1, largest 1.0249721, 280 cuts kept
-    round  7:  37 peaks over 1, largest 1.0760853, 337 cuts kept
-    round  8:  28 peaks over 1, largest 1.0227044, 389 cuts kept
-    round  9:  31 peaks over 1, largest 1.0192598, 422 cuts kept
-    round 10:  39 peaks over 1, largest 1.0255415, 438 cuts kept
-    round 11:  45 peaks over 1, largest 1.0113850, 481 cuts kept
-    round 12:  39 peaks over 1, largest 1.0136566, 527 cuts kept
-    round 13:  33 peaks over 1, largest 1.0103819, 558 cuts kept
-    round 14:  39 peaks over 1, largest 1.0087611, 590 cuts kept
-    round 15:  42 peaks over 1, largest 1.0078785, 621 cuts kept
-    round 16:  33 peaks over 1, largest 1.0071148, 643 cuts kept
-    stalled: best excess 7.11e-03, was 1.14e-02 5 rounds ago
+  r=1 before the energy fix: largest 3.983047
+    round  0:  21 peaks over 1, largest 3.9830466, 0 cuts kept
+    round  1:  26 peaks over 1, largest 1.7341130, 55 cuts kept
+    round  2:  33 peaks over 1, largest 1.4226763, 91 cuts kept
+    round  3:  46 peaks over 1, largest 1.1069918, 113 cuts kept
+    round  4:  44 peaks over 1, largest 1.0669107, 163 cuts kept
+    round  5:  42 peaks over 1, largest 1.0614883, 195 cuts kept
+    round  6:  36 peaks over 1, largest 1.0726997, 264 cuts kept
+    round  7:  38 peaks over 1, largest 1.0239142, 353 cuts kept
+    round  8:  36 peaks over 1, largest 1.0451732, 383 cuts kept
+    round  9:  41 peaks over 1, largest 1.0249041, 430 cuts kept
+    round 10:  42 peaks over 1, largest 1.0198876, 466 cuts kept
+    round 11:  31 peaks over 1, largest 1.0201280, 490 cuts kept
+    round 12:  36 peaks over 1, largest 1.0125000, 558 cuts kept
+    stalled: best excess 1.25e-02, was 2.39e-02 5 rounds ago
     stage 2: starting again from the model as it is, cuts cleared
-    round 17:  33 peaks over 1, largest 1.0071148, 0 cuts kept
-    round 18:  33 peaks over 1, largest 1.0061449, 121 cuts kept
-    round 19:  29 peaks over 1, largest 1.0019478, 217 cuts kept
-    round 20:  30 peaks over 1, largest 1.0020323, 378 cuts kept
-    round 21:  24 peaks over 1, largest 1.0006520, 480 cuts kept
-    round 22:  24 peaks over 1, largest 1.0005058, 684 cuts kept
-    round 23:  18 peaks over 1, largest 1.0002543, 905 cuts kept
-    round 24:  14 peaks over 1, largest 1.0001647, 1113 cuts kept
-    round 25:   7 peaks over 1, largest 1.0000857, 1308 cuts kept
-    round 26:   4 peaks over 1, largest 1.0000410, 1414 cuts kept
-    round 27:   4 peaks over 1, largest 1.0000370, 1481 cuts kept
-    round 28:   2 peaks over 1, largest 1.0000073, 1548 cuts kept
-    round 29:   1 peaks over 1, largest 1.0000039, 1596 cuts kept
-    round 30:   0 peaks over 1, largest 0.9999966, 1641 cuts kept
-  r=1 after the energy fix: largest held-out error 0.00322
+    round 13:  36 peaks over 1, largest 1.0125000, 0 cuts kept
+    round 14:  33 peaks over 1, largest 1.0077829, 106 cuts kept
+    round 15:  33 peaks over 1, largest 1.0044701, 189 cuts kept
+    round 16:  37 peaks over 1, largest 1.0033461, 315 cuts kept
+    round 17:  38 peaks over 1, largest 1.0014015, 487 cuts kept
+    round 18:  31 peaks over 1, largest 1.0014079, 641 cuts kept
+    round 19:  31 peaks over 1, largest 1.0007524, 826 cuts kept
+    round 20:  28 peaks over 1, largest 1.0003606, 1007 cuts kept
+    round 21:  29 peaks over 1, largest 1.0002568, 1198 cuts kept
+    round 22:  21 peaks over 1, largest 1.0001896, 1442 cuts kept
+    round 23:  16 peaks over 1, largest 1.0001091, 1729 cuts kept
+    round 24:  11 peaks over 1, largest 1.0000424, 1919 cuts kept
+    2030 cuts kept, over 2000
+    stage 3: starting again from the model as it is, cuts cleared
+    round 25:   5 peaks over 1, largest 1.0000418, 0 cuts kept
+    round 26:   0 peaks over 1, largest 0.9999905, 76 cuts kept
+  r=1 after the energy fix: largest held-out error 0.00340
     r=4 R: delay   0, 10 pairs + 4: held-out rms 0.00123
     r=4 R AUTO: 10 pairs best 0.00123 (family best 0.00123)
     r=4 R: delay   0, 14 pairs + 4: held-out rms 0.00033
@@ -146,34 +144,34 @@ A full S-parameter model from bus6.s12p, with no netlist
     r=4 R AUTO: 18 pairs best 0.00005 (family best 0.00005); stop: target
   r=4 R CHOSEN: delay 0 steps, 18 pairs + 4, held-out rms 0.00005
     r=4 X: delay   1, 10 pairs + 4: held-out rms 0.00484
-    r=4 X: delay   2, 10 pairs + 4: held-out rms 0.00887
-    r=4 X: delay   4, 10 pairs + 4: held-out rms 0.03632
+    r=4 X: delay   2, 10 pairs + 4: held-out rms 0.00888
+    r=4 X: delay   4, 10 pairs + 4: held-out rms 0.03633
     r=4 X: delay   8, 10 pairs + 4: held-out rms 0.06684
     r=4 X: delay  16, 10 pairs + 4: held-out rms 0.06830
     r=4 X AUTO: 10 pairs best 0.00484 (family best 0.00484)
     r=4 X: delay   1, 14 pairs + 4: held-out rms 0.00283
-    r=4 X: delay   2, 14 pairs + 4: held-out rms 0.00566
-    r=4 X: delay   4, 14 pairs + 4: held-out rms 0.02276
-    r=4 X: delay   8, 14 pairs + 4: held-out rms 0.06450
+    r=4 X: delay   2, 14 pairs + 4: held-out rms 0.00564
+    r=4 X: delay   4, 14 pairs + 4: held-out rms 0.02274
+    r=4 X: delay   8, 14 pairs + 4: held-out rms 0.06449
     r=4 X: delay  16, 14 pairs + 4: held-out rms 0.06705
     r=4 X AUTO: 14 pairs best 0.00283 (family best 0.00283)
-    r=4 X: delay   1, 18 pairs + 4: held-out rms 0.00050
-    r=4 X: delay   2, 18 pairs + 4: held-out rms 0.00266
-    r=4 X: delay   4, 18 pairs + 4: held-out rms 0.01510
-    r=4 X: delay   8, 18 pairs + 4: held-out rms 0.05894
-    r=4 X: delay  16, 18 pairs + 4: held-out rms 0.06663
-    r=4 X AUTO: 18 pairs best 0.00050 (family best 0.00050)
-    r=4 X: delay   1, 22 pairs + 4: held-out rms 0.00398
-    r=4 X: delay   2, 22 pairs + 4: held-out rms 0.00424
-    r=4 X: delay   4, 22 pairs + 4: held-out rms 0.01050
-    r=4 X: delay   8, 22 pairs + 4: held-out rms 0.05070
-    r=4 X: delay  16, 22 pairs + 4: held-out rms 0.06689
-    r=4 X AUTO: 22 pairs best 0.00398 (family best 0.00050)
+    r=4 X: delay   1, 18 pairs + 4: held-out rms 0.00048
+    r=4 X: delay   2, 18 pairs + 4: held-out rms 0.00262
+    r=4 X: delay   4, 18 pairs + 4: held-out rms 0.01553
+    r=4 X: delay   8, 18 pairs + 4: held-out rms 0.05963
+    r=4 X: delay  16, 18 pairs + 4: held-out rms 0.06659
+    r=4 X AUTO: 18 pairs best 0.00048 (family best 0.00048)
+    r=4 X: delay   1, 22 pairs + 4: held-out rms 0.00035
+    r=4 X: delay   2, 22 pairs + 4: held-out rms 0.00184
+    r=4 X: delay   4, 22 pairs + 4: held-out rms 0.01164
+    r=4 X: delay   8, 22 pairs + 4: held-out rms 0.05473
+    r=4 X: delay  16, 22 pairs + 4: held-out rms 0.06681
+    r=4 X AUTO: 22 pairs best 0.00035 (family best 0.00035)
     r=4 X: delay   1, 26 pairs + 4: held-out rms 0.00015
-    r=4 X: delay   2, 26 pairs + 4: held-out rms 0.00080
-    r=4 X: delay   4, 26 pairs + 4: held-out rms 0.00614
-    r=4 X: delay   8, 26 pairs + 4: held-out rms 0.04265
-    r=4 X: delay  16, 26 pairs + 4: held-out rms 0.06633
+    r=4 X: delay   2, 26 pairs + 4: held-out rms 0.00084
+    r=4 X: delay   4, 26 pairs + 4: held-out rms 0.00635
+    r=4 X: delay   8, 26 pairs + 4: held-out rms 0.04326
+    r=4 X: delay  16, 26 pairs + 4: held-out rms 0.06641
     r=4 X AUTO: 26 pairs best 0.00015 (family best 0.00015); stop: target
   r=4 X CHOSEN: delay 1 steps, 26 pairs + 4, held-out rms 0.00015
     r=4 T: delay  16, 10 pairs + 4: held-out rms 0.00684
@@ -213,70 +211,70 @@ A full S-parameter model from bus6.s12p, with no netlist
     r=4 F: delay  28, 18 pairs + 4: held-out rms 0.00004
     r=4 F AUTO: 18 pairs best 0.00003 (family best 0.00003); stop: target
   r=4 F CHOSEN: delay 26 steps, 18 pairs + 4, held-out rms 0.00003
-  r=4 before the energy fix: largest 3.910306
-    round  0:  21 peaks over 1, largest 3.9103058, 0 cuts kept
-    round  1:  24 peaks over 1, largest 1.7084507, 54 cuts kept
-    round  2:  34 peaks over 1, largest 1.4328298, 80 cuts kept
-    round  3:  46 peaks over 1, largest 1.1261478, 115 cuts kept
-    round  4:  39 peaks over 1, largest 1.1011131, 177 cuts kept
-    round  5:  39 peaks over 1, largest 1.0636318, 192 cuts kept
-    round  6:  33 peaks over 1, largest 1.0711514, 196 cuts kept
-    round  7:  34 peaks over 1, largest 1.0419463, 264 cuts kept
-    round  8:  32 peaks over 1, largest 1.0317170, 299 cuts kept
-    round  9:  44 peaks over 1, largest 1.0180728, 335 cuts kept
-    round 10:  31 peaks over 1, largest 1.0307332, 343 cuts kept
-    round 11:  32 peaks over 1, largest 1.0204472, 393 cuts kept
-    round 12:  34 peaks over 1, largest 1.0147024, 432 cuts kept
-    round 13:  36 peaks over 1, largest 1.0108059, 456 cuts kept
-    round 14:  39 peaks over 1, largest 1.0171664, 498 cuts kept
-    stalled: best excess 1.08e-02, was 1.81e-02 5 rounds ago
+  r=4 before the energy fix: largest 3.847844
+    round  0:  21 peaks over 1, largest 3.8478441, 0 cuts kept
+    round  1:  25 peaks over 1, largest 1.6910663, 53 cuts kept
+    round  2:  34 peaks over 1, largest 1.3767741, 81 cuts kept
+    round  3:  40 peaks over 1, largest 1.1034523, 121 cuts kept
+    round  4:  39 peaks over 1, largest 1.1497759, 163 cuts kept
+    round  5:  39 peaks over 1, largest 1.0472588, 210 cuts kept
+    round  6:  33 peaks over 1, largest 1.0546429, 251 cuts kept
+    round  7:  34 peaks over 1, largest 1.0224181, 296 cuts kept
+    round  8:  29 peaks over 1, largest 1.0605556, 369 cuts kept
+    round  9:  36 peaks over 1, largest 1.0284507, 392 cuts kept
+    round 10:  35 peaks over 1, largest 1.0239208, 405 cuts kept
+    round 11:  38 peaks over 1, largest 1.0189504, 433 cuts kept
+    round 12:  45 peaks over 1, largest 1.0141485, 464 cuts kept
+    stalled: best excess 1.41e-02, was 2.24e-02 5 rounds ago
     stage 2: starting again from the model as it is, cuts cleared
-    round 15:  39 peaks over 1, largest 1.0171664, 0 cuts kept
-    round 16:  35 peaks over 1, largest 1.0080998, 109 cuts kept
-    round 17:  34 peaks over 1, largest 1.0124960, 194 cuts kept
-    round 18:  31 peaks over 1, largest 1.0015913, 317 cuts kept
-    round 19:  35 peaks over 1, largest 1.0018123, 364 cuts kept
-    round 20:  31 peaks over 1, largest 1.0008887, 479 cuts kept
-    round 21:  28 peaks over 1, largest 1.0006857, 695 cuts kept
-    round 22:  28 peaks over 1, largest 1.0005552, 913 cuts kept
-    round 23:  27 peaks over 1, largest 1.0002004, 1144 cuts kept
-    round 24:  25 peaks over 1, largest 1.0002191, 1466 cuts kept
-    round 25:  20 peaks over 1, largest 1.0001310, 1869 cuts kept
-    2134 cuts kept, over 2000
+    round 13:  45 peaks over 1, largest 1.0141485, 0 cuts kept
+    round 14:  38 peaks over 1, largest 1.0098980, 107 cuts kept
+    round 15:  34 peaks over 1, largest 1.0047970, 171 cuts kept
+    round 16:  36 peaks over 1, largest 1.0027068, 251 cuts kept
+    round 17:  29 peaks over 1, largest 1.0037156, 384 cuts kept
+    round 18:  29 peaks over 1, largest 1.0015901, 538 cuts kept
+    round 19:  25 peaks over 1, largest 1.0007314, 689 cuts kept
+    round 20:  25 peaks over 1, largest 1.0004137, 873 cuts kept
+    round 21:  21 peaks over 1, largest 1.0002736, 1069 cuts kept
+    round 22:  22 peaks over 1, largest 1.0001964, 1290 cuts kept
+    round 23:  20 peaks over 1, largest 1.0001033, 1498 cuts kept
+    round 24:  16 peaks over 1, largest 1.0001391, 1729 cuts kept
+    round 25:   8 peaks over 1, largest 1.0000524, 1902 cuts kept
+    round 26:   8 peaks over 1, largest 1.0000274, 1998 cuts kept
+    2078 cuts kept, over 2000
     stage 3: starting again from the model as it is, cuts cleared
-    round 26:  11 peaks over 1, largest 1.0001681, 0 cuts kept
-    round 27:   1 peaks over 1, largest 1.0000198, 186 cuts kept
-    round 28:   0 peaks over 1, largest 0.9999976, 239 cuts kept
-  r=4 after the energy fix: largest held-out error 0.00318
-  CHOSEN r = 4 (largest held-out error after the fix 0.00318)
+    round 27:   4 peaks over 1, largest 1.0000166, 0 cuts kept
+    round 28:   0 peaks over 1, largest 0.9999990, 64 cuts kept
+  r=4 after the energy fix: largest held-out error 0.00320
+  CHOSEN r = 4 (largest held-out error after the fix 0.00320)
 
 [3/4] the rules
   rule 1, the file (judged 0.010-16.100 GHz, odd points held out):
-    worst: S43 all: rms 0.00263, largest 0.00312 at 0.53 GHz PASS
-    worst: S34 all: rms 0.00263, largest 0.00312 at 0.53 GHz PASS
-    worst: S43 held-out: rms 0.00263, largest 0.00312 at 0.52 GHz PASS
-    worst: S34 held-out: rms 0.00263, largest 0.00312 at 0.52 GHz PASS
-    worst: S910 all: rms 0.00261, largest 0.00310 at 0.53 GHz PASS
-    worst: S109 all: rms 0.00261, largest 0.00310 at 0.53 GHz PASS
+    worst: S54 all: rms 0.00270, largest 0.00312 at 0.57 GHz PASS
+    worst: S45 all: rms 0.00270, largest 0.00312 at 0.57 GHz PASS
+    worst: S54 held-out: rms 0.00270, largest 0.00312 at 0.58 GHz PASS
+    worst: S45 held-out: rms 0.00270, largest 0.00312 at 0.58 GHz PASS
+    worst: S1110 all: rms 0.00267, largest 0.00309 at 0.57 GHz PASS
+    worst: S1011 all: rms 0.00267, largest 0.00309 at 0.57 GHz PASS
     unpredictable held-out points per term (of 805): none
     largest share unpredictable in one term: 0.0% (-; cap 10%)
     RULE 1: PASS
   rule 2, stable: largest stepped pole 0.99968589  PASS
-  rule 3, no energy made: largest singular value 0.99999761 on 220001 points to 100 GHz, 76 peaks refined  PASS
-  rule 4, port 1: conductance 0.023566 S at the step
-  rule 4, port 2: conductance 0.024190 S at the step
-  rule 4, port 3: conductance 0.023826 S at the step
-  rule 4, port 4: conductance 0.023859 S at the step
-  rule 4, port 5: conductance 0.024120 S at the step
-  rule 4, port 6: conductance 0.023580 S at the step
-  rule 4, port 7: conductance 0.023576 S at the step
-  rule 4, port 8: conductance 0.024122 S at the step
-  rule 4, port 9: conductance 0.023869 S at the step
-  rule 4, port 10: conductance 0.023884 S at the step
-  rule 4, port 11: conductance 0.024135 S at the step
-  rule 4, port 12: conductance 0.023568 S at the step
+  rule 3, no energy made: largest singular value 0.99999902 on 220001 points to 100 GHz, 71 peaks refined  PASS
+  rule 4, port 1: conductance 0.023572 S at the step
+  rule 4, port 2: conductance 0.024133 S at the step
+  rule 4, port 3: conductance 0.023864 S at the step
+  rule 4, port 4: conductance 0.023802 S at the step
+  rule 4, port 5: conductance 0.024157 S at the step
+  rule 4, port 6: conductance 0.023602 S at the step
+  rule 4, port 7: conductance 0.023575 S at the step
+  rule 4, port 8: conductance 0.024178 S at the step
+  rule 4, port 9: conductance 0.023848 S at the step
+  rule 4, port 10: conductance 0.023798 S at the step
+  rule 4, port 11: conductance 0.024147 S at the step
+  rule 4, port 12: conductance 0.023604 S at the step
   rule 4: PASS
-  stepped form against fitted form: 3.36e-14  OK
+  stepped form against fitted form: 1.95e-14  OK
   RULES 1-4: PASS
 
 [4/4] writing the model
@@ -286,137 +284,137 @@ A full S-parameter model from bus6.s12p, with no netlist
 
 rules 5-8: the model in circuits, in xezim
   circuit A: p1 src 25, p2 src 25, p3 300, p4 40, p5 75, p6 120, p7 33, p8 60, p9 200, p10 47, p11 150, p12 27
-    xezim: 1.0 s for 6000 steps
-    model against the file, port 1: signal -309 to 308 mV, largest gap 0.631 mV at 2.030 ns, rms 0.158 mV  within
-    model against the file, port 2: signal -317 to 350 mV, largest gap 0.578 mV at 3.960 ns, rms 0.136 mV  within
-    model against the file, port 3: signal -214 to 212 mV, largest gap 1.733 mV at 2.985 ns, rms 0.355 mV  within
-    model against the file, port 4: signal -37 to 36 mV, largest gap 0.575 mV at 1.940 ns, rms 0.090 mV  within
-    model against the file, port 5: signal -21 to 20 mV, largest gap 0.444 mV at 4.475 ns, rms 0.065 mV  within
-    model against the file, port 6: signal -9 to 9 mV, largest gap 0.511 mV at 2.455 ns, rms 0.103 mV  within
-    model against the file, port 7: signal -280 to 283 mV, largest gap 0.488 mV at 4.455 ns, rms 0.112 mV  within
-    model against the file, port 8: signal -401 to 406 mV, largest gap 1.479 mV at 4.145 ns, rms 0.312 mV  within
-    model against the file, port 9: signal -196 to 221 mV, largest gap 1.498 mV at 4.830 ns, rms 0.209 mV  within
-    model against the file, port 10: signal -42 to 35 mV, largest gap 0.690 mV at 4.660 ns, rms 0.142 mV  within
-    model against the file, port 11: signal -12 to 13 mV, largest gap 0.859 mV at 2.720 ns, rms 0.127 mV  within
-    model against the file, port 12: signal -7 to 7 mV, largest gap 0.246 mV at 2.435 ns, rms 0.032 mV  within
-    SystemVerilog against Python: 8.74e-15 V  PASS
+    xezim: 2.3 s for 6000 steps
+    model against the file, port 1: signal -309 to 308 mV, largest gap 0.635 mV at 2.030 ns, rms 0.159 mV  within
+    model against the file, port 2: signal -317 to 350 mV, largest gap 0.591 mV at 1.500 ns, rms 0.140 mV  within
+    model against the file, port 3: signal -214 to 212 mV, largest gap 1.768 mV at 2.985 ns, rms 0.362 mV  within
+    model against the file, port 4: signal -37 to 36 mV, largest gap 0.595 mV at 1.940 ns, rms 0.093 mV  within
+    model against the file, port 5: signal -21 to 20 mV, largest gap 0.450 mV at 4.660 ns, rms 0.067 mV  within
+    model against the file, port 6: signal -9 to 9 mV, largest gap 0.506 mV at 2.440 ns, rms 0.099 mV  within
+    model against the file, port 7: signal -280 to 283 mV, largest gap 0.480 mV at 4.455 ns, rms 0.112 mV  within
+    model against the file, port 8: signal -401 to 406 mV, largest gap 1.427 mV at 4.145 ns, rms 0.302 mV  within
+    model against the file, port 9: signal -196 to 221 mV, largest gap 1.511 mV at 4.830 ns, rms 0.211 mV  within
+    model against the file, port 10: signal -42 to 35 mV, largest gap 0.706 mV at 2.245 ns, rms 0.146 mV  within
+    model against the file, port 11: signal -12 to 13 mV, largest gap 0.879 mV at 2.720 ns, rms 0.128 mV  within
+    model against the file, port 12: signal -7 to 7 mV, largest gap 0.275 mV at 2.435 ns, rms 0.036 mV  within
+    SystemVerilog against Python: 8.24e-15 V  PASS
   circuit B: p1 src 10, p2 10000, p3 50, p4 10000, p5 50, p6 10000, p7 50, p8 10000, p9 50, p10 10000, p11 50, p12 10000
-    xezim: 1.0 s for 6000 steps
-    model against the file, port 1: signal -412 to 415 mV, largest gap 0.493 mV at 5.340 ns, rms 0.089 mV  within
-    model against the file, port 2: signal -590 to 486 mV, largest gap 6.640 mV at 4.950 ns, rms 1.537 mV  within | quiet line: rms gap 1.5% of its 105.66 mV rms signal  within
-    model against the file, port 3: signal -81 to 73 mV, largest gap 1.706 mV at 1.940 ns, rms 0.384 mV  within | quiet line: rms gap 2.6% of its 14.76 mV rms signal  within
-    model against the file, port 4: signal -162 to 235 mV, largest gap 4.715 mV at 5.115 ns, rms 1.070 mV  within | quiet line: rms gap 2.1% of its 50.90 mV rms signal  within
-    model against the file, port 5: signal -34 to 29 mV, largest gap 0.947 mV at 4.515 ns, rms 0.216 mV  within | quiet line: rms gap 2.6% of its 8.19 mV rms signal  within
-    model against the file, port 6: signal -85 to 64 mV, largest gap 4.146 mV at 6.725 ns, rms 0.833 mV  within | quiet line: rms gap 3.9% of its 21.62 mV rms signal  within
-    model against the file, port 7: signal -459 to 452 mV, largest gap 0.827 mV at 5.155 ns, rms 0.147 mV  within
-    model against the file, port 8: signal -652 to 475 mV, largest gap 6.547 mV at 5.115 ns, rms 1.502 mV  within | quiet line: rms gap 1.3% of its 116.03 mV rms signal  within
-    model against the file, port 9: signal -67 to 73 mV, largest gap 2.027 mV at 5.180 ns, rms 0.397 mV  within | quiet line: rms gap 3.1% of its 12.99 mV rms signal  within
-    model against the file, port 10: signal -162 to 233 mV, largest gap 4.875 mV at 5.610 ns, rms 1.056 mV  within | quiet line: rms gap 2.1% of its 50.50 mV rms signal  within
-    model against the file, port 11: signal -34 to 29 mV, largest gap 0.908 mV at 4.870 ns, rms 0.187 mV  within | quiet line: rms gap 2.3% of its 8.20 mV rms signal  within
-    model against the file, port 12: signal -85 to 64 mV, largest gap 4.142 mV at 6.890 ns, rms 0.840 mV  within | quiet line: rms gap 3.9% of its 21.62 mV rms signal  within
-    SystemVerilog against Python: 1.19e-14 V  PASS
+    xezim: 2.3 s for 6000 steps
+    model against the file, port 1: signal -412 to 415 mV, largest gap 0.499 mV at 5.340 ns, rms 0.094 mV  within
+    model against the file, port 2: signal -590 to 486 mV, largest gap 6.561 mV at 4.950 ns, rms 1.622 mV  within | quiet line: rms gap 1.5% of its 105.66 mV rms signal  within
+    model against the file, port 3: signal -81 to 73 mV, largest gap 1.712 mV at 5.025 ns, rms 0.386 mV  within | quiet line: rms gap 2.6% of its 14.76 mV rms signal  within
+    model against the file, port 4: signal -162 to 235 mV, largest gap 5.029 mV at 5.775 ns, rms 1.079 mV  within | quiet line: rms gap 2.1% of its 50.90 mV rms signal  within
+    model against the file, port 5: signal -34 to 29 mV, largest gap 0.956 mV at 4.515 ns, rms 0.216 mV  within | quiet line: rms gap 2.6% of its 8.19 mV rms signal  within
+    model against the file, port 6: signal -85 to 64 mV, largest gap 4.014 mV at 7.050 ns, rms 0.823 mV  within | quiet line: rms gap 3.8% of its 21.62 mV rms signal  within
+    model against the file, port 7: signal -459 to 452 mV, largest gap 0.796 mV at 5.155 ns, rms 0.144 mV  within
+    model against the file, port 8: signal -652 to 475 mV, largest gap 6.492 mV at 5.115 ns, rms 1.599 mV  within | quiet line: rms gap 1.4% of its 116.03 mV rms signal  within
+    model against the file, port 9: signal -67 to 73 mV, largest gap 2.042 mV at 5.180 ns, rms 0.400 mV  within | quiet line: rms gap 3.1% of its 12.99 mV rms signal  within
+    model against the file, port 10: signal -162 to 233 mV, largest gap 5.176 mV at 5.610 ns, rms 1.069 mV  within | quiet line: rms gap 2.1% of its 50.50 mV rms signal  within
+    model against the file, port 11: signal -34 to 29 mV, largest gap 0.881 mV at 4.875 ns, rms 0.185 mV  within | quiet line: rms gap 2.3% of its 8.20 mV rms signal  within
+    model against the file, port 12: signal -85 to 64 mV, largest gap 4.033 mV at 6.885 ns, rms 0.832 mV  within | quiet line: rms gap 3.8% of its 21.62 mV rms signal  within
+    SystemVerilog against Python: 1.51e-14 V  PASS
   planted faults (each must break rule 5 or rule 7)
-    F1 A port 1: signal -309 to 308 mV, largest gap 44.912 mV at 1.985 ns, rms 8.657 mV  OUTSIDE
-    F1 A port 2: signal -317 to 350 mV, largest gap 57.239 mV at 3.160 ns, rms 11.038 mV  OUTSIDE
-    F1 A port 3: signal -214 to 212 mV, largest gap 23.968 mV at 3.630 ns, rms 4.031 mV  OUTSIDE
-    F1 A port 4: signal -37 to 36 mV, largest gap 4.530 mV at 4.010 ns, rms 0.630 mV  within
-    F1 A port 5: signal -21 to 20 mV, largest gap 2.059 mV at 2.560 ns, rms 0.281 mV  within
-    F1 A port 6: signal -9 to 9 mV, largest gap 1.174 mV at 3.940 ns, rms 0.152 mV  within
-    F1 A port 7: signal -280 to 283 mV, largest gap 25.376 mV at 2.145 ns, rms 4.992 mV  OUTSIDE
-    F1 A port 8: signal -401 to 406 mV, largest gap 23.769 mV at 2.115 ns, rms 4.420 mV  OUTSIDE
-    F1 A port 9: signal -196 to 221 mV, largest gap 23.840 mV at 3.805 ns, rms 3.867 mV  OUTSIDE
-    F1 A port 10: signal -42 to 35 mV, largest gap 3.963 mV at 2.415 ns, rms 0.531 mV  within
-    F1 A port 11: signal -12 to 13 mV, largest gap 2.201 mV at 2.750 ns, rms 0.310 mV  within
-    F1 A port 12: signal -7 to 7 mV, largest gap 0.903 mV at 4.090 ns, rms 0.108 mV  within
-    F1 B port 1: signal -412 to 415 mV, largest gap 29.137 mV at 3.255 ns, rms 7.545 mV  OUTSIDE
-    F1 B port 2: signal -590 to 486 mV, largest gap 452.862 mV at 6.735 ns, rms 108.573 mV  OUTSIDE | quiet line: rms gap 102.8% of its 105.66 mV rms signal  OUTSIDE
-    F1 B port 3: signal -81 to 73 mV, largest gap 31.969 mV at 6.640 ns, rms 8.414 mV  OUTSIDE | quiet line: rms gap 57.0% of its 14.76 mV rms signal  OUTSIDE
-    F1 B port 4: signal -162 to 235 mV, largest gap 352.230 mV at 8.085 ns, rms 82.319 mV  OUTSIDE | quiet line: rms gap 161.7% of its 50.90 mV rms signal  OUTSIDE
-    F1 B port 5: signal -34 to 29 mV, largest gap 45.696 mV at 8.325 ns, rms 11.955 mV  OUTSIDE | quiet line: rms gap 145.9% of its 8.19 mV rms signal  OUTSIDE
-    F1 B port 6: signal -85 to 64 mV, largest gap 196.542 mV at 10.000 ns, rms 57.417 mV  OUTSIDE | quiet line: rms gap 265.6% of its 21.62 mV rms signal  OUTSIDE
-    F1 B port 7: signal -459 to 452 mV, largest gap 55.806 mV at 4.190 ns, rms 11.216 mV  OUTSIDE
-    F1 B port 8: signal -652 to 475 mV, largest gap 466.995 mV at 6.900 ns, rms 111.107 mV  OUTSIDE | quiet line: rms gap 95.8% of its 116.03 mV rms signal  OUTSIDE
-    F1 B port 9: signal -67 to 73 mV, largest gap 35.171 mV at 7.905 ns, rms 8.897 mV  OUTSIDE | quiet line: rms gap 68.5% of its 12.99 mV rms signal  OUTSIDE
-    F1 B port 10: signal -162 to 233 mV, largest gap 351.826 mV at 8.250 ns, rms 82.196 mV  OUTSIDE | quiet line: rms gap 162.8% of its 50.50 mV rms signal  OUTSIDE
-    F1 B port 11: signal -34 to 29 mV, largest gap 45.606 mV at 8.490 ns, rms 11.943 mV  OUTSIDE | quiet line: rms gap 145.7% of its 8.20 mV rms signal  OUTSIDE
-    F1 B port 12: signal -85 to 64 mV, largest gap 196.777 mV at 9.835 ns, rms 57.415 mV  OUTSIDE | quiet line: rms gap 265.5% of its 21.62 mV rms signal  OUTSIDE
+    F1 A port 1: signal -309 to 308 mV, largest gap 44.915 mV at 1.985 ns, rms 8.658 mV  OUTSIDE
+    F1 A port 2: signal -317 to 350 mV, largest gap 57.237 mV at 3.160 ns, rms 11.037 mV  OUTSIDE
+    F1 A port 3: signal -214 to 212 mV, largest gap 23.940 mV at 3.630 ns, rms 4.032 mV  OUTSIDE
+    F1 A port 4: signal -37 to 36 mV, largest gap 4.561 mV at 4.010 ns, rms 0.632 mV  within
+    F1 A port 5: signal -21 to 20 mV, largest gap 2.103 mV at 2.560 ns, rms 0.285 mV  within
+    F1 A port 6: signal -9 to 9 mV, largest gap 1.205 mV at 3.940 ns, rms 0.146 mV  within
+    F1 A port 7: signal -280 to 283 mV, largest gap 25.382 mV at 2.145 ns, rms 4.993 mV  OUTSIDE
+    F1 A port 8: signal -401 to 406 mV, largest gap 23.723 mV at 2.115 ns, rms 4.412 mV  OUTSIDE
+    F1 A port 9: signal -196 to 221 mV, largest gap 23.872 mV at 3.805 ns, rms 3.868 mV  OUTSIDE
+    F1 A port 10: signal -42 to 35 mV, largest gap 3.926 mV at 2.415 ns, rms 0.528 mV  within
+    F1 A port 11: signal -12 to 13 mV, largest gap 2.226 mV at 2.750 ns, rms 0.311 mV  within
+    F1 A port 12: signal -7 to 7 mV, largest gap 0.922 mV at 4.090 ns, rms 0.111 mV  within
+    F1 B port 1: signal -412 to 415 mV, largest gap 29.146 mV at 3.255 ns, rms 7.557 mV  OUTSIDE
+    F1 B port 2: signal -590 to 486 mV, largest gap 453.454 mV at 6.735 ns, rms 108.872 mV  OUTSIDE | quiet line: rms gap 103.0% of its 105.66 mV rms signal  OUTSIDE
+    F1 B port 3: signal -81 to 73 mV, largest gap 31.967 mV at 6.640 ns, rms 8.418 mV  OUTSIDE | quiet line: rms gap 57.0% of its 14.76 mV rms signal  OUTSIDE
+    F1 B port 4: signal -162 to 235 mV, largest gap 352.713 mV at 8.085 ns, rms 82.472 mV  OUTSIDE | quiet line: rms gap 162.0% of its 50.90 mV rms signal  OUTSIDE
+    F1 B port 5: signal -34 to 29 mV, largest gap 45.729 mV at 8.325 ns, rms 11.984 mV  OUTSIDE | quiet line: rms gap 146.3% of its 8.19 mV rms signal  OUTSIDE
+    F1 B port 6: signal -85 to 64 mV, largest gap 196.452 mV at 10.000 ns, rms 57.453 mV  OUTSIDE | quiet line: rms gap 265.8% of its 21.62 mV rms signal  OUTSIDE
+    F1 B port 7: signal -459 to 452 mV, largest gap 55.776 mV at 4.190 ns, rms 11.219 mV  OUTSIDE
+    F1 B port 8: signal -652 to 475 mV, largest gap 467.685 mV at 6.900 ns, rms 111.419 mV  OUTSIDE | quiet line: rms gap 96.0% of its 116.03 mV rms signal  OUTSIDE
+    F1 B port 9: signal -67 to 73 mV, largest gap 35.157 mV at 7.905 ns, rms 8.901 mV  OUTSIDE | quiet line: rms gap 68.5% of its 12.99 mV rms signal  OUTSIDE
+    F1 B port 10: signal -162 to 233 mV, largest gap 352.363 mV at 8.250 ns, rms 82.349 mV  OUTSIDE | quiet line: rms gap 163.1% of its 50.50 mV rms signal  OUTSIDE
+    F1 B port 11: signal -34 to 29 mV, largest gap 45.639 mV at 8.485 ns, rms 11.972 mV  OUTSIDE | quiet line: rms gap 146.1% of its 8.20 mV rms signal  OUTSIDE
+    F1 B port 12: signal -85 to 64 mV, largest gap 196.635 mV at 9.835 ns, rms 57.451 mV  OUTSIDE | quiet line: rms gap 265.7% of its 21.62 mV rms signal  OUTSIDE
     F1 caught
     F2 A port 1: signal -309 to 308 mV, largest gap 58.345 mV at 2.075 ns, rms 11.475 mV  OUTSIDE
-    F2 A port 2: signal -317 to 350 mV, largest gap 61.284 mV at 4.015 ns, rms 11.094 mV  OUTSIDE
+    F2 A port 2: signal -317 to 350 mV, largest gap 61.297 mV at 4.015 ns, rms 11.097 mV  OUTSIDE
     F2 A port 3: signal -214 to 212 mV, largest gap 213.875 mV at 4.525 ns, rms 33.383 mV  OUTSIDE
     F2 A port 4: signal -37 to 36 mV, largest gap 37.339 mV at 3.675 ns, rms 6.736 mV  OUTSIDE
     F2 A port 5: signal -21 to 20 mV, largest gap 21.165 mV at 3.730 ns, rms 3.601 mV  OUTSIDE
     F2 A port 6: signal -9 to 9 mV, largest gap 9.245 mV at 4.450 ns, rms 1.527 mV  within
-    F2 A port 7: signal -280 to 283 mV, largest gap 90.396 mV at 4.070 ns, rms 17.425 mV  OUTSIDE
-    F2 A port 8: signal -401 to 406 mV, largest gap 130.343 mV at 4.975 ns, rms 23.853 mV  OUTSIDE
+    F2 A port 7: signal -280 to 283 mV, largest gap 90.395 mV at 4.070 ns, rms 17.424 mV  OUTSIDE
+    F2 A port 8: signal -401 to 406 mV, largest gap 130.330 mV at 4.975 ns, rms 23.850 mV  OUTSIDE
     F2 A port 9: signal -196 to 221 mV, largest gap 220.719 mV at 4.865 ns, rms 39.068 mV  OUTSIDE
     F2 A port 10: signal -42 to 35 mV, largest gap 41.789 mV at 2.065 ns, rms 5.899 mV  OUTSIDE
     F2 A port 11: signal -12 to 13 mV, largest gap 12.935 mV at 3.805 ns, rms 2.305 mV  OUTSIDE
     F2 A port 12: signal -7 to 7 mV, largest gap 6.917 mV at 3.260 ns, rms 0.986 mV  within
-    F2 B port 1: signal -412 to 415 mV, largest gap 32.958 mV at 5.090 ns, rms 5.729 mV  OUTSIDE
+    F2 B port 1: signal -412 to 415 mV, largest gap 32.957 mV at 5.090 ns, rms 5.729 mV  OUTSIDE
     F2 B port 2: signal -590 to 486 mV, largest gap 590.406 mV at 5.035 ns, rms 105.659 mV  OUTSIDE | quiet line: rms gap 100.0% of its 105.66 mV rms signal  OUTSIDE
     F2 B port 3: signal -81 to 73 mV, largest gap 80.891 mV at 5.090 ns, rms 14.756 mV  OUTSIDE | quiet line: rms gap 100.0% of its 14.76 mV rms signal  OUTSIDE
     F2 B port 4: signal -162 to 235 mV, largest gap 234.924 mV at 6.035 ns, rms 50.902 mV  OUTSIDE | quiet line: rms gap 100.0% of its 50.90 mV rms signal  OUTSIDE
     F2 B port 5: signal -34 to 29 mV, largest gap 34.233 mV at 5.640 ns, rms 8.192 mV  OUTSIDE | quiet line: rms gap 100.0% of its 8.19 mV rms signal  OUTSIDE
     F2 B port 6: signal -85 to 64 mV, largest gap 85.212 mV at 8.045 ns, rms 21.616 mV  OUTSIDE | quiet line: rms gap 100.0% of its 21.62 mV rms signal  OUTSIDE
-    F2 B port 7: signal -459 to 452 mV, largest gap 54.827 mV at 2.060 ns, rms 7.513 mV  OUTSIDE
+    F2 B port 7: signal -459 to 452 mV, largest gap 54.851 mV at 2.060 ns, rms 7.514 mV  OUTSIDE
     F2 B port 8: signal -652 to 475 mV, largest gap 651.512 mV at 5.190 ns, rms 116.030 mV  OUTSIDE | quiet line: rms gap 100.0% of its 116.03 mV rms signal  OUTSIDE
     F2 B port 9: signal -67 to 73 mV, largest gap 72.864 mV at 2.070 ns, rms 12.994 mV  OUTSIDE | quiet line: rms gap 100.0% of its 12.99 mV rms signal  OUTSIDE
     F2 B port 10: signal -162 to 233 mV, largest gap 233.263 mV at 6.195 ns, rms 50.500 mV  OUTSIDE | quiet line: rms gap 100.0% of its 50.50 mV rms signal  OUTSIDE
     F2 B port 11: signal -34 to 29 mV, largest gap 34.223 mV at 5.480 ns, rms 8.195 mV  OUTSIDE | quiet line: rms gap 100.0% of its 8.20 mV rms signal  OUTSIDE
     F2 B port 12: signal -85 to 64 mV, largest gap 85.116 mV at 8.210 ns, rms 21.625 mV  OUTSIDE | quiet line: rms gap 100.0% of its 21.62 mV rms signal  OUTSIDE
     F2 caught
-    F3 A port 1: signal -309 to 308 mV, largest gap 11.567 mV at 4.240 ns, rms 2.198 mV  OUTSIDE
-    F3 A port 2: signal -317 to 350 mV, largest gap 7.206 mV at 2.260 ns, rms 0.954 mV  within
-    F3 A port 3: signal -214 to 212 mV, largest gap 27.589 mV at 5.090 ns, rms 4.746 mV  OUTSIDE
-    F3 A port 4: signal -37 to 36 mV, largest gap 3.028 mV at 4.045 ns, rms 0.484 mV  within
-    F3 A port 5: signal -21 to 20 mV, largest gap 1.961 mV at 2.240 ns, rms 0.327 mV  within
-    F3 A port 6: signal -9 to 9 mV, largest gap 0.831 mV at 4.280 ns, rms 0.124 mV  within
-    F3 A port 7: signal -280 to 283 mV, largest gap 36.240 mV at 4.770 ns, rms 6.995 mV  OUTSIDE
-    F3 A port 8: signal -401 to 406 mV, largest gap 47.383 mV at 3.770 ns, rms 9.126 mV  OUTSIDE
-    F3 A port 9: signal -196 to 221 mV, largest gap 27.980 mV at 5.255 ns, rms 4.579 mV  OUTSIDE
-    F3 A port 10: signal -42 to 35 mV, largest gap 3.048 mV at 2.100 ns, rms 0.491 mV  within
-    F3 A port 11: signal -12 to 13 mV, largest gap 1.948 mV at 2.410 ns, rms 0.289 mV  within
-    F3 A port 12: signal -7 to 7 mV, largest gap 0.894 mV at 2.440 ns, rms 0.124 mV  within
-    F3 B port 1: signal -412 to 415 mV, largest gap 17.022 mV at 6.360 ns, rms 3.891 mV  OUTSIDE
-    F3 B port 2: signal -590 to 486 mV, largest gap 348.455 mV at 6.420 ns, rms 80.006 mV  OUTSIDE | quiet line: rms gap 75.7% of its 105.66 mV rms signal  OUTSIDE
-    F3 B port 3: signal -81 to 73 mV, largest gap 31.706 mV at 6.000 ns, rms 6.685 mV  OUTSIDE | quiet line: rms gap 45.3% of its 14.76 mV rms signal  OUTSIDE
-    F3 B port 4: signal -162 to 235 mV, largest gap 236.917 mV at 7.770 ns, rms 56.801 mV  OUTSIDE | quiet line: rms gap 111.6% of its 50.90 mV rms signal  OUTSIDE
-    F3 B port 5: signal -34 to 29 mV, largest gap 36.528 mV at 8.000 ns, rms 9.325 mV  OUTSIDE | quiet line: rms gap 113.8% of its 8.19 mV rms signal  OUTSIDE
-    F3 B port 6: signal -85 to 64 mV, largest gap 122.874 mV at 9.020 ns, rms 31.874 mV  OUTSIDE | quiet line: rms gap 147.5% of its 21.62 mV rms signal  OUTSIDE
-    F3 B port 7: signal -459 to 452 mV, largest gap 59.437 mV at 4.275 ns, rms 11.260 mV  OUTSIDE
-    F3 B port 8: signal -652 to 475 mV, largest gap 359.677 mV at 6.255 ns, rms 81.614 mV  OUTSIDE | quiet line: rms gap 70.3% of its 116.03 mV rms signal  OUTSIDE
-    F3 B port 9: signal -67 to 73 mV, largest gap 33.665 mV at 6.165 ns, rms 7.136 mV  OUTSIDE | quiet line: rms gap 54.9% of its 12.99 mV rms signal  OUTSIDE
-    F3 B port 10: signal -162 to 233 mV, largest gap 235.966 mV at 7.935 ns, rms 56.715 mV  OUTSIDE | quiet line: rms gap 112.3% of its 50.50 mV rms signal  OUTSIDE
-    F3 B port 11: signal -34 to 29 mV, largest gap 36.485 mV at 8.165 ns, rms 9.314 mV  OUTSIDE | quiet line: rms gap 113.6% of its 8.20 mV rms signal  OUTSIDE
-    F3 B port 12: signal -85 to 64 mV, largest gap 122.807 mV at 9.185 ns, rms 31.881 mV  OUTSIDE | quiet line: rms gap 147.4% of its 21.62 mV rms signal  OUTSIDE
+    F3 A port 1: signal -309 to 308 mV, largest gap 11.577 mV at 4.240 ns, rms 2.198 mV  OUTSIDE
+    F3 A port 2: signal -317 to 350 mV, largest gap 7.213 mV at 2.260 ns, rms 0.954 mV  within
+    F3 A port 3: signal -214 to 212 mV, largest gap 27.603 mV at 5.095 ns, rms 4.749 mV  OUTSIDE
+    F3 A port 4: signal -37 to 36 mV, largest gap 3.057 mV at 4.045 ns, rms 0.486 mV  within
+    F3 A port 5: signal -21 to 20 mV, largest gap 1.978 mV at 2.240 ns, rms 0.330 mV  within
+    F3 A port 6: signal -9 to 9 mV, largest gap 0.755 mV at 4.280 ns, rms 0.117 mV  within
+    F3 A port 7: signal -280 to 283 mV, largest gap 36.244 mV at 4.770 ns, rms 6.995 mV  OUTSIDE
+    F3 A port 8: signal -401 to 406 mV, largest gap 47.347 mV at 3.770 ns, rms 9.118 mV  OUTSIDE
+    F3 A port 9: signal -196 to 221 mV, largest gap 28.031 mV at 5.255 ns, rms 4.580 mV  OUTSIDE
+    F3 A port 10: signal -42 to 35 mV, largest gap 3.045 mV at 2.100 ns, rms 0.489 mV  within
+    F3 A port 11: signal -12 to 13 mV, largest gap 1.956 mV at 2.410 ns, rms 0.288 mV  within
+    F3 A port 12: signal -7 to 7 mV, largest gap 0.923 mV at 2.440 ns, rms 0.127 mV  within
+    F3 B port 1: signal -412 to 415 mV, largest gap 17.031 mV at 6.360 ns, rms 3.899 mV  OUTSIDE
+    F3 B port 2: signal -590 to 486 mV, largest gap 348.753 mV at 6.420 ns, rms 80.151 mV  OUTSIDE | quiet line: rms gap 75.9% of its 105.66 mV rms signal  OUTSIDE
+    F3 B port 3: signal -81 to 73 mV, largest gap 31.703 mV at 6.000 ns, rms 6.686 mV  OUTSIDE | quiet line: rms gap 45.3% of its 14.76 mV rms signal  OUTSIDE
+    F3 B port 4: signal -162 to 235 mV, largest gap 237.016 mV at 7.770 ns, rms 56.829 mV  OUTSIDE | quiet line: rms gap 111.6% of its 50.90 mV rms signal  OUTSIDE
+    F3 B port 5: signal -34 to 29 mV, largest gap 36.545 mV at 8.000 ns, rms 9.337 mV  OUTSIDE | quiet line: rms gap 114.0% of its 8.19 mV rms signal  OUTSIDE
+    F3 B port 6: signal -85 to 64 mV, largest gap 122.786 mV at 9.020 ns, rms 31.859 mV  OUTSIDE | quiet line: rms gap 147.4% of its 21.62 mV rms signal  OUTSIDE
+    F3 B port 7: signal -459 to 452 mV, largest gap 59.416 mV at 4.275 ns, rms 11.259 mV  OUTSIDE
+    F3 B port 8: signal -652 to 475 mV, largest gap 359.969 mV at 6.255 ns, rms 81.769 mV  OUTSIDE | quiet line: rms gap 70.5% of its 116.03 mV rms signal  OUTSIDE
+    F3 B port 9: signal -67 to 73 mV, largest gap 33.650 mV at 6.165 ns, rms 7.136 mV  OUTSIDE | quiet line: rms gap 54.9% of its 12.99 mV rms signal  OUTSIDE
+    F3 B port 10: signal -162 to 233 mV, largest gap 236.080 mV at 7.935 ns, rms 56.741 mV  OUTSIDE | quiet line: rms gap 112.4% of its 50.50 mV rms signal  OUTSIDE
+    F3 B port 11: signal -34 to 29 mV, largest gap 36.498 mV at 8.165 ns, rms 9.326 mV  OUTSIDE | quiet line: rms gap 113.8% of its 8.20 mV rms signal  OUTSIDE
+    F3 B port 12: signal -85 to 64 mV, largest gap 122.741 mV at 9.185 ns, rms 31.867 mV  OUTSIDE | quiet line: rms gap 147.4% of its 21.62 mV rms signal  OUTSIDE
     F3 caught
-    F4 A port 1: signal -309 to 308 mV, largest gap 41.512 mV at 2.050 ns, rms 7.633 mV  OUTSIDE
-    F4 A port 2: signal -317 to 350 mV, largest gap 123.892 mV at 4.345 ns, rms 25.817 mV  OUTSIDE
-    F4 A port 3: signal -214 to 212 mV, largest gap 112.874 mV at 4.045 ns, rms 19.192 mV  OUTSIDE
-    F4 A port 4: signal -37 to 36 mV, largest gap 82.710 mV at 3.015 ns, rms 14.746 mV  OUTSIDE
-    F4 A port 5: signal -21 to 20 mV, largest gap 38.301 mV at 2.885 ns, rms 6.542 mV  OUTSIDE
-    F4 A port 6: signal -9 to 9 mV, largest gap 21.712 mV at 2.920 ns, rms 3.874 mV  OUTSIDE
-    F4 A port 7: signal -280 to 283 mV, largest gap 93.441 mV at 1.765 ns, rms 16.828 mV  OUTSIDE
-    F4 A port 8: signal -401 to 406 mV, largest gap 388.295 mV at 3.075 ns, rms 94.484 mV  OUTSIDE
-    F4 A port 9: signal -196 to 221 mV, largest gap 623.269 mV at 5.065 ns, rms 137.349 mV  OUTSIDE
-    F4 A port 10: signal -42 to 35 mV, largest gap 98.655 mV at 2.355 ns, rms 18.834 mV  OUTSIDE
-    F4 A port 11: signal -12 to 13 mV, largest gap 35.269 mV at 2.070 ns, rms 5.555 mV  OUTSIDE
-    F4 A port 12: signal -7 to 7 mV, largest gap 9.643 mV at 3.090 ns, rms 1.512 mV  within
-    F4 B port 1: signal -412 to 415 mV, largest gap 28.916 mV at 5.420 ns, rms 4.753 mV  OUTSIDE
-    F4 B port 2: signal -590 to 486 mV, largest gap 620.587 mV at 5.025 ns, rms 108.870 mV  OUTSIDE | quiet line: rms gap 103.0% of its 105.66 mV rms signal  OUTSIDE
-    F4 B port 3: signal -81 to 73 mV, largest gap 174.965 mV at 3.025 ns, rms 28.111 mV  OUTSIDE | quiet line: rms gap 190.5% of its 14.76 mV rms signal  OUTSIDE
-    F4 B port 4: signal -162 to 235 mV, largest gap 181.466 mV at 7.010 ns, rms 39.542 mV  OUTSIDE | quiet line: rms gap 77.7% of its 50.90 mV rms signal  OUTSIDE
-    F4 B port 5: signal -34 to 29 mV, largest gap 24.096 mV at 6.615 ns, rms 6.033 mV  OUTSIDE | quiet line: rms gap 73.6% of its 8.19 mV rms signal  OUTSIDE
-    F4 B port 6: signal -85 to 64 mV, largest gap 70.614 mV at 9.030 ns, rms 18.546 mV  OUTSIDE | quiet line: rms gap 85.8% of its 21.62 mV rms signal  OUTSIDE
-    F4 B port 7: signal -459 to 452 mV, largest gap 60.736 mV at 5.250 ns, rms 8.622 mV  OUTSIDE
-    F4 B port 8: signal -652 to 475 mV, largest gap 548.212 mV at 5.200 ns, rms 97.821 mV  OUTSIDE | quiet line: rms gap 84.3% of its 116.03 mV rms signal  OUTSIDE
-    F4 B port 9: signal -67 to 73 mV, largest gap 84.262 mV at 4.590 ns, rms 13.659 mV  OUTSIDE | quiet line: rms gap 105.1% of its 12.99 mV rms signal  OUTSIDE
-    F4 B port 10: signal -162 to 233 mV, largest gap 182.323 mV at 6.850 ns, rms 39.956 mV  OUTSIDE | quiet line: rms gap 79.1% of its 50.50 mV rms signal  OUTSIDE
-    F4 B port 11: signal -34 to 29 mV, largest gap 23.822 mV at 6.455 ns, rms 5.969 mV  OUTSIDE | quiet line: rms gap 72.8% of its 8.20 mV rms signal  OUTSIDE
-    F4 B port 12: signal -85 to 64 mV, largest gap 70.718 mV at 8.865 ns, rms 18.544 mV  OUTSIDE | quiet line: rms gap 85.8% of its 21.62 mV rms signal  OUTSIDE
+    F4 A port 1: signal -309 to 308 mV, largest gap 41.515 mV at 2.050 ns, rms 7.632 mV  OUTSIDE
+    F4 A port 2: signal -317 to 350 mV, largest gap 123.884 mV at 4.345 ns, rms 25.818 mV  OUTSIDE
+    F4 A port 3: signal -214 to 212 mV, largest gap 112.901 mV at 4.045 ns, rms 19.195 mV  OUTSIDE
+    F4 A port 4: signal -37 to 36 mV, largest gap 82.709 mV at 3.015 ns, rms 14.747 mV  OUTSIDE
+    F4 A port 5: signal -21 to 20 mV, largest gap 38.272 mV at 2.885 ns, rms 6.541 mV  OUTSIDE
+    F4 A port 6: signal -9 to 9 mV, largest gap 21.704 mV at 2.920 ns, rms 3.875 mV  OUTSIDE
+    F4 A port 7: signal -280 to 283 mV, largest gap 93.444 mV at 1.765 ns, rms 16.826 mV  OUTSIDE
+    F4 A port 8: signal -401 to 406 mV, largest gap 388.281 mV at 3.075 ns, rms 94.480 mV  OUTSIDE
+    F4 A port 9: signal -196 to 221 mV, largest gap 623.249 mV at 5.065 ns, rms 137.351 mV  OUTSIDE
+    F4 A port 10: signal -42 to 35 mV, largest gap 98.631 mV at 2.355 ns, rms 18.833 mV  OUTSIDE
+    F4 A port 11: signal -12 to 13 mV, largest gap 35.313 mV at 2.070 ns, rms 5.558 mV  OUTSIDE
+    F4 A port 12: signal -7 to 7 mV, largest gap 9.642 mV at 3.090 ns, rms 1.512 mV  within
+    F4 B port 1: signal -412 to 415 mV, largest gap 28.914 mV at 5.420 ns, rms 4.753 mV  OUTSIDE
+    F4 B port 2: signal -590 to 486 mV, largest gap 620.591 mV at 5.025 ns, rms 108.873 mV  OUTSIDE | quiet line: rms gap 103.0% of its 105.66 mV rms signal  OUTSIDE
+    F4 B port 3: signal -81 to 73 mV, largest gap 174.996 mV at 3.025 ns, rms 28.115 mV  OUTSIDE | quiet line: rms gap 190.5% of its 14.76 mV rms signal  OUTSIDE
+    F4 B port 4: signal -162 to 235 mV, largest gap 181.376 mV at 7.010 ns, rms 39.523 mV  OUTSIDE | quiet line: rms gap 77.6% of its 50.90 mV rms signal  OUTSIDE
+    F4 B port 5: signal -34 to 29 mV, largest gap 24.086 mV at 6.615 ns, rms 6.030 mV  OUTSIDE | quiet line: rms gap 73.6% of its 8.19 mV rms signal  OUTSIDE
+    F4 B port 6: signal -85 to 64 mV, largest gap 70.561 mV at 9.030 ns, rms 18.530 mV  OUTSIDE | quiet line: rms gap 85.7% of its 21.62 mV rms signal  OUTSIDE
+    F4 B port 7: signal -459 to 452 mV, largest gap 60.731 mV at 5.250 ns, rms 8.625 mV  OUTSIDE
+    F4 B port 8: signal -652 to 475 mV, largest gap 548.186 mV at 5.200 ns, rms 97.817 mV  OUTSIDE | quiet line: rms gap 84.3% of its 116.03 mV rms signal  OUTSIDE
+    F4 B port 9: signal -67 to 73 mV, largest gap 84.342 mV at 4.590 ns, rms 13.670 mV  OUTSIDE | quiet line: rms gap 105.2% of its 12.99 mV rms signal  OUTSIDE
+    F4 B port 10: signal -162 to 233 mV, largest gap 182.231 mV at 6.850 ns, rms 39.937 mV  OUTSIDE | quiet line: rms gap 79.1% of its 50.50 mV rms signal  OUTSIDE
+    F4 B port 11: signal -34 to 29 mV, largest gap 23.812 mV at 6.455 ns, rms 5.967 mV  OUTSIDE | quiet line: rms gap 72.8% of its 8.20 mV rms signal  OUTSIDE
+    F4 B port 12: signal -85 to 64 mV, largest gap 70.666 mV at 8.865 ns, rms 18.530 mV  OUTSIDE | quiet line: rms gap 85.7% of its 21.62 mV rms signal  OUTSIDE
     F4 caught
   RULES 5-8: PASS  (5A PASS, 6A PASS, 5B PASS, 7 PASS, 6B PASS, 8F1 PASS, 8F2 PASS, 8F3 PASS, 8F4 PASS)
 
-74 s
+179 s
 PASS: rules 1-4 and 5-8

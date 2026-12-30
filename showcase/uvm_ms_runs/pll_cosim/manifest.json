@@ -1,13 +1,17 @@
 {
   "demo": "pll_cosim",
-  "written_utc": "2026-12-25T18:21:55.360951+00:00",
-  "out_dir": "~/demos_refresh/showcase/pll_cosim",
-  "spice2rnm_commit": "89c6921a9965135e8f54050c0f1e46eb7b3d7d1f",
+  "written_utc": "2026-12-29T17:04:43.367025+00:00",
+  "out_dir": "~/s2r_x86/demos_refresh/showcase/pll_cosim",
+  "spice2rnm_commit": "86b10efe0e0f70e5078b6209f98e20015bdd0767",
   "spice2rnm_dirty": false,
-  "demos_commit": "f306633e7c893916b60eb656653b6105636fc2bb",
+  "spice2rnm_run": {
+    "mode": "source",
+    "tree": "~/spice2rnm"
+  },
+  "demos_commit": "03db1a9da3c027684a9e578521c94bcbb656800f",
   "commits_from": "HEAD when written",
   "argv": [
-    "~/s2r_89c6921/spice2rnm/__main__.py",
+    "<spice2rnm-bundle>/base/spice2rnm",
     "~/s2r_runs/demo4_pll_deck/pll_analog.cir",
     "~/s2r_runs/demo4_pll_deck/pfd.sv",
     "~/s2r_runs/demo4_pll_deck/divn.sv",
@@ -21,15 +25,15 @@
     "--out-dir",
     "~/s2r_runs/demo4_pll",
     "--ngspice-bin",
-    "~/ngspice-install/bin/ngspice",
+    "/opt/tools/bin/ngspice",
     "--xezim-bin",
-    "~/xezim_combo4/xezim",
+    "/opt/tools/bin/xezim",
     "--ngspice-lib",
-    "~/ngspice-46-shared/src/.libs",
+    "~/ngspice-46-src/release-shared/src/.libs",
     "--ams-bridge",
-    "~/ams-cosim/ams_bridge.so"
+    "<spice2rnm-bundle>/lib/ams_bridge.so"
   ],
-  "nets": "ee (default)",
+  "nets": "?",
   "wall_s": null,
   "system": {
     ".": {
@@ -50,17 +54,18 @@
       "model_desc": null,
       "success": true,
       "why": [
-        "clock from MEASUREMENT not proposal: the golden run switches this block's input at 3.997e+08 Hz; the advisor proposed 1.5e+09 Hz. The measured rate is where the block works, so it is what the timing verdict uses"
+        "clock from MEASUREMENT not proposal: the golden run switches this block's input at 3.997e+08 Hz; the advisor proposed 2e+09 Hz. The measured rate is where the block works, so it is what the timing verdict uses",
+        "clock reduced from 3.997e+08 Hz to 3.608e+08 Hz for the edge form: its slowest full-swing output edge takes 2.772e-10 s (10-90), and the shortest phase (30% of the period) must hold 3 of them for the circuit to reach its rail -- faster than"
       ],
-      "timing_clock_hz": 399662063.1390196,
+      "timing_clock_hz": 360760151.5681042,
       "equivalence": {
         "success": true,
         "checked": true,
         "metric": "timing",
-        "rms_error_norm": 0.05504507976210516,
+        "rms_error_norm": 0.055187102866288126,
         "threshold": 0.15,
         "timing_threshold_pp": 0.5,
-        "max_error_norm": 0.97482998921662
+        "max_error_norm": 0.9771240623122449
       }
     },
     "inv2": {
@@ -70,17 +75,17 @@
       "success": true,
       "why": [
         "clock from MEASUREMENT not proposal: the golden run switches this block's input at 3.998e+08 Hz; the advisor proposed 1e+09 Hz. The measured rate is where the block works, so it is what the timing verdict uses",
-        "clock reduced from 3.998e+08 Hz to 2.766e+08 Hz for the edge form: its slowest full-swing output edge takes 3.616e-10 s (10-90), and the shortest phase (30% of the period) must hold 3 of them for the circuit to reach its rail -- faster than"
+        "clock reduced from 3.998e+08 Hz to 2.759e+08 Hz for the edge form: its slowest full-swing output edge takes 3.625e-10 s (10-90), and the shortest phase (30% of the period) must hold 3 of them for the circuit to reach its rail -- faster than"
       ],
-      "timing_clock_hz": 276569037.90280676,
+      "timing_clock_hz": 275877444.4932362,
       "equivalence": {
         "success": true,
         "checked": true,
         "metric": "timing",
-        "rms_error_norm": 0.055941606403469575,
+        "rms_error_norm": 0.05582043077322079,
         "threshold": 0.15,
         "timing_threshold_pp": 0.5,
-        "max_error_norm": 0.9830434916686912
+        "max_error_norm": 0.9831247301955821
       }
     },
     "cpump": {
@@ -125,7 +130,7 @@
   },
   "uvm_ms": {
     "pll_analog_sys": {
-      "log": "~/demos_refresh/showcase/uvm_ms_runs/pll_cosim/cosim.log",
+      "log": "~/s2r_x86/demos_refresh/showcase/uvm_ms_runs/pll_cosim/cosim.log",
       "checks": {
         "system": {
           "checks": 5,
@@ -139,7 +144,7 @@
       "uvm_fatal": null
     },
     "cpump": {
-      "log": "~/demos_refresh/showcase/uvm_ms_runs/pll_cosim/cpump.log",
+      "log": "~/s2r_x86/demos_refresh/showcase/uvm_ms_runs/pll_cosim/cpump.log",
       "checks": {
         "dc": {
           "checks": 67,
@@ -156,7 +161,7 @@
       "uvm_fatal": 0
     },
     "inv1": {
-      "log": "~/demos_refresh/showcase/uvm_ms_runs/pll_cosim/inv1.log",
+      "log": "~/s2r_x86/demos_refresh/showcase/uvm_ms_runs/pll_cosim/inv1.log",
       "checks": {
         "dc": {
           "checks": 48,
@@ -201,7 +206,7 @@
       "uvm_fatal": 0
     },
     "inv2": {
-      "log": "~/demos_refresh/showcase/uvm_ms_runs/pll_cosim/inv2.log",
+      "log": "~/s2r_x86/demos_refresh/showcase/uvm_ms_runs/pll_cosim/inv2.log",
       "checks": {
         "dc": {
           "checks": 51,
@@ -246,7 +251,7 @@
       "uvm_fatal": 0
     },
     "lpfilt": {
-      "log": "~/demos_refresh/showcase/uvm_ms_runs/pll_cosim/lpfilt.log",
+      "log": "~/s2r_x86/demos_refresh/showcase/uvm_ms_runs/pll_cosim/lpfilt.log",
       "checks": {
         "wave_dra_i_dra_v": {
           "checks": 13,
@@ -279,7 +284,7 @@
       "uvm_fatal": 0
     },
     "ro_vco": {
-      "log": "~/demos_refresh/showcase/uvm_ms_runs/pll_cosim/ro_vco.log",
+      "log": "~/s2r_x86/demos_refresh/showcase/uvm_ms_runs/pll_cosim/ro_vco.log",
       "checks": {
         "rate": {
           "checks": 29,
@@ -303,5 +308,28 @@
       "uvm_error": 0,
       "uvm_fatal": 0
     }
-  }
+  },
+  "invocations": [],
+  "llm": {
+    "no_llm": false,
+    "dropped_options": [],
+    "usage": {
+      "distinct_calls": {
+        "calls": 2,
+        "ok": 2,
+        "error": 0,
+        "blocked": 0,
+        "input_tokens": 6724,
+        "output_tokens": 945
+      },
+      "per_result_json": {
+        "result.json": {
+          "calls": 2,
+          "input_tokens": 6724,
+          "output_tokens": 945
+        }
+      }
+    }
+  },
+  "skipped": []
 }

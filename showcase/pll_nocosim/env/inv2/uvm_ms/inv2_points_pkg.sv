@@ -28,14 +28,14 @@ package inv2_points_pkg;
 
   // --- checks -------------------------------------------------------
   // Tolerances, per (check, result). The rule each comes from:
-  //   dc: max of: 0.2% of the 3.3 golden span; floor 0.0001; the model's table_interp (0.0006958); outside the level table the golden is ngspice at the level clamped to the table end, ngspice at the level itself is reported
-  //   duty: max of: 0.005, at most 10% of span; sliced at ngspice's own output midpoint
-  //   edge: delay: max of: the model's delay_s (3.23e-11); transition (25%-75%): max of: the model's transition_s (3.647e-11), per point the larger of the tolerances at the two characterized loads around its load (the model's transition_by_load_s)
-  //   clamp: delay: max of: the model's delay_s (3.23e-11); transition (25%-75%): max of: the model's transition_s (3.647e-11), per point the larger of the tolerances at the two characterized loads around its load (the model's transition_by_load_s); outside the rise-time table the golden is ngspice at the rise time clamped to the table end, ngspice at the actual rise time is reported
-  //   load_sum: load on out_c published by 0, 1, 3 or 8 pins plus the parent's fixed part, judged against ngspice with the same capacitance on out; delay: max of: the model's delay_s (3.23e-11); transition (25%-75%): max of: the model's transition_s (3.647e-11); outside the load axis the golden is ngspice at the load clamped to the axis end, ngspice at the actual load is reported
+  //   dc: 0.0066 = max of: 0.2% of the 3.3 golden span; floor 0.0001; the model's table_interp (0.0006958); outside the level table the golden is ngspice at the level clamped to the table end, ngspice at the level itself is reported
+  //   duty: 0.005 = max of: 0.005, at most 10% of span; sliced at ngspice's own output midpoint
+  //   edge: delay: 3.23e-11 = max of: the model's delay_s (3.23e-11); transition (25%-75%): 3.647e-11 = max of: the model's transition_s (3.647e-11), per point the larger of the tolerances at the two characterized loads around its load (the model's transition_by_load_s)
+  //   clamp: delay: 3.23e-11 = max of: the model's delay_s (3.23e-11); transition (25%-75%): 3.647e-11 = max of: the model's transition_s (3.647e-11), per point the larger of the tolerances at the two characterized loads around its load (the model's transition_by_load_s); outside the rise-time table the golden is ngspice at the rise time clamped to the table end, ngspice at the actual rise time is reported
+  //   load_sum: load on out_c published by 0, 1, 3 or 8 pins plus the parent's fixed part, judged against ngspice with the same capacitance on out; delay: 3.23e-11 = max of: the model's delay_s (3.23e-11); transition (25%-75%): 3.647e-11 = max of: the model's transition_s (3.647e-11); outside the load axis the golden is ngspice at the load clamped to the axis end, ngspice at the actual load is reported
   //   pulse: the number of output mid crossings (at most 2) must equal ngspice's
-  //   wiggle: settled: max of: 0.2% of the 3.3 golden span; floor 0.0001; the model's table_interp (0.0006958) (over the transfer's span); no mid crossing, as ngspice
-  //   off_grid: max of: the model's delay_s (3.23e-11); input edge shifted by 0%, 30%, 70% of 200.9 ps
+  //   wiggle: settled: 0.0066 = max of: 0.2% of the 3.3 golden span; floor 0.0001; the model's table_interp (0.0006958) (over the transfer's span); no mid crossing, as ngspice
+  //   off_grid: 3.23e-11 = max of: the model's delay_s (3.23e-11); input edge shifted by 0%, 30%, 70% of 200.9 ps
   function automatic string chk_name(input int c);
     case (c)
       0: return "dc";
@@ -51,14 +51,14 @@ package inv2_points_pkg;
   endfunction
   function automatic string chk_tol_note(input int c);
     case (c)
-      0: return "max of: 0.2% of the 3.3 golden span; floor 0.0001; the model's table_interp (0.0006958); outside the level table the golden is ngspice at the level clamped to the table end, ngspice at the level itself is reported";
-      1: return "max of: 0.005, at most 10% of span; sliced at ngspice's own output midpoint";
-      2: return "delay: max of: the model's delay_s (3.23e-11); transition (25%-75%): max of: the model's transition_s (3.647e-11), per point the larger of the tolerances at the two characterized loads around its load (the model's transition_by_load_s)";
-      3: return "delay: max of: the model's delay_s (3.23e-11); transition (25%-75%): max of: the model's transition_s (3.647e-11), per point the larger of the tolerances at the two characterized loads around its load (the model's transition_by_load_s); outside the rise-time table the golden is ngspice at the rise time clamped to the table end, ngspice at the actual rise time is reported";
-      4: return "load on out_c published by 0, 1, 3 or 8 pins plus the parent's fixed part, judged against ngspice with the same capacitance on out; delay: max of: the model's delay_s (3.23e-11); transition (25%-75%): max of: the model's transition_s (3.647e-11); outside the load axis the golden is ngspice at the load clamped to the axis end, ngspice at the actual load is reported";
+      0: return "0.0066 = max of: 0.2% of the 3.3 golden span; floor 0.0001; the model's table_interp (0.0006958); outside the level table the golden is ngspice at the level clamped to the table end, ngspice at the level itself is reported";
+      1: return "0.005 = max of: 0.005, at most 10% of span; sliced at ngspice's own output midpoint";
+      2: return "delay: 3.23e-11 = max of: the model's delay_s (3.23e-11); transition (25%-75%): 3.647e-11 = max of: the model's transition_s (3.647e-11), per point the larger of the tolerances at the two characterized loads around its load (the model's transition_by_load_s)";
+      3: return "delay: 3.23e-11 = max of: the model's delay_s (3.23e-11); transition (25%-75%): 3.647e-11 = max of: the model's transition_s (3.647e-11), per point the larger of the tolerances at the two characterized loads around its load (the model's transition_by_load_s); outside the rise-time table the golden is ngspice at the rise time clamped to the table end, ngspice at the actual rise time is reported";
+      4: return "load on out_c published by 0, 1, 3 or 8 pins plus the parent's fixed part, judged against ngspice with the same capacitance on out; delay: 3.23e-11 = max of: the model's delay_s (3.23e-11); transition (25%-75%): 3.647e-11 = max of: the model's transition_s (3.647e-11); outside the load axis the golden is ngspice at the load clamped to the axis end, ngspice at the actual load is reported";
       5: return "the number of output mid crossings (at most 2) must equal ngspice's";
-      6: return "settled: max of: 0.2% of the 3.3 golden span; floor 0.0001; the model's table_interp (0.0006958) (over the transfer's span); no mid crossing, as ngspice";
-      7: return "max of: the model's delay_s (3.23e-11); input edge shifted by 0%, 30%, 70% of 200.9 ps";
+      6: return "settled: 0.0066 = max of: 0.2% of the 3.3 golden span; floor 0.0001; the model's table_interp (0.0006958) (over the transfer's span); no mid crossing, as ngspice";
+      7: return "3.23e-11 = max of: the model's delay_s (3.23e-11); input edge shifted by 0%, 30%, 70% of 200.9 ps";
       default: return "";
     endcase
   endfunction
@@ -3401,7 +3401,7 @@ package inv2_points_pkg;
       156: return 9.11610611e-07;
       160: return 1.09376024e-07;
       164: return 3.29999948;
-      168: return 9.8419344e-08;
+      168: return 9.84193438e-08;
       172: return 0.616359585507;
       176: return 0.51635990945;
       180: return 0.416359914294;

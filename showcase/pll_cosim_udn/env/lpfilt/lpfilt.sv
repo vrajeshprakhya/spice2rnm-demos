@@ -29,6 +29,7 @@ module lpfilt #(
   localparam int  MAX_NEWTON = 32;           // bounded Newton cap (see NOTE 3)
   localparam real N_INJ = 300.0;                // injection self-resistance (ohm)
   localparam real G_SELF = 0.003333333333;               // Norton self-conductance (S)
+  localparam real TOL_HOLD_DRV = 0.5 * TOL_HOLD;  // V, the held drive's republish threshold and its next wake's drift budget: within TOL_HOLD at every instant (see NOTE 5)
   localparam real P_JSELF_INIT = 0.003333333333;         // initial Norton current per V (S)
 
   // Precomputed g = 0 modal tables and symmetric energy matrix (see NOTE 1)
@@ -497,7 +498,7 @@ module lpfilt #(
     if (!primed || ((PWL_DRV != 0)
         ? (!drv_force && (t_now_s >= t_drv_due - 1.0e-15 || dj_self > TOL_PWL * G_SELF
                           || (pub_force && t_now_s - t_drv_pub >= 0.5 * (t_drv_due - t_drv_pub))))
-        : dj_self > TOL_HOLD * G_SELF)) begin  // (see NOTE 7)
+        : dj_self > TOL_HOLD_DRV * G_SELF)) begin  // (see NOTE 7)
       if (primed && t_now_s == t_drv_last) begin
         drv_deltas = drv_deltas + 1;
         if (drv_deltas > max_drv_deltas) max_drv_deltas = drv_deltas;
@@ -602,7 +603,7 @@ module lpfilt #(
       end
       if (drv_did) t_drv_due = t_now_s + tn_s;
       h_drv = t_drv_due - t_now_s;
-    end else h_drv = (a_d > 0.0) ? 2.0 * TOL_HOLD / (b_d + $sqrt(b_d * b_d + 2.0 * a_d * TOL_HOLD)) : ((b_d > 0.0) ? TOL_HOLD / b_d : 1.0);
+    end else h_drv = (a_d > 0.0) ? 2.0 * TOL_HOLD_DRV / (b_d + $sqrt(b_d * b_d + 2.0 * a_d * TOL_HOLD_DRV)) : ((b_d > 0.0) ? TOL_HOLD_DRV / b_d : 1.0);
     if (h_drv < h_drv_min) h_drv_min = h_drv;
     if (h_drv > h_drv_max) h_drv_max = h_drv;
     if (h_drv < h_next) h_next = h_drv;
@@ -711,16 +712,16 @@ module lpfilt #(
   localparam real P_UM_0 = 0.0;
   localparam real P_MINJ_0 = 0.0;
   localparam real P_MOUT_0 = 0.0;
-  localparam real P_V0_0_0 = 49.945911879974929;
-  localparam real P_VI0_0_0 = 4.9945911879974932e-07;
+  localparam real P_V0_0_0 = 49.94591187997495;
+  localparam real P_VI0_0_0 = 4.9945911879974953e-07;
   localparam real P_S0_0_0 = -500000.0;
   localparam real P_V0_0_1 = 5956.6245788725382;
   localparam real P_VI0_0_1 = -2.1773375942806426e-05;
   localparam real P_S0_0_1 = 707106.7811865476;
-  localparam real P_V0_0_2 = 8032.1932890249855;
-  localparam real P_VI0_0_2 = 2.1273916824006675e-05;
+  localparam real P_V0_0_2 = 8032.1932890249891;
+  localparam real P_VI0_0_2 = 2.1273916824006679e-05;
   localparam real P_S0_0_2 = -0.0;
-  localparam real P_LAM0_1 = -1406089.8615085057;
+  localparam real P_LAM0_1 = -1406089.8615085054;
   localparam real P_CSQ_1 = 7.0710678118654754e-05;
   localparam real P_CISQ_1 = 14142.13562373095;
   localparam real P_B0_1 = 200000000.0;
@@ -731,11 +732,11 @@ module lpfilt #(
   localparam real P_V0_1_0 = -4354.6751885612848;
   localparam real P_VI0_1_0 = 5.9566245788725383e-05;
   localparam real P_S0_1_0 = 707106.7811865476;
-  localparam real P_V0_1_1 = -10794.474279457549;
-  localparam real P_VI0_1_1 = -5.3972371397287752e-05;
+  localparam real P_V0_1_1 = -10794.474279457552;
+  localparam real P_VI0_1_1 = -5.3972371397287766e-05;
   localparam real P_S0_1_1 = -5000000.0;
   localparam real P_V0_1_2 = 8032.19328902499;
-  localparam real P_VI0_1_2 = -5.5938743914375881e-06;
+  localparam real P_VI0_1_2 = -5.5938743914375907e-06;
   localparam real P_S0_1_2 = 12649110.640673518;
   localparam real P_LAM0_2 = 0.0;
   localparam real P_CSQ_2 = 2.2360679774997898e-05;
@@ -746,9 +747,9 @@ module lpfilt #(
   localparam real P_MINJ_2 = 0.0;
   localparam real P_MOUT_2 = 1.0;
   localparam real P_V0_2_0 = 42547.833648013351;
-  localparam real P_VI0_2_0 = 8.0321932890249864e-05;
+  localparam real P_VI0_2_0 = 8.0321932890249891e-05;
   localparam real P_S0_2_0 = -0.0;
-  localparam real P_V0_2_1 = -11187.748782875176;
+  localparam real P_V0_2_1 = -11187.748782875182;
   localparam real P_VI0_2_1 = 4.0160966445124952e-05;
   localparam real P_S0_2_1 = 12649110.640673518;
   localparam real P_V0_2_2 = 8032.1932890249918;
@@ -908,7 +909,7 @@ module lpfilt #(
       if (!primed || ((PWL_DRV != 0)
           ? (!drv_force && (t_now_s >= t_drv_due - 1.0e-15 || dj_self > TOL_PWL * G_SELF
                             || (pub_force && t_now_s - t_drv_pub >= 0.5 * (t_drv_due - t_drv_pub))))
-          : dj_self > TOL_HOLD * G_SELF)) begin  // (see NOTE 7)
+          : dj_self > TOL_HOLD_DRV * G_SELF)) begin  // (see NOTE 7)
         if (primed && t_now_s == t_drv_last) begin
           drv_deltas = drv_deltas + 1;
           if (drv_deltas > max_drv_deltas) max_drv_deltas = drv_deltas;
@@ -1052,7 +1053,7 @@ module lpfilt #(
   assign vout_dv = dv_out_pub;  // V/s, the output's slope (see NOTE 5)
 
   // End-of-run record (see NOTE 5)
-  final $display("[spice2rnm] %m: wakes=%0d publishes=%0d drive_publishes=%0d dt_wakes=%0d TOL_PWL=%g TOL_HOLD=%g PWL_OUT=%0d ramp_wakes=%0d PWL_DRV=%0d echo_wakes=%0d slow_wakes=%0d due_wakes=%0d drv_due=%0d drv_err=%0d drv_early=%0d drv_input=%0d drv_kept=%0d coalesced=%0d h_drv_min=%g h_drv_max=%g b2d_max=%g max_drv_deltas=%0d", n_wakes, n_pubs, n_drv_pubs, n_dt_wakes, TOL_PWL, TOL_HOLD, PWL_OUT, n_ramp_wakes, PWL_DRV, n_echo_wakes, n_slow_wakes, n_due_wakes, n_drv_due, n_drv_err, n_drv_early, n_drv_in, n_drv_kept, n_coalesced, h_drv_min, h_drv_max, b2d_max, max_drv_deltas);
+  final $display("[spice2rnm] %m: wakes=%0d publishes=%0d drive_publishes=%0d dt_wakes=%0d TOL_PWL=%g TOL_HOLD=%g PWL_OUT=%0d TOL_HOLD_DRV=%g ramp_wakes=%0d PWL_DRV=%0d echo_wakes=%0d slow_wakes=%0d due_wakes=%0d drv_due=%0d drv_err=%0d drv_early=%0d drv_input=%0d drv_kept=%0d coalesced=%0d h_drv_min=%g h_drv_max=%g b2d_max=%g max_drv_deltas=%0d", n_wakes, n_pubs, n_drv_pubs, n_dt_wakes, TOL_PWL, TOL_HOLD, PWL_OUT, TOL_HOLD_DRV, n_ramp_wakes, PWL_DRV, n_echo_wakes, n_slow_wakes, n_due_wakes, n_drv_due, n_drv_err, n_drv_early, n_drv_in, n_drv_kept, n_coalesced, h_drv_min, h_drv_max, b2d_max, max_drv_deltas);
 
   // Initialize modal arrays and state variables (see NOTE 1)
   initial begin
@@ -1148,15 +1149,26 @@ endmodule : lpfilt
 //         bound |dv/dt| and |d2v/dt2| for all later time: with the inputs
 //         held each mode k moves as exp(lam_k t) with lam_k <= 0, so B1 =
 //         sum_k |c_k||q_k'| and B2 = sum_k |c_k||lam_k||q_k'|, c_k the
-//         output's weight on mode k (COUT). The drive on the injection node
-//         is republished when its open-circuit voltage could move by TOL_HOLD
-//         (CINJ): neighbours read the node within TOL_HOLD while this block's
-//         own state stays exact, because it integrates the node it actually
+//         output's weight on mode k (COUT). The drive on the injection node,
+//         when it is held (the default, PWL_DRV = 0; the drive_line NOTE),
+//         splits TOL_HOLD in two: every wake that finds its open-circuit
+//         voltage more than TOL_HOLD_DRV = 0.5 * TOL_HOLD from the published
+//         one republishes it, and the next wake is due before it could move
+//         the other 0.5 * TOL_HOLD, h = TOL_HOLD_DRV / B1_d with B1_d formed
+//         with the drive's weights (CINJ; with a ramp input h solves b_d h +
+//         a_d h^2 / 2 = TOL_HOLD_DRV, the ramp NOTE). Each deadline is
+//         measured from its own wake, so the drive is within TOL_HOLD of the
+//         open-circuit voltage at every instant (the bound is TOL_HOLD, not 2
+//         x TOL_HOLD as when the threshold was TOL_HOLD itself and a wake
+//         just under it slept a full TOL_HOLD / B1_d more), and no deadline
+//         is shorter than TOL_HOLD_DRV / B1_d, so the wakes cannot crowd.
+//         Neighbours read the node within TOL_HOLD while this block's own
+//         state stays exact, because it integrates the node it actually
 //         drives. TOL_PWL is a tenth of the UVM-MS waveform check's 0.1 mV
 //         floor; TOL_HOLD is half its 0.2% span fraction over the supply
 //         span. An input with a slope or a segment bound keeps the DT
-//         refresh. A final-block line reports wakes, publishes and drive
-//         publishes.
+//         refresh. A final-block line reports wakes, publishes, drive
+//         publishes and TOL_HOLD_DRV.
 //
 // NOTE 6. Ramp inputs. An input with a slope (dj = the rest of the two-way
 //         node's slope, read through its companions, A/s) is taken exactly by
@@ -1203,8 +1215,9 @@ endmodule : lpfilt
 //         or its slope moved, so a zero-delay loop between two blocks
 //         converges on both quantities; MAX_DELTA_EVALS caps the drive's
 //         republishes at one instant too. PWL_DRV = 0 (the default,
-//         standalone): today's held drive (TOL_HOLD), dj_self published as 0,
-//         both companions 0. A final-block line reports PWL_DRV, the echo
-//         wakes (this block's own writes coming back), the drive deadline's
-//         range and largest B2_d, and the most drive republishes at one
-//         instant.
+//         standalone): the held drive, within TOL_HOLD at every instant
+//         (republished past TOL_HOLD_DRV, woken before the other half; the
+//         slope NOTE), dj_self published as 0, both companions 0. A final-
+//         block line reports PWL_DRV, the echo wakes (this block's own writes
+//         coming back), the drive deadline's range and largest B2_d, and the
+//         most drive republishes at one instant.

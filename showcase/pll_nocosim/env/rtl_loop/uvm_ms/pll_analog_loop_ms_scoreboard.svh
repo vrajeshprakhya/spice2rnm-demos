@@ -130,21 +130,21 @@ class pll_analog_loop_ms_scoreboard extends uvm_scoreboard;
   function automatic real tune_f(input int idx);
     case (idx)
       0: tune_f = 804472819;
-      1: tune_f = 735322211;
-      2: tune_f = 663446018;
-      3: tune_f = 580386271;
+      1: tune_f = 735322255;
+      2: tune_f = 663445883;
+      3: tune_f = 580386267;
       4: tune_f = 477403306;
-      5: tune_f = 438729257;
+      5: tune_f = 438729202;
       6: tune_f = 399861721;
       7: tune_f = 365868945;
       8: tune_f = 361611464;
-      9: tune_f = 324148012;
-      10: tune_f = 257011859;
-      11: tune_f = 136625163;
-      12: tune_f = 74162780.9;
-      13: tune_f = 42408822.1;
-      14: tune_f = 16739634.1;
-      default: tune_f = 16739634.1;
+      9: tune_f = 324148008;
+      10: tune_f = 257011965;
+      11: tune_f = 136625165;
+      12: tune_f = 74162683.4;
+      13: tune_f = 42408825.2;
+      14: tune_f = 16739569.8;
+      default: tune_f = 16739569.8;
     endcase
   endfunction
 
@@ -162,7 +162,10 @@ class pll_analog_loop_ms_scoreboard extends uvm_scoreboard;
       hi = (f0 <= f1) ? f1 : f0;
       if (f >= lo && f <= hi) begin
         ctrl_for_freq = (f1 == f0) ? v0 : v0 + (v1 - v0) * (f - f0) / (f1 - f0);
-        return;
+        // 1800-2023 12.8: a function with a return type returns a value.
+        // A bare return here was an error (xezim rejects it) and meant
+        // this, the value just assigned.
+        return ctrl_for_freq;
       end
     end
   endfunction

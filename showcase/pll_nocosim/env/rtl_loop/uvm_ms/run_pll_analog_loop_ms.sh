@@ -8,8 +8,8 @@
 # nettypes and the models together.
 set -u
 ROOT="$(cd "$(dirname "$0")" && pwd)"
-XEZIM=${XEZIM:-$HOME/xezim_combo4/xezim}
-UVM=${UVM_SRC:-$HOME/uvm-core/src}
+XEZIM=${XEZIM:-/opt/tools/bin/xezim}
+UVM=${UVM_SRC:-$HOME/iverilog-unified/uvm-core/src}
 UVM_MS=${UVM_MS_LIB:-$HOME/uvm_ms_demo/ms}
 MAX_TIME=${MAX_TIME:-94us}
 # Wall-clock guard, seconds. A cap that fires truncates the run BEFORE

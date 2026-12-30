@@ -30,7 +30,7 @@ package cpump_points_pkg;
 
   // --- checks -------------------------------------------------------
   // Tolerances, per (check, result). The rule each comes from:
-  //   dc: max of: 0.2% of the 0.01411 golden span; the model's table_interp (5.538e-05); outside the level table the golden is ngspice at the level clamped to the table end, ngspice at the level itself is reported
+  //   dc: 5.538e-05 = max of: 0.2% of the 0.01411 golden span; the model's table_interp (5.538e-05); outside the level table the golden is ngspice at the level clamped to the table end, ngspice at the level itself is reported
   function automatic string chk_name(input int c);
     case (c)
       0: return "dc";
@@ -39,7 +39,7 @@ package cpump_points_pkg;
   endfunction
   function automatic string chk_tol_note(input int c);
     case (c)
-      0: return "max of: 0.2% of the 0.01411 golden span; the model's table_interp (5.538e-05); outside the level table the golden is ngspice at the level clamped to the table end, ngspice at the level itself is reported";
+      0: return "5.538e-05 = max of: 0.2% of the 0.01411 golden span; the model's table_interp (5.538e-05); outside the level table the golden is ngspice at the level clamped to the table end, ngspice at the level itself is reported";
       default: return "";
     endcase
   endfunction
@@ -971,7 +971,7 @@ package cpump_points_pkg;
       188: return -0.00481962148;
       192: return -0.00493051204;
       196: return -0.00503053658;
-      200: return 4.98838829619e-10;
+      200: return 4.98838829618e-10;
       204: return -0.00507763898;
       default: return 0.0;
     endcase

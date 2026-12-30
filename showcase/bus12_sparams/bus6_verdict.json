@@ -1,6 +1,6 @@
 {
  "source": "bus6.s12p",
- "sha256": "1ea1d69405bb4032c33e30309cdf2a4337f642b42051e45eba9fe969f6a2ed98",
+ "sha256": "a1db8fd81003d7cf5c46707ffb0899f9b96fd9e1fe26cba2e66ba0c2a0e1f2e0",
  "module": "bus6",
  "ports": {
   "p1": 1,
@@ -28,25 +28,25 @@
    "delay_steps": 0,
    "pole_pairs": 18,
    "real_poles": 4,
-   "held_out_rms": 5.3568977019034415e-05
+   "held_out_rms": 5.356897701659137e-05
   },
   "X": {
    "delay_steps": 1,
    "pole_pairs": 26,
    "real_poles": 4,
-   "held_out_rms": 0.00014884284941761868
+   "held_out_rms": 0.00015435614921242917
   },
   "T": {
    "delay_steps": 26,
    "pole_pairs": 14,
    "real_poles": 4,
-   "held_out_rms": 0.00011070685919963704
+   "held_out_rms": 0.00011070686174491492
   },
   "F": {
    "delay_steps": 26,
    "pole_pairs": 18,
    "real_poles": 4,
-   "held_out_rms": 3.345079905477723e-05
+   "held_out_rms": 3.344977585803512e-05
   }
  },
  "rules_1_4": {
@@ -55,13 +55,13 @@
   "rule2": true,
   "rule3": true,
   "rule4": true,
-  "worst": 0.0031221732694652476,
-  "worst_at": "S43 all: rms 0.00263, largest 0.00312 at 0.53 GHz PASS",
+  "worst": 0.003116159052244223,
+  "worst_at": "S54 all: rms 0.00270, largest 0.00312 at 0.57 GHz PASS",
   "unpredictable_share": 0.0,
   "unpredictable_term": "",
   "largest_pole": 0.9996858900774958,
-  "largest_singular_value": 0.9999976108788164,
-  "stepped_vs_fitted": 3.360274086994255e-14
+  "largest_singular_value": 0.9999990184379565,
+  "stepped_vs_fitted": 1.9499158363622486e-14
  },
  "rules_5_8": {
   "pass": true,

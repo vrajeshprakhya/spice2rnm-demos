@@ -177,6 +177,36 @@ curate_waveforms() {  # case, dest-name
   echo "  $2/waveforms: $n pictures, $p zoomable pages"
 }
 
+# REFUSE A RUN FROM ANOTHER spice2rnm. run_all.sh does not make the udn
+# PLL (./demo_4a_pll_cosim.sh --nets udn) or pll_nocosim
+# (./demo_4b_pll_nocosim.sh), so a full refresh curates whatever run of
+# theirs is lying around -- and once stamped a 0.3.0 showcase with two
+# cases from a 0.2.0 run. In binary mode every run's manifest.json records
+# the binary's --version line (spice2rnm_run.version); a case whose run names another spice2rnm
+# stops the refresh here, before anything is copied. S2R_ALLOW_STALE=1
+# curates it anyway (the STAMP then says nothing true about that case).
+if s2r_is_binary && [ "${S2R_ALLOW_STALE:-0}" != 1 ]; then
+  stale=""
+  for pair in lpf2:lpf2 dcc2:dcc2 pi:demo3_pi pll_cosim:demo4_pll \
+              pll_cosim_udn:demo4_pll_udn pll_nocosim:demo4b_pll \
+              bus12_sparams:bus12_sparams; do
+    c=${pair%%:*}; d=${pair#*:}
+    [ -z "$ONLY" ] || [ "$ONLY" = "$c" ] || continue  # want() is defined further down
+    m="$RUNS/$d/manifest.json"
+    [ -f "$m" ] || continue
+    v=$(python3 -c 'import json,sys; d = json.load(open(sys.argv[1])); print((d.get("spice2rnm_run") or {}).get("version", ""))' "$m" 2>/dev/null)
+    [ "$v" = "$S2R_IDENT" ] && continue
+    echo "STALE RUN: $c would be curated from $RUNS/$d, made by \"${v:-unknown}\", not \"$S2R_IDENT\""
+    stale="$stale $c"
+  done
+  if [ -n "$stale" ]; then
+    echo "refusing to curate:$stale. Re-run them on this spice2rnm first"
+    echo "  (pll_cosim_udn: ./demo_4a_pll_cosim.sh --nets udn; pll_nocosim: ./demo_4b_pll_nocosim.sh),"
+    echo "  then ./showcase/refresh.sh --only CASE for each. S2R_ALLOW_STALE=1 overrides."
+    exit 1
+  fi
+fi
+
 # The house-style case is not one of the demos: it is the same circuit as
 # lpf2, generated a second time against the sample library in house_lib/,
 # so the two directories can be diffed. Generated here rather than in a

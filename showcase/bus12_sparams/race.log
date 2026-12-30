@@ -1,16 +1,16 @@
 12 ports; pairs per family {'R': 19, 'X': 27, 'T': 15, 'F': 19}; pole-terms 1854; ladder N=50; 3 runs per side
 nets: ee (spice2rnm's net mode); accuracy limit 30 mV against the exact response
 pairing: bench, terminations and model all on s2r_nets_pkg::s2r_ee; packages declared: s2r_nets_pkg; same nets as the published bus6.sv
-B run 0 sv    total  0.974 s = setup  0.066 s + sim  0.907 s  instr sim 20778 Mi  cores 1.00  load 1.37  largest gap 6.64 mV vs exact
-B run 0 spice total  6.353 s = setup  0.036 s + sim  6.318 s  instr sim 61831 Mi  cores 1.00  load 1.37  largest gap 7.75 mV vs exact
-B run 1 spice total  6.458 s = setup  0.034 s + sim  6.424 s  instr sim 61829 Mi  cores 1.00  load 1.31  largest gap 7.75 mV vs exact
-B run 1 sv    total  0.969 s = setup  0.067 s + sim  0.902 s  instr sim 20778 Mi  cores 1.00  load 1.45  largest gap 6.64 mV vs exact
-B run 2 sv    total  0.966 s = setup  0.066 s + sim  0.899 s  instr sim 20779 Mi  cores 1.00  load 1.45  largest gap 6.64 mV vs exact
-B run 2 spice total  6.348 s = setup  0.031 s + sim  6.317 s  instr sim 61829 Mi  cores 1.00  load 1.45  largest gap 7.75 mV vs exact
+B run 0 sv    total  0.968 s = setup  0.069 s + sim  0.899 s  instr sim 20892 Mi  cores 1.00  load 4.77  largest gap 6.56 mV vs exact
+B run 0 spice total  6.326 s = setup  0.035 s + sim  6.291 s  instr sim 61666 Mi  cores 1.00  load 4.79  largest gap 7.75 mV vs exact
+B run 1 spice total  6.300 s = setup  0.032 s + sim  6.268 s  instr sim 61676 Mi  cores 1.00  load 4.80  largest gap 7.75 mV vs exact
+B run 1 sv    total  0.965 s = setup  0.070 s + sim  0.895 s  instr sim 20893 Mi  cores 0.99  load 4.98  largest gap 6.56 mV vs exact
+B run 2 sv    total  0.975 s = setup  0.071 s + sim  0.904 s  instr sim 20891 Mi  cores 1.00  load 4.98  largest gap 6.56 mV vs exact
+B run 2 spice total  6.288 s = setup  0.032 s + sim  6.256 s  instr sim 61666 Mi  cores 1.00  load 5.06  largest gap 7.75 mV vs exact
 
   wall, median of 3       setup       sim         total       instr setup  instr sim  instr total
-  SPICE (ngspice)          0.0343 s    6.32 s      6.35 s      427 Mi       61829 Mi   62256 Mi
-  model (xezim)            0.0665 s    0.902 s     0.969 s     1408 Mi      20778 Mi   22187 Mi
-  SPICE/model: simulation 7.01x (the verdict), totals 6.56x, instructions on simulation 2.98x
-  xezim c09ec79d (~/xezim_combo4/xezim); ngspice ~/ngspice-install/bin/ngspice
-B 30 ns, 12 ports, simulation time: model 0.902 s, SPICE 6.318 s: SPICE/model 7.01x -> model faster (S PASS)
+  SPICE (ngspice)          0.0323 s    6.27 s      6.3 s       423 Mi       61666 Mi   62090 Mi
+  model (xezim)            0.0697 s    0.899 s     0.968 s     1411 Mi      20892 Mi   22303 Mi
+  SPICE/model: simulation 6.97x (the verdict), totals 6.51x, instructions on simulation 2.95x
+  xezim 56caba9b (~/xezim_perf/rel/xezim_56caba9b/target/release/xezim); ngspice ~/ngspice-install/bin/ngspice
+B 30 ns, 12 ports, simulation time: model 0.899 s, SPICE 6.268 s: SPICE/model 6.97x -> model faster (S PASS)

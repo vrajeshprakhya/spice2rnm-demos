@@ -27,7 +27,7 @@ module inv2 #(
   // Switching point and rails, from the measured static curve (see NOTE 5)
   localparam real V_THRESHOLD = 1.724863241;     // V, input where the static curve crosses V_MID
   localparam real V_HIGH      = 3.29999948;      // V, static curve at the input range end giving the high output
-  localparam real V_LOW       = 9.84193441e-08;  // V, static curve at the input range end giving the low output
+  localparam real V_LOW       = 9.84193439e-08;  // V, static curve at the input range end giving the low output
   localparam real V_MID       = 1.649999789;     // V, (V_HIGH + V_LOW)/2
   localparam bit  INVERTING   = 1'b1;            // a rising input gives a falling output
 
@@ -823,7 +823,7 @@ module inv2 #(
     CURVE_IN_V[397] = 3.27525;  CURVE_OUT_V[397] = 1.85671047e-07;
     CURVE_IN_V[398] = 3.2835;  CURVE_OUT_V[398] = 1.50215877e-07;
     CURVE_IN_V[399] = 3.29175;  CURVE_OUT_V[399] = 1.21566186e-07;
-    CURVE_IN_V[400] = 3.3;  CURVE_OUT_V[400] = 9.84193441e-08;
+    CURVE_IN_V[400] = 3.3;  CURVE_OUT_V[400] = 9.84193439e-08;
     curve_loaded = 1'b1;
   endfunction
 

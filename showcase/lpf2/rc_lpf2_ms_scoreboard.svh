@@ -204,8 +204,8 @@ class rc_lpf2_ms_scoreboard extends uvm_scoreboard;
             msg = {msg, $sformatf(" %s nom %0.6f, alt10x %0.6f %s (diff %0.6f, tol %0.6f);", chk_res_name(j),
                                   sc * exp, sc * got, chk_unit(j), sc * aerr, sc * tol)};
           else
-            msg = {msg, $sformatf(" %s ngspice %0.4f, model %0.4f %s (tol %0.4f);", chk_res_name(j),
-                                  sc * exp, sc * got, chk_unit(j), sc * tol)};
+            msg = {msg, $sformatf(" %s ngspice %0.6g, model %0.6g %s (err %0.3g, tol %0.3g);", chk_res_name(j),
+                                  sc * exp, sc * got, chk_unit(j), sc * err, sc * tol)};
         end
       end else if (chk_rule(j) == 2) begin
         // Reported, never judged: the worst is kept for the summary.
@@ -248,16 +248,16 @@ class rc_lpf2_ms_scoreboard extends uvm_scoreboard;
         int j;
         j = c * MAX_RES + k;
         if (chk_rule(j) == 0 && worst_at[j] >= 0)
-          s = {s, $sformatf(" | worst %s err %0.4f %s at %s (tol %0.4f)", chk_res_name(j),
+          s = {s, $sformatf(" | worst %s err %0.3g %s at %s (tol %0.3g)", chk_res_name(j),
                             chk_scale(j) * worst[j], chk_unit(j), pt_label(worst_at[j]),
                             chk_scale(j) * worst_tol[j])};
         else if (chk_rule(j) == 2 && worst_at[j] >= 0)
-          s = {s, $sformatf(" | worst %s err %0.4f %s at %s (reported, not judged)",
+          s = {s, $sformatf(" | worst %s err %0.3g %s at %s (reported, not judged)",
                             chk_res_name(j), chk_scale(j) * worst[j], chk_unit(j),
                             pt_label(worst_at[j]))};
       end
       if (worst_rep[c] != 0.0)
-        s = {s, $sformatf(" | ngspice differs by up to %0.4f %s (reported, not judged)",
+        s = {s, $sformatf(" | ngspice differs by up to %0.3g %s (reported, not judged)",
                           chk_scale(c * MAX_RES) * worst_rep[c], chk_unit(c * MAX_RES))};
       `uvm_info("SB_SUMMARY", s, UVM_LOW)
       if (sb_fd != 0) begin

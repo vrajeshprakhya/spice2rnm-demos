@@ -8,7 +8,7 @@ generated model. Each side gets one CPU core: ngspice is limited to
 
                                 ------- SPICE (ngspice) --------  -------- model (xezim) ---------
   what                          setup      sim        total       compile    sim        total       simulated time    model is (sim only)
-  RC low-pass filter (rc_lpf2)  0.0321 s   3.23 s     3.27 s      0.0249 s   0.263 s    0.288 s     7.846 us each     12.3x faster
+  RC low-pass filter (rc_lpf2)  0.0317 s   3.24 s     3.27 s      0.0314 s   0.262 s    0.293 s     7.846 us each     12.4x faster
 
   The ratio is SIMULATION time only (SPICE sim over model sim). Setup is
   excluded from it and shown in its own columns: SPICE setup is the same
@@ -18,9 +18,10 @@ generated model. Each side gets one CPU core: ngspice is limited to
   total - setup, per run; each column is the median over the runs.
 
 Notes:
-  - RC low-pass filter (rc_lpf2): over 3 runs, SPICE took 3.26 s to 3.29 s (setup 0.0296 s to 0.0428 s, sim 3.23 s to 3.26 s) and the model 0.288 s to 0.289 s (compile 0.0248 s to 0.0251 s, sim 0.263 s to 0.264 s); the table shows the median of each. Ratio of the totals, SPICE over model: 11.4.
+  - RC low-pass filter (rc_lpf2): over 3 runs, SPICE took 3.26 s to 3.28 s (setup 0.0308 s to 0.0318 s, sim 3.23 s to 3.25 s) and the model 0.292 s to 0.294 s (compile 0.0302 s to 0.0317 s, sim 0.26 s to 0.264 s); the table shows the median of each. Ratio of the totals, SPICE over model: 11.2.
+  - RC low-pass filter (rc_lpf2): instructions retired (/usr/bin/time -l), median: SPICE setup 656 M, sim 92.1 G; model compile 390 M, sim 4.48 G; simulation ratio, SPICE over model, 20.5x.
   - RC low-pass filter (rc_lpf2): records, last run: ngspice 276355 data rows (setup run 59); model wrote sv_out.txt 39479 lines (setup run: sv_out.txt 1 lines).
-  - RC low-pass filter (rc_lpf2): xezim's own --profile split, from one extra untimed run (profiling adds overhead, so this is a cross-check of the setup run, not a time in the table): compilation 15.5 ms, simulation 376.5 ms, total 392.0 ms.
+  - RC low-pass filter (rc_lpf2): xezim's own --profile split, from one extra untimed run (profiling adds overhead, so this is a cross-check of the setup run, not a time in the table): compilation 17.1 ms, simulation 381.3 ms, total 398.4 ms.
 
 Commands (each run from a scratch copy, $SCRATCH; the setup
 runs differ only in the file shown):
@@ -43,9 +44,9 @@ a recorded stimulus changes only the input (and stop time) of
 both, as its note says.
 
 ngspice threads: 1, set in a .spiceinit beside each deck.
-Most cores used in any run (CPU time over wall time): SPICE 1.00, model 1.00.
-Measured 2026-12-25T18:11Z on Apple M4 Max (16 hardware threads).
-Run directory ~/s2r_runs/lpf2 (finished 2026-12-25T18:03Z).
-Simulators: ngspice-46; xezim built as c09ec79d (its checkout is at unknown).
+Most cores used in any run (CPU time over wall time): SPICE 1.00, model 0.99.
+Measured 2026-12-29T16:57Z on Apple M4 Max (16 hardware threads).
+Run directory ~/s2r_x86/home/s2r_runs/lpf2 (finished 2026-12-29T15:56Z).
+Simulators: ngspice-46; xezim built as 56caba9b (its checkout is at 56caba9b).
 The model raced is the one in that run directory; STAMP says
 which spice2rnm revision made the run.

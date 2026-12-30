@@ -269,10 +269,8 @@ both sides. `pll_nocosim` runs no transistor PLL, so its blocks race on
 `pll_cosim`'s recording: the same circuits. `dcc2`'s demo runs no larger
 system to record from, so it races on its check's own clock made longer
 (1,000 cycles, 2 us), its duty swept across the spec's 35-65% input range
-and its edges jittered, as the spec's verification notes ask. (`dcc2`'s
-model is regenerated, without LLM calls, by a later spice2rnm, 06bba32,
-whose slope-port edge form compiles its input handling; its race is on
-that model. Everything else is from the stamped revision: see
+and its edges jittered, as the spec's verification notes ask. (Every
+case, `dcc2` included, is from the stamped spice2rnm: see
 [`STAMP`](STAMP).) Each file's
 notes say which stimulus each race used and why, and for those races how
 closely the model's output edges matched SPICE's on it (edge counts, duty
