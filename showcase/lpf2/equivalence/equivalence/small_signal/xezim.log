@@ -1,11 +1,11 @@
-# command : /opt/tools/bin/xezim ~/s2r_runs/lpf2/s2r_nets_pkg.sv ~/s2r_runs/lpf2/rc_lpf2_rnm.sv ~/s2r_runs/lpf2/equivalence/small_signal/tb_small_signal.sv
-# started : 2026-12-29T15:56:28.573995+00:00
-# finished: 2026-12-29T15:56:28.574010+00:00
+# command : ~/xezim_perf/rel/xezim_main_f0bf68e0/target/release/xezim ~/s2r_runs/lpf2/s2r_nets_pkg.sv ~/s2r_runs/lpf2/rc_lpf2_rnm.sv ~/s2r_runs/lpf2/equivalence/small_signal/tb_small_signal.sv
+# started : 2026-12-30T17:04:13.203669+00:00
+# finished: 2026-12-30T17:04:13.203672+00:00
 # exit    : 0
 
 --- stdout ---
 === xezim 0.11.8 ===
-git 56caba9b0 (2026-12-25T15:14:23-08:00)
+git f0bf68e02 (2026-12-29T12:51:01-08:00)
 Simulation finished at time 6538720932 ($finish called)
 
 --- stderr ---

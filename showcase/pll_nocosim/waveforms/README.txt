@@ -10,11 +10,11 @@ pll_nocosim_loop.html
   and divider, on one simulator. No transistors.
   Under the plots: the oscillator's cycle lengths as a histogram,
   and its phase noise against the oscillator left alone.
-  Locked: the divided clock runs at 10.001083 MHz against 10.001401 MHz asked for (-0.0032%, tolerance 2%), and the control voltage moved 0.413 mV across the measured window. Generated models around the design's own RTL: no transistors in this run.
+  Locked: the divided clock runs at 10.001467 MHz against 10.001401 MHz asked for (+0.0007%, tolerance 2%), and the control voltage moved 0.269 mV across the measured window. Generated models around the design's own RTL: no transistors in this run.
 
 pll_nocosim_inv1.html  (and pll_nocosim_inv1.fst, pll_nocosim_inv1.gtkw for GTKWave)
   An inverter, circuit (ngspice) against model (xezim).
-  rms error 5.65% of the circuit's swing (pass mark 15%), worst single point 97.2%: PASS
+  rms error 5.75% of the circuit's swing (pass mark 15%), worst single point 97.8%: PASS
 
 pll_nocosim_inv2.html  (and pll_nocosim_inv2.fst, pll_nocosim_inv2.gtkw for GTKWave)
   An inverter, circuit (ngspice) against model (xezim).
@@ -22,7 +22,7 @@ pll_nocosim_inv2.html  (and pll_nocosim_inv2.fst, pll_nocosim_inv2.gtkw for GTKW
 
 pll_nocosim_lpfilt.html
   The loop filter, circuit against model.
-  rms error 0.000% of the output's 1.353 V excursion, worst single point 0.001%: PASS (spice2rnm's own verdict)
+  rms error 0.014% of the output's 1.353 V excursion, worst single point 0.024%: PASS (spice2rnm's own verdict)
 
 Not drawn: the ring oscillator and the charge pump on their own.
 Their circuit side is a characterisation sweep, not one run with

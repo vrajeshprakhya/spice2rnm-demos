@@ -35,7 +35,7 @@ module cpump_bridge import s2r_nets_pkg::*; (
     virtual function real get_result(input int k); return core.result(k); endfunction
     virtual function bit  get_flag(input int k);
       case (k)
-        0: return top.u_dut.u_rnm_0.domain_reported;
+        0: return top.u_dut.u_rnm_0.warned_range;
         default: return 1'b0;
       endcase
     endfunction

@@ -18,9 +18,10 @@ module dcc_rnm(input wreal in_val, output wreal out_val, input wreal in_val_slop
   // Switching point and rails, from the measured static curve (see NOTE 4)
   localparam real V_THRESHOLD = 0.8971316756;      // V, input where the static curve crosses V_MID
   localparam real V_HIGH      = 1.799941366;       // V, static curve at the input range end giving the high output
-  localparam real V_LOW       = -1.515096299e-06;  // V, static curve at the input range end giving the low output
-  localparam real V_MID       = 0.8999699256;      // V, (V_HIGH + V_LOW)/2
-  localparam bit  INVERTING   = 1'b1;              // a rising input gives a falling output
+  localparam real V_LOW       = -1.515094927e-06;  // V, static curve at the input range end giving the low output
+
+  // DC transfer curve
+  localparam int  N_CURVE = 4;  // breakpoints, chosen from a 401-point sweep
 
   // Input slew measure
   localparam real IN_SLEW_SPAN_V = 1.44;  // V, 10%-90% of the characterized input range, 0.0..1.8 V
@@ -28,10 +29,8 @@ module dcc_rnm(input wreal in_val, output wreal out_val, input wreal in_val_slop
   // Edge timing by input slew (see NOTE 5)
   localparam int  N_SLEW          = 5;                // table entries
   localparam int  N_SEGMENTS      = 10;               // PWL segments per edge (see NOTE 1)
-  localparam real MAX_EDGE_ERR    = 0.005;            // stated max fractional deviation from exponential
-  localparam real ACTUAL_EDGE_ERR = 0.004768126259;   // generation-time worst fractional deviation
-  localparam real T_JOIN_S        = 5.31419012e-09;   // s, longest input-event gap read as one ramp (see NOTE 6)
-  localparam real T_QUIET_S       = 2.923700253e-10;  // s, settle delay for a change that does not cross (see NOTE 7)
+  localparam real T_JOIN_S        = 5.314175417e-09;  // s, longest input-event gap read as one ramp (see NOTE 6)
+  localparam real T_QUIET_S       = 2.923631201e-10;  // s, settle delay for a change that does not cross (see NOTE 7)
 
   // Time and math constants
   localparam real LN2       = 0.6931471806;  // ln(2)
@@ -43,11 +42,11 @@ module dcc_rnm(input wreal in_val, output wreal out_val, input wreal in_val_slop
   real SEG_Y [0:N_SEGMENTS] = '{0.0, 0.1857303195, 0.3523969861, 0.5, 0.6209446943, 0.7251697286, 0.8126751029, 0.8834608172, 0.9375268715, 0.9748732657, 1.0};  // swing-normalized knot levels
 
   // Per-slew tables, set by their initializers and never written (see NOTE 8)
-  real SLEW_S      [0:N_SLEW-1] = '{2.127040485e-10, 4.497421439e-10, 9.509362768e-10, 2.010662809e-09, 4.251352096e-09};  // s, input 10%-90% time
-  real T_PD_RISE_S [0:N_SLEW-1] = '{3.267510014e-10, 3.30024357e-10, 3.53824961e-10, 4.212489263e-10, 5.418633268e-10};  // s, delay to a rising output
-  real T_PD_FALL_S [0:N_SLEW-1] = '{2.34317109e-10, 2.31613284e-10, 2.689898575e-10, 3.475020902e-10, 4.655372016e-10};  // s, delay to a falling output
-  real TAU_RISE_S  [0:N_SLEW-1] = '{4.009062171e-11, 4.058621299e-11, 3.992523122e-11, 4.216752478e-11, 5.410574644e-11};  // s, rising output time constant
-  real TAU_FALL_S  [0:N_SLEW-1] = '{2.925828307e-11, 2.839999195e-11, 3.017629103e-11, 3.743720942e-11, 5.127702068e-11};  // s, falling output time constant
+  real SLEW_S      [0:N_SLEW-1] = '{2.127061781e-10, 4.497452099e-10, 9.509397217e-10, 2.01066367e-09, 4.251340334e-09};  // s, input 10%-90% time
+  real T_PD_RISE_S [0:N_SLEW-1] = '{3.267509487e-10, 3.300244505e-10, 3.538251825e-10, 4.212489526e-10, 5.41862126e-10};  // s, delay to a rising output
+  real T_PD_FALL_S [0:N_SLEW-1] = '{2.343171258e-10, 2.316135952e-10, 2.68990077e-10, 3.475021536e-10, 4.655373823e-10};  // s, delay to a falling output
+  real TAU_RISE_S  [0:N_SLEW-1] = '{4.009063451e-11, 4.05861389e-11, 3.992519327e-11, 4.21674988e-11, 5.410446856e-11};  // s, rising output time constant
+  real TAU_FALL_S  [0:N_SLEW-1] = '{2.925830239e-11, 2.840008742e-11, 3.01763612e-11, 3.743712321e-11, 5.127715953e-11};  // s, falling output time constant
 
   // State
   real         in_prev;               // V, input at the previous input event
@@ -74,25 +73,31 @@ module dcc_rnm(input wreal in_val, output wreal out_val, input wreal in_val_slop
   real         arm_fs = -1.0;         // fs, when the latest booked tick lands
   int unsigned tick_seq;              // value of the latest booked tick
   int unsigned tick;                  // a delayed nonblocking update moves it at each settle wake
-  real CURVE_IN_V  [0:400];           // V, DC sweep input points, uniform (see NOTE 10)
-  real CURVE_OUT_V [0:400];           // V, output at each point
+  real CURVE_IN_V  [0:N_CURVE-1];     // V, breakpoint inputs, ascending (see NOTE 10)
+  real CURVE_OUT_V [0:N_CURVE-1];     // V, output at each breakpoint
   bit  curve_loaded = 1'b0;           // set once load_curve() has filled the table
 
   // on_input's and settle_wake's working values, at module scope: xezim takes a slow path for block locals.
   real t_now_s, t_now_fs, slope, in_sl, t_cross_s, slew_s, t_pd_s, tau_s, t_wake_fs;
   bit  above, rising, at_thr_cross;
 
-  // DC transfer curve: linear interpolation on the uniform table, input clamped to it.
+  // DC transfer curve: linear interpolation between breakpoints, input clamped to the sweep range.
   function automatic real static_curve(input real v_in);
-    real pos, frac;
-    int  i;
+    real frac;
+    int  lo, hi, k;
     if (!curve_loaded) load_curve();
-    pos = (v_in - CURVE_IN_V[0]) / (CURVE_IN_V[1] - CURVE_IN_V[0]);
-    if (pos <= 0.0) return CURVE_OUT_V[0];
-    if (pos >= 400) return CURVE_OUT_V[400];
-    i = int'($floor(pos));
-    frac = pos - i;
-    return CURVE_OUT_V[i] + frac * (CURVE_OUT_V[i+1] - CURVE_OUT_V[i]);
+    if (v_in <= CURVE_IN_V[0]) return CURVE_OUT_V[0];
+    if (v_in >= CURVE_IN_V[N_CURVE-1]) return CURVE_OUT_V[N_CURVE-1];
+    lo = 0;
+    hi = N_CURVE - 1;
+    // Binary search for the interval with CURVE_IN_V[lo] <= v_in < CURVE_IN_V[hi].
+    while (hi - lo > 1) begin
+      k = (lo + hi) / 2;
+      if (v_in < CURVE_IN_V[k]) hi = k;
+      else lo = k;
+    end
+    frac = (v_in - CURVE_IN_V[lo]) / (CURVE_IN_V[hi] - CURVE_IN_V[lo]);
+    return CURVE_OUT_V[lo] + frac * (CURVE_OUT_V[hi] - CURVE_OUT_V[lo]);
   endfunction
 
   // Delay and time constant for one edge, interpolated in log(slew), clamped at the table ends.
@@ -186,7 +191,7 @@ module dcc_rnm(input wreal in_val, output wreal out_val, input wreal in_val_slop
     if (gen != cross_gen || new_above == in_above) return;
     in_above = new_above;
     slew_s = IN_SLEW_SPAN_V / ((slope_in < 0.0) ? -slope_in : slope_in);
-    rising = (new_above != INVERTING);
+    rising = (!new_above);
     edge_timing(rising, slew_s, t_pd_s, tau_s);
     plan_id++;
     edge_active = 1'b1;
@@ -282,7 +287,7 @@ module dcc_rnm(input wreal in_val, output wreal out_val, input wreal in_val_slop
           t_cross_s = t_now_s;
           slew_s = 0.0;
         end
-        rising = (in_above != INVERTING);
+        rising = (!in_above);
         edge_timing(rising, slew_s, t_pd_s, tau_s);
         plan_id++;
         edge_active = 1'b1;
@@ -320,14 +325,14 @@ module dcc_rnm(input wreal in_val, output wreal out_val, input wreal in_val_slop
 
 `ifndef SPICE2RNM_NO_ASSERT
   // Checks: input inside the characterized range, output not NaN; each reports once.
+  // Characterized input range, V; no margin: exact: the characterization ramps stay inside it.
   localparam real DOMAIN_LO  = 0.0;
   localparam real DOMAIN_HI  = 1.8;
-  localparam real DOMAIN_EPS = 0.0; // exact: the characterization ramps stay inside it
   bit domain_reported = 1'b0;
 
   always @(in_val) begin : domain_check
-    if (!domain_reported && ((in_val >= DOMAIN_LO - DOMAIN_EPS && in_val <= DOMAIN_HI + DOMAIN_EPS) !== 1'b1)) begin
-      a_input_domain: assert (in_val >= DOMAIN_LO - DOMAIN_EPS && in_val <= DOMAIN_HI + DOMAIN_EPS)
+    if (!domain_reported && ((in_val >= DOMAIN_LO && in_val <= DOMAIN_HI) !== 1'b1)) begin
+      a_input_domain: assert (in_val >= DOMAIN_LO && in_val <= DOMAIN_HI)
       else begin
         domain_reported = 1'b1;
         $warning("%m: input %0.6g V is outside the characterized range %0.6g..%0.6g V. static_curve clamps there, so this model keeps running and returns the endpoint value -- it is not extrapolating, and it is no longer evidence. Reported once.",
@@ -350,409 +355,12 @@ module dcc_rnm(input wreal in_val, output wreal out_val, input wreal in_val_slop
   end
 `endif
 
-  // DC transfer curve table: one (input, output) point per row, volts (see NOTE 10).
+  // DC transfer curve breakpoints: one (input, output) pair per row, volts (see NOTE 10).
   function automatic void load_curve();
-    CURVE_IN_V[  0] = 0.0;  CURVE_OUT_V[  0] = 1.799941366;
-    CURVE_IN_V[  1] = 0.0045;  CURVE_OUT_V[  1] = 1.799941366;
-    CURVE_IN_V[  2] = 0.009;  CURVE_OUT_V[  2] = 1.799941366;
-    CURVE_IN_V[  3] = 0.0135;  CURVE_OUT_V[  3] = 1.799941366;
-    CURVE_IN_V[  4] = 0.018;  CURVE_OUT_V[  4] = 1.799941366;
-    CURVE_IN_V[  5] = 0.0225;  CURVE_OUT_V[  5] = 1.799941366;
-    CURVE_IN_V[  6] = 0.027;  CURVE_OUT_V[  6] = 1.799941366;
-    CURVE_IN_V[  7] = 0.0315;  CURVE_OUT_V[  7] = 1.799941366;
-    CURVE_IN_V[  8] = 0.036;  CURVE_OUT_V[  8] = 1.799941366;
-    CURVE_IN_V[  9] = 0.0405;  CURVE_OUT_V[  9] = 1.799941366;
-    CURVE_IN_V[ 10] = 0.045;  CURVE_OUT_V[ 10] = 1.799941366;
-    CURVE_IN_V[ 11] = 0.0495;  CURVE_OUT_V[ 11] = 1.799941366;
-    CURVE_IN_V[ 12] = 0.054;  CURVE_OUT_V[ 12] = 1.799941366;
-    CURVE_IN_V[ 13] = 0.0585;  CURVE_OUT_V[ 13] = 1.799941366;
-    CURVE_IN_V[ 14] = 0.063;  CURVE_OUT_V[ 14] = 1.799941366;
-    CURVE_IN_V[ 15] = 0.0675;  CURVE_OUT_V[ 15] = 1.799941366;
-    CURVE_IN_V[ 16] = 0.072;  CURVE_OUT_V[ 16] = 1.799941366;
-    CURVE_IN_V[ 17] = 0.0765;  CURVE_OUT_V[ 17] = 1.799941366;
-    CURVE_IN_V[ 18] = 0.081;  CURVE_OUT_V[ 18] = 1.799941366;
-    CURVE_IN_V[ 19] = 0.0855;  CURVE_OUT_V[ 19] = 1.799941366;
-    CURVE_IN_V[ 20] = 0.09;  CURVE_OUT_V[ 20] = 1.799941366;
-    CURVE_IN_V[ 21] = 0.0945;  CURVE_OUT_V[ 21] = 1.799941366;
-    CURVE_IN_V[ 22] = 0.099;  CURVE_OUT_V[ 22] = 1.799941366;
-    CURVE_IN_V[ 23] = 0.1035;  CURVE_OUT_V[ 23] = 1.799941366;
-    CURVE_IN_V[ 24] = 0.108;  CURVE_OUT_V[ 24] = 1.799941366;
-    CURVE_IN_V[ 25] = 0.1125;  CURVE_OUT_V[ 25] = 1.799941366;
-    CURVE_IN_V[ 26] = 0.117;  CURVE_OUT_V[ 26] = 1.799941366;
-    CURVE_IN_V[ 27] = 0.1215;  CURVE_OUT_V[ 27] = 1.799941366;
-    CURVE_IN_V[ 28] = 0.126;  CURVE_OUT_V[ 28] = 1.799941366;
-    CURVE_IN_V[ 29] = 0.1305;  CURVE_OUT_V[ 29] = 1.799941366;
-    CURVE_IN_V[ 30] = 0.135;  CURVE_OUT_V[ 30] = 1.799941366;
-    CURVE_IN_V[ 31] = 0.1395;  CURVE_OUT_V[ 31] = 1.799941366;
-    CURVE_IN_V[ 32] = 0.144;  CURVE_OUT_V[ 32] = 1.799941366;
-    CURVE_IN_V[ 33] = 0.1485;  CURVE_OUT_V[ 33] = 1.799941366;
-    CURVE_IN_V[ 34] = 0.153;  CURVE_OUT_V[ 34] = 1.799941366;
-    CURVE_IN_V[ 35] = 0.1575;  CURVE_OUT_V[ 35] = 1.799941366;
-    CURVE_IN_V[ 36] = 0.162;  CURVE_OUT_V[ 36] = 1.799941366;
-    CURVE_IN_V[ 37] = 0.1665;  CURVE_OUT_V[ 37] = 1.799941366;
-    CURVE_IN_V[ 38] = 0.171;  CURVE_OUT_V[ 38] = 1.799941366;
-    CURVE_IN_V[ 39] = 0.1755;  CURVE_OUT_V[ 39] = 1.799941366;
-    CURVE_IN_V[ 40] = 0.18;  CURVE_OUT_V[ 40] = 1.799941366;
-    CURVE_IN_V[ 41] = 0.1845;  CURVE_OUT_V[ 41] = 1.799941366;
-    CURVE_IN_V[ 42] = 0.189;  CURVE_OUT_V[ 42] = 1.799941366;
-    CURVE_IN_V[ 43] = 0.1935;  CURVE_OUT_V[ 43] = 1.799941366;
-    CURVE_IN_V[ 44] = 0.198;  CURVE_OUT_V[ 44] = 1.799941366;
-    CURVE_IN_V[ 45] = 0.2025;  CURVE_OUT_V[ 45] = 1.799941366;
-    CURVE_IN_V[ 46] = 0.207;  CURVE_OUT_V[ 46] = 1.799941366;
-    CURVE_IN_V[ 47] = 0.2115;  CURVE_OUT_V[ 47] = 1.799941366;
-    CURVE_IN_V[ 48] = 0.216;  CURVE_OUT_V[ 48] = 1.799941366;
-    CURVE_IN_V[ 49] = 0.2205;  CURVE_OUT_V[ 49] = 1.799941366;
-    CURVE_IN_V[ 50] = 0.225;  CURVE_OUT_V[ 50] = 1.799941366;
-    CURVE_IN_V[ 51] = 0.2295;  CURVE_OUT_V[ 51] = 1.799941366;
-    CURVE_IN_V[ 52] = 0.234;  CURVE_OUT_V[ 52] = 1.799941366;
-    CURVE_IN_V[ 53] = 0.2385;  CURVE_OUT_V[ 53] = 1.799941366;
-    CURVE_IN_V[ 54] = 0.243;  CURVE_OUT_V[ 54] = 1.799941366;
-    CURVE_IN_V[ 55] = 0.2475;  CURVE_OUT_V[ 55] = 1.799941366;
-    CURVE_IN_V[ 56] = 0.252;  CURVE_OUT_V[ 56] = 1.799941366;
-    CURVE_IN_V[ 57] = 0.2565;  CURVE_OUT_V[ 57] = 1.799941366;
-    CURVE_IN_V[ 58] = 0.261;  CURVE_OUT_V[ 58] = 1.799941366;
-    CURVE_IN_V[ 59] = 0.2655;  CURVE_OUT_V[ 59] = 1.799941366;
-    CURVE_IN_V[ 60] = 0.27;  CURVE_OUT_V[ 60] = 1.799941366;
-    CURVE_IN_V[ 61] = 0.2745;  CURVE_OUT_V[ 61] = 1.799941366;
-    CURVE_IN_V[ 62] = 0.279;  CURVE_OUT_V[ 62] = 1.799941366;
-    CURVE_IN_V[ 63] = 0.2835;  CURVE_OUT_V[ 63] = 1.799941366;
-    CURVE_IN_V[ 64] = 0.288;  CURVE_OUT_V[ 64] = 1.799941366;
-    CURVE_IN_V[ 65] = 0.2925;  CURVE_OUT_V[ 65] = 1.799941366;
-    CURVE_IN_V[ 66] = 0.297;  CURVE_OUT_V[ 66] = 1.799941366;
-    CURVE_IN_V[ 67] = 0.3015;  CURVE_OUT_V[ 67] = 1.799941366;
-    CURVE_IN_V[ 68] = 0.306;  CURVE_OUT_V[ 68] = 1.799941366;
-    CURVE_IN_V[ 69] = 0.3105;  CURVE_OUT_V[ 69] = 1.799941366;
-    CURVE_IN_V[ 70] = 0.315;  CURVE_OUT_V[ 70] = 1.799941366;
-    CURVE_IN_V[ 71] = 0.3195;  CURVE_OUT_V[ 71] = 1.799941366;
-    CURVE_IN_V[ 72] = 0.324;  CURVE_OUT_V[ 72] = 1.799941366;
-    CURVE_IN_V[ 73] = 0.3285;  CURVE_OUT_V[ 73] = 1.799941366;
-    CURVE_IN_V[ 74] = 0.333;  CURVE_OUT_V[ 74] = 1.799941366;
-    CURVE_IN_V[ 75] = 0.3375;  CURVE_OUT_V[ 75] = 1.799941366;
-    CURVE_IN_V[ 76] = 0.342;  CURVE_OUT_V[ 76] = 1.799941366;
-    CURVE_IN_V[ 77] = 0.3465;  CURVE_OUT_V[ 77] = 1.799941366;
-    CURVE_IN_V[ 78] = 0.351;  CURVE_OUT_V[ 78] = 1.799941366;
-    CURVE_IN_V[ 79] = 0.3555;  CURVE_OUT_V[ 79] = 1.799941366;
-    CURVE_IN_V[ 80] = 0.36;  CURVE_OUT_V[ 80] = 1.799941366;
-    CURVE_IN_V[ 81] = 0.3645;  CURVE_OUT_V[ 81] = 1.799941366;
-    CURVE_IN_V[ 82] = 0.369;  CURVE_OUT_V[ 82] = 1.799941366;
-    CURVE_IN_V[ 83] = 0.3735;  CURVE_OUT_V[ 83] = 1.799941366;
-    CURVE_IN_V[ 84] = 0.378;  CURVE_OUT_V[ 84] = 1.799941366;
-    CURVE_IN_V[ 85] = 0.3825;  CURVE_OUT_V[ 85] = 1.799941366;
-    CURVE_IN_V[ 86] = 0.387;  CURVE_OUT_V[ 86] = 1.799941366;
-    CURVE_IN_V[ 87] = 0.3915;  CURVE_OUT_V[ 87] = 1.799941366;
-    CURVE_IN_V[ 88] = 0.396;  CURVE_OUT_V[ 88] = 1.799941366;
-    CURVE_IN_V[ 89] = 0.4005;  CURVE_OUT_V[ 89] = 1.799941366;
-    CURVE_IN_V[ 90] = 0.405;  CURVE_OUT_V[ 90] = 1.799941366;
-    CURVE_IN_V[ 91] = 0.4095;  CURVE_OUT_V[ 91] = 1.799941366;
-    CURVE_IN_V[ 92] = 0.414;  CURVE_OUT_V[ 92] = 1.799941366;
-    CURVE_IN_V[ 93] = 0.4185;  CURVE_OUT_V[ 93] = 1.799941366;
-    CURVE_IN_V[ 94] = 0.423;  CURVE_OUT_V[ 94] = 1.799941366;
-    CURVE_IN_V[ 95] = 0.4275;  CURVE_OUT_V[ 95] = 1.799941366;
-    CURVE_IN_V[ 96] = 0.432;  CURVE_OUT_V[ 96] = 1.799941366;
-    CURVE_IN_V[ 97] = 0.4365;  CURVE_OUT_V[ 97] = 1.799941366;
-    CURVE_IN_V[ 98] = 0.441;  CURVE_OUT_V[ 98] = 1.799941366;
-    CURVE_IN_V[ 99] = 0.4455;  CURVE_OUT_V[ 99] = 1.799941366;
-    CURVE_IN_V[100] = 0.45;  CURVE_OUT_V[100] = 1.799941366;
-    CURVE_IN_V[101] = 0.4545;  CURVE_OUT_V[101] = 1.799941366;
-    CURVE_IN_V[102] = 0.459;  CURVE_OUT_V[102] = 1.799941366;
-    CURVE_IN_V[103] = 0.4635;  CURVE_OUT_V[103] = 1.799941366;
-    CURVE_IN_V[104] = 0.468;  CURVE_OUT_V[104] = 1.799941366;
-    CURVE_IN_V[105] = 0.4725;  CURVE_OUT_V[105] = 1.799941366;
-    CURVE_IN_V[106] = 0.477;  CURVE_OUT_V[106] = 1.799941366;
-    CURVE_IN_V[107] = 0.4815;  CURVE_OUT_V[107] = 1.799941366;
-    CURVE_IN_V[108] = 0.486;  CURVE_OUT_V[108] = 1.799941366;
-    CURVE_IN_V[109] = 0.4905;  CURVE_OUT_V[109] = 1.799941366;
-    CURVE_IN_V[110] = 0.495;  CURVE_OUT_V[110] = 1.799941366;
-    CURVE_IN_V[111] = 0.4995;  CURVE_OUT_V[111] = 1.799941366;
-    CURVE_IN_V[112] = 0.504;  CURVE_OUT_V[112] = 1.799941366;
-    CURVE_IN_V[113] = 0.5085;  CURVE_OUT_V[113] = 1.799941366;
-    CURVE_IN_V[114] = 0.513;  CURVE_OUT_V[114] = 1.799941366;
-    CURVE_IN_V[115] = 0.5175;  CURVE_OUT_V[115] = 1.799941366;
-    CURVE_IN_V[116] = 0.522;  CURVE_OUT_V[116] = 1.799941366;
-    CURVE_IN_V[117] = 0.5265;  CURVE_OUT_V[117] = 1.799941366;
-    CURVE_IN_V[118] = 0.531;  CURVE_OUT_V[118] = 1.799941366;
-    CURVE_IN_V[119] = 0.5355;  CURVE_OUT_V[119] = 1.799941366;
-    CURVE_IN_V[120] = 0.54;  CURVE_OUT_V[120] = 1.799941366;
-    CURVE_IN_V[121] = 0.5445;  CURVE_OUT_V[121] = 1.799941366;
-    CURVE_IN_V[122] = 0.549;  CURVE_OUT_V[122] = 1.799941366;
-    CURVE_IN_V[123] = 0.5535;  CURVE_OUT_V[123] = 1.799941366;
-    CURVE_IN_V[124] = 0.558;  CURVE_OUT_V[124] = 1.799941366;
-    CURVE_IN_V[125] = 0.5625;  CURVE_OUT_V[125] = 1.799941366;
-    CURVE_IN_V[126] = 0.567;  CURVE_OUT_V[126] = 1.799941366;
-    CURVE_IN_V[127] = 0.5715;  CURVE_OUT_V[127] = 1.799941366;
-    CURVE_IN_V[128] = 0.576;  CURVE_OUT_V[128] = 1.799941366;
-    CURVE_IN_V[129] = 0.5805;  CURVE_OUT_V[129] = 1.799941366;
-    CURVE_IN_V[130] = 0.585;  CURVE_OUT_V[130] = 1.799941366;
-    CURVE_IN_V[131] = 0.5895;  CURVE_OUT_V[131] = 1.799941366;
-    CURVE_IN_V[132] = 0.594;  CURVE_OUT_V[132] = 1.799941366;
-    CURVE_IN_V[133] = 0.5985;  CURVE_OUT_V[133] = 1.799941366;
-    CURVE_IN_V[134] = 0.603;  CURVE_OUT_V[134] = 1.799941366;
-    CURVE_IN_V[135] = 0.6075;  CURVE_OUT_V[135] = 1.799941366;
-    CURVE_IN_V[136] = 0.612;  CURVE_OUT_V[136] = 1.799941366;
-    CURVE_IN_V[137] = 0.6165;  CURVE_OUT_V[137] = 1.799941366;
-    CURVE_IN_V[138] = 0.621;  CURVE_OUT_V[138] = 1.799941366;
-    CURVE_IN_V[139] = 0.6255;  CURVE_OUT_V[139] = 1.799941366;
-    CURVE_IN_V[140] = 0.63;  CURVE_OUT_V[140] = 1.799941366;
-    CURVE_IN_V[141] = 0.6345;  CURVE_OUT_V[141] = 1.799941366;
-    CURVE_IN_V[142] = 0.639;  CURVE_OUT_V[142] = 1.799941366;
-    CURVE_IN_V[143] = 0.6435;  CURVE_OUT_V[143] = 1.799941366;
-    CURVE_IN_V[144] = 0.648;  CURVE_OUT_V[144] = 1.799941366;
-    CURVE_IN_V[145] = 0.6525;  CURVE_OUT_V[145] = 1.799941366;
-    CURVE_IN_V[146] = 0.657;  CURVE_OUT_V[146] = 1.799941366;
-    CURVE_IN_V[147] = 0.6615;  CURVE_OUT_V[147] = 1.799941366;
-    CURVE_IN_V[148] = 0.666;  CURVE_OUT_V[148] = 1.799941366;
-    CURVE_IN_V[149] = 0.6705;  CURVE_OUT_V[149] = 1.799941366;
-    CURVE_IN_V[150] = 0.675;  CURVE_OUT_V[150] = 1.799941366;
-    CURVE_IN_V[151] = 0.6795;  CURVE_OUT_V[151] = 1.799941366;
-    CURVE_IN_V[152] = 0.684;  CURVE_OUT_V[152] = 1.799941366;
-    CURVE_IN_V[153] = 0.6885;  CURVE_OUT_V[153] = 1.799941366;
-    CURVE_IN_V[154] = 0.693;  CURVE_OUT_V[154] = 1.799941366;
-    CURVE_IN_V[155] = 0.6975;  CURVE_OUT_V[155] = 1.799941366;
-    CURVE_IN_V[156] = 0.702;  CURVE_OUT_V[156] = 1.799941366;
-    CURVE_IN_V[157] = 0.7065;  CURVE_OUT_V[157] = 1.799941366;
-    CURVE_IN_V[158] = 0.711;  CURVE_OUT_V[158] = 1.799941366;
-    CURVE_IN_V[159] = 0.7155;  CURVE_OUT_V[159] = 1.799941366;
-    CURVE_IN_V[160] = 0.72;  CURVE_OUT_V[160] = 1.799941366;
-    CURVE_IN_V[161] = 0.7245;  CURVE_OUT_V[161] = 1.799941366;
-    CURVE_IN_V[162] = 0.729;  CURVE_OUT_V[162] = 1.799941366;
-    CURVE_IN_V[163] = 0.7335;  CURVE_OUT_V[163] = 1.799941366;
-    CURVE_IN_V[164] = 0.738;  CURVE_OUT_V[164] = 1.799941366;
-    CURVE_IN_V[165] = 0.7425;  CURVE_OUT_V[165] = 1.799941366;
-    CURVE_IN_V[166] = 0.747;  CURVE_OUT_V[166] = 1.799941366;
-    CURVE_IN_V[167] = 0.7515;  CURVE_OUT_V[167] = 1.799941366;
-    CURVE_IN_V[168] = 0.756;  CURVE_OUT_V[168] = 1.799941366;
-    CURVE_IN_V[169] = 0.7605;  CURVE_OUT_V[169] = 1.799941366;
-    CURVE_IN_V[170] = 0.765;  CURVE_OUT_V[170] = 1.799941366;
-    CURVE_IN_V[171] = 0.7695;  CURVE_OUT_V[171] = 1.799941366;
-    CURVE_IN_V[172] = 0.774;  CURVE_OUT_V[172] = 1.799941366;
-    CURVE_IN_V[173] = 0.7785;  CURVE_OUT_V[173] = 1.799941366;
-    CURVE_IN_V[174] = 0.783;  CURVE_OUT_V[174] = 1.799941366;
-    CURVE_IN_V[175] = 0.7875;  CURVE_OUT_V[175] = 1.799941366;
-    CURVE_IN_V[176] = 0.792;  CURVE_OUT_V[176] = 1.799941366;
-    CURVE_IN_V[177] = 0.7965;  CURVE_OUT_V[177] = 1.799941366;
-    CURVE_IN_V[178] = 0.801;  CURVE_OUT_V[178] = 1.799941366;
-    CURVE_IN_V[179] = 0.8055;  CURVE_OUT_V[179] = 1.799941366;
-    CURVE_IN_V[180] = 0.81;  CURVE_OUT_V[180] = 1.799941366;
-    CURVE_IN_V[181] = 0.8145;  CURVE_OUT_V[181] = 1.799941366;
-    CURVE_IN_V[182] = 0.819;  CURVE_OUT_V[182] = 1.799941366;
-    CURVE_IN_V[183] = 0.8235;  CURVE_OUT_V[183] = 1.799941366;
-    CURVE_IN_V[184] = 0.828;  CURVE_OUT_V[184] = 1.799941366;
-    CURVE_IN_V[185] = 0.8325;  CURVE_OUT_V[185] = 1.799941366;
-    CURVE_IN_V[186] = 0.837;  CURVE_OUT_V[186] = 1.799941366;
-    CURVE_IN_V[187] = 0.8415;  CURVE_OUT_V[187] = 1.799941366;
-    CURVE_IN_V[188] = 0.846;  CURVE_OUT_V[188] = 1.799941366;
-    CURVE_IN_V[189] = 0.8505;  CURVE_OUT_V[189] = 1.799941366;
-    CURVE_IN_V[190] = 0.855;  CURVE_OUT_V[190] = 1.799941366;
-    CURVE_IN_V[191] = 0.8595;  CURVE_OUT_V[191] = 1.799941366;
-    CURVE_IN_V[192] = 0.864;  CURVE_OUT_V[192] = 1.799941366;
-    CURVE_IN_V[193] = 0.8685;  CURVE_OUT_V[193] = 1.799941366;
-    CURVE_IN_V[194] = 0.873;  CURVE_OUT_V[194] = 1.799941366;
-    CURVE_IN_V[195] = 0.8775;  CURVE_OUT_V[195] = 1.799941366;
-    CURVE_IN_V[196] = 0.882;  CURVE_OUT_V[196] = 1.799941357;
-    CURVE_IN_V[197] = 0.8865;  CURVE_OUT_V[197] = 1.799938679;
-    CURVE_IN_V[198] = 0.891;  CURVE_OUT_V[198] = 1.799156384;
-    CURVE_IN_V[199] = 0.8955;  CURVE_OUT_V[199] = 1.596387345;
-    CURVE_IN_V[200] = 0.9;  CURVE_OUT_V[200] = 0.04703841121;
-    CURVE_IN_V[201] = 0.9045;  CURVE_OUT_V[201] = 0.0001637485628;
-    CURVE_IN_V[202] = 0.909;  CURVE_OUT_V[202] = -9.495516949e-07;
-    CURVE_IN_V[203] = 0.9135;  CURVE_OUT_V[203] = -1.513161139e-06;
-    CURVE_IN_V[204] = 0.918;  CURVE_OUT_V[204] = -1.515089677e-06;
-    CURVE_IN_V[205] = 0.9225;  CURVE_OUT_V[205] = -1.515096276e-06;
-    CURVE_IN_V[206] = 0.927;  CURVE_OUT_V[206] = -1.515096299e-06;
-    CURVE_IN_V[207] = 0.9315;  CURVE_OUT_V[207] = -1.515096299e-06;
-    CURVE_IN_V[208] = 0.936;  CURVE_OUT_V[208] = -1.515096299e-06;
-    CURVE_IN_V[209] = 0.9405;  CURVE_OUT_V[209] = -1.515096299e-06;
-    CURVE_IN_V[210] = 0.945;  CURVE_OUT_V[210] = -1.515096299e-06;
-    CURVE_IN_V[211] = 0.9495;  CURVE_OUT_V[211] = -1.515096299e-06;
-    CURVE_IN_V[212] = 0.954;  CURVE_OUT_V[212] = -1.515096299e-06;
-    CURVE_IN_V[213] = 0.9585;  CURVE_OUT_V[213] = -1.515096299e-06;
-    CURVE_IN_V[214] = 0.963;  CURVE_OUT_V[214] = -1.515096299e-06;
-    CURVE_IN_V[215] = 0.9675;  CURVE_OUT_V[215] = -1.515096299e-06;
-    CURVE_IN_V[216] = 0.972;  CURVE_OUT_V[216] = -1.515096299e-06;
-    CURVE_IN_V[217] = 0.9765;  CURVE_OUT_V[217] = -1.515096299e-06;
-    CURVE_IN_V[218] = 0.981;  CURVE_OUT_V[218] = -1.515096299e-06;
-    CURVE_IN_V[219] = 0.9855;  CURVE_OUT_V[219] = -1.515096299e-06;
-    CURVE_IN_V[220] = 0.99;  CURVE_OUT_V[220] = -1.515096299e-06;
-    CURVE_IN_V[221] = 0.9945;  CURVE_OUT_V[221] = -1.515096299e-06;
-    CURVE_IN_V[222] = 0.999;  CURVE_OUT_V[222] = -1.515096299e-06;
-    CURVE_IN_V[223] = 1.0035;  CURVE_OUT_V[223] = -1.515096299e-06;
-    CURVE_IN_V[224] = 1.008;  CURVE_OUT_V[224] = -1.515096299e-06;
-    CURVE_IN_V[225] = 1.0125;  CURVE_OUT_V[225] = -1.515096299e-06;
-    CURVE_IN_V[226] = 1.017;  CURVE_OUT_V[226] = -1.515096299e-06;
-    CURVE_IN_V[227] = 1.0215;  CURVE_OUT_V[227] = -1.515096299e-06;
-    CURVE_IN_V[228] = 1.026;  CURVE_OUT_V[228] = -1.515096299e-06;
-    CURVE_IN_V[229] = 1.0305;  CURVE_OUT_V[229] = -1.515096299e-06;
-    CURVE_IN_V[230] = 1.035;  CURVE_OUT_V[230] = -1.515096299e-06;
-    CURVE_IN_V[231] = 1.0395;  CURVE_OUT_V[231] = -1.515096299e-06;
-    CURVE_IN_V[232] = 1.044;  CURVE_OUT_V[232] = -1.515096299e-06;
-    CURVE_IN_V[233] = 1.0485;  CURVE_OUT_V[233] = -1.515096299e-06;
-    CURVE_IN_V[234] = 1.053;  CURVE_OUT_V[234] = -1.515096299e-06;
-    CURVE_IN_V[235] = 1.0575;  CURVE_OUT_V[235] = -1.515096299e-06;
-    CURVE_IN_V[236] = 1.062;  CURVE_OUT_V[236] = -1.515096299e-06;
-    CURVE_IN_V[237] = 1.0665;  CURVE_OUT_V[237] = -1.515096299e-06;
-    CURVE_IN_V[238] = 1.071;  CURVE_OUT_V[238] = -1.515096299e-06;
-    CURVE_IN_V[239] = 1.0755;  CURVE_OUT_V[239] = -1.515096299e-06;
-    CURVE_IN_V[240] = 1.08;  CURVE_OUT_V[240] = -1.515096299e-06;
-    CURVE_IN_V[241] = 1.0845;  CURVE_OUT_V[241] = -1.515096299e-06;
-    CURVE_IN_V[242] = 1.089;  CURVE_OUT_V[242] = -1.515096299e-06;
-    CURVE_IN_V[243] = 1.0935;  CURVE_OUT_V[243] = -1.515096299e-06;
-    CURVE_IN_V[244] = 1.098;  CURVE_OUT_V[244] = -1.515096299e-06;
-    CURVE_IN_V[245] = 1.1025;  CURVE_OUT_V[245] = -1.515096299e-06;
-    CURVE_IN_V[246] = 1.107;  CURVE_OUT_V[246] = -1.515096299e-06;
-    CURVE_IN_V[247] = 1.1115;  CURVE_OUT_V[247] = -1.515096299e-06;
-    CURVE_IN_V[248] = 1.116;  CURVE_OUT_V[248] = -1.515096299e-06;
-    CURVE_IN_V[249] = 1.1205;  CURVE_OUT_V[249] = -1.515096299e-06;
-    CURVE_IN_V[250] = 1.125;  CURVE_OUT_V[250] = -1.515096299e-06;
-    CURVE_IN_V[251] = 1.1295;  CURVE_OUT_V[251] = -1.515096299e-06;
-    CURVE_IN_V[252] = 1.134;  CURVE_OUT_V[252] = -1.515096299e-06;
-    CURVE_IN_V[253] = 1.1385;  CURVE_OUT_V[253] = -1.515096299e-06;
-    CURVE_IN_V[254] = 1.143;  CURVE_OUT_V[254] = -1.515096299e-06;
-    CURVE_IN_V[255] = 1.1475;  CURVE_OUT_V[255] = -1.515096299e-06;
-    CURVE_IN_V[256] = 1.152;  CURVE_OUT_V[256] = -1.515096299e-06;
-    CURVE_IN_V[257] = 1.1565;  CURVE_OUT_V[257] = -1.515096299e-06;
-    CURVE_IN_V[258] = 1.161;  CURVE_OUT_V[258] = -1.515096299e-06;
-    CURVE_IN_V[259] = 1.1655;  CURVE_OUT_V[259] = -1.515096299e-06;
-    CURVE_IN_V[260] = 1.17;  CURVE_OUT_V[260] = -1.515096299e-06;
-    CURVE_IN_V[261] = 1.1745;  CURVE_OUT_V[261] = -1.515096299e-06;
-    CURVE_IN_V[262] = 1.179;  CURVE_OUT_V[262] = -1.515096299e-06;
-    CURVE_IN_V[263] = 1.1835;  CURVE_OUT_V[263] = -1.515096299e-06;
-    CURVE_IN_V[264] = 1.188;  CURVE_OUT_V[264] = -1.515096299e-06;
-    CURVE_IN_V[265] = 1.1925;  CURVE_OUT_V[265] = -1.515096299e-06;
-    CURVE_IN_V[266] = 1.197;  CURVE_OUT_V[266] = -1.515096299e-06;
-    CURVE_IN_V[267] = 1.2015;  CURVE_OUT_V[267] = -1.515096299e-06;
-    CURVE_IN_V[268] = 1.206;  CURVE_OUT_V[268] = -1.515096299e-06;
-    CURVE_IN_V[269] = 1.2105;  CURVE_OUT_V[269] = -1.515096299e-06;
-    CURVE_IN_V[270] = 1.215;  CURVE_OUT_V[270] = -1.515096299e-06;
-    CURVE_IN_V[271] = 1.2195;  CURVE_OUT_V[271] = -1.515096299e-06;
-    CURVE_IN_V[272] = 1.224;  CURVE_OUT_V[272] = -1.515096299e-06;
-    CURVE_IN_V[273] = 1.2285;  CURVE_OUT_V[273] = -1.515096299e-06;
-    CURVE_IN_V[274] = 1.233;  CURVE_OUT_V[274] = -1.515096299e-06;
-    CURVE_IN_V[275] = 1.2375;  CURVE_OUT_V[275] = -1.515096299e-06;
-    CURVE_IN_V[276] = 1.242;  CURVE_OUT_V[276] = -1.515096299e-06;
-    CURVE_IN_V[277] = 1.2465;  CURVE_OUT_V[277] = -1.515096299e-06;
-    CURVE_IN_V[278] = 1.251;  CURVE_OUT_V[278] = -1.515096299e-06;
-    CURVE_IN_V[279] = 1.2555;  CURVE_OUT_V[279] = -1.515096299e-06;
-    CURVE_IN_V[280] = 1.26;  CURVE_OUT_V[280] = -1.515096299e-06;
-    CURVE_IN_V[281] = 1.2645;  CURVE_OUT_V[281] = -1.515096299e-06;
-    CURVE_IN_V[282] = 1.269;  CURVE_OUT_V[282] = -1.515096299e-06;
-    CURVE_IN_V[283] = 1.2735;  CURVE_OUT_V[283] = -1.515096299e-06;
-    CURVE_IN_V[284] = 1.278;  CURVE_OUT_V[284] = -1.515096299e-06;
-    CURVE_IN_V[285] = 1.2825;  CURVE_OUT_V[285] = -1.515096299e-06;
-    CURVE_IN_V[286] = 1.287;  CURVE_OUT_V[286] = -1.515096299e-06;
-    CURVE_IN_V[287] = 1.2915;  CURVE_OUT_V[287] = -1.515096299e-06;
-    CURVE_IN_V[288] = 1.296;  CURVE_OUT_V[288] = -1.515096299e-06;
-    CURVE_IN_V[289] = 1.3005;  CURVE_OUT_V[289] = -1.515096299e-06;
-    CURVE_IN_V[290] = 1.305;  CURVE_OUT_V[290] = -1.515096299e-06;
-    CURVE_IN_V[291] = 1.3095;  CURVE_OUT_V[291] = -1.515096299e-06;
-    CURVE_IN_V[292] = 1.314;  CURVE_OUT_V[292] = -1.515096299e-06;
-    CURVE_IN_V[293] = 1.3185;  CURVE_OUT_V[293] = -1.515096299e-06;
-    CURVE_IN_V[294] = 1.323;  CURVE_OUT_V[294] = -1.515096299e-06;
-    CURVE_IN_V[295] = 1.3275;  CURVE_OUT_V[295] = -1.515096299e-06;
-    CURVE_IN_V[296] = 1.332;  CURVE_OUT_V[296] = -1.515096299e-06;
-    CURVE_IN_V[297] = 1.3365;  CURVE_OUT_V[297] = -1.515096299e-06;
-    CURVE_IN_V[298] = 1.341;  CURVE_OUT_V[298] = -1.515096299e-06;
-    CURVE_IN_V[299] = 1.3455;  CURVE_OUT_V[299] = -1.515096299e-06;
-    CURVE_IN_V[300] = 1.35;  CURVE_OUT_V[300] = -1.515096299e-06;
-    CURVE_IN_V[301] = 1.3545;  CURVE_OUT_V[301] = -1.515096299e-06;
-    CURVE_IN_V[302] = 1.359;  CURVE_OUT_V[302] = -1.515096299e-06;
-    CURVE_IN_V[303] = 1.3635;  CURVE_OUT_V[303] = -1.515096299e-06;
-    CURVE_IN_V[304] = 1.368;  CURVE_OUT_V[304] = -1.515096299e-06;
-    CURVE_IN_V[305] = 1.3725;  CURVE_OUT_V[305] = -1.515096299e-06;
-    CURVE_IN_V[306] = 1.377;  CURVE_OUT_V[306] = -1.515096299e-06;
-    CURVE_IN_V[307] = 1.3815;  CURVE_OUT_V[307] = -1.515096299e-06;
-    CURVE_IN_V[308] = 1.386;  CURVE_OUT_V[308] = -1.515096299e-06;
-    CURVE_IN_V[309] = 1.3905;  CURVE_OUT_V[309] = -1.515096299e-06;
-    CURVE_IN_V[310] = 1.395;  CURVE_OUT_V[310] = -1.515096299e-06;
-    CURVE_IN_V[311] = 1.3995;  CURVE_OUT_V[311] = -1.515096299e-06;
-    CURVE_IN_V[312] = 1.404;  CURVE_OUT_V[312] = -1.515096299e-06;
-    CURVE_IN_V[313] = 1.4085;  CURVE_OUT_V[313] = -1.515096299e-06;
-    CURVE_IN_V[314] = 1.413;  CURVE_OUT_V[314] = -1.515096299e-06;
-    CURVE_IN_V[315] = 1.4175;  CURVE_OUT_V[315] = -1.515096299e-06;
-    CURVE_IN_V[316] = 1.422;  CURVE_OUT_V[316] = -1.515096299e-06;
-    CURVE_IN_V[317] = 1.4265;  CURVE_OUT_V[317] = -1.515096299e-06;
-    CURVE_IN_V[318] = 1.431;  CURVE_OUT_V[318] = -1.515096299e-06;
-    CURVE_IN_V[319] = 1.4355;  CURVE_OUT_V[319] = -1.515096299e-06;
-    CURVE_IN_V[320] = 1.44;  CURVE_OUT_V[320] = -1.515096299e-06;
-    CURVE_IN_V[321] = 1.4445;  CURVE_OUT_V[321] = -1.515096299e-06;
-    CURVE_IN_V[322] = 1.449;  CURVE_OUT_V[322] = -1.515096299e-06;
-    CURVE_IN_V[323] = 1.4535;  CURVE_OUT_V[323] = -1.515096299e-06;
-    CURVE_IN_V[324] = 1.458;  CURVE_OUT_V[324] = -1.515096299e-06;
-    CURVE_IN_V[325] = 1.4625;  CURVE_OUT_V[325] = -1.515096299e-06;
-    CURVE_IN_V[326] = 1.467;  CURVE_OUT_V[326] = -1.515096299e-06;
-    CURVE_IN_V[327] = 1.4715;  CURVE_OUT_V[327] = -1.515096299e-06;
-    CURVE_IN_V[328] = 1.476;  CURVE_OUT_V[328] = -1.515096299e-06;
-    CURVE_IN_V[329] = 1.4805;  CURVE_OUT_V[329] = -1.515096299e-06;
-    CURVE_IN_V[330] = 1.485;  CURVE_OUT_V[330] = -1.515096299e-06;
-    CURVE_IN_V[331] = 1.4895;  CURVE_OUT_V[331] = -1.515096299e-06;
-    CURVE_IN_V[332] = 1.494;  CURVE_OUT_V[332] = -1.515096299e-06;
-    CURVE_IN_V[333] = 1.4985;  CURVE_OUT_V[333] = -1.515096299e-06;
-    CURVE_IN_V[334] = 1.503;  CURVE_OUT_V[334] = -1.515096299e-06;
-    CURVE_IN_V[335] = 1.5075;  CURVE_OUT_V[335] = -1.515096299e-06;
-    CURVE_IN_V[336] = 1.512;  CURVE_OUT_V[336] = -1.515096299e-06;
-    CURVE_IN_V[337] = 1.5165;  CURVE_OUT_V[337] = -1.515096299e-06;
-    CURVE_IN_V[338] = 1.521;  CURVE_OUT_V[338] = -1.515096299e-06;
-    CURVE_IN_V[339] = 1.5255;  CURVE_OUT_V[339] = -1.515096299e-06;
-    CURVE_IN_V[340] = 1.53;  CURVE_OUT_V[340] = -1.515096299e-06;
-    CURVE_IN_V[341] = 1.5345;  CURVE_OUT_V[341] = -1.515096299e-06;
-    CURVE_IN_V[342] = 1.539;  CURVE_OUT_V[342] = -1.515096299e-06;
-    CURVE_IN_V[343] = 1.5435;  CURVE_OUT_V[343] = -1.515096299e-06;
-    CURVE_IN_V[344] = 1.548;  CURVE_OUT_V[344] = -1.515096299e-06;
-    CURVE_IN_V[345] = 1.5525;  CURVE_OUT_V[345] = -1.515096299e-06;
-    CURVE_IN_V[346] = 1.557;  CURVE_OUT_V[346] = -1.515096299e-06;
-    CURVE_IN_V[347] = 1.5615;  CURVE_OUT_V[347] = -1.515096299e-06;
-    CURVE_IN_V[348] = 1.566;  CURVE_OUT_V[348] = -1.515096299e-06;
-    CURVE_IN_V[349] = 1.5705;  CURVE_OUT_V[349] = -1.515096299e-06;
-    CURVE_IN_V[350] = 1.575;  CURVE_OUT_V[350] = -1.515096299e-06;
-    CURVE_IN_V[351] = 1.5795;  CURVE_OUT_V[351] = -1.515096299e-06;
-    CURVE_IN_V[352] = 1.584;  CURVE_OUT_V[352] = -1.515096299e-06;
-    CURVE_IN_V[353] = 1.5885;  CURVE_OUT_V[353] = -1.515096299e-06;
-    CURVE_IN_V[354] = 1.593;  CURVE_OUT_V[354] = -1.515096299e-06;
-    CURVE_IN_V[355] = 1.5975;  CURVE_OUT_V[355] = -1.515096299e-06;
-    CURVE_IN_V[356] = 1.602;  CURVE_OUT_V[356] = -1.515096299e-06;
-    CURVE_IN_V[357] = 1.6065;  CURVE_OUT_V[357] = -1.515096299e-06;
-    CURVE_IN_V[358] = 1.611;  CURVE_OUT_V[358] = -1.515096299e-06;
-    CURVE_IN_V[359] = 1.6155;  CURVE_OUT_V[359] = -1.515096299e-06;
-    CURVE_IN_V[360] = 1.62;  CURVE_OUT_V[360] = -1.515096299e-06;
-    CURVE_IN_V[361] = 1.6245;  CURVE_OUT_V[361] = -1.515096299e-06;
-    CURVE_IN_V[362] = 1.629;  CURVE_OUT_V[362] = -1.515096299e-06;
-    CURVE_IN_V[363] = 1.6335;  CURVE_OUT_V[363] = -1.515096299e-06;
-    CURVE_IN_V[364] = 1.638;  CURVE_OUT_V[364] = -1.515096299e-06;
-    CURVE_IN_V[365] = 1.6425;  CURVE_OUT_V[365] = -1.515096299e-06;
-    CURVE_IN_V[366] = 1.647;  CURVE_OUT_V[366] = -1.515096299e-06;
-    CURVE_IN_V[367] = 1.6515;  CURVE_OUT_V[367] = -1.515096299e-06;
-    CURVE_IN_V[368] = 1.656;  CURVE_OUT_V[368] = -1.515096299e-06;
-    CURVE_IN_V[369] = 1.6605;  CURVE_OUT_V[369] = -1.515096299e-06;
-    CURVE_IN_V[370] = 1.665;  CURVE_OUT_V[370] = -1.515096299e-06;
-    CURVE_IN_V[371] = 1.6695;  CURVE_OUT_V[371] = -1.515096299e-06;
-    CURVE_IN_V[372] = 1.674;  CURVE_OUT_V[372] = -1.515096299e-06;
-    CURVE_IN_V[373] = 1.6785;  CURVE_OUT_V[373] = -1.515096299e-06;
-    CURVE_IN_V[374] = 1.683;  CURVE_OUT_V[374] = -1.515096299e-06;
-    CURVE_IN_V[375] = 1.6875;  CURVE_OUT_V[375] = -1.515096299e-06;
-    CURVE_IN_V[376] = 1.692;  CURVE_OUT_V[376] = -1.515096299e-06;
-    CURVE_IN_V[377] = 1.6965;  CURVE_OUT_V[377] = -1.515096299e-06;
-    CURVE_IN_V[378] = 1.701;  CURVE_OUT_V[378] = -1.515096299e-06;
-    CURVE_IN_V[379] = 1.7055;  CURVE_OUT_V[379] = -1.515096299e-06;
-    CURVE_IN_V[380] = 1.71;  CURVE_OUT_V[380] = -1.515096299e-06;
-    CURVE_IN_V[381] = 1.7145;  CURVE_OUT_V[381] = -1.515096299e-06;
-    CURVE_IN_V[382] = 1.719;  CURVE_OUT_V[382] = -1.515096299e-06;
-    CURVE_IN_V[383] = 1.7235;  CURVE_OUT_V[383] = -1.515096299e-06;
-    CURVE_IN_V[384] = 1.728;  CURVE_OUT_V[384] = -1.515096299e-06;
-    CURVE_IN_V[385] = 1.7325;  CURVE_OUT_V[385] = -1.515096299e-06;
-    CURVE_IN_V[386] = 1.737;  CURVE_OUT_V[386] = -1.515096299e-06;
-    CURVE_IN_V[387] = 1.7415;  CURVE_OUT_V[387] = -1.515096299e-06;
-    CURVE_IN_V[388] = 1.746;  CURVE_OUT_V[388] = -1.515096299e-06;
-    CURVE_IN_V[389] = 1.7505;  CURVE_OUT_V[389] = -1.515096299e-06;
-    CURVE_IN_V[390] = 1.755;  CURVE_OUT_V[390] = -1.515096299e-06;
-    CURVE_IN_V[391] = 1.7595;  CURVE_OUT_V[391] = -1.515096299e-06;
-    CURVE_IN_V[392] = 1.764;  CURVE_OUT_V[392] = -1.515096299e-06;
-    CURVE_IN_V[393] = 1.7685;  CURVE_OUT_V[393] = -1.515096299e-06;
-    CURVE_IN_V[394] = 1.773;  CURVE_OUT_V[394] = -1.515096299e-06;
-    CURVE_IN_V[395] = 1.7775;  CURVE_OUT_V[395] = -1.515096299e-06;
-    CURVE_IN_V[396] = 1.782;  CURVE_OUT_V[396] = -1.515096299e-06;
-    CURVE_IN_V[397] = 1.7865;  CURVE_OUT_V[397] = -1.515096299e-06;
-    CURVE_IN_V[398] = 1.791;  CURVE_OUT_V[398] = -1.515096299e-06;
-    CURVE_IN_V[399] = 1.7955;  CURVE_OUT_V[399] = -1.515096299e-06;
-    CURVE_IN_V[400] = 1.8;  CURVE_OUT_V[400] = -1.515096299e-06;
+    CURVE_IN_V[0] = 0.0;  CURVE_OUT_V[0] = 1.799941366;
+    CURVE_IN_V[1] = 0.8955;  CURVE_OUT_V[1] = 1.596387345;
+    CURVE_IN_V[2] = 0.9;  CURVE_OUT_V[2] = 0.04703841121;
+    CURVE_IN_V[3] = 1.8;  CURVE_OUT_V[3] = -1.515094927e-06;
     curve_loaded = 1'b1;
   endfunction
 
@@ -783,7 +391,9 @@ endmodule
 //         at the two ends of the characterized input range. V_THRESHOLD is
 //         the input where the curve crosses V_MID = (V_HIGH + V_LOW)/2, so
 //         the input threshold and the output midpoint describe the same point
-//         of the same measurement.
+//         of the same measurement. The stage is inverting, measured from the
+//         static curve, so the model holds only that direction's logic: a
+//         rising input gives a falling output.
 //
 // NOTE 5. Delay table. Each entry is one ngspice transient: the input ramps
 //         linearly across its range with the given 10%-90% time, and T_PD
@@ -833,10 +443,18 @@ endmodule
 //         completes therefore cancels it, and a pulse shorter than the delay
 //         never reaches the output.
 //
-// NOTE 10. DC transfer table. The measured static curve on 401 points uniform
-//          in input volts, interpolated linearly and clamped at the
-//          characterized range. It is loaded by static_curve() on first use,
-//          so no time-zero ordering between processes is assumed.
+// NOTE 10. DC transfer curve. A piecewise-linear curve on N_CURVE = 4
+//          breakpoints, chosen at generation time from an ngspice DC sweep of
+//          401 points: dense where the curve bends, sparse on the rails.
+//          Linear interpolation between breakpoints stays within 0.2066 V of
+//          every sweep point, the bound the model card states for the DC
+//          table (table_interp: 1.1 x the interpolation error of a uniform
+//          401-point table). The actual worst error is 0.2017 V, at 0.891 V
+//          input. The end points, the sweep point nearest V_THRESHOLD and the
+//          one whose output is nearest V_MID are always breakpoints.
+//          static_curve() finds the interval by binary search and clamps the
+//          input to the sweep range. The table is loaded by static_curve() on
+//          first use, so no time-zero ordering between processes is assumed.
 //
 // NOTE 11. Slow inputs. Where T_PD is shorter than TAU*ln(2) the exponential
 //          would start before the crossing; the portion already due is

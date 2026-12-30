@@ -19,19 +19,6 @@ module lpfilt_dms import s2r_nets_pkg::*; (
   output s2r_v s3   // vout_v of the context instance (step_sens reference)
 );
 
-  // PWL_DRV(1) on every instance: the bench reads dra as a line, so the
-  // model publishes its drive there as a line (within TOL_PWL), not held.
-  // The bench holds what it read between the node's events, and a line is
-  // republished only when it could leave the waveform, which on a near-
-  // linear stretch is microseconds: each read is refreshed on the line
-  // whenever it could have moved V_HOLD_TOL, as the composer refreshes its
-  // own <net>_v for readers outside the models (subckt_iface._ds_node_v).
-  // Unrefreshed, the PLL loop filter's dra read lagged by 3 x TOL_HOLD.
-  localparam real V_HOLD_TOL = 0.0033;  // V, the model's TOL_HOLD: how far a read may lag the line
-  s2r_nets_pkg::s2r_dj c_dra_0_dj;  // A/s, dra's drive-slope companions (instance 0)
-  s2r_nets_pkg::s2r_tj c_dra_0_tj;  // A
-  s2r_nets_pkg::s2r_dj c_dra_1_dj;  // A/s, dra's drive-slope companions (instance 1)
-  s2r_nets_pkg::s2r_tj c_dra_1_tj;  // A
   real d0_r = 0.0;
   always @(d0) d0_r = d0;
   s2r_nets_pkg::s2r_ee d0_0;  // the node the bench drives (V, A, ohm)
@@ -40,52 +27,16 @@ module lpfilt_dms import s2r_nets_pkg::*; (
   assign d0_1 = '{V: 0.0, I: d0_r, R: s2r_nets_pkg::R_OPEN};  // A into the node
   wreal s0_0, s0_1;
   real s0_0_v = 0.0;  // V
-  int  s0_0_rf_tick = 0, s0_0_rf_seq = 0, s0_0_rf_n = 0;  // the line refresh: tick, armed, count
-  real s0_0_rf_due = -1.0;   // s, the refresh armed last
-  bit  s0_0_rf_flush = 1'b0; // xezim: a woken block's writes reach the net this step (sv_style.nba_published)
-  always @(d0_0.V or d0_0.I or d0_0.R or c_dra_0_dj or c_dra_0_tj or s0_0_rf_tick) begin : s0_0_line
-    real dv_s, due_s;  // V/s, the line's slope; s, when the read could lag it V_HOLD_TOL
-    s0_0_rf_flush <= ~s0_0_rf_flush;
-    if (!s2r_nets_pkg::s2r_ee_is_open(d0_0.R)) s0_0_v = s2r_nets_pkg::s2r_ee_line_v(d0_0.V, d0_0.I, d0_0.R, c_dra_0_dj, c_dra_0_tj, $realtime * 1.0e-15);  // held while the node is open
-    dv_s = (d0_0.R == 0.0 || d0_0.R == s2r_nets_pkg::R_CONFLICT || s2r_nets_pkg::s2r_ee_is_open(d0_0.R)) ? 0.0 : c_dra_0_dj * d0_0.R; if (dv_s < 0.0) dv_s = -dv_s;
-    if (V_HOLD_TOL > 0.0 && dv_s > 0.0 && V_HOLD_TOL / dv_s < 1.0) begin
-      due_s = $realtime * 1.0e-15 + V_HOLD_TOL / dv_s;
-      // One live refresh: arm only when none is pending or this one is sooner.
-      if (s0_0_rf_due <= $realtime * 1.0e-15 + 0.5e-15 || due_s < s0_0_rf_due - 1.0e-15) begin
-        s0_0_rf_due = due_s;
-        s0_0_rf_seq = s0_0_rf_seq + 1;
-        s0_0_rf_tick <= #(V_HOLD_TOL / dv_s * 1.0e15) s0_0_rf_seq;
-        s0_0_rf_n = s0_0_rf_n + 1;
-      end
-    end
-  end
-  final $display("[spice2rnm] %m: s0_0 line read refreshes=%0d V_HOLD_TOL=%g", s0_0_rf_n, V_HOLD_TOL);
+  always @(d0_0.V or d0_0.I or d0_0.R)
+    if (!s2r_nets_pkg::s2r_ee_is_open(d0_0.R)) s0_0_v = d0_0.V;  // held while the node is open
   assign s0_0 = s0_0_v;
   real s0_1_v = 0.0;  // V
-  int  s0_1_rf_tick = 0, s0_1_rf_seq = 0, s0_1_rf_n = 0;  // the line refresh: tick, armed, count
-  real s0_1_rf_due = -1.0;   // s, the refresh armed last
-  bit  s0_1_rf_flush = 1'b0; // xezim: a woken block's writes reach the net this step (sv_style.nba_published)
-  always @(d0_1.V or d0_1.I or d0_1.R or c_dra_1_dj or c_dra_1_tj or s0_1_rf_tick) begin : s0_1_line
-    real dv_s, due_s;  // V/s, the line's slope; s, when the read could lag it V_HOLD_TOL
-    s0_1_rf_flush <= ~s0_1_rf_flush;
-    if (!s2r_nets_pkg::s2r_ee_is_open(d0_1.R)) s0_1_v = s2r_nets_pkg::s2r_ee_line_v(d0_1.V, d0_1.I, d0_1.R, c_dra_1_dj, c_dra_1_tj, $realtime * 1.0e-15);  // held while the node is open
-    dv_s = (d0_1.R == 0.0 || d0_1.R == s2r_nets_pkg::R_CONFLICT || s2r_nets_pkg::s2r_ee_is_open(d0_1.R)) ? 0.0 : c_dra_1_dj * d0_1.R; if (dv_s < 0.0) dv_s = -dv_s;
-    if (V_HOLD_TOL > 0.0 && dv_s > 0.0 && V_HOLD_TOL / dv_s < 1.0) begin
-      due_s = $realtime * 1.0e-15 + V_HOLD_TOL / dv_s;
-      // One live refresh: arm only when none is pending or this one is sooner.
-      if (s0_1_rf_due <= $realtime * 1.0e-15 + 0.5e-15 || due_s < s0_1_rf_due - 1.0e-15) begin
-        s0_1_rf_due = due_s;
-        s0_1_rf_seq = s0_1_rf_seq + 1;
-        s0_1_rf_tick <= #(V_HOLD_TOL / dv_s * 1.0e15) s0_1_rf_seq;
-        s0_1_rf_n = s0_1_rf_n + 1;
-      end
-    end
-  end
-  final $display("[spice2rnm] %m: s0_1 line read refreshes=%0d V_HOLD_TOL=%g", s0_1_rf_n, V_HOLD_TOL);
+  always @(d0_1.V or d0_1.I or d0_1.R)
+    if (!s2r_nets_pkg::s2r_ee_is_open(d0_1.R)) s0_1_v = d0_1.V;  // held while the node is open
   assign s0_1 = s0_1_v;
   wreal s1_0, s1_1;
-  lpfilt #(.PWL_DRV(1)) u_rnm_0 (.dra(d0_0), .vout_v(s1_0), .dra_dj(c_dra_0_dj), .dra_tj(c_dra_0_tj));   // context instance
-  lpfilt #(.PWL_DRV(1), .TOL_PWL(1e-06)) u_rnm_1 (.dra(d0_1), .vout_v(s1_1), .dra_dj(c_dra_1_dj), .dra_tj(c_dra_1_tj));   // step-sensitivity companion (publish tolerance 10x tighter)
+  lpfilt u_rnm_0 (.dra(d0_0), .vout_v(s1_0));   // context instance
+  lpfilt #(.TOL_HOLD(3.3e-05)) u_rnm_1 (.dra(d0_1), .vout_v(s1_1));   // step-sensitivity companion (publish tolerance 10x tighter)
   assign s0 = (lsel < 0.5) ? s0_0 : s0_1;
   assign s1 = (lsel < 0.5) ? s1_0 : s1_1;
   // The context instance, read beside the step-sensitivity companion

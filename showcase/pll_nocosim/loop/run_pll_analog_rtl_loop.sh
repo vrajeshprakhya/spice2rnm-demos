@@ -6,13 +6,13 @@
 set -u
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$ROOT" || exit 1
-XEZIM="${XEZIM:-/opt/tools/bin/xezim}"
+XEZIM="${XEZIM:-~/xezim_perf/rel/xezim_main_f0bf68e0/target/release/xezim}"
 
 # The sources by NAME, found on a search path, so this runs
 # from the tree it was generated in and from a copy of it.
 SEARCH=${SEARCH:-"../analog ../../cpump ../../lpfilt ../../ro_vco ../../../demo4b_pll_deck . .. ../.. ../../.. ../../../.. ../../analog ../../../analog"}
 SRC=""
-for f in s2r_nets_pkg.sv cpump.sv lpfilt.sv ro_vco.sv netlist_top.sv pfd.sv divn.sv pll_analog_rtl_loop.sv; do
+for f in s2r_nets_pkg.sv s2r_ee_pkg.sv s2r_pwl_pkg.sv cpump.sv lpfilt.sv ro_vco.sv netlist_top.sv pfd.sv divn.sv pll_analog_rtl_loop.sv; do
   found=""
   for d in $SEARCH; do [ -f "$d/$f" ] && { found="$d/$f"; break; }; done
   [ -n "$found" ] || { echo "ERROR: $f not found on: $SEARCH" >&2

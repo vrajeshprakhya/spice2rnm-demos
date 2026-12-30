@@ -1,6 +1,6 @@
-# command : /opt/tools/bin/ngspice -b ~/s2r_runs/demo4_pll_udn/inv2/equivalence/spice_tran/transient.cir
-# started : 2026-12-29T16:30:14.670305+00:00
-# finished: 2026-12-29T16:30:14.775854+00:00
+# command : ~/ngspice-install/bin/ngspice -b ~/s2r_runs/demo4_pll_udn/inv2/equivalence/spice_tran/transient.cir
+# started : 2026-12-30T16:59:34.438882+00:00
+# finished: 2026-12-30T16:59:34.473727+00:00
 # exit    : 0
 
 --- stdout ---
@@ -32,7 +32,7 @@ vctx_ss#branch                     1.99875e-09
 vctx_dd#branch                    -2.00205e-09
 
 
-No. of Data Rows : 7170
+No. of Data Rows : 7166
 Note: Simulation executed from .control section
 
 --- stderr ---

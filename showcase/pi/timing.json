@@ -1,12 +1,12 @@
 {
   "case": "pi",
-  "measured_utc": "2026-12-29T16:57Z",
+  "measured_utc": "2026-12-30T17:20Z",
   "cpu": "Apple M4 Max",
   "hardware_threads": 16,
   "ngspice_threads": 1,
   "ngspice": "ngspice-46",
-  "run_dir": "~/s2r_x86/home/s2r_runs/demo3_pi",
-  "run_finished_utc": "2026-12-29T15:58Z",
+  "run_dir": "~/s2r_runs/demo3_pi",
+  "run_finished_utc": "2026-12-30T17:04Z",
   "tools": {
     "ngspice_banner": [
       "ngspice-46 : Circuit level simulation program",
@@ -19,8 +19,8 @@
     ],
     "xezim_version": [
       "xezim version 0.11.8",
-      "git 56caba9b (2026-12-25T15:14:23-08:00)",
-      "tag unknown"
+      "git f0bf68e02 (2026-12-29T12:51:01-08:00)",
+      "tag 0.11.8"
     ]
   },
   "note": "The ratio is SIMULATION time only (SPICE sim over model sim). Setup is excluded from it and shown in its own columns: SPICE setup is the same deck stopped after one output step (start ngspice, read the deck, set up, operating point); model compile is the same xezim command stopped at time 0 (start xezim, parse, elaborate, time-0 initialisation). sim = total - setup, per run; each column is the median over the runs.",
@@ -36,75 +36,75 @@
     {
       "label": "phase interpolator, all 9 codes",
       "spice_runs": 9,
-      "spice_seconds": 5.453095374861732,
+      "spice_seconds": 5.478348250966519,
       "spice_samples": [
-        5.453095374861732,
-        5.461378211155534,
-        5.4450377898756415
+        5.479457747889683,
+        5.4699930851347744,
+        5.478348250966519
       ],
-      "spice_setup_seconds": 0.07029337389394641,
+      "spice_setup_seconds": 0.05792383290827274,
       "spice_setup_samples": [
-        0.061351000564172864,
-        0.07122270902618766,
-        0.07029337389394641
+        0.05699587496928871,
+        0.05835216655395925,
+        0.05792383290827274
       ],
-      "spice_sim_seconds": 5.390155502129346,
+      "spice_sim_seconds": 5.420424418058246,
       "spice_sim_samples": [
-        5.391744374297559,
-        5.390155502129346,
-        5.374744415981695
+        5.422461872920394,
+        5.411640918580815,
+        5.420424418058246
       ],
-      "spice_instructions": 114517958326,
-      "spice_setup_instructions": 630249937,
-      "spice_sim_instructions": 113887708389,
+      "spice_instructions": 114521435321,
+      "spice_setup_instructions": 625131325,
+      "spice_sim_instructions": 113895712750,
       "spice_cores": [
-        0.9969779072015434,
-        0.997279902732694,
-        0.9971592839651872
+        0.9977722121300312,
+        0.9976570141263735,
+        0.9976639069074059
       ],
       "spice_setup_cores": [
-        0.8274414675284423,
-        0.7877093772580144,
-        0.7818104229202308
+        0.8510927497592475,
+        0.8439960311311698,
+        0.8405834771301524
       ],
-      "model_seconds": 0.013299667043611407,
+      "model_seconds": 0.00885104201734066,
       "model_samples": [
-        0.010552917141467333,
-        0.013394792098551989,
-        0.013299667043611407
+        0.008824083022773266,
+        0.00885104201734066,
+        0.008880333974957466
       ],
-      "model_setup_seconds": 0.009493957972154021,
+      "model_setup_seconds": 0.00668708304874599,
       "model_setup_samples": [
-        0.007550582988187671,
-        0.009493957972154021,
-        0.010577458888292313
+        0.006443459074944258,
+        0.00668708304874599,
+        0.00677475007250905
       ],
-      "model_sim_seconds": 0.003002334153279662,
+      "model_sim_seconds": 0.0021639589685946703,
       "model_sim_samples": [
-        0.003002334153279662,
-        0.0039008341263979673,
-        0.0027222081553190947
+        0.002380623947829008,
+        0.0021639589685946703,
+        0.0021055839024484158
       ],
-      "model_instructions": 79608791,
-      "model_setup_instructions": 46651627,
-      "model_sim_instructions": 33033629,
+      "model_instructions": 76033095,
+      "model_setup_instructions": 47323921,
+      "model_sim_instructions": 28670902,
       "model_cores": [
-        0.8361668988498923,
-        0.7593996177886944,
-        0.7531015601486016
+        0.8542530686243383,
+        0.8579780759285837,
+        0.8522202004273332
       ],
       "model_setup_cores": [
-        0.8011301921272784,
-        0.8155713373400564,
-        0.7137820226704833
+        0.8188148537352252,
+        0.8181444674933861,
+        0.809476355777772
       ],
       "spice_simulated_s": 2.16e-07,
       "model_simulated_s": 5.623265400000001e-08,
-      "xezim_build": "56caba9b",
-      "speedup": 1795.3216487382983,
+      "xezim_build": "f0bf68e02",
+      "speedup": 2504.8646932425004,
       "speedup_basis": "simulation time: total minus setup, each side",
-      "speedup_total": 410.0174355478445,
-      "speedup_instructions": 3447.629335214729,
+      "speedup_total": 618.9495248393947,
+      "speedup_instructions": 3972.51934208418,
       "verdict": "faster",
       "verdict_total": "faster",
       "flags": [],
@@ -245,26 +245,26 @@
       },
       "xezim_profile": {
         "phase_ms": {
-          "compilation": 3.5,
-          "simulation": 3.8,
-          "total": 7.3
+          "compilation": 2.4,
+          "simulation": 3.5,
+          "total": 5.9
         },
-        "simulation_loop": "simulation_loop=3.3ms iters=2263 avg=1.45\u00b5s/iter",
+        "simulation_loop": "simulation_loop=3.0ms iters=2263 avg=1.34\u00b5s/iter",
         "exit": 0
       },
       "runs": [
         {
           "spice": {
-            "total_s": 5.453095374861732,
-            "setup_s": 0.061351000564172864,
-            "cores": 0.9969779072015434,
-            "setup_cores": 0.8274414675284423,
+            "total_s": 5.479457747889683,
+            "setup_s": 0.05699587496928871,
+            "cores": 0.9977722121300312,
+            "setup_cores": 0.8510927497592475,
             "jobs": [
               {
                 "deck": "code.cir",
-                "seconds": 0.5696224579587579,
-                "cores": 0.995069615111697,
-                "instructions": 12021361214,
+                "seconds": 0.5700201250147074,
+                "cores": 0.9976735470266542,
+                "instructions": 12022402751,
                 "exit": 0,
                 "simulated_s": 2.4e-08,
                 "data_rows": [
@@ -279,9 +279,9 @@
               },
               {
                 "deck": "code.cir",
-                "seconds": 0.6160190829541534,
-                "cores": 0.9969252852605307,
-                "instructions": 12944001896,
+                "seconds": 0.6169985418673605,
+                "cores": 0.9977722121300312,
+                "instructions": 12945772836,
                 "exit": 0,
                 "simulated_s": 2.4e-08,
                 "data_rows": [
@@ -296,9 +296,9 @@
               },
               {
                 "deck": "code.cir",
-                "seconds": 0.6127929170615971,
-                "cores": 0.9969779072015434,
-                "instructions": 12945121331,
+                "seconds": 0.614281415939331,
+                "cores": 0.9975476778228305,
+                "instructions": 12945716484,
                 "exit": 0,
                 "simulated_s": 2.4e-08,
                 "data_rows": [
@@ -313,9 +313,9 @@
               },
               {
                 "deck": "code.cir",
-                "seconds": 0.6158268330618739,
-                "cores": 0.9964051045796968,
-                "instructions": 12945484020,
+                "seconds": 0.620934666832909,
+                "cores": 0.9976943357983036,
+                "instructions": 12946595375,
                 "exit": 0,
                 "simulated_s": 2.4e-08,
                 "data_rows": [
@@ -330,9 +330,9 @@
               },
               {
                 "deck": "code.cir",
-                "seconds": 0.6169710420072079,
-                "cores": 0.9957079962803552,
-                "instructions": 12946651968,
+                "seconds": 0.6228227082174271,
+                "cores": 0.9977173147371329,
+                "instructions": 12947434216,
                 "exit": 0,
                 "simulated_s": 2.4e-08,
                 "data_rows": [
@@ -347,9 +347,9 @@
               },
               {
                 "deck": "code.cir",
-                "seconds": 0.6217655828222632,
-                "cores": 0.996377118829836,
-                "instructions": 12947221986,
+                "seconds": 0.6225637081079185,
+                "cores": 0.9975412827828165,
+                "instructions": 12948244231,
                 "exit": 0,
                 "simulated_s": 2.4e-08,
                 "data_rows": [
@@ -364,9 +364,9 @@
               },
               {
                 "deck": "code.cir",
-                "seconds": 0.6255566249601543,
-                "cores": 0.9966371949776905,
-                "instructions": 12949137363,
+                "seconds": 0.6227057909127325,
+                "cores": 0.9973281268023955,
+                "instructions": 12947529710,
                 "exit": 0,
                 "simulated_s": 2.4e-08,
                 "data_rows": [
@@ -381,9 +381,9 @@
               },
               {
                 "deck": "code.cir",
-                "seconds": 0.6129474169574678,
-                "cores": 0.9967869724172373,
-                "instructions": 12950487768,
+                "seconds": 0.6134363748133183,
+                "cores": 0.9974905713509623,
+                "instructions": 12949803461,
                 "exit": 0,
                 "simulated_s": 2.4e-08,
                 "data_rows": [
@@ -398,9 +398,9 @@
               },
               {
                 "deck": "code.cir",
-                "seconds": 0.5615934170782566,
-                "cores": 0.9965946590182524,
-                "instructions": 11865990175,
+                "seconds": 0.5756944161839783,
+                "cores": 0.9974024132561674,
+                "instructions": 11865447019,
                 "exit": 0,
                 "simulated_s": 2.4e-08,
                 "data_rows": [
@@ -417,9 +417,9 @@
             "setup_jobs": [
               {
                 "deck": "setup_code.cir",
-                "seconds": 0.007325041806325316,
-                "cores": 0.8046370458813907,
-                "instructions": 70352640,
+                "seconds": 0.007052625063806772,
+                "cores": 0.82068732530577,
+                "instructions": 69550974,
                 "exit": 0,
                 "simulated_s": 5e-13,
                 "data_rows": [
@@ -434,9 +434,9 @@
               },
               {
                 "deck": "setup_code.cir",
-                "seconds": 0.0068532919976860285,
-                "cores": 0.8015126163973351,
-                "instructions": 70393897,
+                "seconds": 0.006477124989032745,
+                "cores": 0.8293803206045741,
+                "instructions": 69468239,
                 "exit": 0,
                 "simulated_s": 5e-13,
                 "data_rows": [
@@ -451,9 +451,9 @@
               },
               {
                 "deck": "setup_code.cir",
-                "seconds": 0.006973667070269585,
-                "cores": 0.8076095321514214,
-                "instructions": 70379214,
+                "seconds": 0.006339207990095019,
+                "cores": 0.8430075189754848,
+                "instructions": 69443141,
                 "exit": 0,
                 "simulated_s": 5e-13,
                 "data_rows": [
@@ -468,9 +468,9 @@
               },
               {
                 "deck": "setup_code.cir",
-                "seconds": 0.0066247498616576195,
-                "cores": 0.8210121308096355,
-                "instructions": 70310806,
+                "seconds": 0.00615845900028944,
+                "cores": 0.8333253496952989,
+                "instructions": 69519633,
                 "exit": 0,
                 "simulated_s": 5e-13,
                 "data_rows": [
@@ -485,9 +485,9 @@
               },
               {
                 "deck": "setup_code.cir",
-                "seconds": 0.006909250048920512,
-                "cores": 0.8274414675284423,
-                "instructions": 70244654,
+                "seconds": 0.006160875083878636,
+                "cores": 0.8433866827777472,
+                "instructions": 69430530,
                 "exit": 0,
                 "simulated_s": 5e-13,
                 "data_rows": [
@@ -502,9 +502,9 @@
               },
               {
                 "deck": "setup_code.cir",
-                "seconds": 0.006614499958232045,
-                "cores": 0.8110968378377854,
-                "instructions": 70338246,
+                "seconds": 0.006250875070691109,
+                "cores": 0.8427620037872375,
+                "instructions": 69455401,
                 "exit": 0,
                 "simulated_s": 5e-13,
                 "data_rows": [
@@ -519,9 +519,9 @@
               },
               {
                 "deck": "setup_code.cir",
-                "seconds": 0.006588791962713003,
-                "cores": 0.8071282308039824,
-                "instructions": 70343304,
+                "seconds": 0.006235624896362424,
+                "cores": 0.8382479842636684,
+                "instructions": 69400826,
                 "exit": 0,
                 "simulated_s": 5e-13,
                 "data_rows": [
@@ -536,9 +536,9 @@
               },
               {
                 "deck": "setup_code.cir",
-                "seconds": 0.006612499943003058,
-                "cores": 0.8081663585727744,
-                "instructions": 70266462,
+                "seconds": 0.006170166889205575,
+                "cores": 0.8456821498829109,
+                "instructions": 69430744,
                 "exit": 0,
                 "simulated_s": 5e-13,
                 "data_rows": [
@@ -553,9 +553,9 @@
               },
               {
                 "deck": "setup_code.cir",
-                "seconds": 0.006849207915365696,
-                "cores": 0.8056406037288819,
-                "instructions": 70198159,
+                "seconds": 0.006150915985926986,
+                "cores": 0.8510927497592475,
+                "instructions": 69431837,
                 "exit": 0,
                 "simulated_s": 5e-13,
                 "data_rows": [
@@ -569,24 +569,24 @@
                 }
               }
             ],
-            "instructions": 114515457721,
-            "setup_instructions": 632827382,
-            "sim_instructions": 113882630339,
-            "sim_s": 5.391744374297559
+            "instructions": 114518946083,
+            "setup_instructions": 625131325,
+            "sim_instructions": 113893814758,
+            "sim_s": 5.422461872920394
           },
           "model": {
-            "total_s": 0.010552917141467333,
-            "setup_s": 0.007550582988187671,
-            "cores": 0.8361668988498923,
-            "setup_cores": 0.8011301921272784,
+            "total_s": 0.008824083022773266,
+            "setup_s": 0.006443459074944258,
+            "cores": 0.8542530686243383,
+            "setup_cores": 0.8188148537352252,
             "run": {
-              "seconds": 0.010552917141467333,
-              "cores": 0.8361668988498923,
+              "seconds": 0.008824083022773266,
+              "cores": 0.8542530686243383,
               "exit": 0,
-              "instructions": 80351660,
+              "instructions": 76033095,
               "finished": true,
               "simulated_s": 5.623265400000001e-08,
-              "xezim_build": "56caba9b",
+              "xezim_build": "f0bf68e02",
               "outputs": {
                 "phase_model.txt": {
                   "bytes": 162,
@@ -595,13 +595,13 @@
               }
             },
             "setup_run": {
-              "seconds": 0.007550582988187671,
-              "cores": 0.8011301921272784,
+              "seconds": 0.006443459074944258,
+              "cores": 0.8188148537352252,
               "exit": 0,
-              "instructions": 46803838,
+              "instructions": 47411433,
               "finished": true,
               "simulated_s": 0.0,
-              "xezim_build": "56caba9b",
+              "xezim_build": "f0bf68e02",
               "outputs": {
                 "phase_model.txt": {
                   "bytes": 0,
@@ -609,26 +609,26 @@
                 }
               }
             },
-            "instructions": 80351660,
-            "setup_instructions": 46803838,
-            "sim_instructions": 33547822,
-            "sim_s": 0.003002334153279662
+            "instructions": 76033095,
+            "setup_instructions": 47411433,
+            "sim_instructions": 28621662,
+            "sim_s": 0.002380623947829008
           },
           "problems": [],
           "flags": []
         },
         {
           "spice": {
-            "total_s": 5.461378211155534,
-            "setup_s": 0.07122270902618766,
-            "cores": 0.997279902732694,
-            "setup_cores": 0.7877093772580144,
+            "total_s": 5.4699930851347744,
+            "setup_s": 0.05835216655395925,
+            "cores": 0.9976570141263735,
+            "setup_cores": 0.8439960311311698,
             "jobs": [
               {
                 "deck": "code.cir",
-                "seconds": 0.5702310840133578,
-                "cores": 0.997279902732694,
-                "instructions": 12020643850,
+                "seconds": 0.5703259580768645,
+                "cores": 0.9975891714950154,
+                "instructions": 12021065371,
                 "exit": 0,
                 "simulated_s": 2.4e-08,
                 "data_rows": [
@@ -643,9 +643,9 @@
               },
               {
                 "deck": "code.cir",
-                "seconds": 0.6113012919668108,
-                "cores": 0.9963761045560962,
-                "instructions": 12944788739,
+                "seconds": 0.6150840420741588,
+                "cores": 0.9975693694326435,
+                "instructions": 12945111216,
                 "exit": 0,
                 "simulated_s": 2.4e-08,
                 "data_rows": [
@@ -660,9 +660,9 @@
               },
               {
                 "deck": "code.cir",
-                "seconds": 0.6204670420847833,
-                "cores": 0.9956693234248915,
-                "instructions": 12945183980,
+                "seconds": 0.6173199589829892,
+                "cores": 0.9975459096033683,
+                "instructions": 12944501115,
                 "exit": 0,
                 "simulated_s": 2.4e-08,
                 "data_rows": [
@@ -677,9 +677,9 @@
               },
               {
                 "deck": "code.cir",
-                "seconds": 0.6271165418438613,
-                "cores": 0.9959376899286202,
-                "instructions": 12947867074,
+                "seconds": 0.6203783331438899,
+                "cores": 0.9973881532327562,
+                "instructions": 12949107704,
                 "exit": 0,
                 "simulated_s": 2.4e-08,
                 "data_rows": [
@@ -694,9 +694,9 @@
               },
               {
                 "deck": "code.cir",
-                "seconds": 0.62099066702649,
-                "cores": 0.9964642511666023,
-                "instructions": 12946728579,
+                "seconds": 0.6218805420212448,
+                "cores": 0.9975468889631329,
+                "instructions": 12947805682,
                 "exit": 0,
                 "simulated_s": 2.4e-08,
                 "data_rows": [
@@ -711,9 +711,9 @@
               },
               {
                 "deck": "code.cir",
-                "seconds": 0.6125218749511987,
-                "cores": 0.9966729760445514,
-                "instructions": 12948147231,
+                "seconds": 0.6243989579379559,
+                "cores": 0.9976570141263735,
+                "instructions": 12946772457,
                 "exit": 0,
                 "simulated_s": 2.4e-08,
                 "data_rows": [
@@ -728,9 +728,9 @@
               },
               {
                 "deck": "code.cir",
-                "seconds": 0.6129998341202736,
-                "cores": 0.9970035324350309,
-                "instructions": 12948795295,
+                "seconds": 0.6228809589520097,
+                "cores": 0.9974747037465146,
+                "instructions": 12949659978,
                 "exit": 0,
                 "simulated_s": 2.4e-08,
                 "data_rows": [
@@ -745,9 +745,9 @@
               },
               {
                 "deck": "code.cir",
-                "seconds": 0.6213127081282437,
-                "cores": 0.9969553043041022,
-                "instructions": 12949419740,
+                "seconds": 0.6121072918176651,
+                "cores": 0.9974313460422978,
+                "instructions": 12949172928,
                 "exit": 0,
                 "simulated_s": 2.4e-08,
                 "data_rows": [
@@ -762,9 +762,9 @@
               },
               {
                 "deck": "code.cir",
-                "seconds": 0.5644371670205146,
-                "cores": 0.9957264206514826,
-                "instructions": 11866383838,
+                "seconds": 0.5656170421279967,
+                "cores": 0.9968264002066779,
+                "instructions": 11868238870,
                 "exit": 0,
                 "simulated_s": 2.4e-08,
                 "data_rows": [
@@ -781,9 +781,9 @@
             "setup_jobs": [
               {
                 "deck": "setup_code.cir",
-                "seconds": 0.008861334063112736,
-                "cores": 0.7342009627064706,
-                "instructions": 69977793,
+                "seconds": 0.0072723329067230225,
+                "cores": 0.8122565448755881,
+                "instructions": 69714768,
                 "exit": 0,
                 "simulated_s": 5e-13,
                 "data_rows": [
@@ -798,9 +798,9 @@
               },
               {
                 "deck": "setup_code.cir",
-                "seconds": 0.007705208845436573,
-                "cores": 0.7741516316630989,
-                "instructions": 69909461,
+                "seconds": 0.006592749850824475,
+                "cores": 0.8356148988895629,
+                "instructions": 69443093,
                 "exit": 0,
                 "simulated_s": 5e-13,
                 "data_rows": [
@@ -815,9 +815,9 @@
               },
               {
                 "deck": "setup_code.cir",
-                "seconds": 0.007613375084474683,
-                "cores": 0.7769221842309348,
-                "instructions": 69974450,
+                "seconds": 0.0064535418059676886,
+                "cores": 0.8350453382072597,
+                "instructions": 69485815,
                 "exit": 0,
                 "simulated_s": 5e-13,
                 "data_rows": [
@@ -832,9 +832,9 @@
               },
               {
                 "deck": "setup_code.cir",
-                "seconds": 0.008050000062212348,
-                "cores": 0.7729192486851271,
-                "instructions": 70069592,
+                "seconds": 0.006365208886563778,
+                "cores": 0.8383071310142474,
+                "instructions": 69502093,
                 "exit": 0,
                 "simulated_s": 5e-13,
                 "data_rows": [
@@ -849,9 +849,9 @@
               },
               {
                 "deck": "setup_code.cir",
-                "seconds": 0.007901249919086695,
-                "cores": 0.7574750908133733,
-                "instructions": 70042893,
+                "seconds": 0.006318750092759728,
+                "cores": 0.8439960311311698,
+                "instructions": 69528080,
                 "exit": 0,
                 "simulated_s": 5e-13,
                 "data_rows": [
@@ -866,9 +866,9 @@
               },
               {
                 "deck": "setup_code.cir",
-                "seconds": 0.007832542061805725,
-                "cores": 0.7599065479678875,
-                "instructions": 70044177,
+                "seconds": 0.00620824983343482,
+                "cores": 0.8393669938888041,
+                "instructions": 69478638,
                 "exit": 0,
                 "simulated_s": 5e-13,
                 "data_rows": [
@@ -883,9 +883,9 @@
               },
               {
                 "deck": "setup_code.cir",
-                "seconds": 0.007658916059881449,
-                "cores": 0.7877093772580144,
-                "instructions": 69865711,
+                "seconds": 0.0063024580013006926,
+                "cores": 0.8361816927477509,
+                "instructions": 69512123,
                 "exit": 0,
                 "simulated_s": 5e-13,
                 "data_rows": [
@@ -900,9 +900,9 @@
               },
               {
                 "deck": "setup_code.cir",
-                "seconds": 0.007813500007614493,
-                "cores": 0.761502526934323,
-                "instructions": 70096837,
+                "seconds": 0.006297500105574727,
+                "cores": 0.8428741422808512,
+                "instructions": 69562553,
                 "exit": 0,
                 "simulated_s": 5e-13,
                 "data_rows": [
@@ -917,9 +917,9 @@
               },
               {
                 "deck": "setup_code.cir",
-                "seconds": 0.007786582922562957,
-                "cores": 0.7561725160518193,
-                "instructions": 70269023,
+                "seconds": 0.006541375070810318,
+                "cores": 0.8421776675950658,
+                "instructions": 69495408,
                 "exit": 0,
                 "simulated_s": 5e-13,
                 "data_rows": [
@@ -933,24 +933,24 @@
                 }
               }
             ],
-            "instructions": 114517958326,
-            "setup_instructions": 630249937,
-            "sim_instructions": 113887708389,
-            "sim_s": 5.390155502129346
+            "instructions": 114521435321,
+            "setup_instructions": 625722571,
+            "sim_instructions": 113895712750,
+            "sim_s": 5.411640918580815
           },
           "model": {
-            "total_s": 0.013394792098551989,
-            "setup_s": 0.009493957972154021,
-            "cores": 0.7593996177886944,
-            "setup_cores": 0.8155713373400564,
+            "total_s": 0.00885104201734066,
+            "setup_s": 0.00668708304874599,
+            "cores": 0.8579780759285837,
+            "setup_cores": 0.8181444674933861,
             "run": {
-              "seconds": 0.013394792098551989,
-              "cores": 0.7593996177886944,
+              "seconds": 0.00885104201734066,
+              "cores": 0.8579780759285837,
               "exit": 0,
-              "instructions": 79547563,
+              "instructions": 76035668,
               "finished": true,
               "simulated_s": 5.623265400000001e-08,
-              "xezim_build": "56caba9b",
+              "xezim_build": "f0bf68e02",
               "outputs": {
                 "phase_model.txt": {
                   "bytes": 162,
@@ -959,13 +959,13 @@
               }
             },
             "setup_run": {
-              "seconds": 0.009493957972154021,
-              "cores": 0.8155713373400564,
+              "seconds": 0.00668708304874599,
+              "cores": 0.8181444674933861,
               "exit": 0,
-              "instructions": 46651627,
+              "instructions": 47323921,
               "finished": true,
               "simulated_s": 0.0,
-              "xezim_build": "56caba9b",
+              "xezim_build": "f0bf68e02",
               "outputs": {
                 "phase_model.txt": {
                   "bytes": 0,
@@ -973,26 +973,26 @@
                 }
               }
             },
-            "instructions": 79547563,
-            "setup_instructions": 46651627,
-            "sim_instructions": 32895936,
-            "sim_s": 0.0039008341263979673
+            "instructions": 76035668,
+            "setup_instructions": 47323921,
+            "sim_instructions": 28711747,
+            "sim_s": 0.0021639589685946703
           },
           "problems": [],
           "flags": []
         },
         {
           "spice": {
-            "total_s": 5.4450377898756415,
-            "setup_s": 0.07029337389394641,
-            "cores": 0.9971592839651872,
-            "setup_cores": 0.7818104229202308,
+            "total_s": 5.478348250966519,
+            "setup_s": 0.05792383290827274,
+            "cores": 0.9976639069074059,
+            "setup_cores": 0.8405834771301524,
             "jobs": [
               {
                 "deck": "code.cir",
-                "seconds": 0.5712636660318822,
-                "cores": 0.9955560519899409,
-                "instructions": 12022471623,
+                "seconds": 0.5632267501205206,
+                "cores": 0.9976639069074059,
+                "instructions": 12024335752,
                 "exit": 0,
                 "simulated_s": 2.4e-08,
                 "data_rows": [
@@ -1007,9 +1007,9 @@
               },
               {
                 "deck": "code.cir",
-                "seconds": 0.6100098330061883,
-                "cores": 0.9949560927714448,
-                "instructions": 12944835388,
+                "seconds": 0.6204414591193199,
+                "cores": 0.9974736389770831,
+                "instructions": 12945014474,
                 "exit": 0,
                 "simulated_s": 2.4e-08,
                 "data_rows": [
@@ -1024,9 +1024,9 @@
               },
               {
                 "deck": "code.cir",
-                "seconds": 0.6202119579538703,
-                "cores": 0.9961255859016362,
-                "instructions": 12945617379,
+                "seconds": 0.6225595830474049,
+                "cores": 0.9974017217123444,
+                "instructions": 12946886888,
                 "exit": 0,
                 "simulated_s": 2.4e-08,
                 "data_rows": [
@@ -1041,9 +1041,9 @@
               },
               {
                 "deck": "code.cir",
-                "seconds": 0.6185059999115765,
-                "cores": 0.9971592839651872,
-                "instructions": 12946325605,
+                "seconds": 0.6254335828125477,
+                "cores": 0.9974120628360421,
+                "instructions": 12945756851,
                 "exit": 0,
                 "simulated_s": 2.4e-08,
                 "data_rows": [
@@ -1058,9 +1058,9 @@
               },
               {
                 "deck": "code.cir",
-                "seconds": 0.6148087908513844,
-                "cores": 0.9970986250067859,
-                "instructions": 12947099755,
+                "seconds": 0.625700999982655,
+                "cores": 0.9974396716919113,
+                "instructions": 12949372638,
                 "exit": 0,
                 "simulated_s": 2.4e-08,
                 "data_rows": [
@@ -1075,9 +1075,9 @@
               },
               {
                 "deck": "code.cir",
-                "seconds": 0.6188848330639303,
-                "cores": 0.9966345385237223,
-                "instructions": 12947816638,
+                "seconds": 0.6188702089712024,
+                "cores": 0.9973884524609941,
+                "instructions": 12948895717,
                 "exit": 0,
                 "simulated_s": 2.4e-08,
                 "data_rows": [
@@ -1092,9 +1092,9 @@
               },
               {
                 "deck": "code.cir",
-                "seconds": 0.6154337089974433,
-                "cores": 0.9940177001298128,
-                "instructions": 12948870366,
+                "seconds": 0.6164069168735296,
+                "cores": 0.9975034075196049,
+                "instructions": 12948375197,
                 "exit": 0,
                 "simulated_s": 2.4e-08,
                 "data_rows": [
@@ -1109,9 +1109,9 @@
               },
               {
                 "deck": "code.cir",
-                "seconds": 0.6125736250542104,
-                "cores": 0.9956958234139184,
-                "instructions": 12949948571,
+                "seconds": 0.6147806670051068,
+                "cores": 0.9974272661942811,
+                "instructions": 12951219663,
                 "exit": 0,
                 "simulated_s": 2.4e-08,
                 "data_rows": [
@@ -1126,9 +1126,9 @@
               },
               {
                 "deck": "code.cir",
-                "seconds": 0.5633453750051558,
-                "cores": 0.9952313889057279,
-                "instructions": 11868644219,
+                "seconds": 0.5709280830342323,
+                "cores": 0.9971255871220938,
+                "instructions": 11867332867,
                 "exit": 0,
                 "simulated_s": 2.4e-08,
                 "data_rows": [
@@ -1145,9 +1145,9 @@
             "setup_jobs": [
               {
                 "deck": "setup_code.cir",
-                "seconds": 0.008231832878664136,
-                "cores": 0.7632565058852065,
-                "instructions": 69918682,
+                "seconds": 0.006908792071044445,
+                "cores": 0.819245961059073,
+                "instructions": 69496131,
                 "exit": 0,
                 "simulated_s": 5e-13,
                 "data_rows": [
@@ -1162,9 +1162,9 @@
               },
               {
                 "deck": "setup_code.cir",
-                "seconds": 0.008005541982129216,
-                "cores": 0.7595987896353226,
-                "instructions": 69894369,
+                "seconds": 0.0065575840417295694,
+                "cores": 0.8321662315380508,
+                "instructions": 69405113,
                 "exit": 0,
                 "simulated_s": 5e-13,
                 "data_rows": [
@@ -1179,9 +1179,9 @@
               },
               {
                 "deck": "setup_code.cir",
-                "seconds": 0.00775737501680851,
-                "cores": 0.7702347749145683,
-                "instructions": 69881331,
+                "seconds": 0.00643808301538229,
+                "cores": 0.8353418225815167,
+                "instructions": 69540280,
                 "exit": 0,
                 "simulated_s": 5e-13,
                 "data_rows": [
@@ -1196,9 +1196,9 @@
               },
               {
                 "deck": "setup_code.cir",
-                "seconds": 0.007736208150163293,
-                "cores": 0.764198672689068,
-                "instructions": 69916611,
+                "seconds": 0.00647883303463459,
+                "cores": 0.8405834771301524,
+                "instructions": 69461900,
                 "exit": 0,
                 "simulated_s": 5e-13,
                 "data_rows": [
@@ -1213,9 +1213,9 @@
               },
               {
                 "deck": "setup_code.cir",
-                "seconds": 0.007703792070969939,
-                "cores": 0.7581980336684475,
-                "instructions": 69928741,
+                "seconds": 0.006205291952937841,
+                "cores": 0.8344490540123908,
+                "instructions": 69415022,
                 "exit": 0,
                 "simulated_s": 5e-13,
                 "data_rows": [
@@ -1230,9 +1230,9 @@
               },
               {
                 "deck": "setup_code.cir",
-                "seconds": 0.007597749819979072,
-                "cores": 0.7818104229202308,
-                "instructions": 69977159,
+                "seconds": 0.0063000828959047794,
+                "cores": 0.8298303508672196,
+                "instructions": 69434085,
                 "exit": 0,
                 "simulated_s": 5e-13,
                 "data_rows": [
@@ -1247,9 +1247,9 @@
               },
               {
                 "deck": "setup_code.cir",
-                "seconds": 0.00782150006853044,
-                "cores": 0.7672441280341668,
-                "instructions": 69998176,
+                "seconds": 0.006314374972134829,
+                "cores": 0.840146494848632,
+                "instructions": 69404283,
                 "exit": 0,
                 "simulated_s": 5e-13,
                 "data_rows": [
@@ -1264,9 +1264,9 @@
               },
               {
                 "deck": "setup_code.cir",
-                "seconds": 0.007627665996551514,
-                "cores": 0.7771708937808317,
-                "instructions": 69989149,
+                "seconds": 0.006403957959264517,
+                "cores": 0.8316731674191864,
+                "instructions": 69507891,
                 "exit": 0,
                 "simulated_s": 5e-13,
                 "data_rows": [
@@ -1281,9 +1281,9 @@
               },
               {
                 "deck": "setup_code.cir",
-                "seconds": 0.0078117079101502895,
-                "cores": 0.7504120824054397,
-                "instructions": 70058354,
+                "seconds": 0.0063168329652398825,
+                "cores": 0.8344371347168119,
+                "instructions": 69430061,
                 "exit": 0,
                 "simulated_s": 5e-13,
                 "data_rows": [
@@ -1297,24 +1297,24 @@
                 }
               }
             ],
-            "instructions": 114521629544,
-            "setup_instructions": 629562572,
-            "sim_instructions": 113892066972,
-            "sim_s": 5.374744415981695
+            "instructions": 114527190047,
+            "setup_instructions": 625094766,
+            "sim_instructions": 113902095281,
+            "sim_s": 5.420424418058246
           },
           "model": {
-            "total_s": 0.013299667043611407,
-            "setup_s": 0.010577458888292313,
-            "cores": 0.7531015601486016,
-            "setup_cores": 0.7137820226704833,
+            "total_s": 0.008880333974957466,
+            "setup_s": 0.00677475007250905,
+            "cores": 0.8522202004273332,
+            "setup_cores": 0.809476355777772,
             "run": {
-              "seconds": 0.013299667043611407,
-              "cores": 0.7531015601486016,
+              "seconds": 0.008880333974957466,
+              "cores": 0.8522202004273332,
               "exit": 0,
-              "instructions": 79608791,
+              "instructions": 75969341,
               "finished": true,
               "simulated_s": 5.623265400000001e-08,
-              "xezim_build": "56caba9b",
+              "xezim_build": "f0bf68e02",
               "outputs": {
                 "phase_model.txt": {
                   "bytes": 162,
@@ -1323,13 +1323,13 @@
               }
             },
             "setup_run": {
-              "seconds": 0.010577458888292313,
-              "cores": 0.7137820226704833,
+              "seconds": 0.00677475007250905,
+              "cores": 0.809476355777772,
               "exit": 0,
-              "instructions": 46575162,
+              "instructions": 47298439,
               "finished": true,
               "simulated_s": 0.0,
-              "xezim_build": "56caba9b",
+              "xezim_build": "f0bf68e02",
               "outputs": {
                 "phase_model.txt": {
                   "bytes": 0,
@@ -1337,10 +1337,10 @@
                 }
               }
             },
-            "instructions": 79608791,
-            "setup_instructions": 46575162,
-            "sim_instructions": 33033629,
-            "sim_s": 0.0027222081553190947
+            "instructions": 75969341,
+            "setup_instructions": 47298439,
+            "sim_instructions": 28670902,
+            "sim_s": 0.0021055839024484158
           },
           "problems": [],
           "flags": []

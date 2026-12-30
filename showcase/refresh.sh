@@ -46,6 +46,9 @@ S2R="${S2R:-$HOME/spice2rnm}"
 NGSPICE="${NGSPICE:-$HOME/ngspice-install/bin/ngspice}"
 export S2R_LOG_FILE="${S2R_LOG_FILE:-${TMPDIR:-/tmp}/spice2rnm_demos/refresh_s2r.log}"
 . "$DEMOS/harness/s2r_cmd.sh"
+# Python for the harness steps (numpy for the waveform pictures): the one
+# spice2rnm runs under in source mode, else python3.
+PY="${S2R_PYTHON:-python3}"
 s2r_init
 
 # --only <name> curates a single case. It implies --no-run: rebuilding one
@@ -112,20 +115,20 @@ curate() {  # src-dir, dest-name
 # traces in equivalence/, is rebuilt by one command rather than committed.
 curate_waveforms() {  # case, dest-name
   local dst="$HERE/$2/waveforms" want_svg=1
-  if python3 "$DEMOS/harness/pll_wave.py" --cases | tr ' ' '\n' | grep -qx "$1"; then
+  if "$PY" "$DEMOS/harness/pll_wave.py" --cases | tr ' ' '\n' | grep -qx "$1"; then
     want_svg=0
     # Demo 4b's PLL: the loop holding lock (re-run with a recording, about
     # two minutes) and each block it was built from, circuit vs model.
-    python3 "$DEMOS/harness/pll_wave.py" "$1" --out "$RUNS/$1_wave" \
+    "$PY" "$DEMOS/harness/pll_wave.py" "$1" --out "$RUNS/$1_wave" \
       | sed 's/^/  /' || { echo "pll_wave.py failed for $1"; exit 1; }
   else
-    python3 "$DEMOS/harness/wave_bundle.py" "$1" --out "$RUNS/$1_wave" \
+    "$PY" "$DEMOS/harness/wave_bundle.py" "$1" --out "$RUNS/$1_wave" \
       | sed 's/^/  /' || { echo "wave_bundle.py failed for $1"; exit 1; }
     # The UVM-MS run as waveforms, into the same folder (after wave_bundle,
     # which starts the folder empty). It re-runs the generated environment
     # with a recording, so it takes minutes, not seconds.
-    if python3 "$DEMOS/harness/uvm_wave.py" --cases | tr ' ' '\n' | grep -qx "$1"; then
-      python3 "$DEMOS/harness/uvm_wave.py" "$1" --out "$RUNS/$1_wave" \
+    if "$PY" "$DEMOS/harness/uvm_wave.py" --cases | tr ' ' '\n' | grep -qx "$1"; then
+      "$PY" "$DEMOS/harness/uvm_wave.py" "$1" --out "$RUNS/$1_wave" \
         | sed 's/^/  /' || { echo "uvm_wave.py failed for $1"; exit 1; }
     fi
   fi
@@ -194,7 +197,7 @@ if s2r_is_binary && [ "${S2R_ALLOW_STALE:-0}" != 1 ]; then
     [ -z "$ONLY" ] || [ "$ONLY" = "$c" ] || continue  # want() is defined further down
     m="$RUNS/$d/manifest.json"
     [ -f "$m" ] || continue
-    v=$(python3 -c 'import json,sys; d = json.load(open(sys.argv[1])); print((d.get("spice2rnm_run") or {}).get("version", ""))' "$m" 2>/dev/null)
+    v=$("$PY" -c 'import json,sys; d = json.load(open(sys.argv[1])); print((d.get("spice2rnm_run") or {}).get("version", ""))' "$m" 2>/dev/null)
     [ "$v" = "$S2R_IDENT" ] && continue
     echo "STALE RUN: $c would be curated from $RUNS/$d, made by \"${v:-unknown}\", not \"$S2R_IDENT\""
     stale="$stale $c"
@@ -298,6 +301,11 @@ place_block_models() {  # dest-case-dir, block...
   if [ -f "$dst/s2r_nets_pkg.sv" ] && [ -d "$dst/env" ]; then
     cp "$dst/s2r_nets_pkg.sv" "$dst/env/"
   fi
+  # --nets ee with a measured-curve driver: s2r_ee_pkg.sv and s2r_pwl_pkg.sv
+  # are compiled right after the nets package, from the same place.
+  for pkg in s2r_ee_pkg.sv s2r_pwl_pkg.sv; do
+    if [ -f "$dst/$pkg" ] && [ -d "$dst/env" ]; then cp "$dst/$pkg" "$dst/env/"; fi
+  done
   return 0
 }
 
@@ -556,7 +564,7 @@ curate_equivalence() {  # run-dir, dest-name, [subdir ...]
   local rj="$HERE/$name/result.json"
   [ -f "$rj" ] || rj="$src/result.json"
   if [ -f "$rj" ]; then
-    python3 - "$rj" > "$dst/verdict.txt" 2>/dev/null <<'PY'
+    "$PY" - "$rj" > "$dst/verdict.txt" 2>/dev/null <<'PY'
 import json, sys
 r = json.load(open(sys.argv[1]))["result"]
 def eq(e, label):
@@ -740,7 +748,7 @@ want pll_nocosim && curate_equivalence "$HOME/s2r_runs/demo4b_pll" pll_nocosim \
 # a missing speed figure is a gap, not a broken model.
 echo "racing SPICE against the model:"
 race() {  # case
-  python3 "$DEMOS/harness/sim_race.py" "$1" --runs "$RUNS" --out "$HERE/$1" \
+  "$PY" "$DEMOS/harness/sim_race.py" "$1" --runs "$RUNS" --out "$HERE/$1" \
     | grep -E "racing|x faster|x SLOWER|too close to call \(|NOT TIMED|Not raced|no run directory" \
     | sed "s/^ */  $1: /" || true
 }
@@ -762,7 +770,7 @@ CASE_DIRS=("$HERE"/lpf2 "$HERE"/dcc2 "$HERE"/pi "$HERE"/lpf2_house \
 if s2r_is_binary; then
   BUNDLE_ROOT="$(cd "$(dirname "$SPICE2RNM_BIN")/.." && pwd)"
   grep -rlIF "$BUNDLE_ROOT" "${CASE_DIRS[@]}" 2>/dev/null \
-    | B="$BUNDLE_ROOT" python3 -c '
+    | B="$BUNDLE_ROOT" "$PY" -c '
 import os, sys
 b = os.environ["B"]
 for p in sys.stdin.read().splitlines():
@@ -771,7 +779,7 @@ for p in sys.stdin.read().splitlines():
 ' || true
 fi
 grep -rlIF "$HOME" "${CASE_DIRS[@]}" 2>/dev/null \
-  | H="$HOME" python3 -c '
+  | H="$HOME" "$PY" -c '
 import os, sys
 h = os.environ["H"]
 for p in sys.stdin.read().splitlines():
@@ -835,7 +843,7 @@ else
   [ "${S2R_NO_LLM:-0}" = 1 ] && S2R_STAMP="$S2R_STAMP --no-llm"
 fi
 REVS="spice2rnm ${S2R_STAMP}  demos $(git -C "$DEMOS" rev-parse --short HEAD)  xezim $(xz_rev)  xezim-core $(core_rev)"
-python3 - "$HERE/STAMP" "$NOW" "$REVS" "$CURATED" "$RUNS" \
+"$PY" - "$HERE/STAMP" "$NOW" "$REVS" "$CURATED" "$RUNS" \
           "$([ -n "${ONLY:-}" ] && echo partial || echo full)" \
           /tmp/showcase_run_summary.txt <<'PY'
 import os, re, sys, time

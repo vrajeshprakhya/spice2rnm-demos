@@ -37,7 +37,7 @@ files; nothing was re-simulated to make this folder.
 The UVM-MS run (act 6), as waveforms
 ------------------------------------
 lpf2_uvm.html: open it in any browser. It shows what the UVM-MS environment drove into the model, what came out, and at every scoreboard check what ngspice says the reading should be.
-Verdicts: 52 DC checks and 13 AC checks against ngspice, 0 failed. Worst error: 55% of its tolerance.
+Verdicts: 48 DC checks and 11 AC checks against ngspice, 0 failed. Worst error: 55% of its tolerance.
 Recorded by re-running the generated environment with three lines added to a copy of top_rc_lpf2_ms.sv; the checks are that run's own log lines. AC gains re-measured from the recording agree with the scoreboard's to within 1.0e-05 dB.
 The bridge measures each AC check as a continuous DFT over whole cycles, so the phases carry no read bias of their own.
 

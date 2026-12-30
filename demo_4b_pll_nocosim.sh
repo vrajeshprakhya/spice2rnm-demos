@@ -247,7 +247,7 @@ echo
 # Binary mode and --no-llm answer from the helper (a binary has no tree
 # to ask); otherwise the source tree is asked, as before.
 llm_state=$(s2r_llm_state)
-[ -n "$llm_state" ] || llm_state=$(cd "$S2R" && python3 - <<'PY' 2>/dev/null
+[ -n "$llm_state" ] || llm_state=$(cd "$S2R" && "${S2R_PYTHON:-python3}" - <<'PY' 2>/dev/null
 import importlib.util as iu
 
 

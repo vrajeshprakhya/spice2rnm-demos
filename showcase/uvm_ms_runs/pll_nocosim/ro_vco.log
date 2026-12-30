@@ -1,6 +1,6 @@
 === running UVM-MS testbench for ro_vco on xezim ===
 === xezim 0.11.8 ===
-git 56caba9b (2026-12-25T15:14:23-08:00)
+git f0bf68e02 (2026-12-29T12:51:01-08:00)
 Max time: 50000000 ns
 ------------------------------
 [compile] (1/11) parsing ~/iverilog-unified/uvm-core/src/uvm_pkg.sv
@@ -35,10 +35,10 @@ In file included from ~/iverilog-unified/uvm-core/src/base/uvm_base.svh:125,
 [compile]   ro_vco_ms_pkg.sv: package ro_vco_ms_pkg
 [compile] (11/11) parsing top_ro_vco_ms.sv
 [compile]   top_ro_vco_ms.sv: module top
-[xezim][warning] unconnected port: module 'ro_vco' port 'dd_dc_v' is not in the connection list of instance 'u_dut.u_rnm_0' (at ro_vco_dms.sv:24:10), so it is unconnected (IEEE 1800-2023 §23.3.2). Connect it, or write `.dd_dc_v()` to leave it open on purpose. Further instances of this (module, port) pair are not reported.
-[PHASE] compilation: 168.0ms
+[xezim][warning] unconnected port: module 'ro_vco' port 'dd_dc_v' is not in the connection list of instance 'u_dut.u_rnm_0' (at ro_vco_dms.sv:23:10), so it is unconnected (IEEE 1800-2023 §23.3.2). Connect it, or write `.dd_dc_v()` to leave it open on purpose. Further instances of this (module, port) pair are not reported.
+[PHASE] compilation: 200.3ms
 [EVENT-EDGE] ARMED mode ON: 0 input signals, 0 fanout edges
-[EVENT-EDGE] measure (timestamp): 5 edge blocks, 0 gateable, 0 gateable-with-EMPTY-data-reads, avg data-reads/gateable=0.00
+[EVENT-EDGE] measure (timestamp): 3 edge blocks, 0 gateable, 0 gateable-with-EMPTY-data-reads, avg data-reads/gateable=0.00
 [EVENT-EDGE] SKIP mode ON (sim_time >= 0) — skipping gateable flop fires with no data-input change
 UVM_INFO ~/iverilog-unified/uvm-core/src/base/uvm_root.svh(476) @ 0: reporter [UVM/RELNOTES] 
   ***********       IMPORTANT RELEASE NOTES         ************
@@ -56,146 +56,127 @@ All Rights Reserved Worldwide
 
       (Specify +UVM_NO_RELNOTES to turn off this notice)
 
-UVM_INFO top_ro_vco_ms.sv(32) @ 0: reporter [TOP_MS] UVM-MS testbench for ro_vco from plan default
+UVM_INFO top_ro_vco_ms.sv(31) @ 0: reporter [TOP_MS] UVM-MS testbench for ro_vco from plan default
 UVM_WARNING ~/iverilog-unified/uvm-core/src/base/uvm_root.svh(549) @ 0: reporter [NO_DPI_USED] We are thinking of removing support for UVM_NO_DPI.  Please try this test without it and evaluate the impact
 UVM_INFO @ 0: reporter [RNTST] Running test ro_vco_ms_test...
 UVM_INFO ~/iverilog-unified/uvm-core/src/base/uvm_traversal.svh(345) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
 UVM_WARNING ~/iverilog-unified/uvm-core/src/base/uvm_traversal.svh(314) @ 0: reporter [NO_VISIT_CHECK] Because UVM_REGEX_NO_DPI is defined, no uvm component name constraints will be checked
 UVM_INFO ro_vco_ms_pkg.sv(56) @ 0: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 0: cont_v = 0.639375
-UVM_INFO ro_vco_ms_pkg.sv(56) @ 264363872: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 1: cont_v = 0.928125
-UVM_INFO ro_vco_ms_pkg.sv(56) @ 538745832: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 2: cont_v = 1.216875
-UVM_INFO ro_vco_ms_pkg.sv(56) @ 826752783: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 3: cont_v = 1.505625
-UVM_INFO ro_vco_ms_pkg.sv(56) @ 1136394027: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 4: cont_v = 1.700000
-UVM_INFO ro_vco_ms_pkg.sv(56) @ 1468400436: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 5: cont_v = 1.800000
-UVM_INFO ro_vco_ms_pkg.sv(56) @ 1815849346: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 6: cont_v = 1.894375
-UVM_INFO ro_vco_ms_pkg.sv(56) @ 2180658505: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 7: cont_v = 1.944375
-UVM_INFO ro_vco_ms_pkg.sv(56) @ 2555973447: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 8: cont_v = 2.000000
-UVM_INFO ro_vco_ms_pkg.sv(56) @ 2944083744: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 9: cont_v = 2.138750
-UVM_INFO ro_vco_ms_pkg.sv(56) @ 3372350326: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 10: cont_v = 2.371875
-UVM_INFO ro_vco_ms_pkg.sv(56) @ 3926033172: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 11: cont_v = 2.588437
-UVM_INFO ro_vco_ms_pkg.sv(56) @ 4841645727: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 12: cont_v = 2.696719
-UVM_INFO ro_vco_ms_pkg.sv(56) @ 6497281845: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 13: cont_v = 2.768906
-UVM_INFO ro_vco_ms_pkg.sv(56) @ 9760261338: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 14: cont_v = 0.438750
+UVM_INFO ro_vco_ms_pkg.sv(56) @ 264363874: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 1: cont_v = 0.928125
+UVM_INFO ro_vco_ms_pkg.sv(56) @ 538745827: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 2: cont_v = 1.216875
+UVM_INFO ro_vco_ms_pkg.sv(56) @ 826752764: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 3: cont_v = 1.505625
+UVM_INFO ro_vco_ms_pkg.sv(56) @ 1136394008: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 4: cont_v = 1.700000
+UVM_INFO ro_vco_ms_pkg.sv(56) @ 1468400407: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 5: cont_v = 1.800000
+UVM_INFO ro_vco_ms_pkg.sv(56) @ 1815849305: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 6: cont_v = 1.894375
+UVM_INFO ro_vco_ms_pkg.sv(56) @ 2180658463: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 7: cont_v = 1.944375
+UVM_INFO ro_vco_ms_pkg.sv(56) @ 2555973405: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 8: cont_v = 2.000000
+UVM_INFO ro_vco_ms_pkg.sv(56) @ 2944083702: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 9: cont_v = 2.138750
+UVM_INFO ro_vco_ms_pkg.sv(56) @ 3372350331: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 10: cont_v = 2.371875
+UVM_INFO ro_vco_ms_pkg.sv(56) @ 3926033284: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 11: cont_v = 2.588437
+UVM_INFO ro_vco_ms_pkg.sv(56) @ 4841645422: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 12: cont_v = 2.696719
+UVM_INFO ro_vco_ms_pkg.sv(56) @ 6497280199: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 13: cont_v = 2.768906
+UVM_INFO ro_vco_ms_pkg.sv(56) @ 9760256320: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 14: cont_v = 0.438750
 ** Warning: top.u_dut.u_rnm_0.domain_check.a_input_domain: input 0.43875 V is outside the characterized range 0.495..2.805 V. the table clamps at its measured end points, so this model keeps running and returns the endpoint value -- it is not extrapolating, and it is no longer evidence. Reported once.
-   Time: 9760261338  Scope: top.u_dut.u_rnm_0.domain_check.a_input_domain
-** Warning: top.u_dut.u_rnm_1.domain_check.a_input_domain: input 0.43875 V is outside the characterized range 0.495..2.805 V. the table clamps at its measured end points, so this model keeps running and returns the endpoint value -- it is not extrapolating, and it is no longer evidence. Reported once.
-   Time: 9760261338  Scope: top.u_dut.u_rnm_1.domain_check.a_input_domain
-UVM_INFO ro_vco_ms_pkg.sv(56) @ 10020354669: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 15: cont_v = 2.861250
-UVM_INFO ro_vco_ms_pkg.sv(56) @ 15785138409: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 16: off-grid off_0pct (+0 ps) at 1.894 V
-UVM_INFO ro_vco_ms_pkg.sv(56) @ 16150013138: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 17: off-grid off_30pct (+9.84 ps) at 1.894 V
-UVM_INFO ro_vco_ms_pkg.sv(56) @ 16514897702: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 18: off-grid off_70pct (+22.9 ps) at 1.894 V
-UVM_INFO ro_vco_ms_pkg.sv(56) @ 16879795380: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 19: step_sens off_0pct (SUB=160 vs 16)
-UVM_INFO ro_vco_ms_pkg.sv(56) @ 17244670109: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 20: step_sens off_30pct (SUB=160 vs 16)
-UVM_INFO ro_vco_ms_pkg.sv(56) @ 17609554673: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 21: step_sens off_70pct (SUB=160 vs 16)
-UVM_INFO ro_vco_ms_pkg.sv(56) @ 17974452351: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 17: off-grid off_30pct (+9.84 ps) at 1.894 V
-UVM_INFO ro_vco_ms_pkg.sv(56) @ 18339336915: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 20: step_sens off_30pct (SUB=160 vs 16)
-UVM_INFO ro_vco_ms_pkg.sv(56) @ 18704221479: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 8: cont_v = 2.000000
-UVM_INFO ro_vco_ms_pkg.sv(56) @ 19092331776: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 11: cont_v = 2.588437
-UVM_INFO ro_vco_ms_pkg.sv(56) @ 20007944331: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 18: off-grid off_70pct (+22.9 ps) at 1.894 V
-UVM_INFO ro_vco_ms_pkg.sv(56) @ 20372842009: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 15: cont_v = 2.861250
-UVM_INFO ro_vco_ms_pkg.sv(56) @ 26137625749: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 10: cont_v = 2.371875
-UVM_INFO ro_vco_ms_pkg.sv(56) @ 26691308595: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 4: cont_v = 1.700000
-UVM_INFO ro_vco_ms_pkg.sv(56) @ 27023315004: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 5: cont_v = 1.800000
-UVM_INFO ro_vco_ms_pkg.sv(56) @ 27370763914: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 1: cont_v = 0.928125
-UVM_INFO ro_vco_ms_pkg.sv(56) @ 27645145874: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 9: cont_v = 2.138750
-UVM_INFO ro_vco_ms_pkg.sv(56) @ 28073412456: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 20: step_sens off_30pct (SUB=160 vs 16)
-UVM_INFO ro_vco_ms_pkg.sv(56) @ 28438297020: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 2: cont_v = 1.216875
-UVM_INFO ro_vco_ms_pkg.sv(56) @ 28726303971: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 16: off-grid off_0pct (+0 ps) at 1.894 V
-UVM_INFO ro_vco_ms_pkg.sv(56) @ 29091178700: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 18: off-grid off_70pct (+22.9 ps) at 1.894 V
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/ro_vco/ro_vco_ms_scoreboard.svh(260) @ 32096076378: uvm_test_top.tb.sb [SB_SUMMARY] rate checks=25 failed=0 | worst frequency err 0.468 MHz at cont_v = 2.588437 (tol 0.525) | ngspice differs by up to -14.8 MHz (reported, not judged)
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/ro_vco/ro_vco_ms_scoreboard.svh(260) @ 32096076378: uvm_test_top.tb.sb [SB_SUMMARY] off_grid checks=7 failed=0 | worst frequency err 0.405 MHz at off-grid off_0pct (+0 ps) at 1.894 V (tol 1.91)
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/ro_vco/ro_vco_ms_scoreboard.svh(260) @ 32096076378: uvm_test_top.tb.sb [SB_SUMMARY] step_sens checks=5 failed=0 | worst frequency err 0 MHz at step_sens off_0pct (SUB=160 vs 16) (tol 0.00382)
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/ro_vco/ro_vco_ms_scoreboard.svh(277) @ 32096076378: uvm_test_top.tb.sb [SB_SUMMARY] range checks=3 failed=0
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/ro_vco/ro_vco_ms_scoreboard.svh(280) @ 32096076378: uvm_test_top.tb.sb [COV_SUMMARY] cg_rate 100.00% (simulator's figure)
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/ro_vco/ro_vco_ms_scoreboard.svh(281) @ 32096076378: uvm_test_top.tb.sb [COV_SUMMARY] cg_off_grid 100.00% (simulator's figure)
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/ro_vco/ro_vco_ms_scoreboard.svh(282) @ 32096076378: uvm_test_top.tb.sb [COV_SUMMARY] cg_step_sens 100.00% (simulator's figure)
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/ro_vco/ro_vco_ms_scoreboard.svh(283) @ 32096076378: uvm_test_top.tb.sb [COV_SUMMARY] cg_range 100.00% (simulator's figure)
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/ro_vco/ro_vco_ms_scoreboard.svh(295) @ 32096076378: uvm_test_top.tb.sb [COV_SUMMARY] rate.third0                      hit 6
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/ro_vco/ro_vco_ms_scoreboard.svh(295) @ 32096076378: uvm_test_top.tb.sb [COV_SUMMARY] rate.third1                      hit 9
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/ro_vco/ro_vco_ms_scoreboard.svh(295) @ 32096076378: uvm_test_top.tb.sb [COV_SUMMARY] rate.third2                      hit 10
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/ro_vco/ro_vco_ms_scoreboard.svh(295) @ 32096076378: uvm_test_top.tb.sb [COV_SUMMARY] off_grid.off_0pct                hit 2
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/ro_vco/ro_vco_ms_scoreboard.svh(295) @ 32096076378: uvm_test_top.tb.sb [COV_SUMMARY] off_grid.off_30pct               hit 2
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/ro_vco/ro_vco_ms_scoreboard.svh(295) @ 32096076378: uvm_test_top.tb.sb [COV_SUMMARY] off_grid.off_70pct               hit 3
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/ro_vco/ro_vco_ms_scoreboard.svh(295) @ 32096076378: uvm_test_top.tb.sb [COV_SUMMARY] step_sens.off_0pct               hit 1
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/ro_vco/ro_vco_ms_scoreboard.svh(295) @ 32096076378: uvm_test_top.tb.sb [COV_SUMMARY] step_sens.off_30pct              hit 3
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/ro_vco/ro_vco_ms_scoreboard.svh(295) @ 32096076378: uvm_test_top.tb.sb [COV_SUMMARY] step_sens.off_70pct              hit 1
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/ro_vco/ro_vco_ms_scoreboard.svh(295) @ 32096076378: uvm_test_top.tb.sb [COV_SUMMARY] range.input_out_of_range         hit 3
-UVM_INFO ~/s2r_x86/demos_refresh/showcase/pll_nocosim/env/ro_vco/ro_vco_ms_scoreboard.svh(301) @ 32096076378: uvm_test_top.tb.sb [COV_SUMMARY] every expected bin hit (10 of 10)
-UVM_INFO ~/iverilog-unified/uvm-core/src/base/uvm_report_server.svh(1009) @ 32096076378: reporter [UVM/REPORT/SERVER] 
+   Time: 9760256320  Scope: top.u_dut.u_rnm_0.domain_check.a_input_domain
+UVM_INFO ro_vco_ms_pkg.sv(56) @ 10020349651: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 15: cont_v = 2.861250
+UVM_INFO ro_vco_ms_pkg.sv(56) @ 15785111260: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 16: off-grid off_0pct (+0 ps) at 1.894 V
+UVM_INFO ro_vco_ms_pkg.sv(56) @ 16149985988: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 17: off-grid off_30pct (+9.84 ps) at 1.894 V
+UVM_INFO ro_vco_ms_pkg.sv(56) @ 16514870551: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 18: off-grid off_70pct (+22.9 ps) at 1.894 V
+UVM_INFO ro_vco_ms_pkg.sv(56) @ 16879768228: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 0: cont_v = 0.639375
+UVM_INFO ro_vco_ms_pkg.sv(56) @ 17144132102: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 15: cont_v = 2.861250
+UVM_INFO ro_vco_ms_pkg.sv(56) @ 22908893711: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 4: cont_v = 1.700000
+UVM_INFO ro_vco_ms_pkg.sv(56) @ 23240900110: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 9: cont_v = 2.138750
+UVM_INFO ro_vco_ms_pkg.sv(56) @ 23669166739: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 3: cont_v = 1.505625
+UVM_INFO ro_vco_ms_pkg.sv(56) @ 23978807983: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 5: cont_v = 1.800000
+UVM_INFO ro_vco_ms_pkg.sv(56) @ 24326256881: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 14: cont_v = 0.438750
+UVM_INFO ro_vco_ms_pkg.sv(56) @ 24586350212: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 6: cont_v = 1.894375
+UVM_INFO ro_vco_ms_pkg.sv(56) @ 24951159370: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 13: cont_v = 2.768906
+UVM_INFO ro_vco_ms_pkg.sv(56) @ 28214135491: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 8: cont_v = 2.000000
+UVM_INFO ro_vco_ms_pkg.sv(56) @ 28602245788: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 3: cont_v = 1.505625
+UVM_INFO ro_vco_ms_pkg.sv(56) @ 28911887032: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 18: off-grid off_70pct (+22.9 ps) at 1.894 V
+UVM_INFO ro_vco_ms_pkg.sv(56) @ 29276784709: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 18: off-grid off_70pct (+22.9 ps) at 1.894 V
+UVM_INFO ro_vco_ms_pkg.sv(56) @ 29641682386: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 2: cont_v = 1.216875
+UVM_INFO ro_vco_ms_pkg.sv(56) @ 29929689323: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 16: off-grid off_0pct (+0 ps) at 1.894 V
+UVM_INFO ro_vco_ms_pkg.sv(56) @ 30294564051: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 15: cont_v = 2.861250
+UVM_INFO ro_vco_ms_pkg.sv(56) @ 36059325660: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 0: cont_v = 0.639375
+UVM_INFO ro_vco_ms_pkg.sv(56) @ 36323689534: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 16: off-grid off_0pct (+0 ps) at 1.894 V
+UVM_INFO ro_vco_ms_pkg.sv(56) @ 36688564262: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 4: cont_v = 1.700000
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/ro_vco/ro_vco_ms_scoreboard.svh(249) @ 39660570661: uvm_test_top.tb.sb [SB_SUMMARY] rate checks=31 failed=0 | worst frequency err 0.468 MHz at cont_v = 2.588437 (tol 0.525) | ngspice differs by up to -14.8 MHz (reported, not judged)
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/ro_vco/ro_vco_ms_scoreboard.svh(249) @ 39660570661: uvm_test_top.tb.sb [SB_SUMMARY] off_grid checks=7 failed=0 | worst frequency err 0.405 MHz at off-grid off_0pct (+0 ps) at 1.894 V (tol 1.91)
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/ro_vco/ro_vco_ms_scoreboard.svh(266) @ 39660570661: uvm_test_top.tb.sb [SB_SUMMARY] range checks=5 failed=0
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/ro_vco/ro_vco_ms_scoreboard.svh(269) @ 39660570661: uvm_test_top.tb.sb [COV_SUMMARY] cg_rate 100.00% (simulator's figure)
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/ro_vco/ro_vco_ms_scoreboard.svh(270) @ 39660570661: uvm_test_top.tb.sb [COV_SUMMARY] cg_off_grid 100.00% (simulator's figure)
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/ro_vco/ro_vco_ms_scoreboard.svh(271) @ 39660570661: uvm_test_top.tb.sb [COV_SUMMARY] cg_range 100.00% (simulator's figure)
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/ro_vco/ro_vco_ms_scoreboard.svh(283) @ 39660570661: uvm_test_top.tb.sb [COV_SUMMARY] rate.third0                      hit 8
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/ro_vco/ro_vco_ms_scoreboard.svh(283) @ 39660570661: uvm_test_top.tb.sb [COV_SUMMARY] rate.third1                      hit 13
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/ro_vco/ro_vco_ms_scoreboard.svh(283) @ 39660570661: uvm_test_top.tb.sb [COV_SUMMARY] rate.third2                      hit 10
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/ro_vco/ro_vco_ms_scoreboard.svh(283) @ 39660570661: uvm_test_top.tb.sb [COV_SUMMARY] off_grid.off_0pct                hit 3
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/ro_vco/ro_vco_ms_scoreboard.svh(283) @ 39660570661: uvm_test_top.tb.sb [COV_SUMMARY] off_grid.off_30pct               hit 1
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/ro_vco/ro_vco_ms_scoreboard.svh(283) @ 39660570661: uvm_test_top.tb.sb [COV_SUMMARY] off_grid.off_70pct               hit 3
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/ro_vco/ro_vco_ms_scoreboard.svh(283) @ 39660570661: uvm_test_top.tb.sb [COV_SUMMARY] range.input_out_of_range         hit 5
+UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/ro_vco/ro_vco_ms_scoreboard.svh(289) @ 39660570661: uvm_test_top.tb.sb [COV_SUMMARY] every expected bin hit (7 of 7)
+UVM_INFO ~/iverilog-unified/uvm-core/src/base/uvm_report_server.svh(1009) @ 39660570661: reporter [UVM/REPORT/SERVER] 
 --- UVM Report Summary ---
 
 ** Report counts by severity
-UVM_INFO :   60
+UVM_INFO :   56
 UVM_WARNING :    2
 UVM_ERROR :    0
 UVM_FATAL :    0
 ** Report counts by id
-[COV_SUMMARY]    15
+[COV_SUMMARY]    11
 [NO_DPI_USED]     1
 [NO_VISIT_CHECK]     1
 [RNTST]     1
-[SB_SUMMARY]     4
+[SB_SUMMARY]     3
 [TOP_MS]     1
 [UVM/COMP/NAMECHECK]     1
 [UVM/RELNOTES]     1
-[ro_vco_ms_driver]    37
+[ro_vco_ms_driver]    38
 
 [PROF] settle=0.0ms edges=0.0ms nba=0.0ms process=0.0ms snap=0.0ms sched=0.0ms clocking=0.0ms cond=0.0ms late=0.0ms
-[PROF] condition_waiter_rechecks=1059
-[PROF] vm_direct_calls=3715
+[PROF] condition_waiter_rechecks=1073
+[PROF] vm_direct_calls=4061
 [PROF] queue_elem_moves=0
-[PROF] row_clear_keys=351
+[PROF] row_clear_keys=308
 [PROF] delayed_queue_visits=0
-[PROF] timescale_scope_walks=6
+[PROF] timescale_scope_walks=4
 [PROF] sva_site_visits=0 sva_event_evals=0 sva_guard_evals=0
+[PROF] sva_preponed cells=0 full=0 taken=0
+[PROF] sva_scan sites=0 clock_cells=0 every_pass=0 loud_guards=0
 [PROF] timing_conds compiled=0 interpreted=0
 [PROF] select_store_copies=0
-[PROF] local_meta_reapplies=14375
-[PROF] local_meta_swaps=8425 local_meta_scans=2
+[PROF] local_meta_reapplies=13996
+[PROF] local_meta_swaps=8141 local_meta_scans=2
 [PROF] release_noop_skips=0 release_target_walks=0 release_index_evals=0
-[PROF] edge_waiters=0.0ms edge_cg=0.0ms waiter_iters=1286
+[PROF] edge_waiters=0.0ms edge_cg=0.0ms waiter_iters=1299
 [PROF] implicit_net_scope_steps=0
 [PROF] clocks_only_detect=0 nba_elided=0 (iters with clocks-only scan / NBAs dropped at eval because value matched signal_table)
-[PROF] edge_detect=0.0ms edge_exec=0.0ms edges_fired=37314 insns=10053020 ns_per_insn=0.0 fallbacks=19378
+[PROF] edge_detect=0.0ms edge_exec=0.0ms edges_fired=26990 insns=6474616 ns_per_insn=0.0 fallbacks=3844
 [FUSE] array-read-NBA fusions (static sites): 0
 [FUSE] packed-loop NBA copies (static sites): 0
 [FUSE] packed blocking fills (dynamic executions): 0
-[FUSE] const-operand ALU fusions (static sites): Add=38 Eq=72 CaseEq=610 Xor=0 And=0 Or=0 Mul=150 Sub=15 total=885
+[FUSE] const-operand ALU fusions (static sites): Add=94 Eq=100 CaseEq=641 Xor=11 And=0 Or=0 Mul=336 Sub=17 total=1199
 [FUSE] Move-into-assign forwards (static sites): 0
-[FUSE] copies forwarded into readers (static sites): 931
-[FUSE] provably-unsigned scrubs elided (static sites): 114
+[FUSE] copies forwarded into readers (static sites): 1296
+[FUSE] provably-unsigned scrubs elided (static sites): 130
 [FUSE] AddC2 superinstructions (static sites): 0
-[PROF] fallback_reason                    scoped_call: count=    2722 total=    77.5ms avg=   28.5µs
-[PROF] fallback_reason                  Expr_Call_new: count=     355 total=    27.5ms avg=   77.5µs
-[PROF] fallback_reason           free_fn_pkg_variable: count=   13500 total=    10.7ms avg=    0.8µs
-[PROF] fallback_reason               new_target_class: count=     120 total=     9.4ms avg=   78.3µs
-[PROF] fallback_reason             scoped_member_read: count=      62 total=     6.6ms avg=  106.1µs
-[PROF] fallback_reason             Expr_syscall_other: count=     637 total=     6.2ms avg=    9.7µs
-[PROF] fallback_reason Expr_Call_func_not_single_ident: count=     404 total=     3.8ms avg=    9.3µs
-[PROF] fallback_reason          method_receiver_field: count=     180 total=     2.8ms avg=   15.8µs
-[PROF] fallback_reason                   ident_lookup: count=     502 total=     1.8ms avg=    3.6µs
-[PROF] fallback_reason                  Expr_NamedArg: count=     133 total=     1.5ms avg=   11.1µs
-[PROF] fallback_reason     method_coll_literal_actual: count=      34 total=     0.7ms avg=   19.2µs
-[PROF] fallback_reason          blocking_frame_target: count=      91 total=     0.6ms avg=    6.8µs
-[PROF] fallback_reason               SystemCall_other: count=     163 total=     0.4ms avg=    2.3µs
-[PROF] fallback_reason                   EventTrigger: count=     212 total=     0.3ms avg=    1.5µs
-[PROF] fallback_reason            method_class_shadow: count=     109 total=     0.3ms avg=    2.4µs
-[PROF] settle_dc=0.0ms(99131) settle_ca=0.0ms(0) settle_ab=0.0ms(60)
+[PROF] settle_dc=0.0ms(53846) settle_ca=0.0ms(0) settle_ab=0.0ms(36)
 [PROF] engine=event
-[PROF] tables: signals=1545 sig_to_edge_pos=560 edge_signals=9 armed_input_ranges=0 dirty_signals=1545 gate_lane_ops=0
-[PROF] vm_insns_total=10053020
+[PROF] tables: signals=1450 sig_to_edge_pos=496 edge_signals=5 armed_input_ranges=0 dirty_signals=1450 gate_lane_ops=0
+[PROF] vm_insns_total=6474616
 [PROF] write_observer: quiet=0 observed=0
 [PROF] clock_tree: roots=0 entries=0 eager_evals=0
-[PROF] settle_calls=32688 settle_iters=12490 max_iters=2 entry_evals=99191 unresolved_entries=0/17
-[PROF] settle_writes=99107 (99.9% of evals changed a signal, 84 quiet) dep_edges=86760 (0.9 per write) repass_evals=60
-[PROF] two_state_evals=37260 (4 entries lowered)
-[PROF] two_state_bail warn_x=0 forced_write=0 x_read=2 run_abort=0 x_plane_runs=0
-[PROF] simulation_loop=632.0ms iters=12532 avg=50.43µs/iter
-[COV] assertions: 1 sites (assert=1, assume=0, cover=0) — 0 passes, 2 fails
-[COV] coverage: 4 covergroup instances, 40 samples, 10 unique coverpoint values, 0 unique cross tuples
+[PROF] settle_calls=34681 settle_iters=13550 max_iters=2 entry_evals=53882 unresolved_entries=0/11
+[PROF] settle_writes=53838 (99.9% of evals changed a signal, 44 quiet) dep_edges=40397 (0.8 per write) repass_evals=36
+[PROF] two_state_evals=13558 (2 entries lowered)
+[PROF] two_state_bail warn_x=0 forced_write=0 x_read=1 run_abort=0 x_plane_runs=0
+[PROF] simulation_loop=618.3ms iters=13599 avg=45.47µs/iter
+[COV] assertions: 1 sites (assert=1, assume=0, cover=0) — 0 passes, 1 fails
+[COV] coverage: 3 covergroup instances, 43 samples, 7 unique coverpoint values, 0 unique cross tuples
 [COV] wrote coverage DB to xezim_cov.json
-[PHASE] simulation: 632.9ms
-[PHASE] total: 800.9ms
+[PHASE] simulation: 619.0ms
+[PHASE] total: 819.3ms
 ------------------------------
 ------------------------------
-Simulation finished at time 32096076378 ($finish called)
+Simulation finished at time 39660570661 ($finish called)

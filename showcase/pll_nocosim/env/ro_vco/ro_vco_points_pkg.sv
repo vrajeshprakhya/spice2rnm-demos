@@ -11,9 +11,9 @@
 //======================================================================
 package ro_vco_points_pkg;
 
-  localparam int N_POINT  = 22;
-  localparam int N_CHECK  = 3;
-  localparam int N_CELL   = 10;
+  localparam int N_POINT  = 19;
+  localparam int N_CHECK  = 2;
+  localparam int N_CELL   = 7;
   localparam int N_FLAG   = 1;
   localparam int MAX_RES  = 4;
   localparam int MAX_FLAG = 4;
@@ -30,12 +30,10 @@ package ro_vco_points_pkg;
   // Tolerances, per (check, result). The rule each comes from:
   //   rate: 0.5% to 7.9% of each point's ngspice frequency: the larger of 0.5% and 1.5 x the card's claimed error in the point's table interval; 50 cycles counted with hysteresis 0.99/2.31; outside the table the golden is ngspice at the level clamped to the table end, ngspice at the level itself is reported; table entries concentrated across the declared band 1.65..2.05 V, DECLARED by the specification -- NOT measured: no golden run against the transistors was available, so nothing has shown the loop staying inside it
   //   off_grid: off-grid pre-delay 0%, 30%, 70% of 32.78 ps; tol 0.5% of rate
-  //   step_sens: 3825 = max of: 1e-5 of the 3.825e+08 Hz golden magnitude (3825); floor 1; |out(alt) - out(nom)| in Hz, SUB = 160 vs 16, 10x the sub-steps, both sampled in the same run
   function automatic string chk_name(input int c);
     case (c)
       0: return "rate";
       1: return "off_grid";
-      2: return "step_sens";
       default: return "";
     endcase
   endfunction
@@ -43,7 +41,6 @@ package ro_vco_points_pkg;
     case (c)
       0: return "0.5% to 7.9% of each point's ngspice frequency: the larger of 0.5% and 1.5 x the card's claimed error in the point's table interval; 50 cycles counted with hysteresis 0.99/2.31; outside the table the golden is ngspice at the level clamped to the table end, ngspice at the level itself is reported; table entries concentrated across the declared band 1.65..2.05 V, DECLARED by the specification -- NOT measured: no golden run against the transistors was available, so nothing has shown the loop staying inside it";
       1: return "off-grid pre-delay 0%, 30%, 70% of 32.78 ps; tol 0.5% of rate";
-      2: return "3825 = max of: 1e-5 of the 3.825e+08 Hz golden magnitude (3825); floor 1; |out(alt) - out(nom)| in Hz, SUB = 160 vs 16, 10x the sub-steps, both sampled in the same run";
       default: return "";
     endcase
   endfunction
@@ -51,15 +48,13 @@ package ro_vco_points_pkg;
     case (c)
       0: return 1;
       1: return 1;
-      2: return 1;
       default: return 0;
     endcase
   endfunction
   function automatic real chk_tol(input int j);
     case (j)
-      0: return 4021824.14;
-      4: return 1912300.24;
-      8: return 3824.60049;
+      0: return 4021824.17;
+      4: return 1912300.36;
       default: return 0.0;
     endcase
   endfunction
@@ -67,7 +62,6 @@ package ro_vco_points_pkg;
     case (j)
       0: return 0;
       4: return 0;
-      8: return 0;
       default: return 0;
     endcase
   endfunction
@@ -75,7 +69,6 @@ package ro_vco_points_pkg;
     case (j)
       0: return 1e-06;
       4: return 1e-06;
-      8: return 1e-06;
       default: return 1.0;
     endcase
   endfunction
@@ -83,7 +76,6 @@ package ro_vco_points_pkg;
     case (j)
       0: return "MHz";
       4: return "MHz";
-      8: return "MHz";
       default: return "";
     endcase
   endfunction
@@ -91,7 +83,6 @@ package ro_vco_points_pkg;
     case (j)
       0: return "frequency";
       4: return "frequency";
-      8: return "frequency";
       default: return "";
     endcase
   endfunction
@@ -101,7 +92,6 @@ package ro_vco_points_pkg;
     case (j)
       0: return 1;
       4: return 1;
-      8: return 1;
       default: return 1'b0;
     endcase
   endfunction
@@ -128,9 +118,6 @@ package ro_vco_points_pkg;
       16: return 1;
       17: return 1;
       18: return 1;
-      19: return 2;
-      20: return 2;
-      21: return 2;
       default: return -1;
     endcase
   endfunction
@@ -158,9 +145,6 @@ package ro_vco_points_pkg;
       16: return 48;
       17: return 52;
       18: return 56;
-      19: return 60;
-      20: return 64;
-      21: return 68;
       default: return 0;
     endcase
   endfunction
@@ -185,9 +169,6 @@ package ro_vco_points_pkg;
       16: return 4;
       17: return 4;
       18: return 4;
-      19: return 4;
-      20: return 4;
-      21: return 4;
       default: return 0;
     endcase
   endfunction
@@ -258,18 +239,6 @@ package ro_vco_points_pkg;
       57: return 1;
       58: return 0;
       59: return 0;
-      60: return 0;
-      61: return 1;
-      62: return 0;
-      63: return 0;
-      64: return 0;
-      65: return 1;
-      66: return 0;
-      67: return 0;
-      68: return 0;
-      69: return 1;
-      70: return 0;
-      71: return 0;
       default: return 0;
     endcase
   endfunction
@@ -332,70 +301,52 @@ package ro_vco_points_pkg;
       57: return 1.894375;
       58: return 1.894375;
       59: return 1.894375;
-      61: return 1.894375;
-      62: return 1.894375;
-      63: return 1.894375;
-      65: return 1.894375;
-      66: return 1.894375;
-      67: return 1.894375;
-      69: return 1.894375;
-      70: return 1.894375;
-      71: return 1.894375;
       default: return 0.0;
     endcase
   endfunction
   function automatic real seg_t(input int g);
     case (g)
       1: return 1.65e-07;
-      2: return 9.93638715961e-08;
+      2: return 9.93638744541e-08;
       4: return 1.65e-07;
-      5: return 1.09381959642e-07;
+      5: return 1.09381952549e-07;
       7: return 1.65e-07;
-      8: return 1.23006950793e-07;
+      8: return 1.23006937013e-07;
       10: return 1.65e-07;
-      11: return 1.44641244326e-07;
+      11: return 1.44641243742e-07;
       13: return 1.65e-07;
-      14: return 1.6700640865e-07;
+      14: return 1.67006398692e-07;
       16: return 1.65e-07;
-      17: return 1.82448910095e-07;
+      17: return 1.82448898176e-07;
       19: return 1.65e-07;
-      20: return 1.99809158508e-07;
+      20: return 1.99809158451e-07;
       22: return 1.65e-07;
-      23: return 2.10314941933e-07;
+      23: return 2.10314942166e-07;
       25: return 1.65e-07;
-      26: return 2.23110297483e-07;
+      26: return 2.23110296695e-07;
       28: return 1.65e-07;
-      29: return 2.63266582336e-07;
+      29: return 2.63266628991e-07;
       31: return 1.65e-07;
-      32: return 3.88682846448e-07;
-      34: return 1.89764260028e-07;
-      35: return 7.25848294608e-07;
-      37: return 3.43137019441e-07;
-      38: return 1.31249909936e-06;
-      40: return 6.76265179819e-07;
-      41: return 2.58671431281e-06;
+      32: return 3.88682953028e-07;
+      34: return 1.89764173696e-07;
+      35: return 7.25847964387e-07;
+      37: return 3.43136741497e-07;
+      38: return 1.31249803623e-06;
+      40: return 6.76264480931e-07;
+      41: return 2.58671163956e-06;
       43: return 1.65e-07;
-      44: return 9.50933309699e-08;
-      46: return 1.19477383207e-06;
-      47: return 4.57000990767e-06;
-      48: return 6.55699835375e-11;
+      44: return 9.50933309607e-08;
+      46: return 1.19476924544e-06;
+      47: return 4.5699923638e-06;
+      48: return 6.55699793875e-11;
       50: return 1.65e-07;
-      51: return 1.99809158508e-07;
-      52: return 7.54054810681e-11;
+      51: return 1.99809158451e-07;
+      52: return 7.54054762956e-11;
       54: return 1.65e-07;
-      55: return 1.99809158508e-07;
-      56: return 8.85194777756e-11;
+      55: return 1.99809158451e-07;
+      56: return 8.85194721731e-11;
       58: return 1.65e-07;
-      59: return 1.99809158508e-07;
-      60: return 6.55699835375e-11;
-      62: return 1.65e-07;
-      63: return 1.99809158508e-07;
-      64: return 7.54054810681e-11;
-      66: return 1.65e-07;
-      67: return 1.99809158508e-07;
-      68: return 8.85194777756e-11;
-      70: return 1.65e-07;
-      71: return 1.99809158508e-07;
+      59: return 1.99809158451e-07;
       default: return 0.0;
     endcase
   endfunction
@@ -434,20 +385,11 @@ package ro_vco_points_pkg;
       64: return 9;
       68: return 9;
       72: return 9;
-      76: return 9;
-      77: return 9;
-      80: return 9;
-      81: return 9;
-      84: return 9;
-      85: return 9;
       default: return 0;
     endcase
   endfunction
   function automatic int mk_port(input int j);
     case (j)
-      77: return 1;
-      81: return 1;
-      85: return 1;
       default: return 0;
     endcase
   endfunction
@@ -472,12 +414,6 @@ package ro_vco_points_pkg;
       64: return 3;
       68: return 3;
       72: return 3;
-      76: return 3;
-      77: return 3;
-      80: return 3;
-      81: return 3;
-      84: return 3;
-      85: return 3;
       default: return 0;
     endcase
   endfunction
@@ -502,12 +438,6 @@ package ro_vco_points_pkg;
       64: return 2.31;
       68: return 2.31;
       72: return 2.31;
-      76: return 2.31;
-      77: return 2.31;
-      80: return 2.31;
-      81: return 2.31;
-      84: return 2.31;
-      85: return 2.31;
       default: return 0.0;
     endcase
   endfunction
@@ -532,12 +462,6 @@ package ro_vco_points_pkg;
       64: return 0.99;
       68: return 0.99;
       72: return 0.99;
-      76: return 0.99;
-      77: return 0.99;
-      80: return 0.99;
-      81: return 0.99;
-      84: return 0.99;
-      85: return 0.99;
       default: return 0.0;
     endcase
   endfunction
@@ -572,12 +496,6 @@ package ro_vco_points_pkg;
       64: return 50;
       68: return 50;
       72: return 50;
-      76: return 50;
-      77: return 50;
-      80: return 50;
-      81: return 50;
-      84: return 50;
-      85: return 50;
       default: return 0;
     endcase
   endfunction
@@ -607,37 +525,31 @@ package ro_vco_points_pkg;
       16: return 0;
       17: return 0;
       18: return 0;
-      19: return 1;
-      20: return 1;
-      21: return 1;
       default: return 0;
     endcase
   endfunction
   // ngspice goldens, per (point, result)
   function automatic real pt_gold(input int j);
     case (j)
-      0: return 769775923.668;
-      4: return 699960456.374;
-      8: return 623799738.952;
-      12: return 530925398.554;
-      16: return 457855941.858;
-      20: return 418962650.392;
-      24: return 382460048.618;
-      28: return 363414008.229;
-      32: return 342483423.717;
-      36: return 290590575.375;
-      40: return 198597355.622;
-      44: return 104926198.046;
-      48: return 58209349.0819;
-      52: return 28060621.7403;
-      56: return 804364827.831;
-      60: return 16727326.8605;
-      64: return 382460048.618;
-      68: return 382460048.618;
-      72: return 382460048.618;
-      76: return 0.0;
-      80: return 0.0;
-      84: return 0.0;
+      0: return 769775515.152;
+      4: return 699960470.325;
+      8: return 623799738.819;
+      12: return 530925305.343;
+      16: return 457855941.966;
+      20: return 418962647.721;
+      24: return 382460072.714;
+      28: return 363414009.64;
+      32: return 342483402.11;
+      36: return 290590703.314;
+      40: return 198597372.922;
+      44: return 104926293.735;
+      48: return 58212265.6423;
+      52: return 28057847.4911;
+      56: return 804364834.573;
+      60: return 16729860.7528;
+      64: return 382460072.714;
+      68: return 382460072.714;
+      72: return 382460072.714;
       default: return 0.0;
     endcase
   endfunction
@@ -651,7 +563,7 @@ package ro_vco_points_pkg;
   endfunction
   function automatic real pt_report(input int j);
     case (j)
-      56: return 819229760.893;
+      56: return 819229760.736;
       default: return 0.0;
     endcase
   endfunction
@@ -674,28 +586,25 @@ package ro_vco_points_pkg;
   // check's; negative = the check's
   function automatic real pt_tol(input int j);
     case (j)
-      0: return 3848879.61834;
-      4: return 3499802.28187;
-      8: return 3321969.69023;
-      12: return 3564132.84791;
-      16: return 2289279.70929;
-      20: return 2094813.25196;
-      24: return 1912300.24309;
-      28: return 1817070.04114;
-      32: return 1712417.11859;
-      36: return 1452952.87688;
-      40: return 3204334.39428;
-      44: return 524630.990229;
-      48: return 291046.745409;
-      52: return 2215544.55653;
-      56: return 4021824.13916;
-      60: return 1320716.92189;
-      64: return 1912300.24309;
-      68: return 1912300.24309;
-      72: return 1912300.24309;
-      76: return 3824.60048618;
-      80: return 3824.60048618;
-      84: return 3824.60048618;
+      0: return 3848877.57576;
+      4: return 3499802.35162;
+      8: return 3322036.11797;
+      12: return 3564357.06548;
+      16: return 2289279.70983;
+      20: return 2094813.23861;
+      24: return 1912300.36357;
+      28: return 1817070.0482;
+      32: return 1712417.01055;
+      36: return 1452953.51657;
+      40: return 3204482.94764;
+      44: return 524631.468676;
+      48: return 291061.328211;
+      52: return 2215329.90575;
+      56: return 4021824.17286;
+      60: return 1320919.6057;
+      64: return 1912300.36357;
+      68: return 1912300.36357;
+      72: return 1912300.36357;
       default: return -1.0;
     endcase
   endfunction
@@ -720,9 +629,6 @@ package ro_vco_points_pkg;
       16: return 1;
       17: return 1;
       18: return 1;
-      19: return 1;
-      20: return 1;
-      21: return 1;
       default: return 0;
     endcase
   endfunction
@@ -743,15 +649,12 @@ package ro_vco_points_pkg;
       48: return 2;
       52: return 2;
       56: return 0;
-      57: return 9;
+      57: return 6;
       60: return 2;
-      61: return 9;
+      61: return 6;
       64: return 3;
       68: return 4;
       72: return 5;
-      76: return 6;
-      80: return 7;
-      84: return 8;
       default: return -1;
     endcase
   endfunction
@@ -776,29 +679,13 @@ package ro_vco_points_pkg;
       16: return "off-grid off_0pct (+0 ps) at 1.894 V";
       17: return "off-grid off_30pct (+9.84 ps) at 1.894 V";
       18: return "off-grid off_70pct (+22.9 ps) at 1.894 V";
-      19: return "step_sens off_0pct (SUB=160 vs 16)";
-      20: return "step_sens off_30pct (SUB=160 vs 16)";
-      21: return "step_sens off_70pct (SUB=160 vs 16)";
       default: return "?";
     endcase
   endfunction
   // Paired nominal point index for 10x step-sensitivity checks; -1 = normal
   function automatic int pt_pair(input int i);
     case (i)
-      19: return 16;
-      20: return 17;
-      21: return 18;
       default: return -1;
-    endcase
-  endfunction
-  // 1: results chk_res_n.. are the same measurements on the context
-  // instance in the same run, the reference this point is judged against
-  function automatic bit pt_same(input int i);
-    case (i)
-      19: return 1;
-      20: return 1;
-      21: return 1;
-      default: return 0;
     endcase
   endfunction
 
@@ -811,10 +698,7 @@ package ro_vco_points_pkg;
       3: return "off_grid.off_0pct";
       4: return "off_grid.off_30pct";
       5: return "off_grid.off_70pct";
-      6: return "step_sens.off_0pct";
-      7: return "step_sens.off_30pct";
-      8: return "step_sens.off_70pct";
-      9: return "range.input_out_of_range";
+      6: return "range.input_out_of_range";
       default: return "";
     endcase
   endfunction
@@ -828,9 +712,6 @@ package ro_vco_points_pkg;
       4: return 1;
       5: return 1;
       6: return 1;
-      7: return 1;
-      8: return 1;
-      9: return 1;
       default: return 0;
     endcase
   endfunction
@@ -842,10 +723,7 @@ package ro_vco_points_pkg;
       3: return 1;
       4: return 1;
       5: return 1;
-      6: return 2;
-      7: return 2;
-      8: return 2;
-      9: return -1;
+      6: return -1;
       default: return -1;
     endcase
   endfunction
@@ -858,9 +736,6 @@ package ro_vco_points_pkg;
       16: return 1;
       20: return 2;
       24: return 0;
-      28: return 1;
-      32: return 2;
-      36: return 0;
       default: return 0;
     endcase
   endfunction

@@ -28,9 +28,9 @@ package rc_lpf2_points_pkg;
 
   // --- checks -------------------------------------------------------
   // Tolerances, per (check, result). The rule each comes from:
-  //   dc: 0.003591 = max of: 0.2% of the 1.795 golden span; floor 0.0001; 3 x the model's settled_fit_rms, at most 5% of span
+  //   dc: 0.003591 = max of: 0.2% of the 1.795 golden span; floor 0.0001
   //   ac: gain: 0.25 = max of: 0.25; 4 x the model's ac_rms_db; phase: 4 = max of: 4; drive 0.0036 about 0.9, the golden is ngspice .ac at that bias times the drive staircase's own fundamental
-  //   off_grid: 0.008998 = max of: 0.2% of the 1.078e-09 golden span; floor 0.0001; 3 x the model's settled_fit_rms, at most 5% of span; floor 0.5% of the 1.8 drive-sense swing (0.008998); edges shifted by 0%, 30%, 70% of 303.7 ps
+  //   off_grid: 0.008998 = max of: 0.2% of the 1.078e-09 golden span; floor 0.0001; floor 0.5% of the 1.8 drive-sense swing (0.008998); edges shifted by 0%, 30%, 70% of 303.7 ps
   function automatic string chk_name(input int c);
     case (c)
       0: return "dc";
@@ -41,9 +41,9 @@ package rc_lpf2_points_pkg;
   endfunction
   function automatic string chk_tol_note(input int c);
     case (c)
-      0: return "0.003591 = max of: 0.2% of the 1.795 golden span; floor 0.0001; 3 x the model's settled_fit_rms, at most 5% of span";
+      0: return "0.003591 = max of: 0.2% of the 1.795 golden span; floor 0.0001";
       1: return "gain: 0.25 = max of: 0.25; 4 x the model's ac_rms_db; phase: 4 = max of: 4; drive 0.0036 about 0.9, the golden is ngspice .ac at that bias times the drive staircase's own fundamental";
-      2: return "0.008998 = max of: 0.2% of the 1.078e-09 golden span; floor 0.0001; 3 x the model's settled_fit_rms, at most 5% of span; floor 0.5% of the 1.8 drive-sense swing (0.008998); edges shifted by 0%, 30%, 70% of 303.7 ps";
+      2: return "0.008998 = max of: 0.2% of the 1.078e-09 golden span; floor 0.0001; floor 0.5% of the 1.8 drive-sense swing (0.008998); edges shifted by 0%, 30%, 70% of 303.7 ps";
       default: return "";
     endcase
   endfunction

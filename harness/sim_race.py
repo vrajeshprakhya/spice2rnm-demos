@@ -1239,7 +1239,7 @@ def race(pair, rundir, outdir, stimulus="recorded"):
         # s2r_nets_pkg.sv, and the model itself went unchecked.
         for f in files[:-1]:
             shown = outdir / f
-            if (f != "s2r_nets_pkg.sv" and shown.is_file()
+            if (f not in ("s2r_nets_pkg.sv", "s2r_ee_pkg.sv", "s2r_pwl_pkg.sv") and shown.is_file()
                     and shown.read_bytes() != (cwd / f).read_bytes()):
                 return not_timed(label, stale(f), len(spice_jobs))
         jobs = []
@@ -1326,6 +1326,16 @@ def race_system(cfg, rundir, outdir):
     pkg = models[0].parent / "s2r_nets_pkg.sv"
     if pkg.is_file() and pkg not in models:
         models.insert(0, pkg)
+    # A measured-curve driver imports s2r_ee_pkg and s2r_pwl_pkg (spice2rnm
+    # writes them beside the nets package under --nets ee); they compile
+    # right after it, s2r_ee_pkg first. Absent in older runs: nothing added.
+    if pkg in models:
+        at = models.index(pkg) + 1
+        for name in ("s2r_ee_pkg.sv", "s2r_pwl_pkg.sv"):
+            extra = pkg.parent / name
+            if extra.is_file() and extra not in models:
+                models.insert(at, extra)
+                at += 1
     bridge, nglib, why = cosim_libs(rundir)
     print("  co-simulation bridge %s (%s), libngspice %s (%s)"
           % (portable_base()(str(bridge)), why["bridge"],
