@@ -14,34 +14,21 @@ module lpfilt_dms import s2r_nets_pkg::*; (
   input  s2r_v lsel,   // DUT instance whose outputs drive the sense nets
   input  s2r_v d0,   // dra_i
   output s2r_v s0,   // dra_v
-  output s2r_v s1,   // vout_v
-  output s2r_v s2,   // dra_v of the context instance (step_sens reference)
-  output s2r_v s3   // vout_v of the context instance (step_sens reference)
+  output s2r_v s1   // vout_v
 );
 
   real d0_r = 0.0;
   always @(d0) d0_r = d0;
   s2r_nets_pkg::s2r_ee d0_0;  // the node the bench drives (V, A, ohm)
   assign d0_0 = '{V: 0.0, I: d0_r, R: s2r_nets_pkg::R_OPEN};  // A into the node
-  s2r_nets_pkg::s2r_ee d0_1;  // the node the bench drives (V, A, ohm)
-  assign d0_1 = '{V: 0.0, I: d0_r, R: s2r_nets_pkg::R_OPEN};  // A into the node
-  wreal s0_0, s0_1;
+  wreal s0_0;
   real s0_0_v = 0.0;  // V
   always @(d0_0.V or d0_0.I or d0_0.R)
     if (!s2r_nets_pkg::s2r_ee_is_open(d0_0.R)) s0_0_v = d0_0.V;  // held while the node is open
   assign s0_0 = s0_0_v;
-  real s0_1_v = 0.0;  // V
-  always @(d0_1.V or d0_1.I or d0_1.R)
-    if (!s2r_nets_pkg::s2r_ee_is_open(d0_1.R)) s0_1_v = d0_1.V;  // held while the node is open
-  assign s0_1 = s0_1_v;
-  wreal s1_0, s1_1;
+  wreal s1_0;
   lpfilt u_rnm_0 (.dra(d0_0), .vout_v(s1_0));   // context instance
-  lpfilt #(.TOL_HOLD(3.3e-05)) u_rnm_1 (.dra(d0_1), .vout_v(s1_1));   // step-sensitivity companion (publish tolerance 10x tighter)
-  assign s0 = (lsel < 0.5) ? s0_0 : s0_1;
-  assign s1 = (lsel < 0.5) ? s1_0 : s1_1;
-  // The context instance, read beside the step-sensitivity companion
-  // in the same run (it sees the same drives from t = 0).
-  assign s2 = s0_0;
-  assign s3 = s1_0;
+  assign s0 = s0_0;
+  assign s1 = s1_0;
 
 endmodule : lpfilt_dms

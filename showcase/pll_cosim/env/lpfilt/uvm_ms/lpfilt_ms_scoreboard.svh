@@ -39,7 +39,6 @@ class lpfilt_ms_scoreboard extends uvm_scoreboard;
   int cv_wave_dra_i_vout_v_direction, cv_wave_dra_i_vout_v_phase;
   int cv_off_grid_dra_i_dra_v_offset;
   int cv_off_grid_dra_i_vout_v_offset;
-  int cv_step_sens_offset;
 
   covergroup cg_wave_dra_i_dra_v;
     cp_direction: coverpoint cv_wave_dra_i_dra_v_direction {
@@ -79,13 +78,6 @@ class lpfilt_ms_scoreboard extends uvm_scoreboard;
       bins off_70pct = {2};
     }
   endgroup
-  covergroup cg_step_sens;
-    cp_offset: coverpoint cv_step_sens_offset {
-      bins off_0pct = {0};
-      bins off_30pct = {1};
-      bins off_70pct = {2};
-    }
-  endgroup
 
   `uvm_component_utils(lpfilt_ms_scoreboard)
 
@@ -96,7 +88,6 @@ class lpfilt_ms_scoreboard extends uvm_scoreboard;
     cg_wave_dra_i_vout_v = new;
     cg_off_grid_dra_i_dra_v = new;
     cg_off_grid_dra_i_vout_v = new;
-    cg_step_sens = new;
     for (int j = 0; j < N_CHECK * MAX_RES; j++) worst_at[j] = -1;
     open_sb_log();
   endfunction
@@ -139,7 +130,6 @@ class lpfilt_ms_scoreboard extends uvm_scoreboard;
       1: begin cv_wave_dra_i_vout_v_direction = cell_axis(n * 4 + 0); cv_wave_dra_i_vout_v_phase = cell_axis(n * 4 + 1); cg_wave_dra_i_vout_v.sample(); end
       2: begin cv_off_grid_dra_i_dra_v_offset = cell_axis(n * 4 + 0); cg_off_grid_dra_i_dra_v.sample(); end
       3: begin cv_off_grid_dra_i_vout_v_offset = cell_axis(n * 4 + 0); cg_off_grid_dra_i_vout_v.sample(); end
-      4: begin cv_step_sens_offset = cell_axis(n * 4 + 0); cg_step_sens.sample(); end
       default: ;
     endcase
   endfunction
@@ -191,10 +181,9 @@ class lpfilt_ms_scoreboard extends uvm_scoreboard;
     for (int k = 0; k < nres; k++) begin
       j   = c * MAX_RES + k;
       got = txn.r[k];
-      exp = pt_same(i) ? txn.r[nres + k]
-          : (k_pair >= 0 && has_r[k_pair]) ? last_r[k_pair * MAX_RES + k]
+      exp = (k_pair >= 0 && has_r[k_pair]) ? last_r[k_pair * MAX_RES + k]
                                            : pt_gold(i * MAX_RES + k);
-      ref_src = pt_same(i) ? "same_run" : (k_pair >= 0 && has_r[k_pair]) ? "paired_point" : "ngspice";
+      ref_src = (k_pair >= 0 && has_r[k_pair]) ? "paired_point" : "ngspice";
       bad_before = bad;   // this result's own verdict, for the log
       bad = 0;
       tol = (pt_tol(i * MAX_RES + k) >= 0.0) ? pt_tol(i * MAX_RES + k) : chk_tol(j);
@@ -303,7 +292,6 @@ class lpfilt_ms_scoreboard extends uvm_scoreboard;
     `uvm_info("COV_SUMMARY", $sformatf("cg_wave_dra_i_vout_v %0.2f%% (simulator's figure)", cg_wave_dra_i_vout_v.get_inst_coverage()), UVM_LOW)
     `uvm_info("COV_SUMMARY", $sformatf("cg_off_grid_dra_i_dra_v %0.2f%% (simulator's figure)", cg_off_grid_dra_i_dra_v.get_inst_coverage()), UVM_LOW)
     `uvm_info("COV_SUMMARY", $sformatf("cg_off_grid_dra_i_vout_v %0.2f%% (simulator's figure)", cg_off_grid_dra_i_vout_v.get_inst_coverage()), UVM_LOW)
-    `uvm_info("COV_SUMMARY", $sformatf("cg_step_sens %0.2f%% (simulator's figure)", cg_step_sens.get_inst_coverage()), UVM_LOW)
     holes = 0;
     n_exp = 0;
     for (int n = 0; n < N_CELL; n++) begin

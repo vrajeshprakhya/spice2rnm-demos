@@ -1,6 +1,6 @@
 # command : ~/ngspice-install/bin/ngspice -b ~/s2r_runs/demo4b_pll/inv2/equivalence/spice_tran/transient.cir
-# started : 2026-12-30T17:03:14.861767+00:00
-# finished: 2026-12-30T17:03:14.891106+00:00
+# started : 2026-12-31T22:58:18.985259+00:00
+# finished: 2026-12-31T22:58:19.021310+00:00
 # exit    : 0
 
 --- stdout ---

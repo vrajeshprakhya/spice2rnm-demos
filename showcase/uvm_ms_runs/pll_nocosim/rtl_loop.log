@@ -1,9 +1,9 @@
 === running the UVM-MS loop environment for pll_analog on xezim ===
 === xezim 0.11.8 ===
-git f0bf68e02 (2026-12-29T12:51:01-08:00)
+git eee3a3fe3 (2026-12-30T10:30:15-08:00)
 Max time: 94000 ns
 ------------------------------
-[compile] (1/14) parsing ~/iverilog-unified/uvm-core/src/uvm_pkg.sv
+[compile] (1/15) parsing ~/iverilog-unified/uvm-core/src/uvm_pkg.sv
 In file included from ~/iverilog-unified/uvm-core/src/base/uvm_base.svh:77,
                  from ~/iverilog-unified/uvm-core/src/uvm_pkg.sv:57:
 ~/iverilog-unified/uvm-core/src/base/uvm_config_db_implementation.svh:375:25: info: unknown escape sequence '\.' in string literal (IEEE 1800-2017 §5.9)
@@ -15,33 +15,35 @@ In file included from ~/iverilog-unified/uvm-core/src/base/uvm_base.svh:125,
     1753 |       "the module name and component name: $sformatf(\"\%m.\%s\",\"",name,"\")."};
          |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 [compile]   ~/iverilog-unified/uvm-core/src/uvm_pkg.sv: package uvm_pkg
-[compile] (2/14) parsing ~/uvm_ms_demo/ms/uvm_ms_pkg.sv
+[compile] (2/15) parsing ~/uvm_ms_demo/ms/uvm_ms_pkg.sv
 [compile]   ~/uvm_ms_demo/ms/uvm_ms_pkg.sv: package uvm_ms_pkg
-[compile] (3/14) parsing ../../s2r_nets_pkg.sv
+[compile] (3/15) parsing ../../s2r_nets_pkg.sv
 [compile]   ../../s2r_nets_pkg.sv: package s2r_nets_pkg (+1 other item(s))
-[compile] (4/14) parsing ../../s2r_ee_pkg.sv
+[compile] (4/15) parsing ../../s2r_ee_pkg.sv
 [compile]   ../../s2r_ee_pkg.sv: package s2r_ee_pkg
-[compile] (5/14) parsing ../../s2r_pwl_pkg.sv
+[compile] (5/15) parsing ../../s2r_pwl_pkg.sv
 [compile]   ../../s2r_pwl_pkg.sv: package s2r_pwl_pkg
-[compile] (6/14) parsing ../../../cpump.sv
+[compile] (6/15) parsing ../../s2r_rc_pkg.sv
+[compile]   ../../s2r_rc_pkg.sv: package s2r_rc_pkg
+[compile] (7/15) parsing ../../../cpump.sv
 [compile]   ../../../cpump.sv: module cpump
-[compile] (7/14) parsing ../../../lpfilt.sv
+[compile] (8/15) parsing ../../../lpfilt.sv
 [compile]   ../../../lpfilt.sv: module lpfilt
-[compile] (8/14) parsing ../../ro_vco/ro_vco.sv
+[compile] (9/15) parsing ../../ro_vco/ro_vco.sv
 [compile]   ../../ro_vco/ro_vco.sv: module ro_vco
-[compile] (9/14) parsing ../../../netlist_top.sv
+[compile] (10/15) parsing ../../../netlist_top.sv
 [compile]   ../../../netlist_top.sv: module analog_top, module s2r_ee_monitor
-[compile] (10/14) parsing ~/s2r_x86/sc_home/s2r_runs/demo4_pll_deck/pfd.sv
-[compile]   ~/s2r_x86/sc_home/s2r_runs/demo4_pll_deck/pfd.sv: module pfd
-[compile] (11/14) parsing ~/s2r_x86/sc_home/s2r_runs/demo4_pll_deck/divn.sv
-[compile]   ~/s2r_x86/sc_home/s2r_runs/demo4_pll_deck/divn.sv: module divn
-[compile] (12/14) parsing pll_analog_loop_ms_proxy_pkg.sv
+[compile] (11/15) parsing ~/s2r_runs/demo4_pll_deck/pfd.sv
+[compile]   ~/s2r_runs/demo4_pll_deck/pfd.sv: module pfd
+[compile] (12/15) parsing ~/s2r_runs/demo4_pll_deck/divn.sv
+[compile]   ~/s2r_runs/demo4_pll_deck/divn.sv: module divn
+[compile] (13/15) parsing pll_analog_loop_ms_proxy_pkg.sv
 [compile]   pll_analog_loop_ms_proxy_pkg.sv: package pll_analog_loop_ms_proxy_pkg
-[compile] (13/14) parsing pll_analog_loop_ms_pkg.sv
+[compile] (14/15) parsing pll_analog_loop_ms_pkg.sv
 [compile]   pll_analog_loop_ms_pkg.sv: package pll_analog_loop_ms_pkg
-[compile] (14/14) parsing top_pll_analog_loop_ms.sv
+[compile] (15/15) parsing top_pll_analog_loop_ms.sv
 [compile]   top_pll_analog_loop_ms.sv: module top_pll_analog_loop_ms
-[PHASE] compilation: 209.0ms
+[PHASE] compilation: 192.4ms
 [EVENT-EDGE] ARMED mode ON: 5 input signals, 6 fanout edges
 [EVENT-EDGE] measure (timestamp): 15 edge blocks, 4 gateable, 0 gateable-with-EMPTY-data-reads, avg data-reads/gateable=1.50
 [EVENT-EDGE] SKIP mode ON (sim_time >= 0) — skipping gateable flop fires with no data-input change
@@ -65,31 +67,31 @@ UVM_WARNING ~/iverilog-unified/uvm-core/src/base/uvm_root.svh(549) @ 0: reporter
 UVM_INFO @ 0: reporter [RNTST] Running test pll_analog_loop_ms_test...
 UVM_INFO ~/iverilog-unified/uvm-core/src/base/uvm_traversal.svh(345) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
 UVM_WARNING ~/iverilog-unified/uvm-core/src/base/uvm_traversal.svh(314) @ 0: reporter [NO_VISIT_CHECK] Because UVM_REGEX_NO_DPI is defined, no uvm component name constraints will be checked
-UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/rtl_loop/uvm_ms/pll_analog_loop_ms_scoreboard.svh(251) @ 24996496760: uvm_test_top.env.sb [SYS_WINDOW] nominal   ref 10.001402 MHz -> div 10.001467 MHz (+0.0007%, 50 edges), control 1.8486..1.8503 V ending 1.8499 V, measurement says 1.8495 V
-UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/rtl_loop/uvm_ms/pll_analog_loop_ms_scoreboard.svh(251) @ 49992993520: uvm_test_top.env.sb [SYS_WINDOW] stepped   ref 10.051409 MHz -> div 10.051191 MHz (-0.0022%, 50 edges), control 1.8435..1.8456 V ending 1.8453 V, measurement says 1.8444 V
-UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/rtl_loop/uvm_ms/pll_analog_loop_ms_scoreboard.svh(251) @ 74989490280: uvm_test_top.env.sb [SYS_WINDOW] returned  ref 10.001402 MHz -> div 10.000182 MHz (-0.0122%, 50 edges), control 1.8489..1.8505 V ending 1.8492 V, measurement says 1.8495 V
-UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/rtl_loop/uvm_ms/pll_analog_loop_ms_scoreboard.svh(268) @ 74989490281: uvm_test_top.env.sb [SB_SUMMARY] rate checks=3 failed=0 | worst +0.0122% against 2.000% [SPEC]
-UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/rtl_loop/uvm_ms/pll_analog_loop_ms_scoreboard.svh(272) @ 74989490281: uvm_test_top.env.sb [SB_SUMMARY] control-window checks=3 failed=0 | the specification states 1.7500..1.9500 V [SPEC]
-UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/rtl_loop/uvm_ms/pll_analog_loop_ms_scoreboard.svh(279) @ 74989490281: uvm_test_top.env.sb [SB_SUMMARY] tuning-curve checks=3 failed=0 | worst 0.95 mV from where the MEASURED curve puts that frequency [MEASURED]
-UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/rtl_loop/uvm_ms/pll_analog_loop_ms_scoreboard.svh(285) @ 74989490281: uvm_test_top.env.sb [SB_SUMMARY] finite checks=3 failed=0 [MEASURED]
-UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/rtl_loop/uvm_ms/pll_analog_loop_ms_scoreboard.svh(287) @ 74989490281: uvm_test_top.env.sb [SB_SUMMARY] no transistors were simulated here: a loop settling somewhere plausible and wrong passes all of the above
-UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/rtl_loop/uvm_ms/pll_analog_loop_ms_scoreboard.svh(292) @ 74989490281: uvm_test_top.env.sb [COV_SUMMARY] cg_rate 100.00% (simulator's figure)
-UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/rtl_loop/uvm_ms/pll_analog_loop_ms_scoreboard.svh(293) @ 74989490281: uvm_test_top.env.sb [COV_SUMMARY] cg_band 100.00% (simulator's figure)
-UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/rtl_loop/uvm_ms/pll_analog_loop_ms_scoreboard.svh(294) @ 74989490281: uvm_test_top.env.sb [COV_SUMMARY] cg_tune 100.00% (simulator's figure)
-UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/rtl_loop/uvm_ms/pll_analog_loop_ms_scoreboard.svh(295) @ 74989490281: uvm_test_top.env.sb [COV_SUMMARY] cg_finite 100.00% (simulator's figure)
-UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/rtl_loop/uvm_ms/pll_analog_loop_ms_scoreboard.svh(105) @ 74989490281: uvm_test_top.env.sb [COV_SUMMARY] rate.nominal                     hit 1
-UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/rtl_loop/uvm_ms/pll_analog_loop_ms_scoreboard.svh(105) @ 74989490281: uvm_test_top.env.sb [COV_SUMMARY] rate.stepped                     hit 1
-UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/rtl_loop/uvm_ms/pll_analog_loop_ms_scoreboard.svh(105) @ 74989490281: uvm_test_top.env.sb [COV_SUMMARY] rate.returned                    hit 1
-UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/rtl_loop/uvm_ms/pll_analog_loop_ms_scoreboard.svh(105) @ 74989490281: uvm_test_top.env.sb [COV_SUMMARY] band.nominal                     hit 1
-UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/rtl_loop/uvm_ms/pll_analog_loop_ms_scoreboard.svh(105) @ 74989490281: uvm_test_top.env.sb [COV_SUMMARY] band.stepped                     hit 1
-UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/rtl_loop/uvm_ms/pll_analog_loop_ms_scoreboard.svh(105) @ 74989490281: uvm_test_top.env.sb [COV_SUMMARY] band.returned                    hit 1
-UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/rtl_loop/uvm_ms/pll_analog_loop_ms_scoreboard.svh(105) @ 74989490281: uvm_test_top.env.sb [COV_SUMMARY] tune.nominal                     hit 1
-UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/rtl_loop/uvm_ms/pll_analog_loop_ms_scoreboard.svh(105) @ 74989490281: uvm_test_top.env.sb [COV_SUMMARY] tune.stepped                     hit 1
-UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/rtl_loop/uvm_ms/pll_analog_loop_ms_scoreboard.svh(105) @ 74989490281: uvm_test_top.env.sb [COV_SUMMARY] tune.returned                    hit 1
-UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/rtl_loop/uvm_ms/pll_analog_loop_ms_scoreboard.svh(105) @ 74989490281: uvm_test_top.env.sb [COV_SUMMARY] finite.nominal                   hit 1
-UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/rtl_loop/uvm_ms/pll_analog_loop_ms_scoreboard.svh(105) @ 74989490281: uvm_test_top.env.sb [COV_SUMMARY] finite.stepped                   hit 1
-UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/rtl_loop/uvm_ms/pll_analog_loop_ms_scoreboard.svh(105) @ 74989490281: uvm_test_top.env.sb [COV_SUMMARY] finite.returned                  hit 1
-UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/rtl_loop/uvm_ms/pll_analog_loop_ms_scoreboard.svh(311) @ 74989490281: uvm_test_top.env.sb [COV_SUMMARY] every expected bin hit (12 of 12)
+UVM_INFO ~/demos_rcref/showcase/pll_nocosim/env/rtl_loop/uvm_ms/pll_analog_loop_ms_scoreboard.svh(251) @ 24996496760: uvm_test_top.env.sb [SYS_WINDOW] nominal   ref 10.001402 MHz -> div 10.001576 MHz (+0.0017%, 50 edges), control 1.8487..1.8504 V ending 1.8497 V, measurement says 1.8495 V
+UVM_INFO ~/demos_rcref/showcase/pll_nocosim/env/rtl_loop/uvm_ms/pll_analog_loop_ms_scoreboard.svh(251) @ 49992993520: uvm_test_top.env.sb [SYS_WINDOW] stepped   ref 10.051409 MHz -> div 10.051000 MHz (-0.0041%, 50 edges), control 1.8437..1.8455 V ending 1.8451 V, measurement says 1.8444 V
+UVM_INFO ~/demos_rcref/showcase/pll_nocosim/env/rtl_loop/uvm_ms/pll_analog_loop_ms_scoreboard.svh(251) @ 74989490280: uvm_test_top.env.sb [SYS_WINDOW] returned  ref 10.001402 MHz -> div 10.000351 MHz (-0.0105%, 50 edges), control 1.8490..1.8504 V ending 1.8493 V, measurement says 1.8495 V
+UVM_INFO ~/demos_rcref/showcase/pll_nocosim/env/rtl_loop/uvm_ms/pll_analog_loop_ms_scoreboard.svh(268) @ 74989490281: uvm_test_top.env.sb [SB_SUMMARY] rate checks=3 failed=0 | worst +0.0105% against 2.000% [SPEC]
+UVM_INFO ~/demos_rcref/showcase/pll_nocosim/env/rtl_loop/uvm_ms/pll_analog_loop_ms_scoreboard.svh(272) @ 74989490281: uvm_test_top.env.sb [SB_SUMMARY] control-window checks=3 failed=0 | the specification states 1.7500..1.9500 V [SPEC]
+UVM_INFO ~/demos_rcref/showcase/pll_nocosim/env/rtl_loop/uvm_ms/pll_analog_loop_ms_scoreboard.svh(279) @ 74989490281: uvm_test_top.env.sb [SB_SUMMARY] tuning-curve checks=3 failed=0 | worst 0.78 mV from where the MEASURED curve puts that frequency [MEASURED]
+UVM_INFO ~/demos_rcref/showcase/pll_nocosim/env/rtl_loop/uvm_ms/pll_analog_loop_ms_scoreboard.svh(285) @ 74989490281: uvm_test_top.env.sb [SB_SUMMARY] finite checks=3 failed=0 [MEASURED]
+UVM_INFO ~/demos_rcref/showcase/pll_nocosim/env/rtl_loop/uvm_ms/pll_analog_loop_ms_scoreboard.svh(287) @ 74989490281: uvm_test_top.env.sb [SB_SUMMARY] no transistors were simulated here: a loop settling somewhere plausible and wrong passes all of the above
+UVM_INFO ~/demos_rcref/showcase/pll_nocosim/env/rtl_loop/uvm_ms/pll_analog_loop_ms_scoreboard.svh(292) @ 74989490281: uvm_test_top.env.sb [COV_SUMMARY] cg_rate 100.00% (simulator's figure)
+UVM_INFO ~/demos_rcref/showcase/pll_nocosim/env/rtl_loop/uvm_ms/pll_analog_loop_ms_scoreboard.svh(293) @ 74989490281: uvm_test_top.env.sb [COV_SUMMARY] cg_band 100.00% (simulator's figure)
+UVM_INFO ~/demos_rcref/showcase/pll_nocosim/env/rtl_loop/uvm_ms/pll_analog_loop_ms_scoreboard.svh(294) @ 74989490281: uvm_test_top.env.sb [COV_SUMMARY] cg_tune 100.00% (simulator's figure)
+UVM_INFO ~/demos_rcref/showcase/pll_nocosim/env/rtl_loop/uvm_ms/pll_analog_loop_ms_scoreboard.svh(295) @ 74989490281: uvm_test_top.env.sb [COV_SUMMARY] cg_finite 100.00% (simulator's figure)
+UVM_INFO ~/demos_rcref/showcase/pll_nocosim/env/rtl_loop/uvm_ms/pll_analog_loop_ms_scoreboard.svh(105) @ 74989490281: uvm_test_top.env.sb [COV_SUMMARY] rate.nominal                     hit 1
+UVM_INFO ~/demos_rcref/showcase/pll_nocosim/env/rtl_loop/uvm_ms/pll_analog_loop_ms_scoreboard.svh(105) @ 74989490281: uvm_test_top.env.sb [COV_SUMMARY] rate.stepped                     hit 1
+UVM_INFO ~/demos_rcref/showcase/pll_nocosim/env/rtl_loop/uvm_ms/pll_analog_loop_ms_scoreboard.svh(105) @ 74989490281: uvm_test_top.env.sb [COV_SUMMARY] rate.returned                    hit 1
+UVM_INFO ~/demos_rcref/showcase/pll_nocosim/env/rtl_loop/uvm_ms/pll_analog_loop_ms_scoreboard.svh(105) @ 74989490281: uvm_test_top.env.sb [COV_SUMMARY] band.nominal                     hit 1
+UVM_INFO ~/demos_rcref/showcase/pll_nocosim/env/rtl_loop/uvm_ms/pll_analog_loop_ms_scoreboard.svh(105) @ 74989490281: uvm_test_top.env.sb [COV_SUMMARY] band.stepped                     hit 1
+UVM_INFO ~/demos_rcref/showcase/pll_nocosim/env/rtl_loop/uvm_ms/pll_analog_loop_ms_scoreboard.svh(105) @ 74989490281: uvm_test_top.env.sb [COV_SUMMARY] band.returned                    hit 1
+UVM_INFO ~/demos_rcref/showcase/pll_nocosim/env/rtl_loop/uvm_ms/pll_analog_loop_ms_scoreboard.svh(105) @ 74989490281: uvm_test_top.env.sb [COV_SUMMARY] tune.nominal                     hit 1
+UVM_INFO ~/demos_rcref/showcase/pll_nocosim/env/rtl_loop/uvm_ms/pll_analog_loop_ms_scoreboard.svh(105) @ 74989490281: uvm_test_top.env.sb [COV_SUMMARY] tune.stepped                     hit 1
+UVM_INFO ~/demos_rcref/showcase/pll_nocosim/env/rtl_loop/uvm_ms/pll_analog_loop_ms_scoreboard.svh(105) @ 74989490281: uvm_test_top.env.sb [COV_SUMMARY] tune.returned                    hit 1
+UVM_INFO ~/demos_rcref/showcase/pll_nocosim/env/rtl_loop/uvm_ms/pll_analog_loop_ms_scoreboard.svh(105) @ 74989490281: uvm_test_top.env.sb [COV_SUMMARY] finite.nominal                   hit 1
+UVM_INFO ~/demos_rcref/showcase/pll_nocosim/env/rtl_loop/uvm_ms/pll_analog_loop_ms_scoreboard.svh(105) @ 74989490281: uvm_test_top.env.sb [COV_SUMMARY] finite.stepped                   hit 1
+UVM_INFO ~/demos_rcref/showcase/pll_nocosim/env/rtl_loop/uvm_ms/pll_analog_loop_ms_scoreboard.svh(105) @ 74989490281: uvm_test_top.env.sb [COV_SUMMARY] finite.returned                  hit 1
+UVM_INFO ~/demos_rcref/showcase/pll_nocosim/env/rtl_loop/uvm_ms/pll_analog_loop_ms_scoreboard.svh(311) @ 74989490281: uvm_test_top.env.sb [COV_SUMMARY] every expected bin hit (12 of 12)
 UVM_INFO ~/iverilog-unified/uvm-core/src/base/uvm_report_server.svh(1009) @ 74989490281: reporter [UVM/REPORT/SERVER] 
 --- UVM Report Summary ---
 
@@ -109,51 +111,53 @@ UVM_FATAL :    0
 [UVM/RELNOTES]     1
 
 [PROF] settle=0.0ms edges=0.0ms nba=0.0ms process=0.0ms snap=0.0ms sched=0.0ms clocking=0.0ms cond=0.0ms late=0.0ms
-[PROF] condition_waiter_rechecks=8934
-[PROF] vm_direct_calls=2565
+[PROF] condition_waiter_rechecks=29886
+[PROF] vm_direct_calls=4490
 [PROF] queue_elem_moves=0
-[PROF] row_clear_keys=422
+[PROF] row_clear_keys=1932264
 [PROF] delayed_queue_visits=3006
 [PROF] timescale_scope_walks=5
+[PROF] spec_width_param_copies=0
 [PROF] sva_site_visits=0 sva_event_evals=0 sva_guard_evals=0
 [PROF] sva_preponed cells=0 full=0 taken=0
 [PROF] sva_scan sites=0 clock_cells=0 every_pass=0 loud_guards=0
 [PROF] timing_conds compiled=0 interpreted=0
+[PROF] pure_exprs sva_leaf compiled=0 refused=0 evals_compiled=0 evals_interpreted=0 audit_off=0
 [PROF] select_store_copies=0
-[PROF] local_meta_reapplies=20387
-[PROF] local_meta_swaps=6316 local_meta_scans=3
+[PROF] local_meta_reapplies=41357
+[PROF] local_meta_swaps=8710 local_meta_scans=2
 [PROF] release_noop_skips=0 release_target_walks=0 release_index_evals=0
 [PROF] edge_waiters=0.0ms edge_cg=0.0ms waiter_iters=141
 [PROF] implicit_net_scope_steps=0
 [PROF] clocks_only_detect=0 nba_elided=0 (iters with clocks-only scan / NBAs dropped at eval because value matched signal_table)
-[PROF] edge_detect=0.0ms edge_exec=0.0ms edges_fired=131045 insns=315103830 ns_per_insn=0.0 fallbacks=21396
+[PROF] edge_detect=0.0ms edge_exec=0.0ms edges_fired=193138 insns=333071197 ns_per_insn=0.0 fallbacks=63845
 [FUSE] array-read-NBA fusions (static sites): 0
 [FUSE] packed-loop NBA copies (static sites): 0
 [FUSE] packed blocking fills (dynamic executions): 0
-[FUSE] const-operand ALU fusions (static sites): Add=54 Eq=85 CaseEq=57 Xor=11 And=4 Or=0 Mul=207 Sub=18 total=436
+[FUSE] const-operand ALU fusions (static sites): Add=52 Eq=96 CaseEq=58 Xor=11 And=0 Or=0 Mul=236 Sub=21 total=474
 [FUSE] Move-into-assign forwards (static sites): 0
-[FUSE] copies forwarded into readers (static sites): 1369
-[FUSE] provably-unsigned scrubs elided (static sites): 269
+[FUSE] copies forwarded into readers (static sites): 1139
+[FUSE] provably-unsigned scrubs elided (static sites): 133
 [FUSE] AddC2 superinstructions (static sites): 0
-[EVENT-EDGE] would-skip 0/36092 gateable main-clk flop-fires (0.0%) had NO data-input change since last posedge => event-driven edge could skip them
+[EVENT-EDGE] would-skip 0/45057 gateable main-clk flop-fires (0.0%) had NO data-input change since last posedge => event-driven edge could skip them
 [EVENT-EDGE] adaptive epoch-fast-exec=0 snapshot-checks=0 healed=0
 [EVENT-EDGE] armed-fast-skips=0 shadow-checks=0
-[PROF] settle_dc=0.0ms(2077505) settle_ca=0.0ms(0) settle_ab=0.0ms(378526)
+[PROF] settle_dc=0.0ms(2110641) settle_ca=0.0ms(0) settle_ab=0.0ms(384768)
 [PROF] engine=event
-[PROF] tables: signals=3288 sig_to_edge_pos=542 edge_signals=18 armed_input_ranges=542 dirty_signals=3288 gate_lane_ops=3
-[PROF] vm_insns_total=315103830
+[PROF] tables: signals=6722 sig_to_edge_pos=546 edge_signals=17 armed_input_ranges=546 dirty_signals=6722 gate_lane_ops=3
+[PROF] vm_insns_total=333071197
 [PROF] write_observer: quiet=0 observed=0
 [PROF] clock_tree: roots=0 entries=0 eager_evals=0
-[PROF] settle_calls=937352 settle_iters=824496 max_iters=2 entry_evals=2456031 unresolved_entries=0/17
-[PROF] settle_writes=1267504 (51.6% of evals changed a signal, 1188527 quiet) dep_edges=1629518 (1.3 per write) repass_evals=3667
-[PROF] two_state_evals=2489141 (7 entries lowered)
+[PROF] settle_calls=972104 settle_iters=845260 max_iters=2 entry_evals=2495409 unresolved_entries=0/17
+[PROF] settle_writes=1300641 (52.1% of evals changed a signal, 1194768 quiet) dep_edges=1644883 (1.3 per write) repass_evals=9751
+[PROF] two_state_evals=2538199 (7 entries lowered)
 [PROF] two_state_bail warn_x=0 forced_write=0 x_read=1 run_abort=0 x_plane_runs=0
-[PROF] simulation_loop=2905.7ms iters=820226 avg=3.54µs/iter
+[PROF] simulation_loop=10042.5ms iters=820711 avg=12.24µs/iter
 [COV] assertions: 0 sites (assert=0, assume=0, cover=0) — 0 passes, 0 fails
 [COV] coverage: 4 covergroup instances, 12 samples, 12 unique coverpoint values, 0 unique cross tuples
 [COV] wrote coverage DB to xezim_cov.json
-[PHASE] simulation: 2906.3ms
-[PHASE] total: 3115.3ms
+[PHASE] simulation: 10043.2ms
+[PHASE] total: 10235.6ms
 ------------------------------
 ------------------------------
 Simulation finished at time 74989490281 ($finish called)

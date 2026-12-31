@@ -1,9 +1,9 @@
 === running UVM-MS testbench for cpump on xezim ===
 === xezim 0.11.8 ===
-git f0bf68e02 (2026-12-29T12:51:01-08:00)
+git eee3a3fe3 (2026-12-30T10:30:15-08:00)
 Max time: 50000000 ns
 ------------------------------
-[compile] (1/13) parsing ~/iverilog-unified/uvm-core/src/uvm_pkg.sv
+[compile] (1/14) parsing ~/iverilog-unified/uvm-core/src/uvm_pkg.sv
 In file included from ~/iverilog-unified/uvm-core/src/base/uvm_base.svh:77,
                  from ~/iverilog-unified/uvm-core/src/uvm_pkg.sv:57:
 ~/iverilog-unified/uvm-core/src/base/uvm_config_db_implementation.svh:375:25: info: unknown escape sequence '\.' in string literal (IEEE 1800-2017 §5.9)
@@ -15,31 +15,33 @@ In file included from ~/iverilog-unified/uvm-core/src/base/uvm_base.svh:125,
     1753 |       "the module name and component name: $sformatf(\"\%m.\%s\",\"",name,"\")."};
          |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 [compile]   ~/iverilog-unified/uvm-core/src/uvm_pkg.sv: package uvm_pkg
-[compile] (2/13) parsing ~/uvm_ms_demo/ms/uvm_ms_pkg.sv
+[compile] (2/14) parsing ~/uvm_ms_demo/ms/uvm_ms_pkg.sv
 [compile]   ~/uvm_ms_demo/ms/uvm_ms_pkg.sv: package uvm_ms_pkg
-[compile] (3/13) parsing ../../s2r_nets_pkg.sv
+[compile] (3/14) parsing ../../s2r_nets_pkg.sv
 [compile]   ../../s2r_nets_pkg.sv: package s2r_nets_pkg (+1 other item(s))
-[compile] (4/13) parsing ../../s2r_ee_pkg.sv
+[compile] (4/14) parsing ../../s2r_ee_pkg.sv
 [compile]   ../../s2r_ee_pkg.sv: package s2r_ee_pkg
-[compile] (5/13) parsing ../../s2r_pwl_pkg.sv
+[compile] (5/14) parsing ../../s2r_pwl_pkg.sv
 [compile]   ../../s2r_pwl_pkg.sv: package s2r_pwl_pkg
-[compile] (6/13) parsing cpump_proxy_pkg.sv
+[compile] (6/14) parsing ../../s2r_rc_pkg.sv
+[compile]   ../../s2r_rc_pkg.sv: package s2r_rc_pkg
+[compile] (7/14) parsing cpump_proxy_pkg.sv
 [compile]   cpump_proxy_pkg.sv: package cpump_proxy_pkg
-[compile] (7/13) parsing cpump_points_pkg.sv
+[compile] (8/14) parsing cpump_points_pkg.sv
 [compile]   cpump_points_pkg.sv: package cpump_points_pkg
-[compile] (8/13) parsing ../cpump.sv
+[compile] (9/14) parsing ../cpump.sv
 [compile]   ../cpump.sv: module cpump
-[compile] (9/13) parsing cpump_dms.sv
+[compile] (10/14) parsing cpump_dms.sv
 [compile]   cpump_dms.sv: module cpump_dms
-[compile] (10/13) parsing cpump_bridge_core.sv
+[compile] (11/14) parsing cpump_bridge_core.sv
 [compile]   cpump_bridge_core.sv: module cpump_bridge_core
-[compile] (11/13) parsing cpump_bridge.sv
+[compile] (12/14) parsing cpump_bridge.sv
 [compile]   cpump_bridge.sv: module cpump_bridge
-[compile] (12/13) parsing cpump_ms_pkg.sv
+[compile] (13/14) parsing cpump_ms_pkg.sv
 [compile]   cpump_ms_pkg.sv: package cpump_ms_pkg
-[compile] (13/13) parsing top_cpump_ms.sv
+[compile] (14/14) parsing top_cpump_ms.sv
 [compile]   top_cpump_ms.sv: module top
-[PHASE] compilation: 179.2ms
+[PHASE] compilation: 185.3ms
 [EVENT-EDGE] ARMED mode ON: 4 input signals, 4 fanout edges
 [EVENT-EDGE] measure (timestamp): 5 edge blocks, 1 gateable, 0 gateable-with-EMPTY-data-reads, avg data-reads/gateable=4.00
 [EVENT-EDGE] SKIP mode ON (sim_time >= 0) — skipping gateable flop fires with no data-input change
@@ -126,24 +128,24 @@ UVM_INFO cpump_ms_pkg.sv(56) @ 39000000: uvm_test_top.tb.agent.driver [cpump_ms_
 UVM_INFO cpump_ms_pkg.sv(56) @ 39750000: uvm_test_top.tb.agent.driver [cpump_ms_driver] pushing point 34: c10, dra_v = 2.550000
 UVM_INFO cpump_ms_pkg.sv(56) @ 40250000: uvm_test_top.tb.agent.driver [cpump_ms_driver] pushing point 47: c11, dra_v = 2.550000
 UVM_INFO cpump_ms_pkg.sv(56) @ 41000000: uvm_test_top.tb.agent.driver [cpump_ms_driver] pushing point 38: c10, dra_v = 3.630000
-UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_cosim/env/cpump/uvm_ms/cpump_ms_scoreboard.svh(246) @ 45750000: uvm_test_top.tb.sb [SB_SUMMARY] dc checks=60 failed=0 | worst output err -50.3 uA at c00, dra_v = 3.150000 (tol 55.4) | ngspice differs by up to 2.69e+03 uA (reported, not judged)
-UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_cosim/env/cpump/uvm_ms/cpump_ms_scoreboard.svh(263) @ 45750000: uvm_test_top.tb.sb [SB_SUMMARY] range checks=9 failed=0
-UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_cosim/env/cpump/uvm_ms/cpump_ms_scoreboard.svh(266) @ 45750000: uvm_test_top.tb.sb [COV_SUMMARY] cg_dc 100.00% (simulator's figure)
-UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_cosim/env/cpump/uvm_ms/cpump_ms_scoreboard.svh(267) @ 45750000: uvm_test_top.tb.sb [COV_SUMMARY] cg_range 100.00% (simulator's figure)
-UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_cosim/env/cpump/uvm_ms/cpump_ms_scoreboard.svh(279) @ 45750000: uvm_test_top.tb.sb [COV_SUMMARY] dc.third0.c00                    hit 5
-UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_cosim/env/cpump/uvm_ms/cpump_ms_scoreboard.svh(279) @ 45750000: uvm_test_top.tb.sb [COV_SUMMARY] dc.third0.c01                    hit 6
-UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_cosim/env/cpump/uvm_ms/cpump_ms_scoreboard.svh(279) @ 45750000: uvm_test_top.tb.sb [COV_SUMMARY] dc.third0.c10                    hit 6
-UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_cosim/env/cpump/uvm_ms/cpump_ms_scoreboard.svh(279) @ 45750000: uvm_test_top.tb.sb [COV_SUMMARY] dc.third0.c11                    hit 5
-UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_cosim/env/cpump/uvm_ms/cpump_ms_scoreboard.svh(279) @ 45750000: uvm_test_top.tb.sb [COV_SUMMARY] dc.third1.c00                    hit 3
-UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_cosim/env/cpump/uvm_ms/cpump_ms_scoreboard.svh(279) @ 45750000: uvm_test_top.tb.sb [COV_SUMMARY] dc.third1.c01                    hit 3
-UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_cosim/env/cpump/uvm_ms/cpump_ms_scoreboard.svh(279) @ 45750000: uvm_test_top.tb.sb [COV_SUMMARY] dc.third1.c10                    hit 3
-UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_cosim/env/cpump/uvm_ms/cpump_ms_scoreboard.svh(279) @ 45750000: uvm_test_top.tb.sb [COV_SUMMARY] dc.third1.c11                    hit 3
-UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_cosim/env/cpump/uvm_ms/cpump_ms_scoreboard.svh(279) @ 45750000: uvm_test_top.tb.sb [COV_SUMMARY] dc.third2.c00                    hit 5
-UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_cosim/env/cpump/uvm_ms/cpump_ms_scoreboard.svh(279) @ 45750000: uvm_test_top.tb.sb [COV_SUMMARY] dc.third2.c01                    hit 6
-UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_cosim/env/cpump/uvm_ms/cpump_ms_scoreboard.svh(279) @ 45750000: uvm_test_top.tb.sb [COV_SUMMARY] dc.third2.c10                    hit 8
-UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_cosim/env/cpump/uvm_ms/cpump_ms_scoreboard.svh(279) @ 45750000: uvm_test_top.tb.sb [COV_SUMMARY] dc.third2.c11                    hit 7
-UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_cosim/env/cpump/uvm_ms/cpump_ms_scoreboard.svh(279) @ 45750000: uvm_test_top.tb.sb [COV_SUMMARY] range.input_out_of_range         hit 9
-UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_cosim/env/cpump/uvm_ms/cpump_ms_scoreboard.svh(285) @ 45750000: uvm_test_top.tb.sb [COV_SUMMARY] every expected bin hit (13 of 13)
+UVM_INFO ~/demos_rcref/showcase/pll_cosim/env/cpump/uvm_ms/cpump_ms_scoreboard.svh(246) @ 45750000: uvm_test_top.tb.sb [SB_SUMMARY] dc checks=60 failed=0 | worst output err -50.3 uA at c00, dra_v = 3.150000 (tol 55.4) | ngspice differs by up to 2.69e+03 uA (reported, not judged)
+UVM_INFO ~/demos_rcref/showcase/pll_cosim/env/cpump/uvm_ms/cpump_ms_scoreboard.svh(263) @ 45750000: uvm_test_top.tb.sb [SB_SUMMARY] range checks=9 failed=0
+UVM_INFO ~/demos_rcref/showcase/pll_cosim/env/cpump/uvm_ms/cpump_ms_scoreboard.svh(266) @ 45750000: uvm_test_top.tb.sb [COV_SUMMARY] cg_dc 100.00% (simulator's figure)
+UVM_INFO ~/demos_rcref/showcase/pll_cosim/env/cpump/uvm_ms/cpump_ms_scoreboard.svh(267) @ 45750000: uvm_test_top.tb.sb [COV_SUMMARY] cg_range 100.00% (simulator's figure)
+UVM_INFO ~/demos_rcref/showcase/pll_cosim/env/cpump/uvm_ms/cpump_ms_scoreboard.svh(279) @ 45750000: uvm_test_top.tb.sb [COV_SUMMARY] dc.third0.c00                    hit 5
+UVM_INFO ~/demos_rcref/showcase/pll_cosim/env/cpump/uvm_ms/cpump_ms_scoreboard.svh(279) @ 45750000: uvm_test_top.tb.sb [COV_SUMMARY] dc.third0.c01                    hit 6
+UVM_INFO ~/demos_rcref/showcase/pll_cosim/env/cpump/uvm_ms/cpump_ms_scoreboard.svh(279) @ 45750000: uvm_test_top.tb.sb [COV_SUMMARY] dc.third0.c10                    hit 6
+UVM_INFO ~/demos_rcref/showcase/pll_cosim/env/cpump/uvm_ms/cpump_ms_scoreboard.svh(279) @ 45750000: uvm_test_top.tb.sb [COV_SUMMARY] dc.third0.c11                    hit 5
+UVM_INFO ~/demos_rcref/showcase/pll_cosim/env/cpump/uvm_ms/cpump_ms_scoreboard.svh(279) @ 45750000: uvm_test_top.tb.sb [COV_SUMMARY] dc.third1.c00                    hit 3
+UVM_INFO ~/demos_rcref/showcase/pll_cosim/env/cpump/uvm_ms/cpump_ms_scoreboard.svh(279) @ 45750000: uvm_test_top.tb.sb [COV_SUMMARY] dc.third1.c01                    hit 3
+UVM_INFO ~/demos_rcref/showcase/pll_cosim/env/cpump/uvm_ms/cpump_ms_scoreboard.svh(279) @ 45750000: uvm_test_top.tb.sb [COV_SUMMARY] dc.third1.c10                    hit 3
+UVM_INFO ~/demos_rcref/showcase/pll_cosim/env/cpump/uvm_ms/cpump_ms_scoreboard.svh(279) @ 45750000: uvm_test_top.tb.sb [COV_SUMMARY] dc.third1.c11                    hit 3
+UVM_INFO ~/demos_rcref/showcase/pll_cosim/env/cpump/uvm_ms/cpump_ms_scoreboard.svh(279) @ 45750000: uvm_test_top.tb.sb [COV_SUMMARY] dc.third2.c00                    hit 5
+UVM_INFO ~/demos_rcref/showcase/pll_cosim/env/cpump/uvm_ms/cpump_ms_scoreboard.svh(279) @ 45750000: uvm_test_top.tb.sb [COV_SUMMARY] dc.third2.c01                    hit 6
+UVM_INFO ~/demos_rcref/showcase/pll_cosim/env/cpump/uvm_ms/cpump_ms_scoreboard.svh(279) @ 45750000: uvm_test_top.tb.sb [COV_SUMMARY] dc.third2.c10                    hit 8
+UVM_INFO ~/demos_rcref/showcase/pll_cosim/env/cpump/uvm_ms/cpump_ms_scoreboard.svh(279) @ 45750000: uvm_test_top.tb.sb [COV_SUMMARY] dc.third2.c11                    hit 7
+UVM_INFO ~/demos_rcref/showcase/pll_cosim/env/cpump/uvm_ms/cpump_ms_scoreboard.svh(279) @ 45750000: uvm_test_top.tb.sb [COV_SUMMARY] range.input_out_of_range         hit 9
+UVM_INFO ~/demos_rcref/showcase/pll_cosim/env/cpump/uvm_ms/cpump_ms_scoreboard.svh(285) @ 45750000: uvm_test_top.tb.sb [COV_SUMMARY] every expected bin hit (13 of 13)
 UVM_INFO ~/iverilog-unified/uvm-core/src/base/uvm_report_server.svh(1009) @ 45750000: reporter [UVM/REPORT/SERVER] 
 --- UVM Report Summary ---
 
@@ -164,50 +166,52 @@ UVM_FATAL :    0
 [cpump_ms_driver]    60
 
 [PROF] settle=0.0ms edges=0.0ms nba=0.0ms process=0.0ms snap=0.0ms sched=0.0ms clocking=0.0ms cond=0.0ms late=0.0ms
-[PROF] condition_waiter_rechecks=1560
-[PROF] vm_direct_calls=5764
+[PROF] condition_waiter_rechecks=1381
+[PROF] vm_direct_calls=8232
 [PROF] queue_elem_moves=0
-[PROF] row_clear_keys=301
+[PROF] row_clear_keys=525
 [PROF] delayed_queue_visits=0
 [PROF] timescale_scope_walks=2
+[PROF] spec_width_param_copies=0
 [PROF] sva_site_visits=0 sva_event_evals=0 sva_guard_evals=0
 [PROF] sva_preponed cells=0 full=0 taken=0
 [PROF] sva_scan sites=0 clock_cells=0 every_pass=0 loud_guards=0
 [PROF] timing_conds compiled=0 interpreted=0
+[PROF] pure_exprs sva_leaf compiled=0 refused=0 evals_compiled=0 evals_interpreted=0 audit_off=0
 [PROF] select_store_copies=0
-[PROF] local_meta_reapplies=15548
-[PROF] local_meta_swaps=9969 local_meta_scans=3
+[PROF] local_meta_reapplies=15355
+[PROF] local_meta_swaps=9499 local_meta_scans=2
 [PROF] release_noop_skips=0 release_target_walks=0 release_index_evals=0
 [PROF] edge_waiters=0.0ms edge_cg=0.0ms waiter_iters=1591
 [PROF] implicit_net_scope_steps=0
 [PROF] clocks_only_detect=0 nba_elided=0 (iters with clocks-only scan / NBAs dropped at eval because value matched signal_table)
-[PROF] edge_detect=0.0ms edge_exec=0.0ms edges_fired=438 insns=1735356 ns_per_insn=0.0 fallbacks=4875
+[PROF] edge_detect=0.0ms edge_exec=0.0ms edges_fired=438 insns=1717126 ns_per_insn=0.0 fallbacks=1677
 [FUSE] array-read-NBA fusions (static sites): 0
 [FUSE] packed-loop NBA copies (static sites): 0
 [FUSE] packed blocking fills (dynamic executions): 0
-[FUSE] const-operand ALU fusions (static sites): Add=96 Eq=114 CaseEq=1276 Xor=11 And=0 Or=0 Mul=398 Sub=18 total=1913
+[FUSE] const-operand ALU fusions (static sites): Add=99 Eq=131 CaseEq=1277 Xor=11 And=0 Or=0 Mul=512 Sub=22 total=2052
 [FUSE] Move-into-assign forwards (static sites): 0
-[FUSE] copies forwarded into readers (static sites): 1344
-[FUSE] provably-unsigned scrubs elided (static sites): 127
+[FUSE] copies forwarded into readers (static sites): 1827
+[FUSE] provably-unsigned scrubs elided (static sites): 133
 [FUSE] AddC2 superinstructions (static sites): 0
 [EVENT-EDGE] would-skip 0/108 gateable main-clk flop-fires (0.0%) had NO data-input change since last posedge => event-driven edge could skip them
 [EVENT-EDGE] adaptive epoch-fast-exec=0 snapshot-checks=0 healed=0
 [EVENT-EDGE] armed-fast-skips=0 shadow-checks=0
 [PROF] settle_dc=0.0ms(465) settle_ca=0.0ms(0) settle_ab=0.0ms(59)
 [PROF] engine=event
-[PROF] tables: signals=1441 sig_to_edge_pos=485 edge_signals=8 armed_input_ranges=472 dirty_signals=1441 gate_lane_ops=0
-[PROF] vm_insns_total=1735356
+[PROF] tables: signals=1442 sig_to_edge_pos=486 edge_signals=8 armed_input_ranges=473 dirty_signals=1442 gate_lane_ops=0
+[PROF] vm_insns_total=1717126
 [PROF] write_observer: quiet=0 observed=0
 [PROF] clock_tree: roots=0 entries=0 eager_evals=0
-[PROF] settle_calls=1111 settle_iters=245 max_iters=1 entry_evals=524 unresolved_entries=0/14
+[PROF] settle_calls=1114 settle_iters=245 max_iters=1 entry_evals=524 unresolved_entries=0/14
 [PROF] settle_writes=663 (126.5% of evals changed a signal, 0 quiet) dep_edges=296 (0.4 per write) repass_evals=0
-[PROF] two_state_evals=576 (4 entries lowered)
-[PROF] simulation_loop=686.2ms iters=229 avg=2996.57µs/iter
+[PROF] two_state_evals=693 (4 entries lowered)
+[PROF] simulation_loop=484.9ms iters=229 avg=2117.55µs/iter
 [COV] assertions: 0 sites (assert=0, assume=0, cover=0) — 0 passes, 0 fails
 [COV] coverage: 2 covergroup instances, 69 samples, 8 unique coverpoint values, 12 unique cross tuples
 [COV] wrote coverage DB to xezim_cov.json
-[PHASE] simulation: 686.9ms
-[PHASE] total: 866.1ms
+[PHASE] simulation: 485.6ms
+[PHASE] total: 670.9ms
 ------------------------------
 ------------------------------
 Simulation finished at time 45750000 ($finish called)

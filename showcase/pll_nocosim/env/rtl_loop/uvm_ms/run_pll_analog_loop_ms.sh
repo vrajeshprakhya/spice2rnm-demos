@@ -8,9 +8,9 @@
 # nettypes and the models together.
 set -u
 ROOT="$(cd "$(dirname "$0")" && pwd)"
-XEZIM=${XEZIM:-~/xezim_perf/rel/xezim_main_f0bf68e0/target/release/xezim}
-UVM=${UVM_SRC:-~/iverilog-unified/uvm-core/src}
-UVM_MS=${UVM_MS_LIB:-~/uvm_ms_demo/ms}
+XEZIM=${XEZIM:-$HOME/xezim_perf/rel/xezim_main_eee3a3fe/target/release/xezim}
+UVM=${UVM_SRC:-}
+UVM_MS=${UVM_MS_LIB:-$HOME/uvm_ms_demo/ms}
 MAX_TIME=${MAX_TIME:-94us}
 # Wall-clock guard, seconds. A cap that fires truncates the run BEFORE
 # the scoreboard reports, which reads as a silent pass.
@@ -33,7 +33,7 @@ cd "$ROOT"
 # and in a curated copy that flattens it.
 SEARCH=${SEARCH:-"../analog ../../cpump ../../lpfilt ../../ro_vco . .. ../.. ../../.. ../../../.. ../../analog ../../../analog"}
 ANALOG=""
-for f in s2r_nets_pkg.sv s2r_ee_pkg.sv s2r_pwl_pkg.sv cpump.sv lpfilt.sv ro_vco.sv netlist_top.sv; do
+for f in s2r_nets_pkg.sv s2r_ee_pkg.sv s2r_pwl_pkg.sv s2r_rc_pkg.sv cpump.sv lpfilt.sv ro_vco.sv netlist_top.sv; do
   found=""
   for d in $SEARCH; do [ -f "$d/$f" ] && { found="$d/$f"; break; }; done
   [ -n "$found" ] || { echo "ERROR: $f not found on: $SEARCH" >&2

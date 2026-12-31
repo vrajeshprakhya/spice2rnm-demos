@@ -8,9 +8,9 @@
 set -u
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 XEZIM=${XEZIM:-$HOME/xezim/target/release/xezim}
-UVM=${UVM_SRC:-~/iverilog-unified/uvm-core/src}
+UVM=${UVM_SRC:-}
 # The UVM-MS library (Accellera Annex A.1/A.2) is not vendored here.
-UVM_MS=${UVM_MS_LIB:-~/uvm_ms_demo/ms}
+UVM_MS=${UVM_MS_LIB:-$HOME/uvm_ms_demo/ms}
 # A simulation-time ceiling, not a run length -- the run still ends at
 # $finish. Generous because a low-frequency AC point advances tens of us of
 # sim time per measurement, past xezim's 100us default guard.
@@ -47,6 +47,7 @@ $GUARD "$XEZIM" --max-time "$MAX_TIME" -DUVM_NO_DPI \
     ../../s2r_nets_pkg.sv \
     ../../s2r_ee_pkg.sv \
     ../../s2r_pwl_pkg.sv \
+    ../../s2r_rc_pkg.sv \
     cpump_proxy_pkg.sv \
     cpump_points_pkg.sv \
     ../cpump.sv \

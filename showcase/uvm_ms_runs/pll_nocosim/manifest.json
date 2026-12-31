@@ -1,17 +1,17 @@
 {
   "demo": "pll_nocosim",
-  "written_utc": "2026-12-30T17:25:32.040974+00:00",
-  "out_dir": "~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim",
-  "spice2rnm_commit": "a14148659c6ecb41d6670ec4afaeef76ee502cd2",
+  "written_utc": "2026-12-31T23:02:04.536916+00:00",
+  "out_dir": "~/demos_rcref/showcase/pll_nocosim",
+  "spice2rnm_commit": "5662fb282018a5317c808cdcb01006082f6e34f9",
   "spice2rnm_dirty": false,
   "spice2rnm_run": {
     "mode": "source",
-    "tree": "~/s2r_master_a14"
+    "tree": "~/s2r_master_ccb8"
   },
-  "demos_commit": "150d04385b7747ddc07ec5dc1bfbb68e9ac64a40",
+  "demos_commit": "95620e7508306feda1a3941cbcba24e15e4d5bd3",
   "commits_from": "HEAD when written",
   "argv": [
-    "~/s2r_master_a14/spice2rnm/__main__.py",
+    "~/s2r_master_ccb8/spice2rnm/__main__.py",
     "~/s2r_runs/demo4b_pll_deck/pll_analog.cir",
     "~/s2r_runs/demo4b_pll_deck/pfd.sv",
     "~/s2r_runs/demo4b_pll_deck/divn.sv",
@@ -29,7 +29,7 @@
     "--ngspice-bin",
     "~/ngspice-install/bin/ngspice",
     "--xezim-bin",
-    "~/xezim_perf/rel/xezim_main_f0bf68e0/target/release/xezim"
+    "~/xezim_perf/rel/xezim_main_eee3a3fe/target/release/xezim"
   ],
   "nets": "ee (default)",
   "wall_s": null,
@@ -68,7 +68,7 @@
       "model_desc": null,
       "success": true,
       "why": [
-        "clock reduced from 1.5e+09 Hz to 2.663e+08 Hz for the edge form: its slowest full-swing output edge takes 3.755e-10 s (10-90), and the shortest phase (30% of the period) must hold 3 of them for the circuit to reach its rail -- faster than t"
+        "clock reduced from 1.2e+09 Hz to 2.663e+08 Hz for the edge form: its slowest full-swing output edge takes 3.755e-10 s (10-90), and the shortest phase (30% of the period) must hold 3 of them for the circuit to reach its rail -- faster than t"
       ],
       "timing_clock_hz": 266318909.746541,
       "equivalence": {
@@ -123,7 +123,7 @@
   },
   "uvm_ms": {
     "inv1": {
-      "log": "~/s2r_x86/demos_pwlpkg/showcase/uvm_ms_runs/pll_nocosim/inv1.log",
+      "log": "~/demos_rcref/showcase/uvm_ms_runs/pll_nocosim/inv1.log",
       "checks": {
         "dc": {
           "checks": 52,
@@ -168,7 +168,7 @@
       "uvm_fatal": 0
     },
     "inv2": {
-      "log": "~/s2r_x86/demos_pwlpkg/showcase/uvm_ms_runs/pll_nocosim/inv2.log",
+      "log": "~/demos_rcref/showcase/uvm_ms_runs/pll_nocosim/inv2.log",
       "checks": {
         "dc": {
           "checks": 51,
@@ -213,7 +213,7 @@
       "uvm_fatal": 0
     },
     "ro_vco": {
-      "log": "~/s2r_x86/demos_pwlpkg/showcase/uvm_ms_runs/pll_nocosim/ro_vco.log",
+      "log": "~/demos_rcref/showcase/uvm_ms_runs/pll_nocosim/ro_vco.log",
       "checks": {
         "rate": {
           "checks": 31,
@@ -234,7 +234,7 @@
       "uvm_fatal": 0
     },
     "pll_analog_loop": {
-      "log": "~/s2r_x86/demos_pwlpkg/showcase/uvm_ms_runs/pll_nocosim/rtl_loop.log",
+      "log": "~/demos_rcref/showcase/uvm_ms_runs/pll_nocosim/rtl_loop.log",
       "checks": {
         "rate": {
           "checks": 3,
@@ -270,13 +270,13 @@
         "error": 0,
         "blocked": 0,
         "input_tokens": 9790,
-        "output_tokens": 1375
+        "output_tokens": 1537
       },
       "per_result_json": {
         "result.json": {
           "calls": 3,
           "input_tokens": 9790,
-          "output_tokens": 1375
+          "output_tokens": 1537
         }
       }
     }
