@@ -587,12 +587,19 @@ def prepare(pair, rundir, tmp):
         # Under --nets udn or ee the model's nets come from s2r_nets_pkg,
         # which xezim compiles ahead of the model. The run writes it at its
         # top; ee's model calls the package's functions, so without it the
-        # model half does not compile.
+        # model half does not compile. An RC network in the shared-package
+        # form also imports s2r_ee_pkg and s2r_rc_pkg, written beside the
+        # nets package and compiled right after it, in this order.
         names = [model.name, "tb_rc.sv"]
         for pkg in (blk / "s2r_nets_pkg.sv", rundir / "s2r_nets_pkg.sv"):
             if pkg.is_file():
-                shutil.copy(pkg, tmp / pkg.name)
-                names.insert(0, pkg.name)
+                at = 0
+                for f in [pkg] + [pkg.parent / n for n in
+                                  ("s2r_ee_pkg.sv", "s2r_pwl_pkg.sv", "s2r_rc_pkg.sv")]:
+                    if f.is_file():
+                        shutil.copy(f, tmp / f.name)
+                        names.insert(at, f.name)
+                        at += 1
                 break
         return ([(sp, "rc_tran.cir",
                   spice_stop_s((eq / "rc_tran.cir").read_text()))],
@@ -1239,7 +1246,7 @@ def race(pair, rundir, outdir, stimulus="recorded"):
         # s2r_nets_pkg.sv, and the model itself went unchecked.
         for f in files[:-1]:
             shown = outdir / f
-            if (f not in ("s2r_nets_pkg.sv", "s2r_ee_pkg.sv", "s2r_pwl_pkg.sv") and shown.is_file()
+            if (f not in ("s2r_nets_pkg.sv", "s2r_ee_pkg.sv", "s2r_pwl_pkg.sv", "s2r_rc_pkg.sv") and shown.is_file()
                     and shown.read_bytes() != (cwd / f).read_bytes()):
                 return not_timed(label, stale(f), len(spice_jobs))
         jobs = []
@@ -1326,12 +1333,13 @@ def race_system(cfg, rundir, outdir):
     pkg = models[0].parent / "s2r_nets_pkg.sv"
     if pkg.is_file() and pkg not in models:
         models.insert(0, pkg)
-    # A measured-curve driver imports s2r_ee_pkg and s2r_pwl_pkg (spice2rnm
-    # writes them beside the nets package under --nets ee); they compile
-    # right after it, s2r_ee_pkg first. Absent in older runs: nothing added.
+    # A measured-curve driver imports s2r_ee_pkg and s2r_pwl_pkg, and an RC
+    # network s2r_ee_pkg and s2r_rc_pkg (spice2rnm writes them beside the
+    # nets package under --nets ee); they compile right after it, s2r_ee_pkg
+    # first. Absent in older runs: nothing added.
     if pkg in models:
         at = models.index(pkg) + 1
-        for name in ("s2r_ee_pkg.sv", "s2r_pwl_pkg.sv"):
+        for name in ("s2r_ee_pkg.sv", "s2r_pwl_pkg.sv", "s2r_rc_pkg.sv"):
             extra = pkg.parent / name
             if extra.is_file() and extra not in models:
                 models.insert(at, extra)
