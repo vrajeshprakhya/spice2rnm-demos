@@ -2,13 +2,13 @@
 // inv1: edge-placement model of a switching stage.
 // Method: each output edge is placed by measured propagation delay, indexed by input slew; between edges the output rests on the measured static curve.
 // Measured in ngspice on the block's own deck.
-// Input slew table: centred on the golden co-simulation's measured input edges (10-90 median 333.7 ps rising, 220.8 ps falling), 0.5x..2x.
-// Load: C_LOAD_F, default 40.62 fF measured in the parent netlist (see NOTE 2).
+// Input slew table: centred on the golden co-simulation's measured input edges (10-90 median 338.3 ps rising, 223.5 ps falling), 0.5x..2x.
+// Load: C_LOAD_F, default 40.73 fF measured in the parent netlist (see NOTE 2).
 // Supply, ground and body pins are declared but not read (see NOTE 3).
 // Time: purely event-driven (10 PWL segments, max deviation 0.477% <= 0.5% of swing, exact T_PD at 50%) (see NOTE 1).
 
 module inv1 #(
-  parameter real C_LOAD_F = 4.062e-14  // F, output load (see NOTE 1)
+  parameter real C_LOAD_F = 4.073e-14  // F, output load (see NOTE 1)
 ) (
   input  s2r_nets_pkg::s2r_v dd_v,   // unused: not a signal path for this block: the model is from in to out
   input  s2r_nets_pkg::s2r_v ss_v,   // unused: not a signal path for this block: the model is from in to out
@@ -25,21 +25,21 @@ module inv1 #(
   assign out_v = out_v__d;
 
   // Switching point and rails, from the measured static curve (see NOTE 5)
-  localparam real V_THRESHOLD = 1.750098405;     // V, input where the static curve crosses V_MID
+  localparam real V_THRESHOLD = 1.750097346;     // V, input where the static curve crosses V_MID
   localparam real V_HIGH      = 3.29999946;      // V, static curve at the input range end giving the high output
-  localparam real V_LOW       = 4.52996479e-09;  // V, static curve at the input range end giving the low output
+  localparam real V_LOW       = 4.50085538e-09;  // V, static curve at the input range end giving the low output
 
   // DC transfer curve
-  localparam int  N_CURVE = 76;  // breakpoints, chosen from a 401-point sweep
+  localparam int  N_CURVE = 56;  // breakpoints, chosen from a 400-point sweep
 
   // Input slew measure
-  localparam real IN_SLEW_SPAN_V = 2.8356608;  // V, 10%-90% of the characterized input range, 0.0..3.544576 V
+  localparam real IN_SLEW_SPAN_V = 2.841001296;  // V, 10%-90% of the characterized input range, 0.0..3.55125162 V
 
   // Edge timing by input slew (see NOTE 6)
   localparam int  N_SLEW          = 5;                // table entries
   localparam int  N_SEGMENTS      = 10;               // PWL segments per edge (see NOTE 1)
-  localparam real T_JOIN_S        = 8.342703903e-10;  // s, longest input-event gap read as one ramp (see NOTE 7)
-  localparam real T_QUIET_S       = 9.298987525e-10;  // s, settle delay for a change that does not cross (see NOTE 8)
+  localparam real T_JOIN_S        = 8.458115258e-10;  // s, longest input-event gap read as one ramp (see NOTE 7)
+  localparam real T_QUIET_S       = 9.358832883e-10;  // s, settle delay for a change that does not cross (see NOTE 8)
 
   // Time and math constants, defined once in s2r_nets_pkg
   import s2r_nets_pkg::LN2;
@@ -53,40 +53,40 @@ module inv1 #(
   localparam int  N_LOAD    = 5;  // table entries
 
   // Load net (see NOTE 4)
-  localparam real C_LOAD_DEFAULT_F = 4.062e-14;        // F, C_LOAD_F's default, the measured context load
-  localparam real LOAD_ALLOW_S     = 1.220524842e-11;  // s, the load axis's worst interpolation error
+  localparam real C_LOAD_DEFAULT_F = 4.073e-14;       // F, C_LOAD_F's default, the measured context load
+  localparam real LOAD_ALLOW_S     = 1.23063388e-11;  // s, the load axis's worst interpolation error
 
   // Slew x load tables, set by their initializers and never written (see NOTE 10)
-  real SLEW_S [0:N_SLEW-1] = '{1.103815266e-10, 1.730898101e-10, 2.714229752e-10, 4.256196907e-10, 6.674163123e-10};  // s, input 10%-90% time
-  real LOAD_F [0:N_LOAD-1] = '{0.0, 2.031e-14, 4.062e-14, 8.124e-14, 1.625e-13};  // F, output load
+  real SLEW_S [0:N_SLEW-1] = '{1.117700013e-10, 1.753213631e-10, 2.750074259e-10, 4.313740377e-10, 6.766492206e-10};  // s, input 10%-90% time
+  real LOAD_F [0:N_LOAD-1] = '{0.0, 2.037e-14, 4.073e-14, 8.146e-14, 1.629e-13};  // F, output load
   // s, delay to a rising output; one row per LOAD_F entry, one column per SLEW_S entry
   real T_PD_RISE_S [0:N_LOAD-1][0:N_SLEW-1] = '{
-    '{3.382597328e-11, 3.920986167e-11, 4.531385552e-11, 5.212349729e-11, 5.955617042e-11},
-    '{6.613418105e-11, 7.821224385e-11, 9.282752103e-11, 1.097917803e-10, 1.291831573e-10},
-    '{9.065238204e-11, 1.058719446e-10, 1.259183032e-10, 1.502496269e-10, 1.785500912e-10},
-    '{1.401220925e-10, 1.546018347e-10, 1.783901829e-10, 2.128045985e-10, 2.549052299e-10},
-    '{2.397645053e-10, 2.535289558e-10, 2.760448827e-10, 3.129206135e-10, 3.710313474e-10}};
+    '{3.394446934e-11, 3.934850043e-11, 4.547564854e-11, 5.230682021e-11, 5.975636045e-11},
+    '{6.646971032e-11, 7.863055148e-11, 9.333489796e-11, 1.103935968e-10, 1.298927838e-10},
+    '{9.106793546e-11, 1.064497778e-10, 1.26636895e-10, 1.511253735e-10, 1.795915109e-10},
+    '{1.406612031e-10, 1.553205232e-10, 1.794104808e-10, 2.140898146e-10, 2.564793087e-10},
+    '{2.405159835e-10, 2.544492407e-10, 2.772504801e-10, 3.146059457e-10, 3.733041759e-10}};
   // s, delay to a falling output; one row per LOAD_F entry, one column per SLEW_S entry
   real T_PD_FALL_S [0:N_LOAD-1][0:N_SLEW-1] = '{
-    '{4.115039428e-11, 4.559251563e-11, 5.129695624e-11, 5.802517558e-11, 6.55789017e-11},
-    '{8.915879959e-11, 9.85324829e-11, 1.096210166e-10, 1.243589404e-10, 1.42899866e-10},
-    '{1.334589564e-10, 1.424848315e-10, 1.578891935e-10, 1.767679121e-10, 2.014179533e-10},
-    '{2.227605124e-10, 2.305996483e-10, 2.447487628e-10, 2.697066217e-10, 3.028421591e-10},
-    '{4.018573368e-10, 4.087663855e-10, 4.209947418e-10, 4.427022953e-10, 4.808315721e-10}};
+    '{4.124048212e-11, 4.571801746e-11, 5.145722037e-11, 5.820420694e-11, 6.577465301e-11},
+    '{8.945193337e-11, 9.891202371e-11, 1.100914451e-10, 1.249545544e-10, 1.436317387e-10},
+    '{1.33758158e-10, 1.429764777e-10, 1.58563896e-10, 1.775873367e-10, 2.024589148e-10},
+    '{2.231144518e-10, 2.311311302e-10, 2.455802786e-10, 2.709719143e-10, 3.043287973e-10},
+    '{4.022557664e-10, 4.093274839e-10, 4.21832754e-10, 4.440095113e-10, 4.82914727e-10}};
   // s, rising output time constant; one row per LOAD_F entry, one column per SLEW_S entry
   real TAU_RISE_S [0:N_LOAD-1][0:N_SLEW-1] = '{
-    '{2.444661252e-11, 3.273085519e-11, 4.454082265e-11, 6.136597503e-11, 8.547107401e-11},
-    '{4.396188248e-11, 5.324900646e-11, 6.82539118e-11, 9.042397324e-11, 1.219789155e-10},
-    '{6.685388608e-11, 7.311255086e-11, 8.701270478e-11, 1.108651561e-10, 1.463196971e-10},
-    '{1.18021642e-10, 1.200545228e-10, 1.284213929e-10, 1.483541064e-10, 1.858515865e-10},
-    '{2.242853935e-10, 2.242855279e-10, 2.256135737e-10, 2.356053196e-10, 2.627763817e-10}};
+    '{2.46066777e-11, 3.297014781e-11, 4.489712438e-11, 6.188081312e-11, 8.624277097e-11},
+    '{4.417489614e-11, 5.360938865e-11, 6.876306587e-11, 9.116535215e-11, 1.23051365e-10},
+    '{6.707179818e-11, 7.345925299e-11, 8.759184739e-11, 1.11718784e-10, 1.475527018e-10},
+    '{1.183092973e-10, 1.204345817e-10, 1.289963722e-10, 1.492918586e-10, 1.872763033e-10},
+    '{2.248084455e-10, 2.2480871e-10, 2.262316304e-10, 2.365029706e-10, 2.642352592e-10}};
   // s, falling output time constant; one row per LOAD_F entry, one column per SLEW_S entry
   real TAU_FALL_S [0:N_LOAD-1][0:N_SLEW-1] = '{
-    '{2.907560985e-11, 3.538125228e-11, 4.57740144e-11, 6.133564855e-11, 8.39630597e-11},
-    '{6.898544308e-11, 7.533082201e-11, 8.745430279e-11, 1.045192521e-10, 1.319503194e-10},
-    '{1.128292332e-10, 1.166697238e-10, 1.260027163e-10, 1.443972695e-10, 1.720862666e-10},
-    '{2.054065085e-10, 2.05462543e-10, 2.100739266e-10, 2.230865261e-10, 2.499894675e-10},
-    '{3.9107456e-10, 3.910748059e-10, 3.910752696e-10, 3.949753637e-10, 4.119756943e-10}};
+    '{2.918498106e-11, 3.557753964e-11, 4.609975869e-11, 6.181579401e-11, 8.466308521e-11},
+    '{6.915737124e-11, 7.564731624e-11, 8.791650219e-11, 1.051897696e-10, 1.329644907e-10},
+    '{1.129715488e-10, 1.169496514e-10, 1.265100606e-10, 1.452552379e-10, 1.731937596e-10},
+    '{2.056087814e-10, 2.057106668e-10, 2.105360961e-10, 2.238942421e-10, 2.513607993e-10},
+    '{3.914148876e-10, 3.914150941e-10, 3.914154643e-10, 3.956250592e-10, 4.131665078e-10}};
 
   // State
   real         in_prev;                 // V, input at the previous input event
@@ -394,7 +394,7 @@ module inv1 #(
   // Checks: input inside the characterized range, output not NaN; each reports once.
   // Characterized input range, V; no margin: exact: the characterization ramps stay inside it.
   localparam real DOMAIN_LO  = 0.0;
-  localparam real DOMAIN_HI  = 3.544576;
+  localparam real DOMAIN_HI  = 3.55125162;
   bit domain_reported = 1'b0;
 
   always @(in_v) begin : domain_check
@@ -425,87 +425,67 @@ module inv1 #(
   // DC transfer curve breakpoints: one (input, output) pair per row, volts (see NOTE 12).
   function automatic void load_curve();
     CURVE_IN_V[ 0] = 0.0;  CURVE_OUT_V[ 0] = 3.29999946;
-    CURVE_IN_V[ 1] = 0.33673472;  CURVE_OUT_V[ 1] = 3.29869209;
-    CURVE_IN_V[ 2] = 0.42534912;  CURVE_OUT_V[ 2] = 3.2940003;
-    CURVE_IN_V[ 3] = 0.50510208;  CURVE_OUT_V[ 3] = 3.28419798;
-    CURVE_IN_V[ 4] = 0.60257792;  CURVE_OUT_V[ 4] = 3.2658865;
-    CURVE_IN_V[ 5] = 0.72663808;  CURVE_OUT_V[ 5] = 3.23608836;
-    CURVE_IN_V[ 6] = 0.8418368;  CURVE_OUT_V[ 6] = 3.20290535;
-    CURVE_IN_V[ 7] = 0.94817408;  CURVE_OUT_V[ 7] = 3.16695339;
-    CURVE_IN_V[ 8] = 1.04564992;  CURVE_OUT_V[ 8] = 3.12851228;
-    CURVE_IN_V[ 9] = 1.13426432;  CURVE_OUT_V[ 9] = 3.08782279;
-    CURVE_IN_V[10] = 1.20515584;  CURVE_OUT_V[10] = 3.05023224;
-    CURVE_IN_V[11] = 1.26718592;  CURVE_OUT_V[11] = 3.01261518;
-    CURVE_IN_V[12] = 1.32035456;  CURVE_OUT_V[12] = 2.97587779;
-    CURVE_IN_V[13] = 1.3735232;  CURVE_OUT_V[13] = 2.93375812;
-    CURVE_IN_V[14] = 1.4178304;  CURVE_OUT_V[14] = 2.89326806;
-    CURVE_IN_V[15] = 1.45327616;  CURVE_OUT_V[15] = 2.85622222;
-    CURVE_IN_V[16] = 1.48872192;  CURVE_OUT_V[16] = 2.81368495;
-    CURVE_IN_V[17] = 1.51530624;  CURVE_OUT_V[17] = 2.7770069;
-    CURVE_IN_V[18] = 1.54189056;  CURVE_OUT_V[18] = 2.7347884;
-    CURVE_IN_V[19] = 1.55961344;  CURVE_OUT_V[19] = 2.70254327;
-    CURVE_IN_V[20] = 1.57733632;  CURVE_OUT_V[20] = 2.66588864;
-    CURVE_IN_V[21] = 1.58619776;  CURVE_OUT_V[21] = 2.64544844;
-    CURVE_IN_V[22] = 1.5950592;  CURVE_OUT_V[22] = 2.62324989;
-    CURVE_IN_V[23] = 1.60392064;  CURVE_OUT_V[23] = 2.59892926;
-    CURVE_IN_V[24] = 1.61278208;  CURVE_OUT_V[24] = 2.57200425;
-    CURVE_IN_V[25] = 1.62164352;  CURVE_OUT_V[25] = 2.54183574;
-    CURVE_IN_V[26] = 1.63050496;  CURVE_OUT_V[26] = 2.50760704;
-    CURVE_IN_V[27] = 1.6393664;  CURVE_OUT_V[27] = 2.46839684;
-    CURVE_IN_V[28] = 1.64822784;  CURVE_OUT_V[28] = 2.42347288;
-    CURVE_IN_V[29] = 1.65708928;  CURVE_OUT_V[29] = 2.37273177;
-    CURVE_IN_V[30] = 1.66595072;  CURVE_OUT_V[30] = 2.31676126;
-    CURVE_IN_V[31] = 1.67481216;  CURVE_OUT_V[31] = 2.25639317;
-    CURVE_IN_V[32] = 1.6836736;  CURVE_OUT_V[32] = 2.19236564;
-    CURVE_IN_V[33] = 1.69253504;  CURVE_OUT_V[33] = 2.12528741;
-    CURVE_IN_V[34] = 1.70139648;  CURVE_OUT_V[34] = 2.05569289;
-    CURVE_IN_V[35] = 1.71911936;  CURVE_OUT_V[35] = 1.91093822;
-    CURVE_IN_V[36] = 1.74570368;  CURVE_OUT_V[36] = 1.68700437;
-    CURVE_IN_V[37] = 1.76342656;  CURVE_OUT_V[37] = 1.53853808;
-    CURVE_IN_V[38] = 1.772288;  CURVE_OUT_V[38] = 1.46589277;
-    CURVE_IN_V[39] = 1.78114944;  CURVE_OUT_V[39] = 1.39488513;
-    CURVE_IN_V[40] = 1.79001088;  CURVE_OUT_V[40] = 1.32593363;
-    CURVE_IN_V[41] = 1.79887232;  CURVE_OUT_V[41] = 1.25943519;
-    CURVE_IN_V[42] = 1.80773376;  CURVE_OUT_V[42] = 1.19575445;
-    CURVE_IN_V[43] = 1.8165952;  CURVE_OUT_V[43] = 1.13521082;
-    CURVE_IN_V[44] = 1.82545664;  CURVE_OUT_V[44] = 1.07806475;
-    CURVE_IN_V[45] = 1.83431808;  CURVE_OUT_V[45] = 1.02450573;
-    CURVE_IN_V[46] = 1.84317952;  CURVE_OUT_V[46] = 0.974644547;
-    CURVE_IN_V[47] = 1.85204096;  CURVE_OUT_V[47] = 0.928512382;
-    CURVE_IN_V[48] = 1.8609024;  CURVE_OUT_V[48] = 0.886066145;
-    CURVE_IN_V[49] = 1.86976384;  CURVE_OUT_V[49] = 0.847193972;
-    CURVE_IN_V[50] = 1.87862528;  CURVE_OUT_V[50] = 0.811710982;
-    CURVE_IN_V[51] = 1.88748672;  CURVE_OUT_V[51] = 0.779349743;
-    CURVE_IN_V[52] = 1.89634816;  CURVE_OUT_V[52] = 0.749772126;
-    CURVE_IN_V[53] = 1.9052096;  CURVE_OUT_V[53] = 0.722612835;
-    CURVE_IN_V[54] = 1.91407104;  CURVE_OUT_V[54] = 0.697526844;
-    CURVE_IN_V[55] = 1.93179392;  CURVE_OUT_V[55] = 0.652430365;
-    CURVE_IN_V[56] = 1.9495168;  CURVE_OUT_V[56] = 0.612667534;
-    CURVE_IN_V[57] = 1.96723968;  CURVE_OUT_V[57] = 0.577020114;
-    CURVE_IN_V[58] = 1.993824;  CURVE_OUT_V[58] = 0.529505778;
-    CURVE_IN_V[59] = 2.02040832;  CURVE_OUT_V[59] = 0.487532815;
-    CURVE_IN_V[60] = 2.04699264;  CURVE_OUT_V[60] = 0.449880968;
-    CURVE_IN_V[61] = 2.0824384;  CURVE_OUT_V[61] = 0.404992329;
-    CURVE_IN_V[62] = 2.1267456;  CURVE_OUT_V[62] = 0.355598405;
-    CURVE_IN_V[63] = 2.1710528;  CURVE_OUT_V[63] = 0.312072362;
-    CURVE_IN_V[64] = 2.22422144;  CURVE_OUT_V[64] = 0.265982121;
-    CURVE_IN_V[65] = 2.27739008;  CURVE_OUT_V[65] = 0.22533667;
-    CURVE_IN_V[66] = 2.33942016;  CURVE_OUT_V[66] = 0.183590906;
-    CURVE_IN_V[67] = 2.40145024;  CURVE_OUT_V[67] = 0.147084189;
-    CURVE_IN_V[68] = 2.47234176;  CURVE_OUT_V[68] = 0.110952426;
-    CURVE_IN_V[69] = 2.55209472;  CURVE_OUT_V[69] = 0.0763710031;
-    CURVE_IN_V[70] = 2.63184768;  CURVE_OUT_V[70] = 0.0477780499;
-    CURVE_IN_V[71] = 2.7027392;  CURVE_OUT_V[71] = 0.0275606937;
-    CURVE_IN_V[72] = 2.77363072;  CURVE_OUT_V[72] = 0.0129585796;
-    CURVE_IN_V[73] = 2.84452224;  CURVE_OUT_V[73] = 0.00454794192;
-    CURVE_IN_V[74] = 2.94199808;  CURVE_OUT_V[74] = 0.000670347841;
-    CURVE_IN_V[75] = 3.544576;  CURVE_OUT_V[75] = 4.52996479e-09;
+    CURVE_IN_V[ 1] = 0.36491558;  CURVE_OUT_V[ 1] = 3.29777693;
+    CURVE_IN_V[ 2] = 0.48062052;  CURVE_OUT_V[ 2] = 3.28779098;
+    CURVE_IN_V[ 3] = 0.61412622;  CURVE_OUT_V[ 3] = 3.26338095;
+    CURVE_IN_V[ 4] = 0.78323344;  CURVE_OUT_V[ 4] = 3.22047299;
+    CURVE_IN_V[ 5] = 0.9345399;  CURVE_OUT_V[ 5] = 3.17188465;
+    CURVE_IN_V[ 6] = 1.0680456;  CURVE_OUT_V[ 6] = 3.11880129;
+    CURVE_IN_V[ 7] = 1.18375054;  CURVE_OUT_V[ 7] = 3.06212858;
+    CURVE_IN_V[ 8] = 1.27275434;  CURVE_OUT_V[ 8] = 3.00898123;
+    CURVE_IN_V[ 9] = 1.35285776;  CURVE_OUT_V[ 9] = 2.95086587;
+    CURVE_IN_V[10] = 1.41516042;  CURVE_OUT_V[10] = 2.89587519;
+    CURVE_IN_V[11] = 1.4685627;  CURVE_OUT_V[11] = 2.83864662;
+    CURVE_IN_V[12] = 1.5130646;  CURVE_OUT_V[12] = 2.78029071;
+    CURVE_IN_V[13] = 1.54866612;  CURVE_OUT_V[13] = 2.7229083;
+    CURVE_IN_V[14] = 1.57536726;  CURVE_OUT_V[14] = 2.67022111;
+    CURVE_IN_V[15] = 1.59316802;  CURVE_OUT_V[15] = 2.62815171;
+    CURVE_IN_V[16] = 1.61096878;  CURVE_OUT_V[16] = 2.57775447;
+    CURVE_IN_V[17] = 1.61986916;  CURVE_OUT_V[17] = 2.54817319;
+    CURVE_IN_V[18] = 1.62876954;  CURVE_OUT_V[18] = 2.51467406;
+    CURVE_IN_V[19] = 1.63766992;  CURVE_OUT_V[19] = 2.47632988;
+    CURVE_IN_V[20] = 1.6465703;  CURVE_OUT_V[20] = 2.43232668;
+    CURVE_IN_V[21] = 1.65547068;  CURVE_OUT_V[21] = 2.38241446;
+    CURVE_IN_V[22] = 1.66437106;  CURVE_OUT_V[22] = 2.32708464;
+    CURVE_IN_V[23] = 1.67327144;  CURVE_OUT_V[23] = 2.26717101;
+    CURVE_IN_V[24] = 1.68217182;  CURVE_OUT_V[24] = 2.20344686;
+    CURVE_IN_V[25] = 1.69997258;  CURVE_OUT_V[25] = 2.06702445;
+    CURVE_IN_V[26] = 1.72667372;  CURVE_OUT_V[26] = 1.84772842;
+    CURVE_IN_V[27] = 1.75337486;  CURVE_OUT_V[27] = 1.62237651;
+    CURVE_IN_V[28] = 1.780076;  CURVE_OUT_V[28] = 1.40338542;
+    CURVE_IN_V[29] = 1.79787676;  CURVE_OUT_V[29] = 1.26677199;
+    CURVE_IN_V[30] = 1.80677714;  CURVE_OUT_V[30] = 1.20248312;
+    CURVE_IN_V[31] = 1.81567752;  CURVE_OUT_V[31] = 1.14132678;
+    CURVE_IN_V[32] = 1.8245779;  CURVE_OUT_V[32] = 1.08357381;
+    CURVE_IN_V[33] = 1.83347828;  CURVE_OUT_V[33] = 1.02942391;
+    CURVE_IN_V[34] = 1.84237866;  CURVE_OUT_V[34] = 0.978997272;
+    CURVE_IN_V[35] = 1.85127904;  CURVE_OUT_V[35] = 0.932332785;
+    CURVE_IN_V[36] = 1.86017942;  CURVE_OUT_V[36] = 0.889393146;
+    CURVE_IN_V[37] = 1.8690798;  CURVE_OUT_V[37] = 0.850070833;
+    CURVE_IN_V[38] = 1.87798018;  CURVE_OUT_V[38] = 0.814184801;
+    CURVE_IN_V[39] = 1.89578094;  CURVE_OUT_V[39] = 0.751588916;
+    CURVE_IN_V[40] = 1.9135817;  CURVE_OUT_V[40] = 0.698863235;
+    CURVE_IN_V[41] = 1.94028284;  CURVE_OUT_V[41] = 0.632805261;
+    CURVE_IN_V[42] = 1.96698398;  CURVE_OUT_V[42] = 0.57750942;
+    CURVE_IN_V[43] = 2.0025855;  CURVE_OUT_V[43] = 0.515130299;
+    CURVE_IN_V[44] = 2.0470874;  CURVE_OUT_V[44] = 0.449753404;
+    CURVE_IN_V[45] = 2.10048968;  CURVE_OUT_V[45] = 0.384065414;
+    CURVE_IN_V[46] = 2.16279234;  CURVE_OUT_V[46] = 0.319801113;
+    CURVE_IN_V[47] = 2.23399538;  CURVE_OUT_V[47] = 0.258133682;
+    CURVE_IN_V[48] = 2.3140988;  CURVE_OUT_V[48] = 0.199958767;
+    CURVE_IN_V[49] = 2.4031026;  CURVE_OUT_V[49] = 0.146178635;
+    CURVE_IN_V[50] = 2.50990716;  CURVE_OUT_V[50] = 0.0939023128;
+    CURVE_IN_V[51] = 2.61671172;  CURVE_OUT_V[51] = 0.0527448236;
+    CURVE_IN_V[52] = 2.72351628;  CURVE_OUT_V[52] = 0.0226588407;
+    CURVE_IN_V[53] = 2.82142046;  CURVE_OUT_V[53] = 0.00663026956;
+    CURVE_IN_V[54] = 2.94602578;  CURVE_OUT_V[54] = 0.000614311636;
+    CURVE_IN_V[55] = 3.55125162;  CURVE_OUT_V[55] = 4.50085538e-09;
     curve_loaded = 1'b1;
   endfunction
 
 
   // Pin capacitance of in_v, published on in_c with a pin count of 1 (see NOTE 16).
-  localparam real C_PIN_IN = 8.300858443e-15;  // F, measured (see NOTE 16)
+  localparam real C_PIN_IN = 8.330156426e-15;  // F, measured (see NOTE 16)
   s2r_nets_pkg::s2r_cload_t in_c__d;
   assign in_c = in_c__d;
   initial begin
@@ -528,16 +508,16 @@ endmodule
 //         quantization error.
 //
 // NOTE 2. Load. The output drives C_LOAD_F farads to ground. Its default,
-//         40.62 fF, is the load on net outm2 at instance ro_vco/xinv11 of the
-//         parent netlist: device capacitance 40.62 fF (xinv2 gaincell.out-,
+//         40.73 fF, is the load on net outm2 at instance ro_vco/xinv11 of the
+//         parent netlist: device capacitance 40.73 fF (xinv2 gaincell.out-,
 //         xinv3 gaincell.in+, xinv12 inv2.in). It was measured in ngspice
 //         with those cards alone on the node, the node driven rail to rail
-//         and back by a ramp of 271.4 ps 10%-90%, as (charge in on the rise -
+//         and back by a ramp of 275 ps 10%-90%, as (charge in on the rise -
 //         charge in on the fall) / (2 x swing), which cancels static
 //         conduction. xinv2 (gaincell.out-) also drives this net; the
 //         measurement holds its gates at the rail that turns its channels
 //         off, so its capacitance is included and its drive is not modelled.
-//         Override per instance, e.g. #(.C_LOAD_F(8.124e-14)) for twice the
+//         Override per instance, e.g. #(.C_LOAD_F(8.146e-14)) for twice the
 //         default; 0.0 is the block's own deck with nothing attached.
 //
 // NOTE 3. Supply. The supply, ground and body pins are not read. Delay, time
@@ -557,7 +537,7 @@ endmodule
 //         as without the net. The rows are picked again whenever the sum
 //         changes; there is no polling. When C_LOAD_F was overridden and the
 //         published sum gives a delay at the middle slew that differs from
-//         C_LOAD_F's by more than LOAD_ALLOW_S, 12.2 ps (the load axis's own
+//         C_LOAD_F's by more than LOAD_ALLOW_S, 12.3 ps (the load axis's own
 //         worst interpolation error), a warning names both values once. The
 //         clamp to the table's load range applies to the sum.
 //
@@ -589,18 +569,18 @@ endmodule
 // NOTE 8. Settling. Each edge ends on static_curve(input), and an input
 //         change that does not cross V_THRESHOLD sets the output to
 //         static_curve(input) once the input has been quiet for T_QUIET_S
-//         (929.9 ps, the longest edge in the table). The DC transfer is
+//         (935.9 ps, the longest edge in the table). The DC transfer is
 //         therefore the measured one, while an input ramping toward the
 //         threshold keeps postponing the update and the output does not move
 //         ahead of its delay.
 //
-// NOTE 9. Load axis. Measured at 0 fF, 20.31 fF, 40.62 fF, 81.24 fF, 162.5
+// NOTE 9. Load axis. Measured at 0 fF, 20.37 fF, 40.73 fF, 81.46 fF, 162.9
 //         fF, that is 0, 0.5, 1, 2, 4 times the default: zero is the unloaded
 //         deck, and 0.5x to 4x spans a factor of 8 around the default for an
 //         instance whose fan-out differs from the one measured. Between
 //         points delay and time constant are interpolated linearly in load:
 //         predicting each interior point from its neighbours, the worst error
-//         is 12.2 ps linear in load and 48.5 ps linear in log(load). Outside
+//         is 12.3 ps linear in load and 48.5 ps linear in log(load). Outside
 //         the axis C_LOAD_F is held at the nearest end and a warning is given
 //         once.
 //
@@ -622,13 +602,13 @@ endmodule
 //          output in exactly that femtosecond reads the value from before the
 //          step.
 //
-// NOTE 12. DC transfer curve. A piecewise-linear curve on N_CURVE = 76
+// NOTE 12. DC transfer curve. A piecewise-linear curve on N_CURVE = 56
 //          breakpoints, chosen at generation time from an ngspice DC sweep of
-//          401 points: dense where the curve bends, sparse on the rails.
-//          Linear interpolation between breakpoints stays within 0.0007999 V
+//          400 points: dense where the curve bends, sparse on the rails.
+//          Linear interpolation between breakpoints stays within 0.001503 V
 //          of every sweep point, the bound the model card states for the DC
 //          table (table_interp: 1.1 x the interpolation error of a uniform
-//          401-point table). The actual worst error is 0.000799 V, at 2.1 V
+//          401-point table). The actual worst error is 0.001484 V, at 2.777 V
 //          input. The end points, the sweep point nearest V_THRESHOLD and the
 //          one whose output is nearest V_MID are always breakpoints.
 //          static_curve() finds the interval by binary search and clamps the
@@ -649,23 +629,23 @@ endmodule
 //          zero is the operating point, where the output rests on the static
 //          curve.
 //
-// NOTE 16. Pin capacitance of in: 8.301 fF. Measured in ngspice on the block
+// NOTE 16. Pin capacitance of in: 8.33 fF. Measured in ngspice on the block
 //          alone at instance ro_vco/xinv11 of the parent netlist, its
-//          supplies at their DC levels, the pin driven 4.53e-09 V to 3.3 V
-//          and back by a ramp of 271.4 ps 10%-90%, as (charge in on the rise
-//          - charge in on the fall) / (2 x swing), which cancels static
+//          supplies at their DC levels, the pin driven 4.501e-09 V to 3.3 V
+//          and back by a ramp of 275 ps 10%-90%, as (charge in on the rise -
+//          charge in on the fall) / (2 x swing), which cancels static
 //          conduction (residual 1.8% of the capacitive charge). The block's
 //          own output is at the load the parent puts on it (ro_vco/outm2
-//          40.62 fF): the Miller charge through the gate-drain capacitance
+//          40.73 fF): the Miller charge through the gate-drain capacitance
 //          depends on how far the output moves during the input ramp.
 //
 // NOTE 17. Superposition. On net outm2 at ro_vco/xinv11 the published pin
 //          capacitances (xinv12 inv2.in 24.05 fF; 24.05 fF, each measured on
 //          its own block at its own centred slew) plus the fixed part no
-//          model publishes (16.06 fF: ro_vco/xinv2 (driver gaincell.out-),
+//          model publishes (16.09 fF: ro_vco/xinv2 (driver gaincell.out-),
 //          ro_vco/xinv3 (input pin gaincell.in+); measured as C_EFF with only
-//          those cards attached) come to 40.11 fF, against 40.62 fF for the
-//          whole node: -1.27%. The bound is 5%: the two measurements repeat
+//          those cards attached) come to 40.13 fF, against 40.73 fF for the
+//          whole node: -1.48%. The bound is 5%: the two measurements repeat
 //          to 0.1% between step sizes, and C_EFF moves about 1.2% for a 25%
 //          change of slew, so 5% admits a receiver centred within about 2x of
 //          this driver's slew.

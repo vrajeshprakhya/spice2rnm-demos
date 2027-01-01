@@ -133,10 +133,11 @@ def compile_first(model_path):
     pkg = model_path.parent / "s2r_nets_pkg.sv"
     text = model_path.read_text()
     extra = [model_path.parent / n for n, imp in (("s2r_ee_pkg.sv", "s2r_ee_pkg::"),
-                                                  ("s2r_pwl_pkg.sv", "s2r_pwl_pkg::"))
+                                                  ("s2r_pwl_pkg.sv", "s2r_pwl_pkg::"),
+                                                  ("s2r_rc_pkg.sv", "s2r_rc_pkg::"))
              if imp in text and (model_path.parent / n).is_file()]
     if extra and pkg.is_file():
-        return [pkg] + extra      # the nets package, then the measured-curve packages
+        return [pkg] + extra      # the nets package, then the ee, measured-curve and RC packages
     if "s2r_nets_pkg::" in text and pkg.is_file():
         return [pkg]
     return []

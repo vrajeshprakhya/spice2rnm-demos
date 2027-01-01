@@ -1,11 +1,11 @@
 UVM-MS environments of pll_nocosim, run from the sources published in ../../pll_nocosim/env/.
-Written by showcase/run_uvm_ms.sh at 2026-12-30T17:25:24Z.
-xezim: xezim version 0.11.8 (git f0bf68e02)
+Written by showcase/run_uvm_ms.sh at 2026-12-31T23:01:50Z.
+xezim: xezim version 0.11.8 (git eee3a3fe3)
 UVM:   ~/iverilog-unified/uvm-core/src
 
 The time is the simulator's own [PHASE] total from each log, not wall clock.
 
-  inv1       finished      1430.1ms  UVM_ERROR=0 UVM_FATAL=0
+  inv1       finished      1257.0ms  UVM_ERROR=0 UVM_FATAL=0
     [SB_SUMMARY] dc checks=52 failed=0 | worst output err 0.000721 V at in_v = 1.975875 (tol 0.0066) | ngspice differs by up to -3.5e-07 V (reported, not judged)
     [SB_SUMMARY] duty checks=6 failed=0 | worst duty err 0.0286 pp at f = 3.81349e+08 Hz, in 40% (tol 0.5)
     [SB_SUMMARY] edge checks=25 failed=0 | worst delay rise err 3.85 ps at rise 232.6 ps, C_LOAD_F 1.19e-13 (tol 23.7) | worst delay fall err 4.84 ps at rise 465.1 ps, C_LOAD_F 1.19e-13 (tol 23.7) | worst transition rise err 5.36 ps at rise 465.1 ps, C_LOAD_F 3.966e-14 (tol 11.1) | worst transition fall err 4.85 ps at rise 465.1 ps, C_LOAD_F 2.974e-14 (tol 11.1)
@@ -17,7 +17,7 @@ The time is the simulator's own [PHASE] total from each log, not wall clock.
     [SB_SUMMARY] range checks=22 failed=0
     [SB_SUMMARY]     9
 
-  inv2       finished      1454.5ms  UVM_ERROR=0 UVM_FATAL=0
+  inv2       finished      1288.2ms  UVM_ERROR=0 UVM_FATAL=0
     [SB_SUMMARY] dc checks=51 failed=0 | worst output err 0.000644 V at in_v = 2.965875 (tol 0.0066) | ngspice differs by up to -3.3e-07 V (reported, not judged)
     [SB_SUMMARY] duty checks=9 failed=0 | worst duty err 0.0109 pp at f = 2.66319e+08 Hz, in 50% (tol 0.5)
     [SB_SUMMARY] edge checks=24 failed=0 | worst delay rise err -5.37 ps at rise 414.4 ps, C_LOAD_F 4.99e-14 (tol 32.3) | worst delay fall err -4.45 ps at rise 414.4 ps, C_LOAD_F 4.99e-14 (tol 32.3) | worst transition rise err 6.54 ps at rise 414.4 ps, C_LOAD_F 2.994e-13 (tol 20.9) | worst transition fall err 3.25 ps at rise 414.4 ps, C_LOAD_F 1.497e-13 (tol 13.1)
@@ -29,16 +29,16 @@ The time is the simulator's own [PHASE] total from each log, not wall clock.
     [SB_SUMMARY] range checks=20 failed=0
     [SB_SUMMARY]     9
 
-  ro_vco     finished       819.3ms  UVM_ERROR=0 UVM_FATAL=0
+  ro_vco     finished       654.5ms  UVM_ERROR=0 UVM_FATAL=0
     [SB_SUMMARY] rate checks=31 failed=0 | worst frequency err 0.468 MHz at cont_v = 2.588437 (tol 0.525) | ngspice differs by up to -14.8 MHz (reported, not judged)
     [SB_SUMMARY] off_grid checks=7 failed=0 | worst frequency err 0.405 MHz at off-grid off_0pct (+0 ps) at 1.894 V (tol 1.91)
     [SB_SUMMARY] range checks=5 failed=0
     [SB_SUMMARY]     3
 
-  rtl_loop   finished      3115.3ms  UVM_ERROR=0 UVM_FATAL=0
-    [SB_SUMMARY] rate checks=3 failed=0 | worst +0.0122% against 2.000% [SPEC]
+  rtl_loop   finished     10235.6ms  UVM_ERROR=0 UVM_FATAL=0
+    [SB_SUMMARY] rate checks=3 failed=0 | worst +0.0105% against 2.000% [SPEC]
     [SB_SUMMARY] control-window checks=3 failed=0 | the specification states 1.7500..1.9500 V [SPEC]
-    [SB_SUMMARY] tuning-curve checks=3 failed=0 | worst 0.95 mV from where the MEASURED curve puts that frequency [MEASURED]
+    [SB_SUMMARY] tuning-curve checks=3 failed=0 | worst 0.78 mV from where the MEASURED curve puts that frequency [MEASURED]
     [SB_SUMMARY] finite checks=3 failed=0 [MEASURED]
     [SB_SUMMARY] no transistors were simulated here: a loop settling somewhere plausible and wrong passes all of the above
     [SB_SUMMARY]     5

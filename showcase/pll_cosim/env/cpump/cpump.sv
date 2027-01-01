@@ -140,14 +140,14 @@ endmodule : cpump
 //         node's operating voltage).
 //
 //         The node sees 15.5 nF (lpfilt's capacitors to ground); the worst
-//         leakage over the node's operating band, 0.569..2.93 V, 3.33 nA,
-//         would move it by one hold tolerance, 0.33 mV (lpfilt's TOL_HOLD),
-//         in t = C x tolerance / |I| = 1.54 ms. That is longer than the
-//         longest simulation the checks run (1 ms, --leak-sim-limit), so the
-//         model leaves it out: the curve is all zeros, and s2r_pwl_drive
-//         gives a segment that is flat at zero as an open driver ({0, 0,
-//         R_OPEN}). A run longer than 1.54 ms should store it
-//         (--leak-sim-limit above that).
+//         leakage over the node's operating band, 0.568..2.94 V, 3.35 nA,
+//         would move it by one hold tolerance, 0.33 mV (the hold tolerance
+//         for the deck's supply span), in t = C x tolerance / |I| = 1.53 ms.
+//         That is longer than the longest simulation the checks run (1 ms,
+//         --leak-sim-limit), so the model leaves it out: the curve is all
+//         zeros, and s2r_pwl_drive gives a segment that is flat at zero as an
+//         open driver ({0, 0, R_OPEN}). A run longer than 1.53 ms should
+//         store it (--leak-sim-limit above that).
 //
 // NOTE 4. dd_v is the subcircuit's supply pin, kept so the model has the same
 //         pins as .subckt cpump. The curves were measured at one supply

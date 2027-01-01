@@ -1,6 +1,6 @@
 === running UVM-MS testbench for ro_vco on xezim ===
 === xezim 0.11.8 ===
-git f0bf68e02 (2026-12-29T12:51:01-08:00)
+git eee3a3fe3 (2026-12-30T10:30:15-08:00)
 Max time: 50000000 ns
 ------------------------------
 [compile] (1/11) parsing ~/iverilog-unified/uvm-core/src/uvm_pkg.sv
@@ -36,7 +36,7 @@ In file included from ~/iverilog-unified/uvm-core/src/base/uvm_base.svh:125,
 [compile] (11/11) parsing top_ro_vco_ms.sv
 [compile]   top_ro_vco_ms.sv: module top
 [xezim][warning] unconnected port: module 'ro_vco' port 'dd_dc_v' is not in the connection list of instance 'u_dut.u_rnm_0' (at ro_vco_dms.sv:23:10), so it is unconnected (IEEE 1800-2023 §23.3.2). Connect it, or write `.dd_dc_v()` to leave it open on purpose. Further instances of this (module, port) pair are not reported.
-[PHASE] compilation: 200.3ms
+[PHASE] compilation: 206.1ms
 [EVENT-EDGE] ARMED mode ON: 0 input signals, 0 fanout edges
 [EVENT-EDGE] measure (timestamp): 3 edge blocks, 0 gateable, 0 gateable-with-EMPTY-data-reads, avg data-reads/gateable=0.00
 [EVENT-EDGE] SKIP mode ON (sim_time >= 0) — skipping gateable flop fires with no data-input change
@@ -101,20 +101,20 @@ UVM_INFO ro_vco_ms_pkg.sv(56) @ 30294564051: uvm_test_top.tb.agent.driver [ro_vc
 UVM_INFO ro_vco_ms_pkg.sv(56) @ 36059325660: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 0: cont_v = 0.639375
 UVM_INFO ro_vco_ms_pkg.sv(56) @ 36323689534: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 16: off-grid off_0pct (+0 ps) at 1.894 V
 UVM_INFO ro_vco_ms_pkg.sv(56) @ 36688564262: uvm_test_top.tb.agent.driver [ro_vco_ms_driver] pushing point 4: cont_v = 1.700000
-UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/ro_vco/ro_vco_ms_scoreboard.svh(249) @ 39660570661: uvm_test_top.tb.sb [SB_SUMMARY] rate checks=31 failed=0 | worst frequency err 0.468 MHz at cont_v = 2.588437 (tol 0.525) | ngspice differs by up to -14.8 MHz (reported, not judged)
-UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/ro_vco/ro_vco_ms_scoreboard.svh(249) @ 39660570661: uvm_test_top.tb.sb [SB_SUMMARY] off_grid checks=7 failed=0 | worst frequency err 0.405 MHz at off-grid off_0pct (+0 ps) at 1.894 V (tol 1.91)
-UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/ro_vco/ro_vco_ms_scoreboard.svh(266) @ 39660570661: uvm_test_top.tb.sb [SB_SUMMARY] range checks=5 failed=0
-UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/ro_vco/ro_vco_ms_scoreboard.svh(269) @ 39660570661: uvm_test_top.tb.sb [COV_SUMMARY] cg_rate 100.00% (simulator's figure)
-UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/ro_vco/ro_vco_ms_scoreboard.svh(270) @ 39660570661: uvm_test_top.tb.sb [COV_SUMMARY] cg_off_grid 100.00% (simulator's figure)
-UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/ro_vco/ro_vco_ms_scoreboard.svh(271) @ 39660570661: uvm_test_top.tb.sb [COV_SUMMARY] cg_range 100.00% (simulator's figure)
-UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/ro_vco/ro_vco_ms_scoreboard.svh(283) @ 39660570661: uvm_test_top.tb.sb [COV_SUMMARY] rate.third0                      hit 8
-UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/ro_vco/ro_vco_ms_scoreboard.svh(283) @ 39660570661: uvm_test_top.tb.sb [COV_SUMMARY] rate.third1                      hit 13
-UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/ro_vco/ro_vco_ms_scoreboard.svh(283) @ 39660570661: uvm_test_top.tb.sb [COV_SUMMARY] rate.third2                      hit 10
-UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/ro_vco/ro_vco_ms_scoreboard.svh(283) @ 39660570661: uvm_test_top.tb.sb [COV_SUMMARY] off_grid.off_0pct                hit 3
-UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/ro_vco/ro_vco_ms_scoreboard.svh(283) @ 39660570661: uvm_test_top.tb.sb [COV_SUMMARY] off_grid.off_30pct               hit 1
-UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/ro_vco/ro_vco_ms_scoreboard.svh(283) @ 39660570661: uvm_test_top.tb.sb [COV_SUMMARY] off_grid.off_70pct               hit 3
-UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/ro_vco/ro_vco_ms_scoreboard.svh(283) @ 39660570661: uvm_test_top.tb.sb [COV_SUMMARY] range.input_out_of_range         hit 5
-UVM_INFO ~/s2r_x86/demos_pwlpkg/showcase/pll_nocosim/env/ro_vco/ro_vco_ms_scoreboard.svh(289) @ 39660570661: uvm_test_top.tb.sb [COV_SUMMARY] every expected bin hit (7 of 7)
+UVM_INFO ~/demos_rcref/showcase/pll_nocosim/env/ro_vco/ro_vco_ms_scoreboard.svh(249) @ 39660570661: uvm_test_top.tb.sb [SB_SUMMARY] rate checks=31 failed=0 | worst frequency err 0.468 MHz at cont_v = 2.588437 (tol 0.525) | ngspice differs by up to -14.8 MHz (reported, not judged)
+UVM_INFO ~/demos_rcref/showcase/pll_nocosim/env/ro_vco/ro_vco_ms_scoreboard.svh(249) @ 39660570661: uvm_test_top.tb.sb [SB_SUMMARY] off_grid checks=7 failed=0 | worst frequency err 0.405 MHz at off-grid off_0pct (+0 ps) at 1.894 V (tol 1.91)
+UVM_INFO ~/demos_rcref/showcase/pll_nocosim/env/ro_vco/ro_vco_ms_scoreboard.svh(266) @ 39660570661: uvm_test_top.tb.sb [SB_SUMMARY] range checks=5 failed=0
+UVM_INFO ~/demos_rcref/showcase/pll_nocosim/env/ro_vco/ro_vco_ms_scoreboard.svh(269) @ 39660570661: uvm_test_top.tb.sb [COV_SUMMARY] cg_rate 100.00% (simulator's figure)
+UVM_INFO ~/demos_rcref/showcase/pll_nocosim/env/ro_vco/ro_vco_ms_scoreboard.svh(270) @ 39660570661: uvm_test_top.tb.sb [COV_SUMMARY] cg_off_grid 100.00% (simulator's figure)
+UVM_INFO ~/demos_rcref/showcase/pll_nocosim/env/ro_vco/ro_vco_ms_scoreboard.svh(271) @ 39660570661: uvm_test_top.tb.sb [COV_SUMMARY] cg_range 100.00% (simulator's figure)
+UVM_INFO ~/demos_rcref/showcase/pll_nocosim/env/ro_vco/ro_vco_ms_scoreboard.svh(283) @ 39660570661: uvm_test_top.tb.sb [COV_SUMMARY] rate.third0                      hit 8
+UVM_INFO ~/demos_rcref/showcase/pll_nocosim/env/ro_vco/ro_vco_ms_scoreboard.svh(283) @ 39660570661: uvm_test_top.tb.sb [COV_SUMMARY] rate.third1                      hit 13
+UVM_INFO ~/demos_rcref/showcase/pll_nocosim/env/ro_vco/ro_vco_ms_scoreboard.svh(283) @ 39660570661: uvm_test_top.tb.sb [COV_SUMMARY] rate.third2                      hit 10
+UVM_INFO ~/demos_rcref/showcase/pll_nocosim/env/ro_vco/ro_vco_ms_scoreboard.svh(283) @ 39660570661: uvm_test_top.tb.sb [COV_SUMMARY] off_grid.off_0pct                hit 3
+UVM_INFO ~/demos_rcref/showcase/pll_nocosim/env/ro_vco/ro_vco_ms_scoreboard.svh(283) @ 39660570661: uvm_test_top.tb.sb [COV_SUMMARY] off_grid.off_30pct               hit 1
+UVM_INFO ~/demos_rcref/showcase/pll_nocosim/env/ro_vco/ro_vco_ms_scoreboard.svh(283) @ 39660570661: uvm_test_top.tb.sb [COV_SUMMARY] off_grid.off_70pct               hit 3
+UVM_INFO ~/demos_rcref/showcase/pll_nocosim/env/ro_vco/ro_vco_ms_scoreboard.svh(283) @ 39660570661: uvm_test_top.tb.sb [COV_SUMMARY] range.input_out_of_range         hit 5
+UVM_INFO ~/demos_rcref/showcase/pll_nocosim/env/ro_vco/ro_vco_ms_scoreboard.svh(289) @ 39660570661: uvm_test_top.tb.sb [COV_SUMMARY] every expected bin hit (7 of 7)
 UVM_INFO ~/iverilog-unified/uvm-core/src/base/uvm_report_server.svh(1009) @ 39660570661: reporter [UVM/REPORT/SERVER] 
 --- UVM Report Summary ---
 
@@ -136,47 +136,49 @@ UVM_FATAL :    0
 
 [PROF] settle=0.0ms edges=0.0ms nba=0.0ms process=0.0ms snap=0.0ms sched=0.0ms clocking=0.0ms cond=0.0ms late=0.0ms
 [PROF] condition_waiter_rechecks=1073
-[PROF] vm_direct_calls=4061
+[PROF] vm_direct_calls=6271
 [PROF] queue_elem_moves=0
-[PROF] row_clear_keys=308
+[PROF] row_clear_keys=527
 [PROF] delayed_queue_visits=0
 [PROF] timescale_scope_walks=4
+[PROF] spec_width_param_copies=0
 [PROF] sva_site_visits=0 sva_event_evals=0 sva_guard_evals=0
 [PROF] sva_preponed cells=0 full=0 taken=0
 [PROF] sva_scan sites=0 clock_cells=0 every_pass=0 loud_guards=0
 [PROF] timing_conds compiled=0 interpreted=0
+[PROF] pure_exprs sva_leaf compiled=0 refused=0 evals_compiled=0 evals_interpreted=0 audit_off=0
 [PROF] select_store_copies=0
-[PROF] local_meta_reapplies=13996
-[PROF] local_meta_swaps=8141 local_meta_scans=2
+[PROF] local_meta_reapplies=14007
+[PROF] local_meta_swaps=8145 local_meta_scans=2
 [PROF] release_noop_skips=0 release_target_walks=0 release_index_evals=0
 [PROF] edge_waiters=0.0ms edge_cg=0.0ms waiter_iters=1299
 [PROF] implicit_net_scope_steps=0
 [PROF] clocks_only_detect=0 nba_elided=0 (iters with clocks-only scan / NBAs dropped at eval because value matched signal_table)
-[PROF] edge_detect=0.0ms edge_exec=0.0ms edges_fired=26990 insns=6474616 ns_per_insn=0.0 fallbacks=3844
+[PROF] edge_detect=0.0ms edge_exec=0.0ms edges_fired=26990 insns=6469121 ns_per_insn=0.0 fallbacks=1364
 [FUSE] array-read-NBA fusions (static sites): 0
 [FUSE] packed-loop NBA copies (static sites): 0
 [FUSE] packed blocking fills (dynamic executions): 0
-[FUSE] const-operand ALU fusions (static sites): Add=94 Eq=100 CaseEq=641 Xor=11 And=0 Or=0 Mul=336 Sub=17 total=1199
+[FUSE] const-operand ALU fusions (static sites): Add=94 Eq=110 CaseEq=642 Xor=11 And=0 Or=0 Mul=338 Sub=17 total=1212
 [FUSE] Move-into-assign forwards (static sites): 0
-[FUSE] copies forwarded into readers (static sites): 1296
-[FUSE] provably-unsigned scrubs elided (static sites): 130
+[FUSE] copies forwarded into readers (static sites): 1605
+[FUSE] provably-unsigned scrubs elided (static sites): 131
 [FUSE] AddC2 superinstructions (static sites): 0
 [PROF] settle_dc=0.0ms(53846) settle_ca=0.0ms(0) settle_ab=0.0ms(36)
 [PROF] engine=event
 [PROF] tables: signals=1450 sig_to_edge_pos=496 edge_signals=5 armed_input_ranges=0 dirty_signals=1450 gate_lane_ops=0
-[PROF] vm_insns_total=6474616
+[PROF] vm_insns_total=6469121
 [PROF] write_observer: quiet=0 observed=0
 [PROF] clock_tree: roots=0 entries=0 eager_evals=0
-[PROF] settle_calls=34681 settle_iters=13550 max_iters=2 entry_evals=53882 unresolved_entries=0/11
+[PROF] settle_calls=34658 settle_iters=13550 max_iters=2 entry_evals=53882 unresolved_entries=0/11
 [PROF] settle_writes=53838 (99.9% of evals changed a signal, 44 quiet) dep_edges=40397 (0.8 per write) repass_evals=36
 [PROF] two_state_evals=13558 (2 entries lowered)
 [PROF] two_state_bail warn_x=0 forced_write=0 x_read=1 run_abort=0 x_plane_runs=0
-[PROF] simulation_loop=618.3ms iters=13599 avg=45.47µs/iter
+[PROF] simulation_loop=447.8ms iters=13599 avg=32.93µs/iter
 [COV] assertions: 1 sites (assert=1, assume=0, cover=0) — 0 passes, 1 fails
 [COV] coverage: 3 covergroup instances, 43 samples, 7 unique coverpoint values, 0 unique cross tuples
 [COV] wrote coverage DB to xezim_cov.json
-[PHASE] simulation: 619.0ms
-[PHASE] total: 819.3ms
+[PHASE] simulation: 448.4ms
+[PHASE] total: 654.5ms
 ------------------------------
 ------------------------------
 Simulation finished at time 39660570661 ($finish called)

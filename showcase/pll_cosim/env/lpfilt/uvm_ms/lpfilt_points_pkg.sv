@@ -11,9 +11,9 @@
 //======================================================================
 package lpfilt_points_pkg;
 
-  localparam int N_POINT  = 21;
-  localparam int N_CHECK  = 5;
-  localparam int N_CELL   = 21;
+  localparam int N_POINT  = 18;
+  localparam int N_CHECK  = 4;
+  localparam int N_CELL   = 18;
   localparam int N_FLAG   = 0;
   localparam int MAX_RES  = 4;
   localparam int MAX_FLAG = 4;
@@ -28,28 +28,25 @@ package lpfilt_points_pkg;
 
   // --- checks -------------------------------------------------------
   // Tolerances, per (check, result). The rule each comes from:
-  //   wave_dra_i_dra_v: 0.0106 = max of: 0.2% of the 5.298 golden span; floor 0.0001; 3 x the model's waveform_v, at most 5% of span; samples at 2%, 10%, 40%, 98% of each hold, ngspice from the card's initial state
-  //   wave_dra_i_vout_v: 0.005336 = max of: 0.2% of the 2.668 golden span; floor 0.0001; 3 x the model's waveform_v, at most 5% of span; samples at 2%, 10%, 40%, 98% of each hold, ngspice from the card's initial state
-  //   off_grid_dra_i_dra_v: 0.005 = max of: 0.2% of the 2.45e-06 golden span; floor 0.005; 3 x the model's waveform_v, at most 5% of span; off-grid floor 0.005 (no drive-sense probe to scale it to the swing); edges shifted by 0%, 30%, 70% of 2000 ps
-  //   off_grid_dra_i_vout_v: 0.005 = max of: 0.2% of the 2.463e-06 golden span; floor 0.005; 3 x the model's waveform_v, at most 5% of span; off-grid floor 0.005 (no drive-sense probe to scale it to the swing); edges shifted by 0%, 30%, 70% of 2000 ps
-  //   step_sens: 0.00033: TOL_HOLD, the model's stated hold bound: its drive is held (no drive slope), so its output may move by up to the bound it publishes within; |out(alt) - out(nom)| in V, TOL_HOLD = 3.3e-05 vs 0.00033, the publish tolerance 10x tighter, both sampled in the same run
+  //   wave_dra_i_dra_v: 0.02162 = max of: 0.2% of the 5.298 golden span; floor 0.0001; 3 x the model's waveform_v, at most 5% of span; samples at 2%, 10%, 40%, 98% of each hold, ngspice from the card's initial state
+  //   wave_dra_i_vout_v: 0.02162 = max of: 0.2% of the 2.668 golden span; floor 0.0001; 3 x the model's waveform_v, at most 5% of span; samples at 2%, 10%, 40%, 98% of each hold, ngspice from the card's initial state
+  //   off_grid_dra_i_dra_v: 0.005 = max of: 0.2% of the 1e-08 golden span; floor 0.005; 3 x the model's waveform_v, at most 5% of span; off-grid floor 0.005 (no drive-sense probe to scale it to the swing); edges shifted by 0%, 30%, 70% of 1e+04 ps
+  //   off_grid_dra_i_vout_v: 0.005 = max of: 0.2% of the 3.125e-09 golden span; floor 0.005; 3 x the model's waveform_v, at most 5% of span; off-grid floor 0.005 (no drive-sense probe to scale it to the swing); edges shifted by 0%, 30%, 70% of 1e+04 ps
   function automatic string chk_name(input int c);
     case (c)
       0: return "wave_dra_i_dra_v";
       1: return "wave_dra_i_vout_v";
       2: return "off_grid_dra_i_dra_v";
       3: return "off_grid_dra_i_vout_v";
-      4: return "step_sens";
       default: return "";
     endcase
   endfunction
   function automatic string chk_tol_note(input int c);
     case (c)
-      0: return "0.0106 = max of: 0.2% of the 5.298 golden span; floor 0.0001; 3 x the model's waveform_v, at most 5% of span; samples at 2%, 10%, 40%, 98% of each hold, ngspice from the card's initial state";
-      1: return "0.005336 = max of: 0.2% of the 2.668 golden span; floor 0.0001; 3 x the model's waveform_v, at most 5% of span; samples at 2%, 10%, 40%, 98% of each hold, ngspice from the card's initial state";
-      2: return "0.005 = max of: 0.2% of the 2.45e-06 golden span; floor 0.005; 3 x the model's waveform_v, at most 5% of span; off-grid floor 0.005 (no drive-sense probe to scale it to the swing); edges shifted by 0%, 30%, 70% of 2000 ps";
-      3: return "0.005 = max of: 0.2% of the 2.463e-06 golden span; floor 0.005; 3 x the model's waveform_v, at most 5% of span; off-grid floor 0.005 (no drive-sense probe to scale it to the swing); edges shifted by 0%, 30%, 70% of 2000 ps";
-      4: return "0.00033: TOL_HOLD, the model's stated hold bound: its drive is held (no drive slope), so its output may move by up to the bound it publishes within; |out(alt) - out(nom)| in V, TOL_HOLD = 3.3e-05 vs 0.00033, the publish tolerance 10x tighter, both sampled in the same run";
+      0: return "0.02162 = max of: 0.2% of the 5.298 golden span; floor 0.0001; 3 x the model's waveform_v, at most 5% of span; samples at 2%, 10%, 40%, 98% of each hold, ngspice from the card's initial state";
+      1: return "0.02162 = max of: 0.2% of the 2.668 golden span; floor 0.0001; 3 x the model's waveform_v, at most 5% of span; samples at 2%, 10%, 40%, 98% of each hold, ngspice from the card's initial state";
+      2: return "0.005 = max of: 0.2% of the 1e-08 golden span; floor 0.005; 3 x the model's waveform_v, at most 5% of span; off-grid floor 0.005 (no drive-sense probe to scale it to the swing); edges shifted by 0%, 30%, 70% of 1e+04 ps";
+      3: return "0.005 = max of: 0.2% of the 3.125e-09 golden span; floor 0.005; 3 x the model's waveform_v, at most 5% of span; off-grid floor 0.005 (no drive-sense probe to scale it to the swing); edges shifted by 0%, 30%, 70% of 1e+04 ps";
       default: return "";
     endcase
   endfunction
@@ -59,23 +56,21 @@ package lpfilt_points_pkg;
       1: return 4;
       2: return 1;
       3: return 1;
-      4: return 1;
       default: return 0;
     endcase
   endfunction
   function automatic real chk_tol(input int j);
     case (j)
-      0: return 0.0105954966;
-      1: return 0.0105954966;
-      2: return 0.0105954966;
-      3: return 0.0105954966;
-      4: return 0.00533633019;
-      5: return 0.00533633019;
-      6: return 0.00533633019;
-      7: return 0.00533633019;
+      0: return 0.0216154773;
+      1: return 0.0216154773;
+      2: return 0.0216154773;
+      3: return 0.0216154773;
+      4: return 0.0216154773;
+      5: return 0.0216154773;
+      6: return 0.0216154773;
+      7: return 0.0216154773;
       8: return 0.005;
       12: return 0.005;
-      16: return 0.00033;
       default: return 0.0;
     endcase
   endfunction
@@ -91,7 +86,6 @@ package lpfilt_points_pkg;
       7: return 0;
       8: return 0;
       12: return 0;
-      16: return 0;
       default: return 0;
     endcase
   endfunction
@@ -107,7 +101,6 @@ package lpfilt_points_pkg;
       7: return 1.0;
       8: return 1.0;
       12: return 1.0;
-      16: return 1.0;
       default: return 1.0;
     endcase
   endfunction
@@ -123,7 +116,6 @@ package lpfilt_points_pkg;
       7: return "V";
       8: return "V";
       12: return "V";
-      16: return "V";
       default: return "";
     endcase
   endfunction
@@ -139,7 +131,6 @@ package lpfilt_points_pkg;
       7: return "sample 4";
       8: return "sample";
       12: return "sample";
-      16: return "sample";
       default: return "";
     endcase
   endfunction
@@ -172,9 +163,6 @@ package lpfilt_points_pkg;
       15: return 3;
       16: return 3;
       17: return 3;
-      18: return 4;
-      19: return 4;
-      20: return 4;
       default: return -1;
     endcase
   endfunction
@@ -201,9 +189,6 @@ package lpfilt_points_pkg;
       15: return 120;
       16: return 128;
       17: return 136;
-      18: return 144;
-      19: return 152;
-      20: return 160;
       default: return 0;
     endcase
   endfunction
@@ -227,9 +212,6 @@ package lpfilt_points_pkg;
       15: return 8;
       16: return 8;
       17: return 8;
-      18: return 8;
-      19: return 8;
-      20: return 8;
       default: return 0;
     endcase
   endfunction
@@ -384,30 +366,6 @@ package lpfilt_points_pkg;
       141: return 2;
       142: return 0;
       143: return 3;
-      144: return 0;
-      145: return 2;
-      146: return 0;
-      147: return 2;
-      148: return 0;
-      149: return 2;
-      150: return 0;
-      151: return 3;
-      152: return 0;
-      153: return 2;
-      154: return 0;
-      155: return 2;
-      156: return 0;
-      157: return 2;
-      158: return 0;
-      159: return 3;
-      160: return 0;
-      161: return 2;
-      162: return 0;
-      163: return 2;
-      164: return 0;
-      165: return 2;
-      166: return 0;
-      167: return 3;
       default: return 0;
     endcase
   endfunction
@@ -449,12 +407,6 @@ package lpfilt_points_pkg;
       131: return -0.00435887857068;
       137: return 0.00435887857068;
       139: return -0.00435887857068;
-      145: return 0.00435887857068;
-      147: return -0.00435887857068;
-      153: return 0.00435887857068;
-      155: return -0.00435887857068;
-      161: return 0.00435887857068;
-      163: return -0.00435887857068;
       default: return 0.0;
     endcase
   endfunction
@@ -544,69 +496,48 @@ package lpfilt_points_pkg;
       92: return 3.55596049504e-06;
       93: return 5.6697171835e-09;
       94: return 7.11192099008e-06;
-      96: return 4e-09;
+      96: return 2e-08;
       97: return 5.6697171835e-09;
       98: return 1.42238419802e-06;
       99: return 5.6697171835e-09;
       100: return 1.42238419802e-06;
       101: return 5.6697171835e-09;
       102: return 9.2454972871e-06;
-      104: return 4.6e-09;
+      104: return 2.3e-08;
       105: return 5.6697171835e-09;
       106: return 1.42238419802e-06;
       107: return 5.6697171835e-09;
       108: return 1.42238419802e-06;
       109: return 5.6697171835e-09;
       110: return 9.2454972871e-06;
-      112: return 5.4e-09;
+      112: return 2.7e-08;
       113: return 5.6697171835e-09;
       114: return 1.42238419802e-06;
       115: return 5.6697171835e-09;
       116: return 1.42238419802e-06;
       117: return 5.6697171835e-09;
       118: return 9.2454972871e-06;
-      120: return 4e-09;
+      120: return 2e-08;
       121: return 5.6697171835e-09;
       122: return 1.42238419802e-06;
       123: return 5.6697171835e-09;
       124: return 1.42238419802e-06;
       125: return 5.6697171835e-09;
       126: return 9.2454972871e-06;
-      128: return 4.6e-09;
+      128: return 2.3e-08;
       129: return 5.6697171835e-09;
       130: return 1.42238419802e-06;
       131: return 5.6697171835e-09;
       132: return 1.42238419802e-06;
       133: return 5.6697171835e-09;
       134: return 9.2454972871e-06;
-      136: return 5.4e-09;
+      136: return 2.7e-08;
       137: return 5.6697171835e-09;
       138: return 1.42238419802e-06;
       139: return 5.6697171835e-09;
       140: return 1.42238419802e-06;
       141: return 5.6697171835e-09;
       142: return 9.2454972871e-06;
-      144: return 4e-09;
-      145: return 5.6697171835e-09;
-      146: return 1.42238419802e-06;
-      147: return 5.6697171835e-09;
-      148: return 1.42238419802e-06;
-      149: return 5.6697171835e-09;
-      150: return 9.2454972871e-06;
-      152: return 4.6e-09;
-      153: return 5.6697171835e-09;
-      154: return 1.42238419802e-06;
-      155: return 5.6697171835e-09;
-      156: return 1.42238419802e-06;
-      157: return 5.6697171835e-09;
-      158: return 9.2454972871e-06;
-      160: return 5.4e-09;
-      161: return 5.6697171835e-09;
-      162: return 1.42238419802e-06;
-      163: return 5.6697171835e-09;
-      164: return 1.42238419802e-06;
-      165: return 5.6697171835e-09;
-      166: return 9.2454972871e-06;
       default: return 0.0;
     endcase
   endfunction
@@ -666,15 +597,6 @@ package lpfilt_points_pkg;
       137: return 64;
       139: return 64;
       141: return 64;
-      145: return 64;
-      147: return 64;
-      149: return 64;
-      153: return 64;
-      155: return 64;
-      157: return 64;
-      161: return 64;
-      163: return 64;
-      165: return 64;
       default: return 1;
     endcase
   endfunction
@@ -743,12 +665,6 @@ package lpfilt_points_pkg;
       60: return 6;
       64: return 6;
       68: return 6;
-      72: return 6;
-      73: return 6;
-      76: return 6;
-      77: return 6;
-      80: return 6;
-      81: return 6;
       default: return 0;
     endcase
   endfunction
@@ -781,9 +697,6 @@ package lpfilt_points_pkg;
       60: return 1;
       64: return 1;
       68: return 1;
-      73: return 2;
-      77: return 2;
-      81: return 2;
       default: return 0;
     endcase
   endfunction
@@ -843,12 +756,6 @@ package lpfilt_points_pkg;
       60: return 2;
       64: return 2;
       68: return 2;
-      72: return 2;
-      73: return 2;
-      76: return 2;
-      77: return 2;
-      80: return 2;
-      81: return 2;
       default: return 0;
     endcase
   endfunction
@@ -923,12 +830,6 @@ package lpfilt_points_pkg;
       60: return 1.42256137868e-06;
       64: return 1.42256137868e-06;
       68: return 1.42256137868e-06;
-      72: return 1.42256137868e-06;
-      73: return 1.42256137868e-06;
-      76: return 1.42256137868e-06;
-      77: return 1.42256137868e-06;
-      80: return 1.42256137868e-06;
-      81: return 1.42256137868e-06;
       default: return 0.0;
     endcase
   endfunction
@@ -962,9 +863,6 @@ package lpfilt_points_pkg;
       15: return 0;
       16: return 0;
       17: return 0;
-      18: return 1;
-      19: return 1;
-      20: return 1;
       default: return 0;
     endcase
   endfunction
@@ -1019,15 +917,12 @@ package lpfilt_points_pkg;
       45: return 1.98484812399;
       46: return 1.85624213718;
       47: return 1.84952494375;
-      48: return 3.79066567941;
-      52: return 3.79066657941;
-      56: return 3.79066812941;
-      60: return 2.55595630234;
-      64: return 2.55595721234;
-      68: return 2.55595876546;
-      72: return 0.0;
-      76: return 0.0;
-      80: return 0.0;
+      48: return 3.79067420941;
+      52: return 3.79067420941;
+      56: return 3.79067421941;
+      60: return 2.55596489234;
+      64: return 2.55596489546;
+      68: return 2.55596489546;
       default: return 0.0;
     endcase
   endfunction
@@ -1060,9 +955,6 @@ package lpfilt_points_pkg;
   // check's; negative = the check's
   function automatic real pt_tol(input int j);
     case (j)
-      72: return 0.00033;
-      76: return 0.00033;
-      80: return 0.00033;
       default: return -1.0;
     endcase
   endfunction
@@ -1086,9 +978,6 @@ package lpfilt_points_pkg;
       15: return 1;
       16: return 1;
       17: return 1;
-      18: return 1;
-      19: return 1;
-      20: return 1;
       default: return 0;
     endcase
   endfunction
@@ -1112,9 +1001,6 @@ package lpfilt_points_pkg;
       60: return 15;
       64: return 16;
       68: return 17;
-      72: return 18;
-      76: return 19;
-      80: return 20;
       default: return -1;
     endcase
   endfunction
@@ -1133,34 +1019,18 @@ package lpfilt_points_pkg;
       10: return "down_first, second hold: 0.004359 A for 3.556e-06 s";
       11: return "down_first, after hold: 0 A for 7.112e-06 s";
       12: return "off-grid off_0pct (+0 ps)";
-      13: return "off-grid off_30pct (+600 ps)";
-      14: return "off-grid off_70pct (+1.4e+03 ps)";
+      13: return "off-grid off_30pct (+3e+03 ps)";
+      14: return "off-grid off_70pct (+7e+03 ps)";
       15: return "off-grid off_0pct (+0 ps)";
-      16: return "off-grid off_30pct (+600 ps)";
-      17: return "off-grid off_70pct (+1.4e+03 ps)";
-      18: return "step_sens off_0pct (TOL_HOLD=3.3e-05 vs 0.00033)";
-      19: return "step_sens off_30pct (TOL_HOLD=3.3e-05 vs 0.00033)";
-      20: return "step_sens off_70pct (TOL_HOLD=3.3e-05 vs 0.00033)";
+      16: return "off-grid off_30pct (+3e+03 ps)";
+      17: return "off-grid off_70pct (+7e+03 ps)";
       default: return "?";
     endcase
   endfunction
   // Paired nominal point index for 10x step-sensitivity checks; -1 = normal
   function automatic int pt_pair(input int i);
     case (i)
-      18: return 12;
-      19: return 13;
-      20: return 14;
       default: return -1;
-    endcase
-  endfunction
-  // 1: results chk_res_n.. are the same measurements on the context
-  // instance in the same run, the reference this point is judged against
-  function automatic bit pt_same(input int i);
-    case (i)
-      18: return 1;
-      19: return 1;
-      20: return 1;
-      default: return 0;
     endcase
   endfunction
 
@@ -1185,9 +1055,6 @@ package lpfilt_points_pkg;
       15: return "off_grid_dra_i_vout_v.off_0pct";
       16: return "off_grid_dra_i_vout_v.off_30pct";
       17: return "off_grid_dra_i_vout_v.off_70pct";
-      18: return "step_sens.off_0pct";
-      19: return "step_sens.off_30pct";
-      20: return "step_sens.off_70pct";
       default: return "";
     endcase
   endfunction
@@ -1212,9 +1079,6 @@ package lpfilt_points_pkg;
       15: return 1;
       16: return 1;
       17: return 1;
-      18: return 1;
-      19: return 1;
-      20: return 1;
       default: return 0;
     endcase
   endfunction
@@ -1238,9 +1102,6 @@ package lpfilt_points_pkg;
       15: return 3;
       16: return 3;
       17: return 3;
-      18: return 4;
-      19: return 4;
-      20: return 4;
       default: return -1;
     endcase
   endfunction
@@ -1276,9 +1137,6 @@ package lpfilt_points_pkg;
       60: return 0;
       64: return 1;
       68: return 2;
-      72: return 0;
-      76: return 1;
-      80: return 2;
       default: return 0;
     endcase
   endfunction

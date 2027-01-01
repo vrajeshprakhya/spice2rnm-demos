@@ -301,9 +301,10 @@ place_block_models() {  # dest-case-dir, block...
   if [ -f "$dst/s2r_nets_pkg.sv" ] && [ -d "$dst/env" ]; then
     cp "$dst/s2r_nets_pkg.sv" "$dst/env/"
   fi
-  # --nets ee with a measured-curve driver: s2r_ee_pkg.sv and s2r_pwl_pkg.sv
-  # are compiled right after the nets package, from the same place.
-  for pkg in s2r_ee_pkg.sv s2r_pwl_pkg.sv; do
+  # --nets ee with a measured-curve driver or an RC network: s2r_ee_pkg.sv,
+  # s2r_pwl_pkg.sv and s2r_rc_pkg.sv are compiled right after the nets
+  # package, from the same place.
+  for pkg in s2r_ee_pkg.sv s2r_pwl_pkg.sv s2r_rc_pkg.sv; do
     if [ -f "$dst/$pkg" ] && [ -d "$dst/env" ]; then cp "$dst/$pkg" "$dst/env/"; fi
   done
   return 0

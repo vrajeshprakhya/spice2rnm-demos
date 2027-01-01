@@ -1,9 +1,31 @@
-Last curated: 2026-12-30T17:23:56Z  (every case)
+Last curated: 2026-12-31T23:04:02Z  (pll_nocosim)
 Whole showcase: 2026-12-30T17:23:56Z  (last full refresh)
-spice2rnm:  a141486
-demos:      150d043
-xezim:      f0bf68e02
-xezim-core: 1e4d39a  (the Cargo.lock at xezim f0bf68e0; refresh.sh read "unknown" because the binary was not run from a checkout)
+spice2rnm:  5662fb2
+demos:      95620e7
+xezim:      eee3a3fe3
+xezim-core: efb45ee  (the Cargo.lock at xezim eee3a3fe; refresh.sh read "unknown" because the binary was not run from a checkout)
+
+5662fb2 note (2026-12-31): pll_cosim AND pll_nocosim ARE spice2rnm MASTER
+  5662fb2 (PR #202: a passive RC network on one electrical node in the
+  shared-package form, s2r_ee_pkg + the new s2r_rc_pkg; PR #203: s2r_ee_rest
+  without nested calls). Every other case is still the a141486 run the next
+  note describes. Run from the source tree on the Mac with ngspice-46 and
+  xezim eee3a3fe (the version spice2rnm master pins): ./demo_4a_pll_cosim.sh
+  and ./demo_4b_pll_nocosim.sh, curated with refresh.sh --only, both cases'
+  UVM-MS environments re-run (10, no UVM errors).
+  Claude: the API was reachable. The two runs made 5 calls, all answered:
+  16,514 input + 2,450 output tokens (claude-sonnet-5 4, claude-opus-5 1):
+  the block-function advisor 4, the spec reader 1.
+  What changed: both cases ship s2r_rc_pkg.sv; lpfilt.sv is in the
+  shared-package form (one always block and a refresh clock, T_REFRESH =
+  10 ns); its equivalence worst is 0.532% (was 0.02438%, limit 2.0%)
+  because it publishes held values between refreshes. Races on eee3a3fe:
+  lpfilt is about 4.7x SLOWER than SPICE (was 4.9x faster); the whole
+  co-simulated PLL is 34.3x (was 45.7x). On the draft xezim build
+  aionhw/xezim#3205 + #3214 the same models race lpfilt 1.6x faster and
+  the whole PLL 45.9x. The inverter and VCO characterisation values move
+  from run to run because ngspice's trnoise is not seeded (as in every
+  refresh); cpump and lpfilt are deterministic.
 
 a141486 note (2026-12-30): THE WHOLE SHOWCASE IS spice2rnm MASTER a141486
   (PR #199: table-driven drivers on an electrical node, s2r_pwl_pkg and
@@ -646,13 +668,13 @@ Cases: when each was curated, at which revisions, from which run
   lpf2           2026-12-30T17:23:56Z  spice2rnm a141486  demos 150d043  xezim f0bf68e02  xezim-core unknown  run lpf2 finished 2026-12-30T17:04Z
   dcc2           2026-12-30T17:23:56Z  spice2rnm a141486  demos 150d043  xezim f0bf68e02  xezim-core unknown  run dcc2 finished 2026-12-30T17:04Z
   pi             2026-12-30T17:23:56Z  spice2rnm a141486  demos 150d043  xezim f0bf68e02  xezim-core unknown  run demo3_pi finished 2026-12-30T17:04Z
-  pll_cosim      2026-12-30T17:23:56Z  spice2rnm a141486  demos 150d043  xezim f0bf68e02  xezim-core unknown  run demo4_pll finished 2026-12-30T17:09Z
+  pll_cosim      2026-12-31T23:00:51Z  spice2rnm 5662fb2  demos 95620e7  xezim eee3a3fe3  xezim-core unknown  run demo4_pll finished 2026-12-31T22:55Z
   pll_cosim_udn  2026-12-30T17:23:56Z  spice2rnm a141486  demos 150d043  xezim f0bf68e02  xezim-core unknown  run demo4_pll_udn finished 2026-12-30T17:00Z
-  pll_nocosim    2026-12-30T17:23:56Z  spice2rnm a141486  demos 150d043  xezim f0bf68e02  xezim-core unknown  run demo4b_pll finished 2026-12-30T17:03Z
+  pll_nocosim    2026-12-31T23:04:02Z  spice2rnm 5662fb2  demos 95620e7  xezim eee3a3fe3  xezim-core unknown  run demo4b_pll finished 2026-12-31T22:58Z
   lpf2_house     2026-12-30T17:23:56Z  spice2rnm a141486  demos 150d043  xezim f0bf68e02  xezim-core unknown  run lpf2 finished 2026-12-30T17:04Z
   bus12_sparams  2026-12-30T17:23:56Z  spice2rnm a141486  demos 150d043  xezim f0bf68e02  xezim-core unknown  run bus12_sparams finished 2026-12-30T17:10Z
 
-Run summary:
+Run summary (from the last full refresh, 2026-12-30T17:23:56Z):
     spice2rnm: source ~/s2r_master_a14 at a14148659c6ecb41d6670ec4afaeef76ee502cd2
     demo_1_lpf.sh      20 s   exit 0
     demo_2_dcc.sh      25 s   exit 0

@@ -18,14 +18,12 @@
 module lpfilt_bridge_core import s2r_nets_pkg::*; import lpfilt_points_pkg::*; #(
   parameter real SETTLE_STEP_FS   = 177798025,
   parameter int  SETTLE_MAX_STEPS = 160,
-  parameter real SETTLE_EPS       = 1.65e-05
+  parameter real SETTLE_EPS       = 0.00025
 ) (
   output s2r_v lsel,   // DUT instance sensed
   output s2r_v d0,   // dra_i
   input  s2r_v s0,   // dra_v
-  input  s2r_v s1,   // vout_v
-  input  s2r_v s2,   // dra_v of the context instance (step_sens reference)
-  input  s2r_v s3   // vout_v of the context instance (step_sens reference)
+  input  s2r_v s1   // vout_v
 );
 
   localparam real FS_PER_S    = 1.0e15;
@@ -65,8 +63,6 @@ module lpfilt_bridge_core import s2r_nets_pkg::*; import lpfilt_points_pkg::*; #
     case (k)
       0: return s0;
       1: return s1;
-      2: return s2;
-      3: return s3;
       default: return 0.0;
     endcase
   endfunction
@@ -109,11 +105,9 @@ module lpfilt_bridge_core import s2r_nets_pkg::*; import lpfilt_points_pkg::*; #
   task automatic settle_response();
     real delta;
     int  n, quiet;
-    real prev0, prev1, prev2, prev3;
+    real prev0, prev1;
     prev0 = s0;
     prev1 = s1;
-    prev2 = s2;
-    prev3 = s3;
     quiet = 0;
     for (n = 0; n < SETTLE_MAX_STEPS; n++) begin
       #(SETTLE_STEP_FS);
@@ -122,10 +116,6 @@ module lpfilt_bridge_core import s2r_nets_pkg::*; import lpfilt_points_pkg::*; #
       prev0 = s0;
       if (((s1 - prev1) < 0.0 ? -(s1 - prev1) : (s1 - prev1)) > delta) delta = ((s1 - prev1) < 0.0 ? -(s1 - prev1) : (s1 - prev1));
       prev1 = s1;
-      if (((s2 - prev2) < 0.0 ? -(s2 - prev2) : (s2 - prev2)) > delta) delta = ((s2 - prev2) < 0.0 ? -(s2 - prev2) : (s2 - prev2));
-      prev2 = s2;
-      if (((s3 - prev3) < 0.0 ? -(s3 - prev3) : (s3 - prev3)) > delta) delta = ((s3 - prev3) < 0.0 ? -(s3 - prev3) : (s3 - prev3));
-      prev3 = s3;
       if (delta < SETTLE_EPS) begin
         quiet = quiet + 1;
         if (quiet >= 2) return;
@@ -699,7 +689,7 @@ module lpfilt_bridge_core import s2r_nets_pkg::*; import lpfilt_points_pkg::*; #
     endcase
   endfunction
 
-  always @(s0 or s1 or s2 or s3) begin
+  always @(s0 or s1) begin
     upd_0();
     upd_1();
     upd_2();

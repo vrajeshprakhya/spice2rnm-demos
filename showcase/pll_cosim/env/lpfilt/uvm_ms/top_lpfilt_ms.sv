@@ -24,11 +24,9 @@ module top;
   s2r_v d0_net;   // drives dra_i
   s2r_v s0_net;   // senses dra_v
   s2r_v s1_net;   // senses vout_v
-  s2r_v s2_net;   // senses dra_v of the context instance
-  s2r_v s3_net;   // senses vout_v of the context instance
 
-  lpfilt_bridge u_bridge (.lsel(lsel_net), .d0(d0_net), .s0(s0_net), .s1(s1_net), .s2(s2_net), .s3(s3_net));
-  lpfilt_dms    u_dut    (.lsel(lsel_net), .d0(d0_net), .s0(s0_net), .s1(s1_net), .s2(s2_net), .s3(s3_net));
+  lpfilt_bridge u_bridge (.lsel(lsel_net), .d0(d0_net), .s0(s0_net), .s1(s1_net));
+  lpfilt_dms    u_dut    (.lsel(lsel_net), .d0(d0_net), .s0(s0_net), .s1(s1_net));
 
   initial begin
     `uvm_ms_info("TOP_MS", "UVM-MS testbench for lpfilt from plan default", UVM_LOW)

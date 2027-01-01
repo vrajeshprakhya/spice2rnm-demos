@@ -18,7 +18,7 @@ module ro_vco_dms import s2r_nets_pkg::*; (
 
   // declared by the model, not driven by this plan
   s2r_nets_pkg::s2r_v dd_v;
-  assign dd_v = 3.30422492;   // held constant
+  assign dd_v = 3.2996076;   // held constant
   s2r_nets_pkg::s2r_v s0_0;
   ro_vco u_rnm_0 (.cont_v(d0), .aout_v(s0_0), .dd_v(dd_v));   // context instance
   assign s0 = s0_0;

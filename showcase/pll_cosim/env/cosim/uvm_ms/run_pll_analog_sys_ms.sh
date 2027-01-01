@@ -4,8 +4,8 @@
 set -u
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 UVM=${UVM_SRC:-$HOME/iverilog-unified/uvm-core/src}
-UVM_MS=${UVM_MS_LIB:-~/uvm_ms_demo/ms}
-XEZIM_BIN=${XEZIM:-~/xezim_perf/rel/xezim_main_f0bf68e0/target/release/xezim}
+UVM_MS=${UVM_MS_LIB:-$HOME/uvm_ms_demo/ms}
+XEZIM_BIN=${XEZIM:-$HOME/xezim_perf/rel/xezim_main_eee3a3fe/target/release/xezim}
 for d in "$UVM/uvm_pkg.sv" "$UVM_MS/uvm_ms_pkg.sv"; do
   [ -f "$d" ] || { echo "ERROR: $d not found (set UVM_SRC / UVM_MS_LIB)." >&2; exit 1; }
 done
@@ -29,7 +29,7 @@ resolve() {
 }
 
 MODELS=()
-for f in s2r_nets_pkg.sv s2r_ee_pkg.sv s2r_pwl_pkg.sv cpump.sv lpfilt.sv ro_vco.sv netlist_top.sv; do
+for f in s2r_nets_pkg.sv s2r_ee_pkg.sv s2r_pwl_pkg.sv s2r_rc_pkg.sv cpump.sv lpfilt.sv ro_vco.sv netlist_top.sv; do
   p="$(resolve "$f")" || exit 1
   MODELS+=("$p")
 done
